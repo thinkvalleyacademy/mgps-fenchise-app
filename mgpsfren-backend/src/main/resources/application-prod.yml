@@ -7,7 +7,7 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: create
+      ddl-auto: update  # never "create": it drops all master tables on every startup
 
 app:
   cors:
