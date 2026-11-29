@@ -293,7 +293,8 @@ class Phase1To46IntegrationTest {
         AcademicStructureService.class,
         TimetableService.class,
         StudentService.class,
-        StaffService.class
+        StaffService.class,
+        com.mgps.tenant.TenantGuard.class
     })
     static class TestConfig {
         @Bean AcademicYearRepository academicYearRepository() { return mock(AcademicYearRepository.class); }
@@ -312,6 +313,9 @@ class Phase1To46IntegrationTest {
         @Bean FeeStructureRepository feeStructureRepository() { return mock(FeeStructureRepository.class); }
         @Bean StudentFeeRepository studentFeeRepository() { return mock(StudentFeeRepository.class); }
         @Bean FeePaymentRepository feePaymentRepository() { return mock(FeePaymentRepository.class); }
+        @Bean com.mgps.fee.repository.FeeSettingsRepository feeSettingsRepository() { return mock(com.mgps.fee.repository.FeeSettingsRepository.class); }
+        @Bean com.mgps.storage.FileStorageService fileStorageService() { return mock(com.mgps.storage.FileStorageService.class); }
+        @Bean org.springframework.jdbc.core.JdbcTemplate jdbcTemplate() { return mock(org.springframework.jdbc.core.JdbcTemplate.class); }
         @Bean FeeService feeService() { return new FeeService(); }
 
         @Bean StaffMemberRepository staffMemberRepository() { return mock(StaffMemberRepository.class); }
