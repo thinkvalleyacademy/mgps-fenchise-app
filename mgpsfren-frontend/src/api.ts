@@ -273,6 +273,113 @@ export async function saveClassAttendance(payload: {
   return request('/students/attendance/class', { method: 'POST', body: JSON.stringify(payload) });
 }
 
+export async function fetchStudentsByClass(schoolId: string, classId: string): Promise<any[]> {
+  return request(`/students/class?schoolId=${schoolId}&classId=${classId}`);
+}
+
+// Examinations
+export type ExamSummary = {
+  examId: string;
+  schoolId: string;
+  academicYearId: string;
+  classId?: string | null;
+  name: string;
+  examType: string;
+  startDate?: string | null;
+  endDate?: string | null;
+  status: 'SCHEDULED' | 'COMPLETED' | 'CANCELLED';
+};
+
+export type ExamPaper = {
+  scheduleId: string;
+  examId: string;
+  subjectId: string;
+  examDate: string;
+  startTime: string;
+  endTime: string;
+  roomNumber?: string | null;
+  maxMarks: number;
+  passingMarks?: number | null;
+};
+
+export type ExamMark = {
+  studentId: string;
+  marksObtained?: number | null;
+  absent: boolean;
+  remarks?: string | null;
+};
+
+export type SkillRatingItem = { skillArea: string; rating: string; comment?: string | null };
+
+export type ProgressReport = {
+  reportId?: string;
+  examId: string;
+  studentId: string;
+  overallRemarks?: string | null;
+  ratings: SkillRatingItem[];
+  updatedAt?: string | null;
+};
+
+export type StudentResult = {
+  studentId: string;
+  studentName: string;
+  totalMarksObtained?: number | null;
+  totalMaxMarks?: number | null;
+  percentage?: number | null;
+  grade?: string | null;
+  rank?: number | null;
+  subjectsAppeared: number;
+  subjectsAbsent: number;
+};
+
+export async function fetchExams(schoolId: string): Promise<ExamSummary[]> {
+  return request(`/exams?schoolId=${schoolId}`);
+}
+
+export async function createExam(payload: {
+  schoolId: string; academicYearId: string; classId: string; name: string; examType: string; startDate?: string; endDate?: string;
+}): Promise<ExamSummary> {
+  return request('/exams', { method: 'POST', body: JSON.stringify(payload) });
+}
+
+export async function updateExamStatus(examId: string, status: ExamSummary['status']): Promise<ExamSummary> {
+  return request(`/exams/${examId}/status`, { method: 'PATCH', body: JSON.stringify({ status }) });
+}
+
+export async function fetchExamPapers(examId: string): Promise<ExamPaper[]> {
+  return request(`/exams/${examId}/schedules`);
+}
+
+export async function createExamPaper(payload: {
+  examId: string; subjectId: string; examDate: string; startTime: string; endTime: string; maxMarks: number; passingMarks?: number; roomNumber?: string;
+}): Promise<ExamPaper> {
+  return request('/exams/schedules', { method: 'POST', body: JSON.stringify(payload) });
+}
+
+export async function fetchPaperMarks(scheduleId: string): Promise<ExamMark[]> {
+  return request(`/exams/schedules/${scheduleId}/marks`);
+}
+
+export async function saveMarks(examScheduleId: string, entries: ExamMark[]): Promise<ExamMark[]> {
+  return request('/exams/marks', { method: 'POST', body: JSON.stringify({ examScheduleId, entries }) });
+}
+
+export async function fetchExamResults(examId: string, classId: string): Promise<StudentResult[]> {
+  return request(`/exams/${examId}/results?classId=${classId}`);
+}
+
+export async function fetchProgressTemplate(): Promise<{ skillAreas: string[]; ratingScale: string[] }> {
+  return request('/exams/progress-reports/template');
+}
+
+export async function fetchProgressReports(examId: string): Promise<ProgressReport[]> {
+  return request(`/exams/${examId}/progress-reports`);
+}
+
+export async function saveProgressReport(examId: string, studentId: string, payload: { overallRemarks?: string; ratings: SkillRatingItem[] }): Promise<ProgressReport> {
+  return request(`/exams/${examId}/progress-reports/${studentId}`, { method: 'PUT', body: JSON.stringify(payload) });
+}
+
 export async function updateStudent(studentId: string, payload: any): Promise<any> {
   return request(`/students/${studentId}`, { method: 'PUT', body: JSON.stringify(payload) });
 }

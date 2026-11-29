@@ -806,3 +806,53 @@ textarea:focus {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Examination: progress report entry */
+.exam-progress-layout {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) 1fr;
+  gap: 20px;
+}
+
+.exam-student-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.exam-student {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--panel-border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.exam-student.selected {
+  border-color: var(--accent);
+  background: rgba(123, 229, 200, 0.08);
+}
+
+.exam-progress-form select {
+  min-width: 160px;
+}
+
+@media (max-width: 720px) {
+  .exam-progress-layout {
+    grid-template-columns: 1fr;
+  }
+  .exam-student-list {
+    max-height: 220px;
+  }
+}
