@@ -5,6 +5,7 @@ import com.mgps.examination.dto.ExamDtos.*;
 import com.mgps.examination.service.ExamScheduleService;
 import com.mgps.examination.service.ExamService;
 import com.mgps.examination.service.MarksService;
+import com.mgps.examination.service.ProgressReportService;
 import com.mgps.user.security.AuthenticatedUser;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,11 +24,35 @@ public class ExamController {
     private final ExamService examService;
     private final ExamScheduleService examScheduleService;
     private final MarksService marksService;
+    private final ProgressReportService progressReportService;
 
-    public ExamController(ExamService examService, ExamScheduleService examScheduleService, MarksService marksService) {
+    public ExamController(ExamService examService, ExamScheduleService examScheduleService, MarksService marksService,
+                          ProgressReportService progressReportService) {
         this.examService = examService;
         this.examScheduleService = examScheduleService;
         this.marksService = marksService;
+        this.progressReportService = progressReportService;
+    }
+
+    @GetMapping("/progress-reports/template")
+    public ResponseEntity<ApiResponse<?>> progressReportTemplate() {
+        return ResponseEntity.ok(ApiResponse.success(progressReportService.getTemplate(), "Progress report template retrieved successfully"));
+    }
+
+    @GetMapping("/{examId}/progress-reports")
+    public ResponseEntity<ApiResponse<?>> listProgressReports(@PathVariable UUID examId) {
+        return ResponseEntity.ok(ApiResponse.success(progressReportService.getReportsForExam(examId), "Progress reports retrieved successfully"));
+    }
+
+    @GetMapping("/{examId}/progress-reports/{studentId}")
+    public ResponseEntity<ApiResponse<?>> getProgressReport(@PathVariable UUID examId, @PathVariable UUID studentId) {
+        return ResponseEntity.ok(ApiResponse.success(progressReportService.getReport(examId, studentId), "Progress report retrieved successfully"));
+    }
+
+    @PutMapping("/{examId}/progress-reports/{studentId}")
+    public ResponseEntity<ApiResponse<?>> saveProgressReport(@PathVariable UUID examId, @PathVariable UUID studentId,
+                                                             @RequestBody ProgressReportRequest request) {
+        return ResponseEntity.ok(ApiResponse.success(progressReportService.saveReport(examId, studentId, request, currentUserId()), "Progress report saved successfully"));
     }
 
     @PostMapping

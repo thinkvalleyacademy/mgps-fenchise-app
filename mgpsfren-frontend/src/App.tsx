@@ -3,6 +3,13 @@ import CreateSchoolForm from './components/CreateSchoolForm';
 import LoginModule from './components/LoginModule';
 import FeeManagementModule from './components/FeeManagementModule';
 import EnquiryModule from './components/EnquiryModule';
+import AttendanceModule from './components/AttendanceModule';
+import ExamModule from './components/ExamModule';
+import CommunicationModule from './components/CommunicationModule';
+import AuditLogModule from './components/AuditLogModule';
+import UserLinksModal from './components/UserLinksModal';
+import ParentPortalModule from './components/ParentPortalModule';
+import ReportsModule from './components/ReportsModule';
 import { ClassScheduleModule } from './components/ClassScheduleModule';
 import { CurriculumModule } from './components/CurriculumModule';
 import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, deleteSchool, registerUser, fetchUsers, updateUser, updateUserStatus, deleteUser, setAuthToken, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl } from './api';
@@ -109,11 +116,17 @@ const moduleDefinitions: Record<string, { description: string }> = {
   'Academic Structure': {
     description: 'Create and manage your academic hierarchy and curriculum.'
   },
+  Examination: {
+    description: 'Exams, marks, progress reports and report cards.'
+  },
   Communication: {
     description: 'Manage announcements, notices and messaging.'
   },
   Enquiries: {
     description: 'View public inquiries submitted through the website.'
+  },
+  'My Child': {
+    description: 'Attendance, fees and progress reports for your child.'
   }
 };
 
@@ -139,6 +152,7 @@ export default function App() {
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [availableModules, setAvailableModules] = useState<string[]>([]);
   const [selectedModule, setSelectedModule] = useState<string>('Dashboard');
+  const [linkUser, setLinkUser] = useState<any | null>(null);
   const [schoolView, setSchoolView] = useState<'list' | 'create' | 'edit' | 'view'>('list');
   const [selectedSchoolId, setSelectedSchoolId] = useState<string | null>(null);
   const [detailTab, setDetailTab] = useState<'overview' | 'users' | 'subscription' | 'activity'>('overview');
@@ -254,11 +268,11 @@ export default function App() {
   function getModulesForRole(role: string) {
     const moduleMap: Record<string, string[]> = {
       SUPER_ADMIN: ['Dashboard', 'School Management', 'User Management', 'Subscription Management', 'Enquiries', 'Audit Logs', 'Reports'],
-      SCHOOL_ADMIN: ['Dashboard', 'Academic Session', 'Class Management', 'Section Management', 'Subject Management', 'User Management', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Curriculum', 'Attendance', 'Communication'],
+      SCHOOL_ADMIN: ['Dashboard', 'Academic Session', 'Class Management', 'Section Management', 'Subject Management', 'User Management', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Curriculum', 'Attendance', 'Examination', 'Communication', 'Reports'],
       STAFF: ['Dashboard', 'Timetable', 'Curriculum', 'Academic Structure', 'Attendance', 'Communication'],
-      TEACHER: ['Dashboard', 'Curriculum', 'Timetable', 'Academic Structure', 'Communication'],
-      STUDENT: ['Dashboard', 'Timetable', 'Attendance', 'Communication', 'Reports'],
-      PARENT: ['Dashboard', 'Curriculum', 'Timetable', 'Attendance', 'Communication', 'Reports'],
+      TEACHER: ['Dashboard', 'Curriculum', 'Timetable', 'Attendance', 'Examination', 'Academic Structure', 'Communication'],
+      STUDENT: ['My Child', 'Communication'],
+      PARENT: ['My Child', 'Curriculum', 'Communication'],
       ACCOUNTANT: ['Dashboard', 'Timetable', 'Fees', 'Reports']
     };
 
@@ -412,6 +426,8 @@ export default function App() {
                           <td><span className={`status-pill ${user.status.toLowerCase()}`}>{user.status}</span></td>
                           <td>
                             <button className="secondary small" type="button" onClick={() => handleEditUser(user)}>Edit</button>
+                            {user.role === 'TEACHER' && <button className="secondary small" type="button" onClick={() => setLinkUser(user)}>Classes</button>}
+                            {user.role === 'PARENT' && <button className="secondary small" type="button" onClick={() => setLinkUser(user)}>Children</button>}
                             {user.status !== 'ACTIVE' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'ACTIVE')}>Activate</button>}
                             {user.status === 'ACTIVE' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'INACTIVE')}>Suspend</button>}
                             {user.status !== 'LOCKED' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'LOCKED')}>Lock</button>}
@@ -425,6 +441,13 @@ export default function App() {
               </div>
             )}
           </>
+        )}
+        {linkUser && (
+          <UserLinksModal
+            user={linkUser}
+            schoolId={linkUser.schoolId ?? authProfile?.schoolId ?? ''}
+            onClose={() => setLinkUser(null)}
+          />
         )}
       </section>
     );
@@ -862,81 +885,26 @@ export default function App() {
         );
 
       case 'Audit Logs':
-        return (
-          <section className="module-panel">
-            <div className="module-header">
-              <div>
-                <p className="section-label">Audit Logs</p>
-                <h2>System activity tracking</h2>
-              </div>
-              <span className="badge">Activity</span>
-            </div>
-
-            <div style={{ display: 'flex', gap: 12, marginBottom: 20, flexWrap: 'wrap' }}>
-              <select className="secondary" style={{ minWidth: 200 }}>
-                <option>All Schools</option>
-                {schools.map(s => <option key={s.schoolId}>{s.name}</option>)}
-              </select>
-              <input type="date" className="secondary" style={{ color: 'var(--text)' }} />
-              <input type="text" className="secondary" placeholder="Search user or action..." style={{ flex: 1 }} />
-              <button className="primary">Filter</button>
-            </div>
-
-            <div className="table-wrap">
-              <table className="module-table">
-                <thead>
-                  <tr>
-                    <th>Timestamp</th>
-                    <th>User</th>
-                    <th>School</th>
-                    <th>Action</th>
-                    <th>Details</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr style={{ opacity: 0.5 }}>
-                    <td colSpan={5} style={{ textAlign: 'center', padding: '40px' }}>
-                      <div className="empty-state" style={{ border: 'none', background: 'transparent' }}>
-                        <strong>No activity logs found</strong>
-                        <p>Logs will appear here once users begin interacting with the system.</p>
-                      </div>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-        );
+        return <AuditLogModule schools={schools} />;
 
       case 'Reports':
-        return (
-          <section className="module-panel">
-            <div className="module-header">
-              <div>
-                <p className="section-label">Reports</p>
-                <h2>Operational insights</h2>
-              </div>
-              <span className="badge">Analytics</span>
-            </div>
-
-            <div className="module-card-grid">
-              <article className="module-card">
-                <h4>School growth</h4>
-                <p>Track expansion, subscriptions and activity across the franchise.</p>
-              </article>
-              <article className="module-card">
-                <h4>Attendance summary</h4>
-                <p>Review attendance trends and identify irregularities.</p>
-              </article>
-            </div>
-          </section>
-        );
+        return <ReportsModule role={authProfile?.role ?? ''} schoolId={schoolId} schools={schools} schoolName={tenantOverview?.school.schoolName} />;
 
       case 'Enquiries':
         return <EnquiryModule />;
 
       case 'Attendance':
+        return <AttendanceModule schoolId={schoolId!} />;
+
+      case 'My Child':
+        return <ParentPortalModule />;
+
+      case 'Examination':
+        return <ExamModule schoolId={schoolId!} schoolName={tenantOverview?.school.schoolName} />;
+
       case 'Communication':
+        return <CommunicationModule schoolId={schoolId!} canPost={['SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER'].includes(authProfile?.role ?? '')} />;
+
       case 'Academic Structure':
         return (
           <section className="module-panel">

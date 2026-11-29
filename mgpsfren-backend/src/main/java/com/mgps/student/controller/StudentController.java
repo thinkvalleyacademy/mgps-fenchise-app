@@ -88,6 +88,22 @@ public class StudentController {
         return ResponseEntity.ok(ApiResponse.success(studentService.transferStudent(studentId, request), "Student transfer updated successfully"));
     }
 
+    @GetMapping("/attendance/class")
+    @PreAuthorize("hasAuthority('STUDENT_MANAGE')")
+    public ResponseEntity<ApiResponse<?>> classAttendance(@RequestParam UUID schoolId,
+                                                          @RequestParam UUID classId,
+                                                          @RequestParam(required = false)
+                                                          @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE)
+                                                          java.time.LocalDate date) {
+        return ResponseEntity.ok(ApiResponse.success(studentService.getClassAttendance(schoolId, classId, date), "Class attendance retrieved successfully"));
+    }
+
+    @PostMapping("/attendance/class")
+    @PreAuthorize("hasAuthority('STUDENT_MANAGE')")
+    public ResponseEntity<ApiResponse<?>> markClassAttendance(@RequestBody ClassAttendanceRequest request) {
+        return ResponseEntity.ok(ApiResponse.success(studentService.markClassAttendance(request), "Class attendance saved successfully"));
+    }
+
     @PostMapping("/{studentId}/attendance")
     @PreAuthorize("hasAuthority('STUDENT_MANAGE')")
     public ResponseEntity<ApiResponse<?>> markAttendance(@PathVariable UUID studentId,

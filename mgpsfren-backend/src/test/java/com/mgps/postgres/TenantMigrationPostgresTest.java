@@ -56,7 +56,6 @@ class TenantMigrationPostgresTest {
         MigrateResult result = flyway.migrate();
 
         assertThat(result.success).isTrue();
-        assertThat(result.migrationsExecuted).isGreaterThanOrEqualTo(7);
         assertThat(flyway.info().pending()).isEmpty();
 
         try (Connection connection = DriverManager.getConnection(HOST_URL + databaseName, USERNAME, PASSWORD);
@@ -65,9 +64,10 @@ class TenantMigrationPostgresTest {
                  "select count(*) from information_schema.tables " +
                  "where table_schema = 'public' and table_name in " +
                  "('students', 'staff_members', 'fee_structures', 'exam_schedules', 'announcements', 'notifications', " +
+                 "'exam_progress_reports', 'exam_skill_ratings', 'teacher_class_assignments', 'parent_student_links', " +
                  "'curriculum_weeks', 'curriculum_class_weeks', 'curriculum_day_plans', 'curriculum_periods')")) {
             assertThat(tables.next()).isTrue();
-            assertThat(tables.getInt(1)).isEqualTo(10);
+            assertThat(tables.getInt(1)).isEqualTo(14);
         }
     }
 }

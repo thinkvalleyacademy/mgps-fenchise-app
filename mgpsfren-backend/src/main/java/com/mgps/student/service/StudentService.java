@@ -40,6 +40,17 @@ public class StudentService {
     private final FeeService feeService;
     private final TenantGuard tenantGuard;
 
+
+    /** Optional so plain unit tests can build the service without it; always present at runtime. */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.access.AccessScopeService accessScope;
+
+    private void assertClassInScope(UUID classId) {
+        if (accessScope != null && classId != null) {
+            accessScope.assertClassAccessible(classId);
+        }
+    }
+
     public StudentService(StudentRepository studentRepository,
                           StudentDocumentRepository documentRepository,
                           StudentAttendanceRepository attendanceRepository,
@@ -150,6 +161,7 @@ public class StudentService {
 
     public List<StudentResponse> getStudentsByClass(UUID schoolId, UUID classId) {
         tenantGuard.assertSchoolAccessible(schoolId);
+        assertClassInScope(classId);
         return studentRepository.findBySchoolIdAndClassId(schoolId, classId).stream().map(this::map).collect(Collectors.toList());
     }
 
@@ -188,6 +200,115 @@ public class StudentService {
         attendance.setStatus(request.getStatus());
         attendance.setRemarks(request.getRemarks());
         return mapAttendance(attendanceRepository.save(attendance));
+    }
+
+    /**
+     * Attendance register for every active student of a class on a given day.
+     * Students with no record for that day come back with a null status.
+     */
+    @Transactional(readOnly = true)
+    public ClassAttendanceSheet getClassAttendance(UUID schoolId, UUID classId, LocalDate date) {
+        tenantGuard.assertSchoolAccessible(schoolId);
+        if (schoolId == null || classId == null) {
+            throw new com.mgps.common.exception.BusinessLogicException("schoolId and classId are required");
+        }
+        assertClassInScope(classId);
+        LocalDate attendanceDate = date != null ? date : LocalDate.now();
+        List<Student> students = studentRepository.findBySchoolIdAndClassId(schoolId, classId).stream()
+            .filter(s -> s.getStatus() == null || s.getStatus() == StudentStatus.ACTIVE || s.getStatus() == StudentStatus.ADMITTED)
+            .sorted(java.util.Comparator.comparing((Student s) -> nullSafe(s.getFirstName()))
+                .thenComparing(s -> nullSafe(s.getLastName())))
+            .collect(Collectors.toList());
+
+        java.util.Map<UUID, StudentAttendance> byStudent = students.isEmpty()
+            ? java.util.Map.of()
+            : attendanceRepository.findByStudentIdInAndAttendanceDate(
+                    students.stream().map(Student::getId).collect(Collectors.toList()), attendanceDate)
+                .stream()
+                .collect(Collectors.toMap(StudentAttendance::getStudentId, a -> a, (a, b) -> a));
+
+        ClassAttendanceSheet sheet = new ClassAttendanceSheet();
+        sheet.setClassId(classId);
+        sheet.setAttendanceDate(attendanceDate);
+        java.util.Map<UUID, String> sectionNames = new java.util.HashMap<>();
+        List<UUID> sectionIds = students.stream().map(Student::getSectionId)
+            .filter(java.util.Objects::nonNull).distinct().collect(Collectors.toList());
+        if (!sectionIds.isEmpty()) {
+            academicSectionRepository.findAllById(sectionIds)
+                .forEach(section -> sectionNames.put(section.getId(), section.getName()));
+        }
+        List<ClassAttendanceRow> rows = new java.util.ArrayList<>();
+        for (Student student : students) {
+            ClassAttendanceRow row = new ClassAttendanceRow();
+            row.setStudentId(student.getId());
+            row.setAdmissionNumber(student.getAdmissionNumber());
+            row.setStudentName((nullSafe(student.getFirstName()) + " " + nullSafe(student.getLastName())).trim());
+            row.setSectionName(student.getSectionId() != null ? sectionNames.get(student.getSectionId()) : null);
+            StudentAttendance record = byStudent.get(student.getId());
+            if (record != null) {
+                row.setStatus(record.getStatus());
+                row.setRemarks(record.getRemarks());
+            }
+            rows.add(row);
+        }
+        sheet.setRows(rows);
+        sheet.setPresentCount((int) rows.stream().filter(r -> r.getStatus() == AttendanceStatus.PRESENT).count());
+        sheet.setAbsentCount((int) rows.stream().filter(r -> r.getStatus() == AttendanceStatus.ABSENT).count());
+        sheet.setLeaveCount((int) rows.stream().filter(r -> r.getStatus() == AttendanceStatus.LEAVE).count());
+        sheet.setUnmarkedCount((int) rows.stream().filter(r -> r.getStatus() == null).count());
+        return sheet;
+    }
+
+    /**
+     * Saves attendance for many students of one class in a single call. Re-submitting the
+     * same day overwrites earlier marks. Every student must belong to the given school and class.
+     */
+    @Transactional
+    public ClassAttendanceSheet markClassAttendance(ClassAttendanceRequest request) {
+        if (request == null || request.getSchoolId() == null || request.getClassId() == null) {
+            throw new com.mgps.common.exception.BusinessLogicException("schoolId and classId are required");
+        }
+        tenantGuard.assertSchoolAccessible(request.getSchoolId());
+        assertClassInScope(request.getClassId());
+        LocalDate attendanceDate = request.getAttendanceDate() != null ? request.getAttendanceDate() : LocalDate.now();
+        if (attendanceDate.isAfter(LocalDate.now())) {
+            throw new com.mgps.common.exception.BusinessLogicException("Attendance cannot be marked for a future date");
+        }
+        List<ClassAttendanceEntry> entries = request.getEntries() != null ? request.getEntries() : List.of();
+
+        java.util.Set<UUID> classStudentIds = studentRepository
+            .findBySchoolIdAndClassId(request.getSchoolId(), request.getClassId()).stream()
+            .map(Student::getId)
+            .collect(Collectors.toSet());
+
+        java.util.Map<UUID, StudentAttendance> existing = classStudentIds.isEmpty()
+            ? java.util.Map.of()
+            : attendanceRepository.findByStudentIdInAndAttendanceDate(classStudentIds, attendanceDate).stream()
+                .collect(Collectors.toMap(StudentAttendance::getStudentId, a -> a, (a, b) -> a));
+
+        List<StudentAttendance> toSave = new java.util.ArrayList<>();
+        for (ClassAttendanceEntry entry : entries) {
+            if (entry.getStudentId() == null || entry.getStatus() == null) {
+                throw new com.mgps.common.exception.BusinessLogicException("Each entry needs a studentId and a status");
+            }
+            if (!classStudentIds.contains(entry.getStudentId())) {
+                throw new com.mgps.common.exception.BusinessLogicException("Student " + entry.getStudentId() + " is not in this class");
+            }
+            StudentAttendance record = existing.get(entry.getStudentId());
+            if (record == null) {
+                record = new StudentAttendance(UUID.randomUUID(), entry.getStudentId(), attendanceDate,
+                    entry.getStatus(), entry.getRemarks(), null, null);
+            }
+            record.setStatus(entry.getStatus());
+            record.setRemarks(entry.getRemarks());
+            toSave.add(record);
+        }
+        attendanceRepository.saveAll(toSave);
+        return getClassAttendance(request.getSchoolId(), request.getClassId(), attendanceDate);
+    }
+
+    private static String nullSafe(String value) {
+        return value == null ? "" : value;
     }
 
     public AttendanceSummaryResponse getAttendanceSummary(UUID studentId) {

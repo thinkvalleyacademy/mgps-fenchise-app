@@ -19,3 +19,16 @@ logging:
     com.mgps: INFO
     org.hibernate.SQL: INFO
     org.springframework.security: INFO
+
+# API docs: off in production unless explicitly switched on for a debugging session.
+springdoc:
+  api-docs:
+    enabled: ${SPRINGDOC_ENABLED:false}
+  swagger-ui:
+    enabled: ${SPRINGDOC_ENABLED:false}
+
+management:
+  endpoint:
+    health:
+      # Public health probe returns only UP/DOWN; DB and disk details need a token.
+      show-details: when-authorized

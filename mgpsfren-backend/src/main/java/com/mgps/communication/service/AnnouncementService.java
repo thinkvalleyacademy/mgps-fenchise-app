@@ -27,6 +27,10 @@ public class AnnouncementService {
     private final NotificationService notificationService;
     private final TenantGuard tenantGuard;
 
+    /** Optional so plain unit tests can build the service without it; always present at runtime. */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.access.AccessScopeService accessScope;
+
     public AnnouncementService(AnnouncementRepository announcementRepository, AppUserRepository appUserRepository,
                                NotificationService notificationService) {
         this(announcementRepository, appUserRepository, notificationService, null);
@@ -69,6 +73,7 @@ public class AnnouncementService {
         LocalDateTime now = LocalDateTime.now();
         return announcementRepository.findBySchoolIdOrderByCreatedAtDesc(schoolId).stream()
             .filter(a -> a.getExpiresAt() == null || a.getExpiresAt().isAfter(now))
+            .filter(this::isAddressedToCaller)
             .map(this::map)
             .collect(Collectors.toList());
     }
@@ -79,6 +84,24 @@ public class AnnouncementService {
         announcementRepository.deleteById(announcementId);
     }
 
+    /**
+     * School-wide roles see the whole board. Teachers and parents see announcements for
+     * everyone or for their own role, and class-targeted ones only for their classes.
+     */
+    private boolean isAddressedToCaller(Announcement announcement) {
+        if (accessScope == null) {
+            return true;
+        }
+        com.mgps.access.AccessScopeService.Scope scope = accessScope.currentScope();
+        if (scope.unrestricted()) {
+            return true;
+        }
+        if (announcement.getAudienceRole() != null && announcement.getAudienceRole() != scope.role()) {
+            return false;
+        }
+        return announcement.getClassId() == null || scope.canSeeClass(announcement.getClassId());
+    }
+
     private Announcement getEntity(UUID announcementId) {
         return announcementRepository.findById(announcementId)
             .orElseThrow(() -> new ResourceNotFoundException("Announcement not found"));
@@ -87,17 +110,26 @@ public class AnnouncementService {
     /**
      * Every announcement drops a copy into the in-app inbox of each matching
      * recipient — school-wide when {@code audienceRole} is null, role-scoped
-     * otherwise. Class-scoped targeting is not resolved to individual recipients
-     * here since {@code AppUser} carries no class membership; {@code classId} is
-     * kept on the announcement itself for the frontend to filter by.
+     * otherwise. When {@code classId} is set, teachers and parents are notified only
+     * if they are assigned to that class or have a child in it.
      */
     private void fanOutNotifications(Announcement announcement) {
         List<AppUser> recipients = announcement.getAudienceRole() != null
             ? appUserRepository.findBySchoolIdAndRole(announcement.getSchoolId(), announcement.getAudienceRole())
             : appUserRepository.findBySchoolId(announcement.getSchoolId());
 
+        java.util.Set<UUID> linkedToClass = announcement.getClassId() != null && accessScope != null
+            ? accessScope.usersLinkedToClass(announcement.getClassId())
+            : null;
+
         for (AppUser recipient : recipients) {
             if (recipient.getId().equals(announcement.getCreatedBy())) {
+                continue;
+            }
+            // Class-targeted: teachers and parents only if linked to that class.
+            if (linkedToClass != null
+                && com.mgps.access.AccessScopeService.isScopedRole(recipient.getRole())
+                && !linkedToClass.contains(recipient.getId())) {
                 continue;
             }
             notificationService.notify(new NotificationMessage(
