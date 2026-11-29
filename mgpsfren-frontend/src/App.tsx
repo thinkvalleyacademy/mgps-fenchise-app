@@ -9,6 +9,7 @@ import CommunicationModule from './components/CommunicationModule';
 import AuditLogModule from './components/AuditLogModule';
 import UserLinksModal from './components/UserLinksModal';
 import ParentPortalModule from './components/ParentPortalModule';
+import ReportsModule from './components/ReportsModule';
 import { ClassScheduleModule } from './components/ClassScheduleModule';
 import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, deleteSchool, registerUser, fetchUsers, updateUser, updateUserStatus, deleteUser, setAuthToken, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl } from './api';
 import type {
@@ -263,7 +264,7 @@ export default function App() {
   function getModulesForRole(role: string) {
     const moduleMap: Record<string, string[]> = {
       SUPER_ADMIN: ['Dashboard', 'School Management', 'User Management', 'Subscription Management', 'Enquiries', 'Audit Logs', 'Reports'],
-      SCHOOL_ADMIN: ['Dashboard', 'Academic Session', 'Class Management', 'Section Management', 'Subject Management', 'User Management', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Attendance', 'Examination', 'Communication'],
+      SCHOOL_ADMIN: ['Dashboard', 'Academic Session', 'Class Management', 'Section Management', 'Subject Management', 'User Management', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Attendance', 'Examination', 'Communication', 'Reports'],
       STAFF: ['Dashboard', 'Timetable', 'Academic Structure', 'Attendance', 'Communication'],
       TEACHER: ['Dashboard', 'Timetable', 'Attendance', 'Examination', 'Academic Structure', 'Communication'],
       STUDENT: ['My Child', 'Communication'],
@@ -881,28 +882,7 @@ export default function App() {
         return <AuditLogModule schools={schools} />;
 
       case 'Reports':
-        return (
-          <section className="module-panel">
-            <div className="module-header">
-              <div>
-                <p className="section-label">Reports</p>
-                <h2>Operational insights</h2>
-              </div>
-              <span className="badge">Analytics</span>
-            </div>
-
-            <div className="module-card-grid">
-              <article className="module-card">
-                <h4>School growth</h4>
-                <p>Track expansion, subscriptions and activity across the franchise.</p>
-              </article>
-              <article className="module-card">
-                <h4>Attendance summary</h4>
-                <p>Review attendance trends and identify irregularities.</p>
-              </article>
-            </div>
-          </section>
-        );
+        return <ReportsModule role={authProfile?.role ?? ''} schoolId={schoolId} schools={schools} schoolName={tenantOverview?.school.schoolName} />;
 
       case 'Enquiries':
         return <EnquiryModule />;

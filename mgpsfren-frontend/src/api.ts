@@ -683,3 +683,36 @@ export async function fetchEnquiries(): Promise<Enquiry[]> {
   if (Array.isArray(response)) return response;
   return response.content ?? [];
 }
+
+// Reports
+export type FeeDueRow = {
+  studentId: string; studentName: string; admissionNumber?: string | null; classId?: string | null; className: string;
+  parentName?: string | null; parentPhone?: string | null; totalDue: number; paid: number; discount: number; fine: number;
+  outstanding: number; oldestDueDate?: string | null;
+};
+export type ClassFeeRow = { classId: string; className: string; students: number; expected: number; collected: number; discounted: number; fines: number; outstanding: number };
+export type FeeReport = {
+  academicYearId?: string | null; academicYearName?: string | null; expected: number; collected: number; discounted: number;
+  fines: number; outstanding: number; studentsWithDues: number; classes: ClassFeeRow[]; dues: FeeDueRow[];
+};
+export type ClassAttendanceSummary = { classId: string; className: string; students: number; daysMarked: number; present: number; absent: number; leave: number; attendancePercent: number };
+export type StudentAttendanceSummary = { studentId: string; studentName: string; admissionNumber?: string | null; className: string; parentPhone?: string | null; present: number; absent: number; leave: number; attendancePercent: number };
+export type AttendanceReport = { from: string; to: string; threshold: number; overallPercent: number; classes: ClassAttendanceSummary[]; lowAttendance: StudentAttendanceSummary[] };
+export type FranchiseSchoolRow = {
+  schoolId: string; schoolName: string; city?: string | null; status?: string | null; planName?: string | null; activeStudents: number;
+  feeCollected: number; feeOutstanding: number; attendancePercent30d?: number | null; error?: string | null;
+};
+export type FranchiseReport = { generatedAt: string; schools: number; activeStudents: number; feeCollected: number; feeOutstanding: number; rows: FranchiseSchoolRow[] };
+
+export async function fetchFeeReport(schoolId: string, academicYearId?: string): Promise<FeeReport> {
+  const year = academicYearId ? `&academicYearId=${academicYearId}` : '';
+  return request(`/reports/fees?schoolId=${schoolId}${year}`);
+}
+
+export async function fetchAttendanceReport(schoolId: string, from: string, to: string, threshold: number): Promise<AttendanceReport> {
+  return request(`/reports/attendance?schoolId=${schoolId}&from=${from}&to=${to}&threshold=${threshold}`);
+}
+
+export async function fetchFranchiseReport(): Promise<FranchiseReport> {
+  return request('/reports/franchise');
+}

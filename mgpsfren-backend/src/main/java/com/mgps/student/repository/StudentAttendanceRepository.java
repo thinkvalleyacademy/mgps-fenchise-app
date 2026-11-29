@@ -12,5 +12,6 @@ public interface StudentAttendanceRepository extends JpaRepository<StudentAttend
     Optional<StudentAttendance> findByStudentIdAndAttendanceDate(UUID studentId, LocalDate attendanceDate);
     List<StudentAttendance> findByStudentId(UUID studentId);
     List<StudentAttendance> findByStudentIdInAndAttendanceDate(java.util.Collection<UUID> studentIds, LocalDate attendanceDate);
+    List<StudentAttendance> findByStudentIdInAndAttendanceDateBetween(java.util.Collection<UUID> studentIds, LocalDate startDate, LocalDate endDate);
     List<StudentAttendance> findByStudentIdAndAttendanceDateBetween(UUID studentId, LocalDate startDate, LocalDate endDate);
 }
