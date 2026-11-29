@@ -239,6 +239,40 @@ export async function fetchStudents(schoolId: string): Promise<any[]> {
   return response.content ?? [];
 }
 
+export type AttendanceStatus = 'PRESENT' | 'ABSENT' | 'LEAVE';
+
+export type ClassAttendanceRow = {
+  studentId: string;
+  admissionNumber?: string;
+  studentName: string;
+  sectionName?: string;
+  status?: AttendanceStatus | null;
+  remarks?: string | null;
+};
+
+export type ClassAttendanceSheet = {
+  classId: string;
+  attendanceDate: string;
+  rows: ClassAttendanceRow[];
+  presentCount: number;
+  absentCount: number;
+  leaveCount: number;
+  unmarkedCount: number;
+};
+
+export async function fetchClassAttendance(schoolId: string, classId: string, date: string): Promise<ClassAttendanceSheet> {
+  return request(`/students/attendance/class?schoolId=${schoolId}&classId=${classId}&date=${date}`);
+}
+
+export async function saveClassAttendance(payload: {
+  schoolId: string;
+  classId: string;
+  attendanceDate: string;
+  entries: { studentId: string; status: AttendanceStatus; remarks?: string }[];
+}): Promise<ClassAttendanceSheet> {
+  return request('/students/attendance/class', { method: 'POST', body: JSON.stringify(payload) });
+}
+
 export async function updateStudent(studentId: string, payload: any): Promise<any> {
   return request(`/students/${studentId}`, { method: 'PUT', body: JSON.stringify(payload) });
 }

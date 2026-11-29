@@ -11,5 +11,6 @@ import java.util.UUID;
 public interface StudentAttendanceRepository extends JpaRepository<StudentAttendance, UUID> {
     Optional<StudentAttendance> findByStudentIdAndAttendanceDate(UUID studentId, LocalDate attendanceDate);
     List<StudentAttendance> findByStudentId(UUID studentId);
+    List<StudentAttendance> findByStudentIdInAndAttendanceDate(java.util.Collection<UUID> studentIds, LocalDate attendanceDate);
     List<StudentAttendance> findByStudentIdAndAttendanceDateBetween(UUID studentId, LocalDate startDate, LocalDate endDate);
 }
