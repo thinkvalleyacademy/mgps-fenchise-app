@@ -5,6 +5,7 @@ import FeeManagementModule from './components/FeeManagementModule';
 import EnquiryModule from './components/EnquiryModule';
 import AttendanceModule from './components/AttendanceModule';
 import ExamModule from './components/ExamModule';
+import CommunicationModule from './components/CommunicationModule';
 import { ClassScheduleModule } from './components/ClassScheduleModule';
 import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, deleteSchool, registerUser, fetchUsers, updateUser, updateUserStatus, deleteUser, setAuthToken, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl } from './api';
 import type {
@@ -941,6 +942,8 @@ export default function App() {
         return <ExamModule schoolId={schoolId!} schoolName={tenantOverview?.school.schoolName} />;
 
       case 'Communication':
+        return <CommunicationModule schoolId={schoolId!} canPost={['SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER'].includes(authProfile?.role ?? '')} />;
+
       case 'Academic Structure':
         return (
           <section className="module-panel">

@@ -380,6 +380,50 @@ export async function saveProgressReport(examId: string, studentId: string, payl
   return request(`/exams/${examId}/progress-reports/${studentId}`, { method: 'PUT', body: JSON.stringify(payload) });
 }
 
+// Communication
+export type Announcement = {
+  announcementId: string;
+  schoolId: string;
+  title: string;
+  body: string;
+  audienceRole?: string | null;
+  classId?: string | null;
+  createdBy?: string | null;
+  expiresAt?: string | null;
+  createdAt: string;
+};
+
+export type InboxNotification = {
+  notificationId: string;
+  title: string;
+  body: string;
+  category: string;
+  read: boolean;
+  createdAt: string;
+};
+
+export async function fetchAnnouncements(schoolId: string): Promise<Announcement[]> {
+  return request(`/announcements?schoolId=${schoolId}`);
+}
+
+export async function postAnnouncement(payload: {
+  schoolId: string; title: string; body: string; audienceRole?: string; classId?: string; expiresAt?: string;
+}): Promise<Announcement> {
+  return request('/announcements', { method: 'POST', body: JSON.stringify(payload) });
+}
+
+export async function deleteAnnouncement(announcementId: string): Promise<void> {
+  await request(`/announcements/${announcementId}`, { method: 'DELETE' });
+}
+
+export async function fetchMyNotifications(): Promise<InboxNotification[]> {
+  return request('/notifications/me');
+}
+
+export async function markNotificationRead(notificationId: string): Promise<InboxNotification> {
+  return request(`/notifications/${notificationId}/read`, { method: 'PATCH' });
+}
+
 export async function updateStudent(studentId: string, payload: any): Promise<any> {
   return request(`/students/${studentId}`, { method: 'PUT', body: JSON.stringify(payload) });
 }
