@@ -25,6 +25,16 @@ public class ExamScheduleService {
     private final ExamRepository examRepository;
     private final TenantGuard tenantGuard;
 
+    /** Optional so plain unit tests can build the service without it; always present at runtime. */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.access.AccessScopeService accessScope;
+
+    private void assertClassInScope(UUID classId) {
+        if (accessScope != null && classId != null) {
+            accessScope.assertClassAccessible(classId);
+        }
+    }
+
     public ExamScheduleService(ExamScheduleRepository examScheduleRepository, ExamRepository examRepository) {
         this(examScheduleRepository, examRepository, null);
     }
@@ -68,6 +78,7 @@ public class ExamScheduleService {
         Exam exam = examRepository.findById(examId)
             .orElseThrow(() -> new ResourceNotFoundException("Exam not found"));
         tenantGuard.assertSchoolAccessible(exam.getSchoolId());
+        assertClassInScope(exam.getClassId());
         return examScheduleRepository.findByExamId(examId).stream().map(this::map).collect(Collectors.toList());
     }
 
@@ -90,6 +101,7 @@ public class ExamScheduleService {
         // request body, so a schedule can only ever be attached to an exam the
         // caller's own tenant already owns.
         tenantGuard.assertSchoolAccessible(exam.getSchoolId());
+        assertClassInScope(exam.getClassId());
         return exam;
     }
 

@@ -56,6 +56,43 @@ public class ActivityLogService {
             ), safeLimit);
     }
 
+    /**
+     * Recent activity with optional filters, newest first. {@code action} matches as a
+     * case-insensitive prefix (e.g. "USER_" for all user events).
+     */
+    public List<ActivityLogRecord> search(UUID schoolId, String action, int limit) {
+        ensureTable();
+        int safeLimit = Math.max(1, Math.min(limit, 500));
+        StringBuilder sql = new StringBuilder("""
+            SELECT id, school_id, actor_user_id, actor_email, action, entity_type, entity_id,
+                   details::text, created_at
+            FROM app_activity_logs
+            WHERE 1 = 1
+            """);
+        List<Object> args = new java.util.ArrayList<>();
+        if (schoolId != null) {
+            sql.append(" AND school_id = ?");
+            args.add(schoolId);
+        }
+        if (action != null && !action.isBlank()) {
+            sql.append(" AND UPPER(action) LIKE ?");
+            args.add(action.trim().toUpperCase().replace("%", "").replace("_", "\\_") + "%");
+        }
+        sql.append(" ORDER BY created_at DESC LIMIT ?");
+        args.add(safeLimit);
+        return jdbcTemplate.query(sql.toString(), (rs, rowNum) -> new ActivityLogRecord(
+            rs.getObject("id", UUID.class),
+            rs.getObject("school_id", UUID.class),
+            rs.getObject("actor_user_id", UUID.class),
+            rs.getString("actor_email"),
+            rs.getString("action"),
+            rs.getString("entity_type"),
+            rs.getString("entity_id"),
+            rs.getString("details"),
+            rs.getTimestamp("created_at").toLocalDateTime()
+        ), args.toArray());
+    }
+
     private void ensureTable() {
         jdbcTemplate.execute("""
             CREATE TABLE IF NOT EXISTS app_activity_logs (

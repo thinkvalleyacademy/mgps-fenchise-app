@@ -29,6 +29,7 @@ let authToken: string | null = null;
 
 export function setAuthToken(token: string | null) {
   authToken = token;
+  myAccessCache = null;
 }
 
 type ApiResponse<T> = {
@@ -239,6 +240,285 @@ export async function fetchStudents(schoolId: string): Promise<any[]> {
   return response.content ?? [];
 }
 
+export type AttendanceStatus = 'PRESENT' | 'ABSENT' | 'LEAVE';
+
+export type ClassAttendanceRow = {
+  studentId: string;
+  admissionNumber?: string;
+  studentName: string;
+  sectionName?: string;
+  status?: AttendanceStatus | null;
+  remarks?: string | null;
+};
+
+export type ClassAttendanceSheet = {
+  classId: string;
+  attendanceDate: string;
+  rows: ClassAttendanceRow[];
+  presentCount: number;
+  absentCount: number;
+  leaveCount: number;
+  unmarkedCount: number;
+};
+
+export async function fetchClassAttendance(schoolId: string, classId: string, date: string): Promise<ClassAttendanceSheet> {
+  return request(`/students/attendance/class?schoolId=${schoolId}&classId=${classId}&date=${date}`);
+}
+
+export async function saveClassAttendance(payload: {
+  schoolId: string;
+  classId: string;
+  attendanceDate: string;
+  entries: { studentId: string; status: AttendanceStatus; remarks?: string }[];
+}): Promise<ClassAttendanceSheet> {
+  return request('/students/attendance/class', { method: 'POST', body: JSON.stringify(payload) });
+}
+
+export async function fetchStudentsByClass(schoolId: string, classId: string): Promise<any[]> {
+  return request(`/students/class?schoolId=${schoolId}&classId=${classId}`);
+}
+
+// Examinations
+export type ExamSummary = {
+  examId: string;
+  schoolId: string;
+  academicYearId: string;
+  classId?: string | null;
+  name: string;
+  examType: string;
+  startDate?: string | null;
+  endDate?: string | null;
+  status: 'SCHEDULED' | 'COMPLETED' | 'CANCELLED';
+};
+
+export type ExamPaper = {
+  scheduleId: string;
+  examId: string;
+  subjectId: string;
+  examDate: string;
+  startTime: string;
+  endTime: string;
+  roomNumber?: string | null;
+  maxMarks: number;
+  passingMarks?: number | null;
+};
+
+export type ExamMark = {
+  studentId: string;
+  marksObtained?: number | null;
+  absent: boolean;
+  remarks?: string | null;
+};
+
+export type SkillRatingItem = { skillArea: string; rating: string; comment?: string | null };
+
+export type ProgressReport = {
+  reportId?: string;
+  examId: string;
+  studentId: string;
+  overallRemarks?: string | null;
+  ratings: SkillRatingItem[];
+  updatedAt?: string | null;
+};
+
+export type StudentResult = {
+  studentId: string;
+  studentName: string;
+  totalMarksObtained?: number | null;
+  totalMaxMarks?: number | null;
+  percentage?: number | null;
+  grade?: string | null;
+  rank?: number | null;
+  subjectsAppeared: number;
+  subjectsAbsent: number;
+};
+
+export async function fetchExams(schoolId: string): Promise<ExamSummary[]> {
+  return request(`/exams?schoolId=${schoolId}`);
+}
+
+export async function createExam(payload: {
+  schoolId: string; academicYearId: string; classId: string; name: string; examType: string; startDate?: string; endDate?: string;
+}): Promise<ExamSummary> {
+  return request('/exams', { method: 'POST', body: JSON.stringify(payload) });
+}
+
+export async function updateExamStatus(examId: string, status: ExamSummary['status']): Promise<ExamSummary> {
+  return request(`/exams/${examId}/status`, { method: 'PATCH', body: JSON.stringify({ status }) });
+}
+
+export async function fetchExamPapers(examId: string): Promise<ExamPaper[]> {
+  return request(`/exams/${examId}/schedules`);
+}
+
+export async function createExamPaper(payload: {
+  examId: string; subjectId: string; examDate: string; startTime: string; endTime: string; maxMarks: number; passingMarks?: number; roomNumber?: string;
+}): Promise<ExamPaper> {
+  return request('/exams/schedules', { method: 'POST', body: JSON.stringify(payload) });
+}
+
+export async function fetchPaperMarks(scheduleId: string): Promise<ExamMark[]> {
+  return request(`/exams/schedules/${scheduleId}/marks`);
+}
+
+export async function saveMarks(examScheduleId: string, entries: ExamMark[]): Promise<ExamMark[]> {
+  return request('/exams/marks', { method: 'POST', body: JSON.stringify({ examScheduleId, entries }) });
+}
+
+export async function fetchExamResults(examId: string, classId: string): Promise<StudentResult[]> {
+  return request(`/exams/${examId}/results?classId=${classId}`);
+}
+
+export async function fetchProgressTemplate(): Promise<{ skillAreas: string[]; ratingScale: string[] }> {
+  return request('/exams/progress-reports/template');
+}
+
+export async function fetchProgressReports(examId: string): Promise<ProgressReport[]> {
+  return request(`/exams/${examId}/progress-reports`);
+}
+
+export async function saveProgressReport(examId: string, studentId: string, payload: { overallRemarks?: string; ratings: SkillRatingItem[] }): Promise<ProgressReport> {
+  return request(`/exams/${examId}/progress-reports/${studentId}`, { method: 'PUT', body: JSON.stringify(payload) });
+}
+
+// Communication
+export type Announcement = {
+  announcementId: string;
+  schoolId: string;
+  title: string;
+  body: string;
+  audienceRole?: string | null;
+  classId?: string | null;
+  createdBy?: string | null;
+  expiresAt?: string | null;
+  createdAt: string;
+};
+
+export type InboxNotification = {
+  notificationId: string;
+  title: string;
+  body: string;
+  category: string;
+  read: boolean;
+  createdAt: string;
+};
+
+export async function fetchAnnouncements(schoolId: string): Promise<Announcement[]> {
+  return request(`/announcements?schoolId=${schoolId}`);
+}
+
+export async function postAnnouncement(payload: {
+  schoolId: string; title: string; body: string; audienceRole?: string; classId?: string; expiresAt?: string;
+}): Promise<Announcement> {
+  return request('/announcements', { method: 'POST', body: JSON.stringify(payload) });
+}
+
+export async function deleteAnnouncement(announcementId: string): Promise<void> {
+  await request(`/announcements/${announcementId}`, { method: 'DELETE' });
+}
+
+export async function fetchMyNotifications(): Promise<InboxNotification[]> {
+  return request('/notifications/me');
+}
+
+export async function markNotificationRead(notificationId: string): Promise<InboxNotification> {
+  return request(`/notifications/${notificationId}/read`, { method: 'PATCH' });
+}
+
+// Audit (super admin)
+export type AuditLogEntry = {
+  id: string;
+  schoolId?: string | null;
+  actorUserId?: string | null;
+  actorEmail?: string | null;
+  action: string;
+  entityType?: string | null;
+  entityId?: string | null;
+  details?: string | null;
+  createdAt: string;
+};
+
+export async function fetchAuditLogs(params: { schoolId?: string; action?: string; limit?: number }): Promise<AuditLogEntry[]> {
+  const q = new URLSearchParams();
+  if (params.schoolId) q.set('schoolId', params.schoolId);
+  if (params.action) q.set('action', params.action);
+  q.set('limit', String(params.limit ?? 100));
+  return request(`/audit/logs?${q.toString()}`);
+}
+
+// Access scope (teacher classes, parent children)
+export type ClassRef = { classId: string; className?: string | null };
+export type ChildRef = { studentId: string; studentName: string; admissionNumber?: string | null; classId?: string | null; className?: string | null; relationship?: string | null };
+export type MyAccess = { role: string | null; unrestricted: boolean; classes: ClassRef[]; children: ChildRef[] };
+
+let myAccessCache: Promise<MyAccess> | null = null;
+
+export function fetchMyAccess(force = false): Promise<MyAccess> {
+  if (!myAccessCache || force) {
+    myAccessCache = request<MyAccess>('/access/me').catch((err) => {
+      myAccessCache = null;
+      throw err;
+    });
+  }
+  return myAccessCache;
+}
+
+export function clearMyAccessCache() {
+  myAccessCache = null;
+}
+
+/** Classes the logged-in user may work with: all for admins, assigned ones for teachers. */
+export async function fetchVisibleClasses(schoolId: string): Promise<any[]> {
+  const [classes, access] = await Promise.all([fetchClasses(schoolId), fetchMyAccess().catch(() => null)]);
+  if (!access || access.unrestricted) return classes;
+  const allowed = new Set(access.classes.map((c) => c.classId));
+  return classes.filter((c: any) => allowed.has(c.classId));
+}
+
+export async function fetchTeacherClasses(userId: string): Promise<ClassRef[]> {
+  return request(`/access/teachers/${userId}/classes`);
+}
+
+export async function saveTeacherClasses(userId: string, classIds: string[]): Promise<ClassRef[]> {
+  return request(`/access/teachers/${userId}/classes`, { method: 'PUT', body: JSON.stringify({ classIds }) });
+}
+
+export async function fetchParentStudents(userId: string): Promise<ChildRef[]> {
+  return request(`/access/parents/${userId}/students`);
+}
+
+export async function saveParentStudents(userId: string, students: { studentId: string; relationship?: string }[]): Promise<ChildRef[]> {
+  return request(`/access/parents/${userId}/students`, { method: 'PUT', body: JSON.stringify({ students }) });
+}
+
+// Parent portal
+export type PortalAttendance = {
+  from: string; to: string; presentDays: number; absentDays: number; leaveDays: number; attendancePercent: number;
+  days: { date: string; status: 'PRESENT' | 'ABSENT' | 'LEAVE'; remarks?: string | null }[];
+};
+
+export type PortalProgress = {
+  examId: string; examName: string; examDate?: string | null; overallRemarks?: string | null;
+  ratings: { skillArea: string; rating: string }[];
+  marksObtained?: number | null; maxMarks?: number | null; grade?: string | null;
+};
+
+export async function fetchMyChildren(): Promise<ChildRef[]> {
+  return request('/portal/children');
+}
+
+export async function fetchChildAttendance(studentId: string, from: string, to: string): Promise<PortalAttendance> {
+  return request(`/portal/children/${studentId}/attendance?from=${from}&to=${to}`);
+}
+
+export async function fetchChildFees(studentId: string): Promise<any[]> {
+  return request(`/portal/children/${studentId}/fees`);
+}
+
+export async function fetchChildProgress(studentId: string): Promise<PortalProgress[]> {
+  return request(`/portal/children/${studentId}/progress`);
+}
+
 export async function updateStudent(studentId: string, payload: any): Promise<any> {
   return request(`/students/${studentId}`, { method: 'PUT', body: JSON.stringify(payload) });
 }
@@ -402,4 +682,37 @@ export async function fetchEnquiries(): Promise<Enquiry[]> {
   const response = await request<{ content?: Enquiry[] } | Enquiry[]>('/enquiries');
   if (Array.isArray(response)) return response;
   return response.content ?? [];
+}
+
+// Reports
+export type FeeDueRow = {
+  studentId: string; studentName: string; admissionNumber?: string | null; classId?: string | null; className: string;
+  parentName?: string | null; parentPhone?: string | null; totalDue: number; paid: number; discount: number; fine: number;
+  outstanding: number; oldestDueDate?: string | null;
+};
+export type ClassFeeRow = { classId: string; className: string; students: number; expected: number; collected: number; discounted: number; fines: number; outstanding: number };
+export type FeeReport = {
+  academicYearId?: string | null; academicYearName?: string | null; expected: number; collected: number; discounted: number;
+  fines: number; outstanding: number; studentsWithDues: number; classes: ClassFeeRow[]; dues: FeeDueRow[];
+};
+export type ClassAttendanceSummary = { classId: string; className: string; students: number; daysMarked: number; present: number; absent: number; leave: number; attendancePercent: number };
+export type StudentAttendanceSummary = { studentId: string; studentName: string; admissionNumber?: string | null; className: string; parentPhone?: string | null; present: number; absent: number; leave: number; attendancePercent: number };
+export type AttendanceReport = { from: string; to: string; threshold: number; overallPercent: number; classes: ClassAttendanceSummary[]; lowAttendance: StudentAttendanceSummary[] };
+export type FranchiseSchoolRow = {
+  schoolId: string; schoolName: string; city?: string | null; status?: string | null; planName?: string | null; activeStudents: number;
+  feeCollected: number; feeOutstanding: number; attendancePercent30d?: number | null; error?: string | null;
+};
+export type FranchiseReport = { generatedAt: string; schools: number; activeStudents: number; feeCollected: number; feeOutstanding: number; rows: FranchiseSchoolRow[] };
+
+export async function fetchFeeReport(schoolId: string, academicYearId?: string): Promise<FeeReport> {
+  const year = academicYearId ? `&academicYearId=${academicYearId}` : '';
+  return request(`/reports/fees?schoolId=${schoolId}${year}`);
+}
+
+export async function fetchAttendanceReport(schoolId: string, from: string, to: string, threshold: number): Promise<AttendanceReport> {
+  return request(`/reports/attendance?schoolId=${schoolId}&from=${from}&to=${to}&threshold=${threshold}`);
+}
+
+export async function fetchFranchiseReport(): Promise<FranchiseReport> {
+  return request('/reports/franchise');
 }

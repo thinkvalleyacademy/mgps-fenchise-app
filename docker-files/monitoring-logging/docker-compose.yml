@@ -20,6 +20,7 @@ services:
     restart: unless-stopped
     volumes:
       - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
       - prometheus-data:/prometheus
     networks:
       - monitoring-net
@@ -38,6 +39,8 @@ services:
       - "--path.sysfs=/host/sys"
       - "--path.rootfs=/rootfs"
       - "--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc)($$|/)"
+      # Picks up mgps_backup.prom written by docker-files/postgres/backup/backup.sh.
+      - "--collector.textfile.directory=/rootfs/var/lib/node_exporter/textfile_collector"
     networks:
       - monitoring-net
 

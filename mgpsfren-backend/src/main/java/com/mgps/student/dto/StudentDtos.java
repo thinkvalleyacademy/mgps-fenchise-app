@@ -347,4 +347,84 @@ public final class StudentDtos {
         public LocalDateTime getUpdatedAt() { return updatedAt; }
         public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
     }
+
+    /** One student's mark in a class-wise attendance submission. */
+    public static class ClassAttendanceEntry {
+        private UUID studentId;
+        private AttendanceStatus status;
+        private String remarks;
+
+        public UUID getStudentId() { return studentId; }
+        public void setStudentId(UUID studentId) { this.studentId = studentId; }
+        public AttendanceStatus getStatus() { return status; }
+        public void setStatus(AttendanceStatus status) { this.status = status; }
+        public String getRemarks() { return remarks; }
+        public void setRemarks(String remarks) { this.remarks = remarks; }
+    }
+
+    /** Marks attendance for many students of one class on one day. */
+    public static class ClassAttendanceRequest {
+        private UUID schoolId;
+        private UUID classId;
+        private LocalDate attendanceDate;
+        private List<ClassAttendanceEntry> entries;
+
+        public UUID getSchoolId() { return schoolId; }
+        public void setSchoolId(UUID schoolId) { this.schoolId = schoolId; }
+        public UUID getClassId() { return classId; }
+        public void setClassId(UUID classId) { this.classId = classId; }
+        public LocalDate getAttendanceDate() { return attendanceDate; }
+        public void setAttendanceDate(LocalDate attendanceDate) { this.attendanceDate = attendanceDate; }
+        public List<ClassAttendanceEntry> getEntries() { return entries; }
+        public void setEntries(List<ClassAttendanceEntry> entries) { this.entries = entries; }
+    }
+
+    /** One row of a class attendance register; status is null when not yet marked. */
+    public static class ClassAttendanceRow {
+        private UUID studentId;
+        private String admissionNumber;
+        private String studentName;
+        private String sectionName;
+        private AttendanceStatus status;
+        private String remarks;
+
+        public UUID getStudentId() { return studentId; }
+        public void setStudentId(UUID studentId) { this.studentId = studentId; }
+        public String getAdmissionNumber() { return admissionNumber; }
+        public void setAdmissionNumber(String admissionNumber) { this.admissionNumber = admissionNumber; }
+        public String getStudentName() { return studentName; }
+        public void setStudentName(String studentName) { this.studentName = studentName; }
+        public String getSectionName() { return sectionName; }
+        public void setSectionName(String sectionName) { this.sectionName = sectionName; }
+        public AttendanceStatus getStatus() { return status; }
+        public void setStatus(AttendanceStatus status) { this.status = status; }
+        public String getRemarks() { return remarks; }
+        public void setRemarks(String remarks) { this.remarks = remarks; }
+    }
+
+    /** The attendance register of one class for one day, with counts. */
+    public static class ClassAttendanceSheet {
+        private UUID classId;
+        private LocalDate attendanceDate;
+        private List<ClassAttendanceRow> rows;
+        private int presentCount;
+        private int absentCount;
+        private int leaveCount;
+        private int unmarkedCount;
+
+        public UUID getClassId() { return classId; }
+        public void setClassId(UUID classId) { this.classId = classId; }
+        public LocalDate getAttendanceDate() { return attendanceDate; }
+        public void setAttendanceDate(LocalDate attendanceDate) { this.attendanceDate = attendanceDate; }
+        public List<ClassAttendanceRow> getRows() { return rows; }
+        public void setRows(List<ClassAttendanceRow> rows) { this.rows = rows; }
+        public int getPresentCount() { return presentCount; }
+        public void setPresentCount(int presentCount) { this.presentCount = presentCount; }
+        public int getAbsentCount() { return absentCount; }
+        public void setAbsentCount(int absentCount) { this.absentCount = absentCount; }
+        public int getLeaveCount() { return leaveCount; }
+        public void setLeaveCount(int leaveCount) { this.leaveCount = leaveCount; }
+        public int getUnmarkedCount() { return unmarkedCount; }
+        public void setUnmarkedCount(int unmarkedCount) { this.unmarkedCount = unmarkedCount; }
+    }
 }

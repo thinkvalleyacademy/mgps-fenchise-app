@@ -98,6 +98,19 @@ Prometheus, MongoDB, OpenSearch, and the Beats/GELF ports are intentionally
 "don't expose more than the two things people actually need to open"
 approach as the app stack's own nginx proxy.
 
+## Alerts
+
+`prometheus/alerts.yml` defines the rules: backend down, 5xx rate above 5%,
+slow responses, database pool exhausted, JVM heap above 90%, disk below 10%,
+and missing or failed nightly backups (`docker-files/postgres/backup`).
+Firing alerts show at `http://<server>:9090/alerts`.
+
+To be notified, open Grafana, go to **Alerting → Contact points**, add email,
+Telegram or Slack, then create alert rules on the Prometheus data source with
+the same expressions (or add an Alertmanager container and point Prometheus
+at it). After editing the rules, reload with
+`docker compose restart prometheus`.
+
 ## Useful commands
 
 ```bash

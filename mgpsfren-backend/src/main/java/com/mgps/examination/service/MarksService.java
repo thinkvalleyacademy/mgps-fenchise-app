@@ -36,6 +36,17 @@ public class MarksService {
     private final StudentRepository studentRepository;
     private final TenantGuard tenantGuard;
 
+
+    /** Optional so plain unit tests can build the service without it; always present at runtime. */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.access.AccessScopeService accessScope;
+
+    private void assertClassInScope(UUID classId) {
+        if (accessScope != null && classId != null) {
+            accessScope.assertClassAccessible(classId);
+        }
+    }
+
     public MarksService(ExamMarkRepository examMarkRepository, ExamScheduleRepository examScheduleRepository,
                         ExamRepository examRepository, StudentRepository studentRepository) {
         this(examMarkRepository, examScheduleRepository, examRepository, studentRepository, null);
@@ -62,6 +73,7 @@ public class MarksService {
         Exam exam = examRepository.findById(schedule.getExamId())
             .orElseThrow(() -> new ResourceNotFoundException("Exam not found"));
         tenantGuard.assertSchoolAccessible(exam.getSchoolId());
+        assertClassInScope(exam.getClassId());
 
         List<ExamMarkResponse> results = new ArrayList<>();
         for (MarkEntryItem item : request.getEntries()) {
@@ -101,6 +113,7 @@ public class MarksService {
         Exam exam = examRepository.findById(schedule.getExamId())
             .orElseThrow(() -> new ResourceNotFoundException("Exam not found"));
         tenantGuard.assertSchoolAccessible(exam.getSchoolId());
+        assertClassInScope(exam.getClassId());
 
         return examMarkRepository.findByExamScheduleId(examScheduleId).stream().map(this::map).collect(Collectors.toList());
     }
@@ -109,6 +122,7 @@ public class MarksService {
         Exam exam = examRepository.findById(examId)
             .orElseThrow(() -> new ResourceNotFoundException("Exam not found"));
         tenantGuard.assertSchoolAccessible(exam.getSchoolId());
+        assertClassInScope(exam.getClassId());
         return computeResult(exam, studentId);
     }
 
@@ -116,6 +130,8 @@ public class MarksService {
         Exam exam = examRepository.findById(examId)
             .orElseThrow(() -> new ResourceNotFoundException("Exam not found"));
         tenantGuard.assertSchoolAccessible(exam.getSchoolId());
+        assertClassInScope(exam.getClassId());
+        assertClassInScope(classId);
 
         List<StudentResultResponse> results = studentRepository.findByClassId(classId).stream()
             .map(student -> computeResult(exam, student.getId()))
@@ -133,6 +149,7 @@ public class MarksService {
         Exam exam = examRepository.findById(examId)
             .orElseThrow(() -> new ResourceNotFoundException("Exam not found"));
         tenantGuard.assertSchoolAccessible(exam.getSchoolId());
+        assertClassInScope(exam.getClassId());
 
         List<ExamSchedule> schedules = examScheduleRepository.findByExamIdAndSubjectId(examId, subjectId);
         BigDecimal passingMarks = schedules.stream()

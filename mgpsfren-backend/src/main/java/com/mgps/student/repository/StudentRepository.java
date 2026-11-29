@@ -19,4 +19,5 @@ public interface StudentRepository extends JpaRepository<Student, UUID> {
     List<Student> findBySchoolIdAndClassId(UUID schoolId, UUID classId);
     List<Student> findBySchoolIdAndAcademicYearId(UUID schoolId, UUID academicYearId);
     Page<Student> findByStatus(StudentStatus status, Pageable pageable);
+    List<Student> findBySchoolIdAndStatusIn(UUID schoolId, java.util.Collection<StudentStatus> statuses);
 }

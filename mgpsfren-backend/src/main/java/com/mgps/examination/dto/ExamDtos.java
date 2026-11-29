@@ -272,4 +272,66 @@ public final class ExamDtos {
         public int getFailCount() { return failCount; }
         public void setFailCount(int failCount) { this.failCount = failCount; }
     }
+
+    /** Skill areas and rating scale suggested for preschool progress reports. */
+    public static class ProgressReportTemplate {
+        private List<String> skillAreas;
+        private List<String> ratingScale;
+
+        public ProgressReportTemplate(List<String> skillAreas, List<String> ratingScale) {
+            this.skillAreas = skillAreas;
+            this.ratingScale = ratingScale;
+        }
+
+        public List<String> getSkillAreas() { return skillAreas; }
+        public List<String> getRatingScale() { return ratingScale; }
+    }
+
+    public static class SkillRatingItem {
+        private String skillArea;
+        private String rating;
+        private String comment;
+
+        public String getSkillArea() { return skillArea; }
+        public void setSkillArea(String skillArea) { this.skillArea = skillArea; }
+        public String getRating() { return rating; }
+        public void setRating(String rating) { this.rating = rating; }
+        public String getComment() { return comment; }
+        public void setComment(String comment) { this.comment = comment; }
+    }
+
+    public static class ProgressReportRequest {
+        private String overallRemarks;
+        private List<SkillRatingItem> ratings;
+
+        public String getOverallRemarks() { return overallRemarks; }
+        public void setOverallRemarks(String overallRemarks) { this.overallRemarks = overallRemarks; }
+        public List<SkillRatingItem> getRatings() { return ratings; }
+        public void setRatings(List<SkillRatingItem> ratings) { this.ratings = ratings; }
+    }
+
+    public static class ProgressReportResponse {
+        private UUID reportId;
+        private UUID examId;
+        private UUID studentId;
+        private String overallRemarks;
+        private List<SkillRatingItem> ratings;
+        private UUID enteredBy;
+        private LocalDateTime updatedAt;
+
+        public UUID getReportId() { return reportId; }
+        public void setReportId(UUID reportId) { this.reportId = reportId; }
+        public UUID getExamId() { return examId; }
+        public void setExamId(UUID examId) { this.examId = examId; }
+        public UUID getStudentId() { return studentId; }
+        public void setStudentId(UUID studentId) { this.studentId = studentId; }
+        public String getOverallRemarks() { return overallRemarks; }
+        public void setOverallRemarks(String overallRemarks) { this.overallRemarks = overallRemarks; }
+        public List<SkillRatingItem> getRatings() { return ratings; }
+        public void setRatings(List<SkillRatingItem> ratings) { this.ratings = ratings; }
+        public UUID getEnteredBy() { return enteredBy; }
+        public void setEnteredBy(UUID enteredBy) { this.enteredBy = enteredBy; }
+        public LocalDateTime getUpdatedAt() { return updatedAt; }
+        public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
+    }
 }

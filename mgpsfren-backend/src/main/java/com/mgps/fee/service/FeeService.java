@@ -240,6 +240,19 @@ public class FeeService {
 
     // --- Reporting Operations ---
 
+    /**
+     * Every fee line in the school for one academic year, with fines, totals due till
+     * today and outstanding balances computed the same way the fee screen shows them.
+     * Read-only: unlike {@link #getStudentFees} it does not touch stored statuses.
+     */
+    public List<StudentFeeDTO> getSchoolFeeLines(UUID schoolId, UUID academicYearId) {
+        tenantGuard.assertSchoolAccessible(schoolId);
+        return studentFeeRepository.findBySchoolId(schoolId).stream()
+                .filter(sf -> academicYearId == null || academicYearId.equals(sf.getFeeStructure().getAcademicYearId()))
+                .map(this::mapToDTO)
+                .collect(Collectors.toList());
+    }
+
     public SchoolFeeReport getSchoolOverallReport(UUID schoolId, UUID academicYearId) {
         tenantGuard.assertSchoolAccessible(schoolId);
         List<StudentFee> allFees = studentFeeRepository.findBySchoolId(schoolId).stream()
