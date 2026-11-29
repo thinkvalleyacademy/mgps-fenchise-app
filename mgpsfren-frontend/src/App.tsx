@@ -4,6 +4,7 @@ import LoginModule from './components/LoginModule';
 import FeeManagementModule from './components/FeeManagementModule';
 import EnquiryModule from './components/EnquiryModule';
 import { ClassScheduleModule } from './components/ClassScheduleModule';
+import { CurriculumModule } from './components/CurriculumModule';
 import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, deleteSchool, registerUser, fetchUsers, updateUser, updateUserStatus, deleteUser, setAuthToken, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl } from './api';
 import type {
   AuthProfile,
@@ -98,6 +99,9 @@ const moduleDefinitions: Record<string, { description: string }> = {
   },
   Timetable: {
     description: 'Create and review class timetable schedules and assignments.'
+  },
+  Curriculum: {
+    description: 'Daily class-wise lesson plans for Playgroup, Nursery, LKG and UKG.'
   },
   Attendance: {
     description: 'Track attendance and review daily attendance reports.'
@@ -250,11 +254,11 @@ export default function App() {
   function getModulesForRole(role: string) {
     const moduleMap: Record<string, string[]> = {
       SUPER_ADMIN: ['Dashboard', 'School Management', 'User Management', 'Subscription Management', 'Enquiries', 'Audit Logs', 'Reports'],
-      SCHOOL_ADMIN: ['Dashboard', 'Academic Session', 'Class Management', 'Section Management', 'Subject Management', 'User Management', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Attendance', 'Communication'],
-      STAFF: ['Dashboard', 'Timetable', 'Academic Structure', 'Attendance', 'Communication'],
-      TEACHER: ['Dashboard', 'Timetable', 'Academic Structure', 'Communication'],
+      SCHOOL_ADMIN: ['Dashboard', 'Academic Session', 'Class Management', 'Section Management', 'Subject Management', 'User Management', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Curriculum', 'Attendance', 'Communication'],
+      STAFF: ['Dashboard', 'Timetable', 'Curriculum', 'Academic Structure', 'Attendance', 'Communication'],
+      TEACHER: ['Dashboard', 'Curriculum', 'Timetable', 'Academic Structure', 'Communication'],
       STUDENT: ['Dashboard', 'Timetable', 'Attendance', 'Communication', 'Reports'],
-      PARENT: ['Dashboard', 'Timetable', 'Attendance', 'Communication', 'Reports'],
+      PARENT: ['Dashboard', 'Curriculum', 'Timetable', 'Attendance', 'Communication', 'Reports'],
       ACCOUNTANT: ['Dashboard', 'Timetable', 'Fees', 'Reports']
     };
 
@@ -447,6 +451,8 @@ export default function App() {
         return <FeeManagementModule schoolId={schoolId!} />;
       case 'Timetable':
         return <ClassScheduleModule schoolId={schoolId!} />;
+      case 'Curriculum':
+        return <CurriculumModule schoolId={schoolId!} role={authProfile?.role ?? ''} />;
       case 'School Management':
         return (
           <section className="module-panel">
