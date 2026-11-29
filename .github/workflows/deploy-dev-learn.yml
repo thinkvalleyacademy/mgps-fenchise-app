@@ -1,18 +1,23 @@
 name: Deploy to dev-learn
 
+# Deploys only after the CI workflow has passed on a push to dev,
+# and deploys exactly the commit that CI tested.
 on:
-  push:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [dev]
 
 jobs:
   deploy:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
     runs-on: [self-hosted, dev-learn]
     steps:
       - name: Pull latest code
         run: |
           cd /home/mgps01/mgpsv2/code-dev-learn/mgps-fenchise-app
           git fetch origin dev
-          git reset --hard origin/dev
+          git reset --hard ${{ github.event.workflow_run.head_sha }}
 
       - name: Rebuild and restart dev-learn stack
         run: |
