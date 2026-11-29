@@ -1,0 +1,74 @@
+# Alert rules for the MGPS stack. Prometheus evaluates them and shows firing
+# alerts at http://<server>:9090/alerts; Grafana can also display them. To get
+# notified by email/Telegram/Slack, point Grafana alerting (or an Alertmanager)
+# at these rules — see README.md "Alerts".
+groups:
+  - name: mgps-backend
+    rules:
+      - alert: BackendDown
+        expr: up{job="mgps-backend"} == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations:
+          summary: "MGPS backend is not answering Prometheus"
+          description: "No successful scrape of /api/actuator/prometheus for 2 minutes. Check `docker compose ps` and backend logs."
+
+      - alert: BackendHighErrorRate
+        expr: |
+          sum(rate(http_server_requests_seconds_count{job="mgps-backend", status=~"5.."}[5m]))
+            / clamp_min(sum(rate(http_server_requests_seconds_count{job="mgps-backend"}[5m])), 0.001) > 0.05
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: "More than 5% of backend requests are failing with 5xx"
+
+      - alert: BackendSlowResponses
+        expr: |
+          sum(rate(http_server_requests_seconds_sum{job="mgps-backend"}[5m]))
+            / clamp_min(sum(rate(http_server_requests_seconds_count{job="mgps-backend"}[5m])), 0.001) > 1.5
+        for: 15m
+        labels: { severity: warning }
+        annotations:
+          summary: "Average backend response time above 1.5 s for 15 minutes"
+
+      - alert: DatabasePoolExhausted
+        expr: max(hikaricp_connections_pending{job="mgps-backend"}) > 0
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: "Requests are waiting for a database connection"
+          description: "Hikari pool {{ $labels.pool }} has pending connections. Many schools at once can exhaust per-tenant pools."
+
+      - alert: BackendHeapHigh
+        expr: |
+          sum(jvm_memory_used_bytes{job="mgps-backend", area="heap"})
+            / sum(jvm_memory_max_bytes{job="mgps-backend", area="heap"} > 0) > 0.9
+        for: 15m
+        labels: { severity: warning }
+        annotations:
+          summary: "Backend JVM heap above 90% for 15 minutes"
+
+  - name: mgps-server
+    rules:
+      - alert: DiskAlmostFull
+        expr: |
+          node_filesystem_avail_bytes{fstype!~"tmpfs|overlay|squashfs"}
+            / node_filesystem_size_bytes{fstype!~"tmpfs|overlay|squashfs"} < 0.10
+        for: 10m
+        labels: { severity: critical }
+        annotations:
+          summary: "Less than 10% disk free on {{ $labels.mountpoint }}"
+
+      - alert: BackupMissing
+        expr: time() - mgps_backup_last_success_timestamp_seconds > 36 * 3600
+        for: 30m
+        labels: { severity: critical }
+        annotations:
+          summary: "No successful database backup in the last 36 hours"
+          description: "See /var/log/mgps/backup.log and docker-files/postgres/backup/backup.sh."
+
+      - alert: BackupFailedDatabases
+        expr: mgps_backup_failed_databases > 0
+        labels: { severity: critical }
+        annotations:
+          summary: "The last backup run failed for {{ $value }} database(s)"

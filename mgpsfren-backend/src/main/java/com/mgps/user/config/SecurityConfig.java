@@ -60,6 +60,9 @@ public class SecurityConfig {
                     "/auth/logout"
                 ).permitAll()
                 .requestMatchers("/setup/superadmin").permitAll()
+                // API docs. Disabled entirely in prod unless SPRINGDOC_ENABLED=true
+                // (see application-prod.yml); the spec lists routes, never data.
+                .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 .requestMatchers(HttpMethod.POST, "/enquiries").permitAll()
                 // Plain <img> tags can't send an Authorization header; see the
                 // comment on FileStorageController.download for the tradeoff.
