@@ -424,6 +424,27 @@ export async function markNotificationRead(notificationId: string): Promise<Inbo
   return request(`/notifications/${notificationId}/read`, { method: 'PATCH' });
 }
 
+// Audit (super admin)
+export type AuditLogEntry = {
+  id: string;
+  schoolId?: string | null;
+  actorUserId?: string | null;
+  actorEmail?: string | null;
+  action: string;
+  entityType?: string | null;
+  entityId?: string | null;
+  details?: string | null;
+  createdAt: string;
+};
+
+export async function fetchAuditLogs(params: { schoolId?: string; action?: string; limit?: number }): Promise<AuditLogEntry[]> {
+  const q = new URLSearchParams();
+  if (params.schoolId) q.set('schoolId', params.schoolId);
+  if (params.action) q.set('action', params.action);
+  q.set('limit', String(params.limit ?? 100));
+  return request(`/audit/logs?${q.toString()}`);
+}
+
 export async function updateStudent(studentId: string, payload: any): Promise<any> {
   return request(`/students/${studentId}`, { method: 'PUT', body: JSON.stringify(payload) });
 }

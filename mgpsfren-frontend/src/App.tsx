@@ -6,6 +6,7 @@ import EnquiryModule from './components/EnquiryModule';
 import AttendanceModule from './components/AttendanceModule';
 import ExamModule from './components/ExamModule';
 import CommunicationModule from './components/CommunicationModule';
+import AuditLogModule from './components/AuditLogModule';
 import { ClassScheduleModule } from './components/ClassScheduleModule';
 import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, deleteSchool, registerUser, fetchUsers, updateUser, updateUserStatus, deleteUser, setAuthToken, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl } from './api';
 import type {
@@ -862,51 +863,7 @@ export default function App() {
         );
 
       case 'Audit Logs':
-        return (
-          <section className="module-panel">
-            <div className="module-header">
-              <div>
-                <p className="section-label">Audit Logs</p>
-                <h2>System activity tracking</h2>
-              </div>
-              <span className="badge">Activity</span>
-            </div>
-
-            <div style={{ display: 'flex', gap: 12, marginBottom: 20, flexWrap: 'wrap' }}>
-              <select className="secondary" style={{ minWidth: 200 }}>
-                <option>All Schools</option>
-                {schools.map(s => <option key={s.schoolId}>{s.name}</option>)}
-              </select>
-              <input type="date" className="secondary" style={{ color: 'var(--text)' }} />
-              <input type="text" className="secondary" placeholder="Search user or action..." style={{ flex: 1 }} />
-              <button className="primary">Filter</button>
-            </div>
-
-            <div className="table-wrap">
-              <table className="module-table">
-                <thead>
-                  <tr>
-                    <th>Timestamp</th>
-                    <th>User</th>
-                    <th>School</th>
-                    <th>Action</th>
-                    <th>Details</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr style={{ opacity: 0.5 }}>
-                    <td colSpan={5} style={{ textAlign: 'center', padding: '40px' }}>
-                      <div className="empty-state" style={{ border: 'none', background: 'transparent' }}>
-                        <strong>No activity logs found</strong>
-                        <p>Logs will appear here once users begin interacting with the system.</p>
-                      </div>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-        );
+        return <AuditLogModule schools={schools} />;
 
       case 'Reports':
         return (
