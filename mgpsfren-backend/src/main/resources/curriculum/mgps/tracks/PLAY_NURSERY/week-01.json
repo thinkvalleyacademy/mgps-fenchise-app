@@ -1,0 +1,350 @@
+{
+  "weekNo": 1,
+  "title": "This Is Me",
+  "learningOutcome": "Children say their own name, point to five face parts, recognise red, and show one finger for 'one'.",
+  "assessmentChecklist": [
+    "Says own name when asked",
+    "Points to eyes, nose, ears, mouth and hair",
+    "Picks red from three colours",
+    "Shows one finger / picks one object for 'one'",
+    "Separates from parent calmly and joins circle time"
+  ],
+  "trackNote": "Playgroup: run each period for about 20 minutes and keep it play-based; skip the pre-writing part of Wednesday P1 (free crayon scribbling only). Nursery: full 25-minute periods.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "My Name",
+      "homeConnection": "Call your child by name often and ask them to say it back. Send one family photo by Friday.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language",
+          "learningDomain": "Language and literacy",
+          "topic": "\"My name is...\" name game",
+          "objective": "Child says own name in a group.",
+          "materials": "Soft ball, photo of a child (chart size)",
+          "steps": [
+            "Sit in a circle, sing a welcome song using each child's name.",
+            "Pass the ball; whoever holds it says \"My name is ___\". Help shy children by saying it with them.",
+            "Show the child's photo and ask: Who is this? Is it a boy or girl? What is she wearing?"
+          ],
+          "assessment": "Note who says their name independently, with help, or not yet.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Pre-math",
+          "learningDomain": "Cognitive: numeracy",
+          "topic": "Big and small",
+          "objective": "Child tells big from small using own body and objects.",
+          "materials": "Big and small balls, a basket for each",
+          "steps": [
+            "Place your hand on a child's hand: whose is big, whose is small?",
+            "Show a big and a small ball; children point when you say big or small.",
+            "Children sort the balls into the BIG basket and the SMALL basket."
+          ],
+          "assessment": "Child sorts at least 3 balls correctly.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Sensory and fine motor",
+          "learningDomain": "Physical",
+          "topic": "Play-dough free play",
+          "objective": "Strengthen hand muscles; settle children with calm play.",
+          "materials": "Play-dough (homemade atta dough is fine), mats",
+          "steps": [
+            "Give each child a ball of dough.",
+            "Show roll, squeeze, poke and flatten; children copy.",
+            "Let them make anything; talk about what they made."
+          ],
+          "assessment": "Child rolls and squeezes the dough.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Rhyme and movement",
+          "learningDomain": "Aesthetic and cultural",
+          "topic": "Head, Shoulders, Knees and Toes",
+          "objective": "Name body parts through action song.",
+          "materials": "None (music player optional)",
+          "steps": [
+            "Sing slowly while touching each body part.",
+            "Repeat faster, then very slowly.",
+            "End with children lying down for 1 minute of quiet breathing."
+          ],
+          "assessment": "Child joins the actions.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "My Face",
+      "homeConnection": "At bath time, ask your child to name three body parts.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language",
+          "learningDomain": "Language and literacy",
+          "topic": "Face parts with a mirror",
+          "objective": "Name and point to eyes, nose, ears, mouth, hair.",
+          "materials": "Hand mirror, a big face picture",
+          "steps": [
+            "Children look in the mirror one by one: Where are your eyes?",
+            "Point to parts on the big face picture; children name them.",
+            "Play 'Touch your...': nose, ears, mouth, hair."
+          ],
+          "assessment": "Child points to at least 4 parts when named.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Pre-math and colours",
+          "learningDomain": "Cognitive: numeracy",
+          "topic": "Red Day: find red",
+          "objective": "Recognise the colour red.",
+          "materials": "Red objects (ball, apple, block), mixed coloured blocks, tray",
+          "steps": [
+            "Show red things and say 'red' together.",
+            "Walk around class and find red things.",
+            "Sort blocks into red and not-red."
+          ],
+          "assessment": "Child picks red from three colours.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Sensory and fine motor",
+          "learningDomain": "Aesthetic and cultural",
+          "topic": "Red palm printing",
+          "objective": "Explore paint; build hand-eye coordination.",
+          "materials": "Red poster colour in a plate, chart paper, wet cloth",
+          "steps": [
+            "Children dip palm in paint and press on chart paper.",
+            "Write each child's name under their print.",
+            "Wipe hands; talk about how the paint felt."
+          ],
+          "assessment": "Child makes a print and says 'red'.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story",
+          "learningDomain": "Socio-emotional",
+          "topic": "Puppet story: \"I Can Do It Myself\"",
+          "objective": "Encourage self-help (shoes, bag, water bottle).",
+          "materials": "Hand puppet, child's own bag and bottle",
+          "steps": [
+            "Puppet tries to open a bottle and asks children for help.",
+            "Children show how they open their bottle and bag.",
+            "Clap for each child who does something by themselves."
+          ],
+          "assessment": "Child opens own bottle or bag.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Number One",
+      "homeConnection": "Find 'one' of something at home: one spoon, one cup, one nose!",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language",
+          "learningDomain": "Language and literacy",
+          "topic": "Pre-writing: standing line",
+          "objective": "Draw a standing line (top to bottom).",
+          "materials": "Sand tray, crayons, chart paper",
+          "steps": [
+            "Show standing line on the board: start at top, go down.",
+            "Children draw lines in the sand tray with one finger.",
+            "Nursery: draw standing lines with crayon on chart paper (rain falling). Playgroup: free scribbling."
+          ],
+          "assessment": "Nursery child draws a line from top to bottom.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Pre-math",
+          "learningDomain": "Cognitive: numeracy",
+          "topic": "Number 1",
+          "objective": "Understand 'one' as a single object.",
+          "materials": "Basket of blocks, number 1 card",
+          "steps": [
+            "Ask: How many noses do you have? One! Show one finger.",
+            "Each child picks ONE block from the basket.",
+            "Show the number 1 card and trace it in the air."
+          ],
+          "assessment": "Child picks exactly one block when asked.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Fine motor",
+          "learningDomain": "Physical",
+          "topic": "Tear and paste on a face",
+          "objective": "Develop pincer grip through tearing.",
+          "materials": "Red paper strips, glue, face outline sheet",
+          "steps": [
+            "Show how to tear small pieces with fingertips.",
+            "Children tear and paste the pieces inside the face outline.",
+            "Display the faces on the class wall."
+          ],
+          "assessment": "Child tears small pieces using fingertips.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Rhyme",
+          "learningDomain": "Language and literacy",
+          "topic": "\"Two Little Eyes to Look Around\"",
+          "objective": "Recite with actions; link body parts with uses.",
+          "materials": "None",
+          "steps": [
+            "Teacher recites with actions: two eyes, one nose, one mouth, two ears.",
+            "Children repeat line by line.",
+            "Ask: What do we do with our eyes? Ears?"
+          ],
+          "assessment": "Child joins the rhyme and actions.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "My Feelings",
+      "homeConnection": "Ask your child 'What makes you happy?' and write the answer in the diary.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language",
+          "learningDomain": "Language and literacy",
+          "topic": "Happy and sad",
+          "objective": "Recognise and name happy and sad feelings.",
+          "materials": "Happy and sad face cards, mirror",
+          "steps": [
+            "Show the happy card: make a happy face! Show sad: make a sad face.",
+            "Tell two tiny situations (got a toy / fell down); children show the face.",
+            "Ask each child: What makes you happy?"
+          ],
+          "assessment": "Child names happy or sad from the card.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Pre-math",
+          "learningDomain": "Cognitive: numeracy",
+          "topic": "Circle shape",
+          "objective": "Recognise a circle.",
+          "materials": "Circle cut-outs, round objects (plate, bangle, roti board)",
+          "steps": [
+            "Show the face is round like a circle.",
+            "Trace big circles in the air and with a finger on the floor.",
+            "Find round things in class."
+          ],
+          "assessment": "Child picks the circle from three shapes.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Gross motor",
+          "learningDomain": "Physical",
+          "topic": "Line walk and animal walks",
+          "objective": "Balance and body control.",
+          "materials": "Masking tape line on floor",
+          "steps": [
+            "Walk on the straight line, arms out like an aeroplane.",
+            "Walk like a duck, hop like a bunny, crawl like a cat.",
+            "Cool down: stretch up tall, then curl small."
+          ],
+          "assessment": "Child walks the line without stepping off.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Music",
+          "learningDomain": "Aesthetic and cultural",
+          "topic": "Clap your name",
+          "objective": "Feel rhythm through name syllables.",
+          "materials": "Small drum or tambourine (optional)",
+          "steps": [
+            "Clap the teacher's name in parts (Ma-dhu).",
+            "Each child claps their name with the group.",
+            "Play the drum for each name; children march."
+          ],
+          "assessment": "Child claps along with own name.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "All About Me (theme day)",
+      "homeConnection": "Let your child pack their own bag over the weekend.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language",
+          "learningDomain": "Language and literacy",
+          "topic": "Show-and-tell: my family photo",
+          "objective": "Speak in front of the group.",
+          "materials": "Family photos sent by parents",
+          "steps": [
+            "Each child shows their photo; ask: Who is this? Where is Mummy?",
+            "Help with prompts; accept single words.",
+            "Pin photos on the 'My Family' board."
+          ],
+          "assessment": "Child names at least one family member.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Pre-math",
+          "learningDomain": "Cognitive: numeracy",
+          "topic": "Week recap: big, small, red, one",
+          "objective": "Revise the week's concepts.",
+          "materials": "Sorting tray, red and other blocks, big and small balls",
+          "steps": [
+            "Find the red block. Give me ONE block.",
+            "Put the big ball here, the small ball there.",
+            "Praise every try with a clap."
+          ],
+          "assessment": "Teacher fills the weekly checklist from this activity.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Craft",
+          "learningDomain": "Aesthetic and cultural",
+          "topic": "Paper-plate face",
+          "objective": "Create a self-face using different materials.",
+          "materials": "Paper plates, wool, buttons, glue, crayons",
+          "steps": [
+            "Children stick wool for hair and buttons for eyes.",
+            "Draw nose and mouth with crayons.",
+            "Write the child's name; send home on Monday."
+          ],
+          "assessment": "Child places eyes, nose and mouth in the right places.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Music and celebration",
+          "learningDomain": "Socio-emotional",
+          "topic": "Dance party and stickers",
+          "objective": "End the first week happily.",
+          "materials": "Music, star stickers",
+          "steps": [
+            "Free dance to children's songs.",
+            "Sit in a circle; give each child a star sticker and say one nice thing about them.",
+            "Goodbye song."
+          ],
+          "assessment": "Child participates in the group activity.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}
