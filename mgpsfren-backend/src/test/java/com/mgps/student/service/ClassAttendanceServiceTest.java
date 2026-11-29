@@ -138,6 +138,17 @@ class ClassAttendanceServiceTest {
         verify(studentRepository, never()).findBySchoolIdAndClassId(any(), any());
     }
 
+    @Test
+    void teacherCannotOpenRegisterOfUnassignedClass() {
+        com.mgps.access.AccessScopeService scope = org.mockito.Mockito.mock(com.mgps.access.AccessScopeService.class);
+        doThrow(new AccessDeniedException("This class is not assigned to you")).when(scope).assertClassAccessible(classId);
+        org.springframework.test.util.ReflectionTestUtils.setField(studentService, "accessScope", scope);
+
+        assertThatThrownBy(() -> studentService.getClassAttendance(schoolId, classId, today))
+            .isInstanceOf(AccessDeniedException.class);
+        verify(studentRepository, never()).findBySchoolIdAndClassId(any(), any());
+    }
+
     private Student student(String firstName, StudentStatus status) {
         return new Student(UUID.randomUUID(), schoolId, "ADM-" + firstName, firstName, "Kumar", null, Gender.MALE,
             null, null, null, "Parent", "9999999999", null, null,

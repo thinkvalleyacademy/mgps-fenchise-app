@@ -894,3 +894,56 @@ textarea:focus {
   gap: 12px;
   flex-wrap: wrap;
 }
+
+/* User links dialog (teacher classes / parent children) */
+.links-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 8, 16, 0.7);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 16px;
+  z-index: 50;
+  overflow-y: auto;
+}
+
+.links-dialog {
+  width: min(640px, 100%);
+  padding: 24px;
+}
+
+.links-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.links-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.links-list {
+  display: grid;
+  gap: 6px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.links-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--panel-border);
+}
+
+.links-row.selected {
+  border-color: var(--accent);
+}

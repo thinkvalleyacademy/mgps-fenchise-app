@@ -29,6 +29,7 @@ let authToken: string | null = null;
 
 export function setAuthToken(token: string | null) {
   authToken = token;
+  myAccessCache = null;
 }
 
 type ApiResponse<T> = {
@@ -443,6 +444,79 @@ export async function fetchAuditLogs(params: { schoolId?: string; action?: strin
   if (params.action) q.set('action', params.action);
   q.set('limit', String(params.limit ?? 100));
   return request(`/audit/logs?${q.toString()}`);
+}
+
+// Access scope (teacher classes, parent children)
+export type ClassRef = { classId: string; className?: string | null };
+export type ChildRef = { studentId: string; studentName: string; admissionNumber?: string | null; classId?: string | null; className?: string | null; relationship?: string | null };
+export type MyAccess = { role: string | null; unrestricted: boolean; classes: ClassRef[]; children: ChildRef[] };
+
+let myAccessCache: Promise<MyAccess> | null = null;
+
+export function fetchMyAccess(force = false): Promise<MyAccess> {
+  if (!myAccessCache || force) {
+    myAccessCache = request<MyAccess>('/access/me').catch((err) => {
+      myAccessCache = null;
+      throw err;
+    });
+  }
+  return myAccessCache;
+}
+
+export function clearMyAccessCache() {
+  myAccessCache = null;
+}
+
+/** Classes the logged-in user may work with: all for admins, assigned ones for teachers. */
+export async function fetchVisibleClasses(schoolId: string): Promise<any[]> {
+  const [classes, access] = await Promise.all([fetchClasses(schoolId), fetchMyAccess().catch(() => null)]);
+  if (!access || access.unrestricted) return classes;
+  const allowed = new Set(access.classes.map((c) => c.classId));
+  return classes.filter((c: any) => allowed.has(c.classId));
+}
+
+export async function fetchTeacherClasses(userId: string): Promise<ClassRef[]> {
+  return request(`/access/teachers/${userId}/classes`);
+}
+
+export async function saveTeacherClasses(userId: string, classIds: string[]): Promise<ClassRef[]> {
+  return request(`/access/teachers/${userId}/classes`, { method: 'PUT', body: JSON.stringify({ classIds }) });
+}
+
+export async function fetchParentStudents(userId: string): Promise<ChildRef[]> {
+  return request(`/access/parents/${userId}/students`);
+}
+
+export async function saveParentStudents(userId: string, students: { studentId: string; relationship?: string }[]): Promise<ChildRef[]> {
+  return request(`/access/parents/${userId}/students`, { method: 'PUT', body: JSON.stringify({ students }) });
+}
+
+// Parent portal
+export type PortalAttendance = {
+  from: string; to: string; presentDays: number; absentDays: number; leaveDays: number; attendancePercent: number;
+  days: { date: string; status: 'PRESENT' | 'ABSENT' | 'LEAVE'; remarks?: string | null }[];
+};
+
+export type PortalProgress = {
+  examId: string; examName: string; examDate?: string | null; overallRemarks?: string | null;
+  ratings: { skillArea: string; rating: string }[];
+  marksObtained?: number | null; maxMarks?: number | null; grade?: string | null;
+};
+
+export async function fetchMyChildren(): Promise<ChildRef[]> {
+  return request('/portal/children');
+}
+
+export async function fetchChildAttendance(studentId: string, from: string, to: string): Promise<PortalAttendance> {
+  return request(`/portal/children/${studentId}/attendance?from=${from}&to=${to}`);
+}
+
+export async function fetchChildFees(studentId: string): Promise<any[]> {
+  return request(`/portal/children/${studentId}/fees`);
+}
+
+export async function fetchChildProgress(studentId: string): Promise<PortalProgress[]> {
+  return request(`/portal/children/${studentId}/progress`);
 }
 
 export async function updateStudent(studentId: string, payload: any): Promise<any> {

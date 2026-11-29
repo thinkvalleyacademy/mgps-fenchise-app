@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   deleteAnnouncement,
   fetchAnnouncements,
-  fetchClasses,
+  fetchVisibleClasses,
   fetchMyNotifications,
   markNotificationRead,
   postAnnouncement,
@@ -38,7 +38,7 @@ export default function CommunicationModule({ schoolId, canPost }: { schoolId: s
   useEffect(() => {
     fetchAnnouncements(schoolId).then(setAnnouncements).catch((e) => setError(e.message));
     fetchMyNotifications().then(setInbox).catch(() => setInbox([]));
-    if (canPost) fetchClasses(schoolId).then(setClasses).catch(() => setClasses([]));
+    if (canPost) fetchVisibleClasses(schoolId).then(setClasses).catch(() => setClasses([]));
   }, [schoolId, canPost]);
 
   const className = (id?: string | null) => classes.find((c) => c.classId === id)?.name;

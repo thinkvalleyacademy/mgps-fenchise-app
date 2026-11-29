@@ -4,7 +4,7 @@ import {
   createExam,
   createExamPaper,
   fetchAcademicYears,
-  fetchClasses,
+  fetchVisibleClasses,
   fetchExamPapers,
   fetchExamResults,
   fetchExams,
@@ -41,7 +41,7 @@ export default function ExamModule({ schoolId, schoolName }: { schoolId: string;
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetchClasses(schoolId)
+    fetchVisibleClasses(schoolId)
       .then((list) => {
         setClasses(list);
         if (list.length > 0) setClassId((c) => c || list[0].classId);

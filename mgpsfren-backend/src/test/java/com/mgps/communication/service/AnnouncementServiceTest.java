@@ -71,6 +71,26 @@ class AnnouncementServiceTest {
     }
 
     @Test
+    void parentSeesOnlyAnnouncementsAddressedToParentsAndTheirChildsClass() {
+        UUID nursery = UUID.randomUUID();
+        UUID lkg = UUID.randomUUID();
+        com.mgps.access.AccessScopeService scope = org.mockito.Mockito.mock(com.mgps.access.AccessScopeService.class);
+        when(scope.currentScope()).thenReturn(new com.mgps.access.AccessScopeService.Scope(
+            false, UserRole.PARENT, java.util.Set.of(nursery), java.util.Set.of(UUID.randomUUID())));
+        org.springframework.test.util.ReflectionTestUtils.setField(service, "accessScope", scope);
+
+        Announcement everyone = new Announcement(UUID.randomUUID(), schoolId, "Holiday", "b", null, null, adminId, null);
+        Announcement teachersOnly = new Announcement(UUID.randomUUID(), schoolId, "Staff meeting", "b", UserRole.TEACHER, null, adminId, null);
+        Announcement nurseryParents = new Announcement(UUID.randomUUID(), schoolId, "Nursery picnic", "b", UserRole.PARENT, nursery, adminId, null);
+        Announcement lkgParents = new Announcement(UUID.randomUUID(), schoolId, "LKG picnic", "b", UserRole.PARENT, lkg, adminId, null);
+        when(announcementRepository.findBySchoolIdOrderByCreatedAtDesc(schoolId))
+            .thenReturn(List.of(everyone, teachersOnly, nurseryParents, lkgParents));
+
+        assertThat(service.getAnnouncements(schoolId)).extracting(a -> a.getTitle())
+            .containsExactly("Holiday", "Nursery picnic");
+    }
+
+    @Test
     void requiresTitleAndBody() {
         assertThatThrownBy(() -> service.createAnnouncement(request(null, "body"), adminId))
             .isInstanceOf(BusinessLogicException.class);

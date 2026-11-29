@@ -40,6 +40,17 @@ public class StudentService {
     private final FeeService feeService;
     private final TenantGuard tenantGuard;
 
+
+    /** Optional so plain unit tests can build the service without it; always present at runtime. */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.access.AccessScopeService accessScope;
+
+    private void assertClassInScope(UUID classId) {
+        if (accessScope != null && classId != null) {
+            accessScope.assertClassAccessible(classId);
+        }
+    }
+
     public StudentService(StudentRepository studentRepository,
                           StudentDocumentRepository documentRepository,
                           StudentAttendanceRepository attendanceRepository,
@@ -150,6 +161,7 @@ public class StudentService {
 
     public List<StudentResponse> getStudentsByClass(UUID schoolId, UUID classId) {
         tenantGuard.assertSchoolAccessible(schoolId);
+        assertClassInScope(classId);
         return studentRepository.findBySchoolIdAndClassId(schoolId, classId).stream().map(this::map).collect(Collectors.toList());
     }
 
@@ -200,6 +212,7 @@ public class StudentService {
         if (schoolId == null || classId == null) {
             throw new com.mgps.common.exception.BusinessLogicException("schoolId and classId are required");
         }
+        assertClassInScope(classId);
         LocalDate attendanceDate = date != null ? date : LocalDate.now();
         List<Student> students = studentRepository.findBySchoolIdAndClassId(schoolId, classId).stream()
             .filter(s -> s.getStatus() == null || s.getStatus() == StudentStatus.ACTIVE || s.getStatus() == StudentStatus.ADMITTED)
@@ -256,6 +269,7 @@ public class StudentService {
             throw new com.mgps.common.exception.BusinessLogicException("schoolId and classId are required");
         }
         tenantGuard.assertSchoolAccessible(request.getSchoolId());
+        assertClassInScope(request.getClassId());
         LocalDate attendanceDate = request.getAttendanceDate() != null ? request.getAttendanceDate() : LocalDate.now();
         if (attendanceDate.isAfter(LocalDate.now())) {
             throw new com.mgps.common.exception.BusinessLogicException("Attendance cannot be marked for a future date");

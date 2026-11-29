@@ -51,6 +51,17 @@ public class ProgressReportService {
     private final StudentRepository studentRepository;
     private final TenantGuard tenantGuard;
 
+
+    /** Optional so plain unit tests can build the service without it; always present at runtime. */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.access.AccessScopeService accessScope;
+
+    private void assertClassInScope(UUID classId) {
+        if (accessScope != null && classId != null) {
+            accessScope.assertClassAccessible(classId);
+        }
+    }
+
     public ProgressReportService(ExamRepository examRepository,
                                  ExamProgressReportRepository reportRepository,
                                  StudentRepository studentRepository,
@@ -129,6 +140,7 @@ public class ProgressReportService {
         Exam exam = examRepository.findById(examId)
             .orElseThrow(() -> new ResourceNotFoundException("Exam not found"));
         tenantGuard.assertSchoolAccessible(exam.getSchoolId());
+        assertClassInScope(exam.getClassId());
         return exam;
     }
 

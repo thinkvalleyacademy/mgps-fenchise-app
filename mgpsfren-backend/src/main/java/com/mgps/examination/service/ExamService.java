@@ -22,6 +22,17 @@ public class ExamService {
     private final ExamRepository examRepository;
     private final TenantGuard tenantGuard;
 
+
+    /** Optional so plain unit tests can build the service without it; always present at runtime. */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.access.AccessScopeService accessScope;
+
+    private void assertClassInScope(UUID classId) {
+        if (accessScope != null && classId != null) {
+            accessScope.assertClassAccessible(classId);
+        }
+    }
+
     public ExamService(ExamRepository examRepository) {
         this(examRepository, null);
     }
@@ -57,6 +68,9 @@ public class ExamService {
         List<Exam> exams = academicYearId != null
             ? examRepository.findBySchoolIdAndAcademicYearId(schoolId, academicYearId)
             : examRepository.findBySchoolId(schoolId);
+        if (accessScope != null) {
+            exams = accessScope.filterByClass(exams, Exam::getClassId);
+        }
         return exams.stream().map(this::map).collect(Collectors.toList());
     }
 
@@ -74,8 +88,11 @@ public class ExamService {
     }
 
     Exam getExamEntity(UUID examId) {
-        return examRepository.findById(examId)
+        Exam exam = examRepository.findById(examId)
             .orElseThrow(() -> new ResourceNotFoundException("Exam not found"));
+        tenantGuard.assertSchoolAccessible(exam.getSchoolId());
+        assertClassInScope(exam.getClassId());
+        return exam;
     }
 
     private ExamResponse map(Exam exam) {

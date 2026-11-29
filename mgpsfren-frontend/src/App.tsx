@@ -7,6 +7,8 @@ import AttendanceModule from './components/AttendanceModule';
 import ExamModule from './components/ExamModule';
 import CommunicationModule from './components/CommunicationModule';
 import AuditLogModule from './components/AuditLogModule';
+import UserLinksModal from './components/UserLinksModal';
+import ParentPortalModule from './components/ParentPortalModule';
 import { ClassScheduleModule } from './components/ClassScheduleModule';
 import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, deleteSchool, registerUser, fetchUsers, updateUser, updateUserStatus, deleteUser, setAuthToken, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl } from './api';
 import type {
@@ -117,6 +119,9 @@ const moduleDefinitions: Record<string, { description: string }> = {
   },
   Enquiries: {
     description: 'View public inquiries submitted through the website.'
+  },
+  'My Child': {
+    description: 'Attendance, fees and progress reports for your child.'
   }
 };
 
@@ -142,6 +147,7 @@ export default function App() {
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [availableModules, setAvailableModules] = useState<string[]>([]);
   const [selectedModule, setSelectedModule] = useState<string>('Dashboard');
+  const [linkUser, setLinkUser] = useState<any | null>(null);
   const [schoolView, setSchoolView] = useState<'list' | 'create' | 'edit' | 'view'>('list');
   const [selectedSchoolId, setSelectedSchoolId] = useState<string | null>(null);
   const [detailTab, setDetailTab] = useState<'overview' | 'users' | 'subscription' | 'activity'>('overview');
@@ -260,8 +266,8 @@ export default function App() {
       SCHOOL_ADMIN: ['Dashboard', 'Academic Session', 'Class Management', 'Section Management', 'Subject Management', 'User Management', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Attendance', 'Examination', 'Communication'],
       STAFF: ['Dashboard', 'Timetable', 'Academic Structure', 'Attendance', 'Communication'],
       TEACHER: ['Dashboard', 'Timetable', 'Attendance', 'Examination', 'Academic Structure', 'Communication'],
-      STUDENT: ['Dashboard', 'Timetable', 'Attendance', 'Communication', 'Reports'],
-      PARENT: ['Dashboard', 'Timetable', 'Attendance', 'Communication', 'Reports'],
+      STUDENT: ['My Child', 'Communication'],
+      PARENT: ['My Child', 'Communication'],
       ACCOUNTANT: ['Dashboard', 'Timetable', 'Fees', 'Reports']
     };
 
@@ -415,6 +421,8 @@ export default function App() {
                           <td><span className={`status-pill ${user.status.toLowerCase()}`}>{user.status}</span></td>
                           <td>
                             <button className="secondary small" type="button" onClick={() => handleEditUser(user)}>Edit</button>
+                            {user.role === 'TEACHER' && <button className="secondary small" type="button" onClick={() => setLinkUser(user)}>Classes</button>}
+                            {user.role === 'PARENT' && <button className="secondary small" type="button" onClick={() => setLinkUser(user)}>Children</button>}
                             {user.status !== 'ACTIVE' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'ACTIVE')}>Activate</button>}
                             {user.status === 'ACTIVE' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'INACTIVE')}>Suspend</button>}
                             {user.status !== 'LOCKED' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'LOCKED')}>Lock</button>}
@@ -428,6 +436,13 @@ export default function App() {
               </div>
             )}
           </>
+        )}
+        {linkUser && (
+          <UserLinksModal
+            user={linkUser}
+            schoolId={linkUser.schoolId ?? authProfile?.schoolId ?? ''}
+            onClose={() => setLinkUser(null)}
+          />
         )}
       </section>
     );
@@ -894,6 +909,9 @@ export default function App() {
 
       case 'Attendance':
         return <AttendanceModule schoolId={schoolId!} />;
+
+      case 'My Child':
+        return <ParentPortalModule />;
 
       case 'Examination':
         return <ExamModule schoolId={schoolId!} schoolName={tenantOverview?.school.schoolName} />;

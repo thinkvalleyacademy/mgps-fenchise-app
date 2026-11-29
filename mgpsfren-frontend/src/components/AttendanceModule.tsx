@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  fetchClasses,
+  fetchVisibleClasses,
   fetchClassAttendance,
   saveClassAttendance,
   type AttendanceStatus,
@@ -33,7 +33,7 @@ export default function AttendanceModule({ schoolId }: { schoolId: string }) {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetchClasses(schoolId)
+    fetchVisibleClasses(schoolId)
       .then((list) => {
         setClasses(list);
         if (list.length > 0) setClassId((current) => current || list[0].classId);
