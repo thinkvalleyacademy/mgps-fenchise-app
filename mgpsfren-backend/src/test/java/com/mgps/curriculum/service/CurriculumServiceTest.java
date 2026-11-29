@@ -1,5 +1,6 @@
 package com.mgps.curriculum.service;
 
+import com.mgps.access.AccessScopeService;
 import com.mgps.academic.entity.AcademicClass;
 import com.mgps.academic.entity.AcademicYear;
 import com.mgps.academic.repository.AcademicClassRepository;
@@ -19,6 +20,9 @@ import com.mgps.curriculum.repository.CurriculumWeekRepository;
 import com.mgps.tenant.TenantGuard;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.security.access.AccessDeniedException;
+import com.mgps.user.entity.UserRole;
+import java.util.Set;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -227,5 +231,27 @@ class CurriculumServiceTest {
         assertThatThrownBy(() -> service.loadLibrary(new LoadLibraryRequest(SCHOOL, YEAR, FIRST_MONDAY.plusDays(1),
             List.of(new ClassTrack(LKG, CurriculumTrack.LKG)))))
             .hasMessageContaining("Monday");
+    }
+
+    @Test
+    void teacherOnlySeesAndEditsAssignedClasses() {
+        load();
+        AccessScopeService scope = mock(AccessScopeService.class);
+        when(scope.currentScope()).thenReturn(new AccessScopeService.Scope(false, UserRole.TEACHER, Set.of(LKG), Set.of()));
+        doAnswer(i -> {
+            if (!LKG.equals(i.getArgument(0))) throw new AccessDeniedException("This class is not assigned to you");
+            return null;
+        }).when(scope).assertClassAccessible(any());
+        service.setAccessScope(scope);
+
+        UUID weekId = service.getWeeks(SCHOOL, YEAR).get(0).id();
+        assertThat(service.getWeek(weekId, null).classes()).extracting(ClassWeekView::classId).containsExactly(LKG);
+        assertThat(service.getDay(SCHOOL, LKG, FIRST_MONDAY).day().periods()).isNotEmpty();
+        assertThatThrownBy(() -> service.getDay(SCHOOL, NURSERY, FIRST_MONDAY)).isInstanceOf(AccessDeniedException.class);
+        assertThatThrownBy(() -> service.getParentWeek(weekId, NURSERY)).isInstanceOf(AccessDeniedException.class);
+
+        UUID nurseryDay = days.values().stream().filter(d -> d.getClassId().equals(NURSERY)).findFirst().orElseThrow().getId();
+        assertThatThrownBy(() -> service.completeDay(nurseryDay, new CompleteDayRequest(true, null), UUID.randomUUID()))
+            .isInstanceOf(AccessDeniedException.class);
     }
 }

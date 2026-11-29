@@ -1,5 +1,6 @@
 package com.mgps.curriculum.service;
 
+import com.mgps.access.AccessScopeService;
 import com.mgps.academic.entity.AcademicClass;
 import com.mgps.academic.entity.AcademicYear;
 import com.mgps.academic.repository.AcademicClassRepository;
@@ -22,6 +23,7 @@ import com.mgps.curriculum.repository.CurriculumDayPlanRepository;
 import com.mgps.curriculum.repository.CurriculumPeriodRepository;
 import com.mgps.curriculum.repository.CurriculumWeekRepository;
 import com.mgps.tenant.TenantGuard;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -62,6 +64,13 @@ public class CurriculumService {
     private final AcademicClassRepository academicClassRepository;
     private final TenantGuard tenantGuard;
 
+    /**
+     * Narrows teachers to their assigned classes and parents to their children's classes.
+     * Optional so plain unit tests can build the service without it; always present at runtime.
+     */
+    @Autowired(required = false)
+    private AccessScopeService accessScope;
+
     public CurriculumService(CurriculumLibrary library,
                              CurriculumWeekRepository weekRepository,
                              CurriculumClassWeekRepository classWeekRepository,
@@ -78,6 +87,20 @@ public class CurriculumService {
         this.academicYearRepository = academicYearRepository;
         this.academicClassRepository = academicClassRepository;
         this.tenantGuard = tenantGuard;
+    }
+
+    void setAccessScope(AccessScopeService accessScope) {
+        this.accessScope = accessScope;
+    }
+
+    private void assertClassAccessible(UUID classId) {
+        if (accessScope != null) {
+            accessScope.assertClassAccessible(classId);
+        }
+    }
+
+    private boolean canSeeClass(UUID classId) {
+        return accessScope == null || accessScope.currentScope().canSeeClass(classId);
     }
 
     // ------------------------------------------------------------------ library
@@ -274,8 +297,12 @@ public class CurriculumService {
     @Transactional(readOnly = true)
     public WeekDetail getWeek(UUID weekId, UUID classId) {
         CurriculumWeek week = accessibleWeek(weekId);
+        if (classId != null) {
+            assertClassAccessible(classId);
+        }
         List<CurriculumClassWeek> classWeeks = classWeekRepository.findByWeekId(weekId).stream()
             .filter(cw -> classId == null || cw.getClassId().equals(classId))
+            .filter(cw -> canSeeClass(cw.getClassId()))
             .toList();
         List<CurriculumDayPlan> days = classWeeks.isEmpty() ? List.of()
             : dayPlanRepository.findByClassWeekIdInOrderByPlanDate(classWeeks.stream().map(CurriculumClassWeek::getId).toList());
@@ -297,6 +324,7 @@ public class CurriculumService {
     @Transactional(readOnly = true)
     public DayDetail getDay(UUID schoolId, UUID classId, LocalDate date) {
         tenantGuard.assertSchoolAccessible(schoolId);
+        assertClassAccessible(classId);
         CurriculumDayPlan day = dayPlanRepository.findByClassIdAndPlanDate(classId, date)
             .orElseThrow(() -> new ResourceNotFoundException("No curriculum plan for this class on " + date));
         CurriculumClassWeek classWeek = classWeekRepository.findById(day.getClassWeekId())
@@ -318,6 +346,7 @@ public class CurriculumService {
             throw new BusinessLogicException("classId is required");
         }
         CurriculumWeek week = accessibleWeek(weekId);
+        assertClassAccessible(classId);
         CurriculumClassWeek classWeek = classWeekRepository.findByWeekIdAndClassId(weekId, classId)
             .orElseThrow(() -> new ResourceNotFoundException("This class has no plan for the week"));
         List<CurriculumDayPlan> days = dayPlanRepository.findByClassWeekIdInOrderByPlanDate(List.of(classWeek.getId()));
@@ -384,6 +413,7 @@ public class CurriculumService {
         CurriculumClassWeek classWeek = classWeekRepository.findById(classWeekId)
             .orElseThrow(() -> new ResourceNotFoundException("Curriculum class week not found"));
         accessibleWeek(classWeek.getWeekId());
+        assertClassAccessible(classWeek.getClassId());
         if (request.learningOutcome() != null) {
             classWeek.setLearningOutcome(request.learningOutcome());
         }
@@ -505,6 +535,7 @@ public class CurriculumService {
         CurriculumClassWeek classWeek = classWeekRepository.findById(day.getClassWeekId())
             .orElseThrow(() -> new ResourceNotFoundException("Curriculum week not found"));
         accessibleWeek(classWeek.getWeekId());
+        assertClassAccessible(day.getClassId());
         return day;
     }
 

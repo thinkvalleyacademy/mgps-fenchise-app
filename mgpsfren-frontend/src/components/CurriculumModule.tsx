@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { fetchAcademicYears, fetchClasses } from '../api';
+import { fetchAcademicYears, fetchClasses, fetchMyAccess } from '../api';
 import {
   curriculumApi,
   ClassWeekView,
@@ -77,7 +77,10 @@ export function CurriculumModule({ schoolId, role }: { schoolId: string; role: s
 
   useEffect(() => {
     if (!yearId) return;
-    fetchClasses(schoolId, yearId).then((list: SchoolClass[]) => {
+    // Teachers see only their assigned classes, parents only their children's classes.
+    Promise.all([fetchClasses(schoolId, yearId), fetchMyAccess().catch(() => null)]).then(([all, access]) => {
+      const allowed = access && !access.unrestricted ? new Set(access.classes.map(c => c.classId)) : null;
+      const list: SchoolClass[] = allowed ? all.filter((c: SchoolClass) => allowed.has(c.classId)) : all;
       setClasses(list);
       setClassId(prev => (list.some(c => c.classId === prev) ? prev : list[0]?.classId ?? ''));
     }).catch(() => setClasses([]));

@@ -67,3 +67,5 @@ Week file shape:
 | PATCH | `/curriculum/periods/{periodId}/done` `{done}` | CURRICULUM_MANAGE |
 
 CURRICULUM_MANAGE: school admin, principal, teacher. CURRICULUM_VIEW: those plus parent and staff.
+
+On top of the permissions, `AccessScopeService` limits teachers to their assigned classes and parents to their children's classes for every day, week, parent-summary and edit call.
