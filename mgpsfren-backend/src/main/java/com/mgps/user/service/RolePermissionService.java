@@ -36,6 +36,8 @@ public class RolePermissionService {
             UserPermission.FEE_MANAGE,
             UserPermission.EXAM_MANAGE,
             UserPermission.COMMUNICATION_MANAGE,
+            UserPermission.CURRICULUM_VIEW,
+            UserPermission.CURRICULUM_MANAGE,
             UserPermission.PERMISSION_VIEW,
             UserPermission.AUTH_REFRESH_TOKEN,
             UserPermission.AUTH_LOGOUT
@@ -51,6 +53,8 @@ public class RolePermissionService {
             UserPermission.FEE_MANAGE,
             UserPermission.EXAM_MANAGE,
             UserPermission.COMMUNICATION_MANAGE,
+            UserPermission.CURRICULUM_VIEW,
+            UserPermission.CURRICULUM_MANAGE,
             UserPermission.PERMISSION_VIEW,
             UserPermission.AUTH_REFRESH_TOKEN,
             UserPermission.AUTH_LOGOUT
@@ -62,6 +66,8 @@ public class RolePermissionService {
             UserPermission.STAFF_MANAGE,
             UserPermission.EXAM_MANAGE,
             UserPermission.COMMUNICATION_MANAGE,
+            UserPermission.CURRICULUM_VIEW,
+            UserPermission.CURRICULUM_MANAGE,
             UserPermission.PERMISSION_VIEW,
             UserPermission.AUTH_REFRESH_TOKEN,
             UserPermission.AUTH_LOGOUT
@@ -73,6 +79,7 @@ public class RolePermissionService {
         ));
         permissionMap.put(UserRole.PARENT, EnumSet.of(
             UserPermission.USER_VIEW_SELF,
+            UserPermission.CURRICULUM_VIEW,
             UserPermission.AUTH_REFRESH_TOKEN,
             UserPermission.AUTH_LOGOUT
         ));
@@ -89,6 +96,7 @@ public class RolePermissionService {
         ));
         permissionMap.put(UserRole.STAFF, EnumSet.of(
             UserPermission.USER_VIEW_SELF,
+            UserPermission.CURRICULUM_VIEW,
             UserPermission.ACADEMIC_MANAGE,
             UserPermission.STUDENT_MANAGE,
             UserPermission.STAFF_MANAGE,

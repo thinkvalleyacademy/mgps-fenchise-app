@@ -1,0 +1,350 @@
+{
+  "weekNo": 1,
+  "title": "Myself",
+  "learningOutcome": "Children say 'My name is ___, I am ___ years old', know the sounds /s/ and /a/, recognise अ and आ, count and recognise 1 to 5, and name external body parts with their use.",
+  "assessmentChecklist": [
+    "Speaks the name-and-age sentence",
+    "Gives the sound for s and a",
+    "Identifies अ and आ",
+    "Recognises numerals 1 to 5 out of order",
+    "Names 5 body parts with their use"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "My Name and Age",
+      "homeConnection": "Practise the sentence 'My name is ___. I am ___ years old.' at dinner.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "English",
+          "learningDomain": "Language and literacy",
+          "topic": "Conversation: name and age",
+          "objective": "Speak a full sentence to introduce oneself.",
+          "materials": "Name cards, a toy microphone",
+          "steps": [
+            "Model: 'My name is Ms. ___. I am a teacher.'",
+            "Children practise in pairs: 'My name is ___. I am ___ years old.'",
+            "Each child speaks into the toy microphone for the class."
+          ],
+          "assessment": "Child says both parts of the sentence.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Mathematics",
+          "learningDomain": "Cognitive: numeracy",
+          "topic": "Oral counting 1 to 10",
+          "objective": "Count aloud 1 to 10 and count fingers.",
+          "materials": "Number song chart",
+          "steps": [
+            "Sing a 1 to 10 counting song with fingers.",
+            "Count children in each row together.",
+            "Clap and count: clap 5 times, 3 times."
+          ],
+          "assessment": "Child counts to 10 without help.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Hindi",
+          "learningDomain": "Language and literacy",
+          "topic": "स्वर अ — अ से अनार",
+          "objective": "Recognise and say अ.",
+          "materials": "अ flashcard, अनार picture or real pomegranate",
+          "steps": [
+            "Show अनार; say 'अ से अनार' together.",
+            "Write अ big on the board; children air-write it.",
+            "Children find अ among 3 letter cards."
+          ],
+          "assessment": "Child identifies अ.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art",
+          "learningDomain": "Aesthetic and cultural",
+          "topic": "Self-portrait with a mirror",
+          "objective": "Observe and draw own face.",
+          "materials": "Mirrors, drawing sheet, crayons",
+          "steps": [
+            "Children look in the mirror: shape of face, eyes, hair.",
+            "Draw a big circle for the face, then eyes, nose, mouth, hair.",
+            "Write names; display on 'This Is Me' wall."
+          ],
+          "assessment": "Child draws face with at least 4 parts.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Sound /s/ and My Body",
+      "homeConnection": "Find two things at home that start with /s/ (spoon, soap, sock).",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "English",
+          "learningDomain": "Language and literacy",
+          "topic": "Phonics /s/",
+          "objective": "Hear and say the /s/ sound; name /s/ objects.",
+          "materials": "Picture cards: sun, sock, star, snake; a bag of objects",
+          "steps": [
+            "Make the snake action, wave arm and say sss.",
+            "Show pictures; children say the first sound.",
+            "Pull objects from the bag; children say 'sss' only for /s/ words."
+          ],
+          "assessment": "Child gives 2 words starting with /s/.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Mathematics",
+          "learningDomain": "Cognitive: numeracy",
+          "topic": "Numbers 1 and 2",
+          "objective": "Recognise and trace 1 and 2; count 1 to 2 objects.",
+          "materials": "Sandpaper numbers 1 and 2, counters",
+          "steps": [
+            "Children trace sandpaper 1 and 2 with a finger.",
+            "Show me 2 counters; show me 1.",
+            "Trace 1 and 2 on a worksheet."
+          ],
+          "assessment": "Child matches 1 and 2 to the right number of counters.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "EVS",
+          "learningDomain": "Cognitive: EVS",
+          "topic": "Parts of my body",
+          "objective": "Name external body parts and their use.",
+          "materials": "Body chart, label cards",
+          "steps": [
+            "Point to parts on the chart; children name them.",
+            "Ask: What do we do with eyes? ears? legs? hands?",
+            "Children stick label cards on the chart."
+          ],
+          "assessment": "Child names 5 parts and one use each.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Rhyme and story",
+          "learningDomain": "Aesthetic and cultural",
+          "topic": "Head, Shoulders, Knees and Toes; story \"The Busy Body\"",
+          "objective": "Link body parts with actions; listen to a story.",
+          "materials": "None",
+          "steps": [
+            "Sing the rhyme with actions, getting faster.",
+            "Tell a short story of a child whose hands, legs and eyes help through the day.",
+            "Ask 3 questions about the story."
+          ],
+          "assessment": "Child answers one story question.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Letter Ss and Numbers to 5",
+      "homeConnection": "Stick one picture of a body part in the scrapbook.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "English",
+          "learningDomain": "Language and literacy",
+          "topic": "Letter Ss writing",
+          "objective": "Trace capital S and small s.",
+          "materials": "Sand tray, Ss worksheet, crayons",
+          "steps": [
+            "Show how S curves like a snake: start at the top.",
+            "Children trace S in the sand tray.",
+            "Trace Ss on the worksheet and colour the snake."
+          ],
+          "assessment": "Child traces S starting from the top.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Mathematics",
+          "learningDomain": "Cognitive: numeracy",
+          "topic": "Numbers 1 to 5",
+          "objective": "Match numerals to quantities 1 to 5.",
+          "materials": "Dot cards 1 to 5, number cards 1 to 5",
+          "steps": [
+            "Count dots on each card together.",
+            "Children match a number card to a dot card.",
+            "Game: teacher shows a number, children jump that many times."
+          ],
+          "assessment": "Child matches 4 of 5 cards correctly.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Hindi",
+          "learningDomain": "Language and literacy",
+          "topic": "स्वर आ — आ से आम",
+          "objective": "Recognise आ and tell अ from आ.",
+          "materials": "आ flashcard, आम picture, अ/आ picture cards",
+          "steps": [
+            "Show आम; say 'आ से आम'.",
+            "Compare अ and आ on the board: आ has an extra line.",
+            "Sort picture cards under अ or आ."
+          ],
+          "assessment": "Child sorts 3 pictures correctly.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art and counting",
+          "learningDomain": "Aesthetic and cultural",
+          "topic": "Thumb-print caterpillar",
+          "objective": "Fine motor control; count to 5.",
+          "materials": "Poster colours, drawing sheet",
+          "steps": [
+            "Make 5 thumb prints in a row for the caterpillar body.",
+            "Count the prints aloud.",
+            "Add legs, eyes and a smile with crayons."
+          ],
+          "assessment": "Child makes and counts 5 prints.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Sound /a/ and My Senses",
+      "homeConnection": "Ask your child to tell you their teacher's and school's name.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "English",
+          "learningDomain": "Language and literacy",
+          "topic": "Phonics /a/",
+          "objective": "Hear and say the /a/ sound.",
+          "materials": "Pictures: ant, apple, axe, astronaut",
+          "steps": [
+            "Action: fingers crawl like ants up the arm, say a-a-a.",
+            "Show pictures; children say the first sound.",
+            "Mixed game: stand up for /a/ words, sit for /s/ words."
+          ],
+          "assessment": "Child tells /a/ from /s/ in the game.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Mathematics",
+          "learningDomain": "Cognitive: numeracy",
+          "topic": "One-to-one counting",
+          "objective": "Touch and count objects one by one up to 5.",
+          "materials": "Beads and strings, number cards",
+          "steps": [
+            "Show how to touch each bead once while counting.",
+            "Children string the number of beads shown on the card.",
+            "Partners check each other's string."
+          ],
+          "assessment": "Child strings the right number of beads for 3 cards.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "EVS",
+          "learningDomain": "Cognitive: EVS",
+          "topic": "My five senses",
+          "objective": "Link senses to body parts.",
+          "materials": "Feely bag (cotton, stone, sponge, sandpaper), a lemon, a bell",
+          "steps": [
+            "Smell the lemon, hear the bell, see colours, taste (sugar crystal), touch.",
+            "Feely bag: children touch and say soft, hard, rough.",
+            "Match sense to body part on a worksheet."
+          ],
+          "assessment": "Child names the body part for each sense.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "GK and game",
+          "learningDomain": "Socio-emotional",
+          "topic": "My school; Simon Says",
+          "objective": "Know the school's and teacher's names; follow instructions.",
+          "materials": "School photo",
+          "steps": [
+            "Ask: What is our school's name? Your teacher's name?",
+            "Play Simon Says with body parts.",
+            "Walk to the principal's office and say good morning."
+          ],
+          "assessment": "Child says the school's name.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "All About Me (theme day)",
+      "homeConnection": "Weekend: draw your family and bring it on Monday.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "English",
+          "learningDomain": "Language and literacy",
+          "topic": "Letter Aa; sound hunt",
+          "objective": "Trace Aa; revise /s/ and /a/.",
+          "materials": "Aa worksheet, objects hidden in class",
+          "steps": [
+            "Trace A and a in the air, then on the worksheet.",
+            "Sound hunt: find things in class starting with /s/ or /a/.",
+            "Share findings in the circle."
+          ],
+          "assessment": "Child finds one /s/ or /a/ object.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Mathematics",
+          "learningDomain": "Cognitive: numeracy",
+          "topic": "Big-small, tall-short",
+          "objective": "Compare sizes using children themselves.",
+          "materials": "None",
+          "steps": [
+            "Two children stand: who is tall, who is short?",
+            "Compare a big book and a small book.",
+            "Children draw a big ball and a small ball."
+          ],
+          "assessment": "Child uses the words big, small, tall, short correctly.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Hindi",
+          "learningDomain": "Language and literacy",
+          "topic": "अ आ रंग भरो",
+          "objective": "Revise अ and आ.",
+          "materials": "Colouring worksheet with अ and आ pictures",
+          "steps": [
+            "Revise अ से अनार, आ से आम with flashcards.",
+            "Colour अ pictures red and आ pictures yellow.",
+            "Read the letters aloud together."
+          ],
+          "assessment": "Child colours pictures under the right letter.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Show-and-tell",
+          "learningDomain": "Socio-emotional",
+          "topic": "Baby photo show-and-tell",
+          "objective": "Speak confidently about oneself.",
+          "materials": "Children's baby photos",
+          "steps": [
+            "Each child shows their baby photo: 'This is me when I was small.'",
+            "Class guesses who is in the photo.",
+            "Clap for every speaker."
+          ],
+          "assessment": "Child speaks one sentence about the photo.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

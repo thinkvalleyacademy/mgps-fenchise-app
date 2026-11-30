@@ -1,0 +1,351 @@
+{
+  "weekNo": 1,
+  "title": "Myself",
+  "learningOutcome": "Children read and write -at family words, use sight words I, am, a, my, write numbers 1 to 20 and say before and after, revise all स्वर and begin क and ख, and tell their full name, age, parents' names and address.",
+  "assessmentChecklist": [
+    "Blends and reads 4 -at words",
+    "Reads the sight words I, am, a, my",
+    "Writes 1 to 20 correctly",
+    "Tells before and after up to 20",
+    "Says full name, age, parents' names and address",
+    "Writes क and ख"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Sounds Revision",
+      "homeConnection": "Read the sound flashcards with a parent for 5 minutes.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "English",
+          "learningDomain": "Language and literacy",
+          "topic": "Letter sounds a to z",
+          "objective": "Revise all 26 letter sounds.",
+          "materials": "Letter flashcards, bingo cards",
+          "steps": [
+            "Flash each card; class says the sound, not the name.",
+            "Sound bingo: teacher says a sound, children cover the letter.",
+            "Children name one word for 5 sounds."
+          ],
+          "assessment": "Child gives sounds for 20 of 26 letters.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Mathematics",
+          "learningDomain": "Cognitive: numeracy",
+          "topic": "Counting 1 to 50; tens",
+          "objective": "Count to 50; count in tens with bundles.",
+          "materials": "Ice-cream sticks, rubber bands, number chart 1 to 50",
+          "steps": [
+            "Count 1 to 50 on the chart together.",
+            "Make bundles of 10 sticks; count 10, 20, 30, 40, 50.",
+            "Children count a mixed pile using bundles."
+          ],
+          "assessment": "Child counts to 50 without missing numbers.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Hindi",
+          "learningDomain": "Language and literacy",
+          "topic": "स्वर अ से अः",
+          "objective": "Recite and match all स्वर.",
+          "materials": "स्वर chart, picture cards",
+          "steps": [
+            "Recite अ to अः with the chart.",
+            "Match स्वर cards to pictures (अनार, आम, इमली...).",
+            "Children write अ, आ, इ, ई in the notebook."
+          ],
+          "assessment": "Child recites all स्वर in order.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art",
+          "learningDomain": "Aesthetic and cultural",
+          "topic": "Labelled self-portrait",
+          "objective": "Draw self and label body parts.",
+          "materials": "Drawing sheet, crayons, word strips",
+          "steps": [
+            "Children draw themselves full-length.",
+            "Label eyes, nose, hair, hands using word strips.",
+            "Write 'This is me' at the top."
+          ],
+          "assessment": "Child labels 3 parts correctly.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "-at Word Family",
+      "homeConnection": "Help your child learn their home address and a parent's phone number.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "English",
+          "learningDomain": "Language and literacy",
+          "topic": "Blending -at words",
+          "objective": "Blend c-a-t, b-a-t, m-a-t, h-a-t, r-a-t.",
+          "materials": "Picture cards, letter cards c b m h r, an '-at' card",
+          "steps": [
+            "Place '-at'; put c in front: c-a-t, cat!",
+            "Swap first letter: bat, mat, hat, rat.",
+            "Children match word cards to pictures."
+          ],
+          "assessment": "Child blends and reads 4 -at words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Mathematics",
+          "learningDomain": "Cognitive: numeracy",
+          "topic": "Writing 1 to 20",
+          "objective": "Write numbers 1 to 20 correctly.",
+          "materials": "Four-line or square notebook, number strip",
+          "steps": [
+            "Show correct formation of 1 to 9 on the board.",
+            "Children write 1 to 20 in the notebook.",
+            "Circle numbers written backwards and practise them again."
+          ],
+          "assessment": "Child writes 1 to 20 with no reversals.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "EVS",
+          "learningDomain": "Cognitive: EVS",
+          "topic": "My personal details",
+          "objective": "Tell name, age, parents' names and address.",
+          "materials": "'All About Me' card for each child (filled by parents earlier)",
+          "steps": [
+            "Teacher models her own details.",
+            "Children practise in pairs using their card.",
+            "Each child tells the class two details."
+          ],
+          "assessment": "Child tells name, age and one parent's name.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Rhyme",
+          "learningDomain": "Aesthetic and cultural",
+          "topic": "\"I Am Special\" action song",
+          "objective": "Build self-esteem through song.",
+          "materials": "None",
+          "steps": [
+            "Teach the song line by line with actions.",
+            "Sing in two groups.",
+            "Each child finishes: 'I am special because...'"
+          ],
+          "assessment": "Child completes the sentence.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Sight Words and क",
+      "homeConnection": "Find 3 -at words in a storybook or newspaper.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "English",
+          "learningDomain": "Language and literacy",
+          "topic": "Sight words I, am, a, my",
+          "objective": "Read the sight words and a simple sentence.",
+          "materials": "Sight word cards, sentence strip",
+          "steps": [
+            "Show each word; read it together; children find it on the wall.",
+            "Read the sentence strip 'I am Riya. I am a girl.'",
+            "Children build 'I am ___.' with cards and their name card."
+          ],
+          "assessment": "Child reads all 4 sight words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Mathematics",
+          "learningDomain": "Cognitive: numeracy",
+          "topic": "Before and after (1 to 20)",
+          "objective": "Tell the number before and after.",
+          "materials": "Floor number line 1 to 20",
+          "steps": [
+            "A child stands on 7: who stands before? After?",
+            "Teacher calls a number; children say before and after.",
+            "Worksheet: fill before and after boxes."
+          ],
+          "assessment": "Child completes 8 of 10 before/after boxes.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Hindi",
+          "learningDomain": "Language and literacy",
+          "topic": "व्यंजन क — क से कमल",
+          "objective": "Recognise and write क.",
+          "materials": "क flashcard, कमल picture, four-line notebook",
+          "steps": [
+            "Show कमल; say 'क से कमल'.",
+            "Show stroke order of क on the board.",
+            "Children write a row of क."
+          ],
+          "assessment": "Child writes क with correct strokes.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Craft",
+          "learningDomain": "Aesthetic and cultural",
+          "topic": "My hand print with name and age",
+          "objective": "Record oneself; fine motor control.",
+          "materials": "Poster colour, chart paper, sketch pens",
+          "steps": [
+            "Make a hand print.",
+            "Write name and age under it.",
+            "Measure and compare hand sizes with a friend."
+          ],
+          "assessment": "Child writes own name and age neatly.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Writing Words; Healthy Senses",
+      "homeConnection": "Brush twice and wash hands; tick the hygiene chart this week.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "English",
+          "learningDomain": "Language and literacy",
+          "topic": "Write -at words",
+          "objective": "Write -at words to match pictures.",
+          "materials": "Worksheet with pictures and blanks",
+          "steps": [
+            "Revise blending with letter cards.",
+            "Children write cat, bat, mat, hat, rat under pictures.",
+            "Read the words to a partner."
+          ],
+          "assessment": "Child writes 4 words correctly.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Mathematics",
+          "learningDomain": "Cognitive: numeracy",
+          "topic": "More and less",
+          "objective": "Compare two groups up to 10.",
+          "materials": "Counters, two plates",
+          "steps": [
+            "Put 6 on one plate and 3 on the other: which has more?",
+            "Children make groups and compare with a partner.",
+            "Worksheet: circle the group that has more."
+          ],
+          "assessment": "Child compares groups correctly 4 out of 5 times.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "EVS",
+          "learningDomain": "Positive habits",
+          "topic": "Sense organs and hygiene",
+          "objective": "Name sense organs and how to keep them clean.",
+          "materials": "Sense organ chart, toothbrush, soap, nail cutter",
+          "steps": [
+            "Revise the five sense organs.",
+            "Discuss care: brushing teeth, cleaning ears gently, washing hands.",
+            "Demonstrate handwashing in 6 steps; children practise."
+          ],
+          "assessment": "Child explains one way to care for each sense organ.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "GK",
+          "learningDomain": "Cognitive: EVS",
+          "topic": "National symbols",
+          "objective": "Identify the national flag, bird and animal.",
+          "materials": "Pictures: flag, peacock, tiger",
+          "steps": [
+            "Show each picture and name it.",
+            "Discuss the flag's colours.",
+            "Quiz: hold up the picture when it is named."
+          ],
+          "assessment": "Child names the national flag, bird and animal.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "All About Me (theme day)",
+      "homeConnection": "Weekend: write your name 5 times neatly.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "English",
+          "learningDomain": "Language and literacy",
+          "topic": "Make a sentence: I am ___",
+          "objective": "Say and write a simple sentence.",
+          "materials": "Notebooks, sentence frames",
+          "steps": [
+            "Children say 'I am ___.' with a describing word (happy, tall, five).",
+            "Write the sentence in the notebook.",
+            "Read it aloud to a buddy."
+          ],
+          "assessment": "Child writes the sentence with a capital I and full stop.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Mathematics",
+          "learningDomain": "Cognitive: numeracy",
+          "topic": "Week recap quiz",
+          "objective": "Revise 1 to 20, before/after, more/less.",
+          "materials": "Quiz cards",
+          "steps": [
+            "Team quiz: write the number, before and after, which is more.",
+            "Teams score points.",
+            "Revise any errors on the board."
+          ],
+          "assessment": "Teacher fills the weekly checklist from this quiz.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Hindi",
+          "learningDomain": "Language and literacy",
+          "topic": "व्यंजन ख — ख से खरगोश",
+          "objective": "Recognise and write ख; revise क ख.",
+          "materials": "ख flashcard, खरगोश picture",
+          "steps": [
+            "Show खरगोश; say 'ख से खरगोश'.",
+            "Write ख in the notebook.",
+            "Read क and ख cards aloud in mixed order."
+          ],
+          "assessment": "Child reads and writes क and ख.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Presentation",
+          "learningDomain": "Socio-emotional",
+          "topic": "My personal details card",
+          "objective": "Speak confidently to the class.",
+          "materials": "'All About Me' cards",
+          "steps": [
+            "Each child presents: name, age, parents' names, address.",
+            "Class asks one question to each presenter.",
+            "Give 'Star Speaker' badges."
+          ],
+          "assessment": "Child presents all details clearly.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}
