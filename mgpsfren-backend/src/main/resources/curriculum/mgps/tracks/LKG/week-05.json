@@ -1,0 +1,350 @@
+{
+  "weekNo": 5,
+  "title": "My Family",
+  "learningOutcome": "Children know the sounds /c/ (k) and /e/, read cat, pet, net, kit with pictures, recognise ओ and औ, write 7 and 8, and name family members and relations.",
+  "assessmentChecklist": [
+    "Gives the sound for c, k and e (CG-11)",
+    "Reads cat, pet, net with a picture (CG-11)",
+    "Identifies ओ and औ (CG-10)",
+    "Writes 7 and 8 (CG-8)",
+    "Names five family members (CG-9)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "My Family Members",
+      "homeConnection": "Name family members in Hindi and English with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Conversation: my family",
+          "objective": "Speak about family members.",
+          "materials": "Family photos",
+          "steps": [
+            "Model: 'I have a mother, a father and a brother.'",
+            "Children speak about their family in pairs.",
+            "Two children share with the class."
+          ],
+          "assessment": "Child speaks two sentences about family.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number 7: write and count",
+          "objective": "Write 7 and show seven.",
+          "materials": "Slate, chalk, counters",
+          "steps": [
+            "Count seven claps.",
+            "Write 7 on the slate.",
+            "Put seven counters next to it."
+          ],
+          "assessment": "Child writes 7 and shows seven.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "स्वर ओ — ओ से ओखली",
+          "objective": "Recognise ओ.",
+          "materials": "ओ card, picture of an okhli (mortar)",
+          "steps": [
+            "Say 'ओ से ओखली'.",
+            "Air-write ओ.",
+            "Find ओ among cards."
+          ],
+          "assessment": "Child identifies ओ.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Family portrait drawing",
+          "objective": "Draw family members.",
+          "materials": "Drawing sheet, crayons",
+          "steps": [
+            "Draw everyone in your family.",
+            "Teacher labels: mummy, papa...",
+            "Share with a friend."
+          ],
+          "assessment": "Child draws and names family members.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Sound /c/ and Relations",
+      "homeConnection": "Find two things at home starting with /c/ or /k/.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics /c/ and /k/",
+          "objective": "Know that c and k make the same sound.",
+          "materials": "Pictures: cat, cup, kite, king",
+          "steps": [
+            "Action: click fingers like castanets, c-c-c.",
+            "Show c and k: same sound, different letters.",
+            "Name /c/ /k/ pictures."
+          ],
+          "assessment": "Child gives two /c/ words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number 8: write and count",
+          "objective": "Write 8 and show eight.",
+          "materials": "Slate, chalk, beads",
+          "steps": [
+            "Make 8 like a snowman: a circle on a circle.",
+            "Write 8 on the slate.",
+            "String eight beads."
+          ],
+          "assessment": "Child writes 8 and strings eight beads.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Family relations",
+          "objective": "Know relations: grandparents, uncles, aunts.",
+          "materials": "Family tree chart",
+          "steps": [
+            "Who is papa's mother? Dadi!",
+            "Who is mummy's mother? Nani!",
+            "Children place picture cards on the family tree."
+          ],
+          "assessment": "Child names two relations correctly.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Finger Family\" in Hindi and English",
+          "objective": "Recite in two languages.",
+          "materials": "Finger puppets",
+          "steps": [
+            "Sing in English, then in Hindi: 'Papa ungli, papa ungli, kahan ho tum?'",
+            "Children act with puppets.",
+            "Make up a verse for nani."
+          ],
+          "assessment": "Child sings one verse.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Reading /c/ Words",
+      "homeConnection": "Read cat and cap with your child using the letters learned.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: cat, cap, can, cot",
+          "objective": "Blend and read c-words.",
+          "materials": "Word cards, pictures",
+          "steps": [
+            "Teacher blends c-a-t slowly.",
+            "Children read the words together.",
+            "Match words to pictures."
+          ],
+          "assessment": "Child reads two words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Count and match 1 to 8",
+          "objective": "Match numerals to quantities to 8.",
+          "materials": "Dot cards, number cards",
+          "steps": [
+            "Count dots.",
+            "Match number cards.",
+            "Game: clap the number shown."
+          ],
+          "assessment": "Child matches six of eight.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "स्वर औ — औ से औरत",
+          "objective": "Recognise औ and tell ओ from औ.",
+          "materials": "औ card, picture",
+          "steps": [
+            "Say 'औ से औरत'.",
+            "Compare ओ and औ.",
+            "Sort pictures under ओ or औ."
+          ],
+          "assessment": "Child sorts three pictures.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Paper-plate family faces",
+          "objective": "Make a craft of family members.",
+          "materials": "Paper plates, wool, crayons",
+          "steps": [
+            "Make one family member's face.",
+            "Add wool hair.",
+            "Present: 'This is my dadi.'"
+          ],
+          "assessment": "Child presents the face.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Sound /e/ and Helping at Home",
+      "homeConnection": "Let your child do one small job at home every day.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics /e/",
+          "objective": "Hear and say /e/.",
+          "materials": "Pictures: egg, elephant, elbow; real egg",
+          "steps": [
+            "Action: crack an egg pretend, e-e-e.",
+            "Name /e/ pictures.",
+            "Read: pet, net, ten."
+          ],
+          "assessment": "Child gives the /e/ sound and reads one word.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Big, bigger, biggest",
+          "objective": "Order three objects by size.",
+          "materials": "Three sizes of boxes or balls",
+          "steps": [
+            "Arrange three objects from small to big.",
+            "Use words: big, bigger, biggest.",
+            "Children order their own set."
+          ],
+          "assessment": "Child orders three objects.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Helping at home",
+          "objective": "Know how children can help at home.",
+          "materials": "Picture cards of chores",
+          "steps": [
+            "Show cards: folding clothes, watering plants, setting plates.",
+            "Which can you do?",
+            "Make a 'my helping chart' for home."
+          ],
+          "assessment": "Child names two jobs they can do.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Story: \"The Little Red Hen\"",
+          "objective": "Listen and talk about helping.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell the story; children join 'Not I!'.",
+            "Ask: who helped the hen? Who should get bread?",
+            "Talk about helping at home."
+          ],
+          "assessment": "Child answers why the hen ate alone.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Family Day (theme day)",
+      "homeConnection": "Weekend: tell your child a story from your childhood.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sound recap: s a t p i n c e",
+          "objective": "Revise eight sounds.",
+          "materials": "Sound cards",
+          "steps": [
+            "Flash cards; class says the sound.",
+            "Read: cat, pet, tin, nap.",
+            "Children give a word for any sound."
+          ],
+          "assessment": "Teacher records sounds known.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number recap 1 to 8",
+          "objective": "Write and order 1 to 8.",
+          "materials": "Slate, number cards",
+          "steps": [
+            "Order the cards.",
+            "Write 1 to 8 on the slate.",
+            "Missing number game."
+          ],
+          "assessment": "Child writes 1 to 8.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Swar recap अ to औ",
+          "objective": "Read ten swar.",
+          "materials": "Swar chart",
+          "steps": [
+            "Read together.",
+            "Pointing game.",
+            "Match letters to pictures."
+          ],
+          "assessment": "Child reads ten swar.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Show-and-tell: family photo",
+          "objective": "Speak about family with confidence.",
+          "materials": "Family photos",
+          "steps": [
+            "Each child shares two sentences.",
+            "Friends ask one question.",
+            "Display photos."
+          ],
+          "assessment": "Child speaks two sentences.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

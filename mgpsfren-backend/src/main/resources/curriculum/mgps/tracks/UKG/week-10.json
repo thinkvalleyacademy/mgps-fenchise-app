@@ -1,0 +1,350 @@
+{
+  "weekNo": 10,
+  "title": "Safety at Home",
+  "learningOutcome": "Children read sentences with July words, write their name, a parent's name and address, know the emergency number 112, solve mixed addition and subtraction within 10, write भ and म and read the प group, and know safety rules at home.",
+  "assessmentChecklist": [
+    "Reads a short paragraph with July words (CG-11)",
+    "Says and writes own name and a parent's name, and says the address (CG-10)",
+    "Solves mixed addition and subtraction within 10 (CG-8)",
+    "Reads प फ ब भ म (CG-10)",
+    "Says three safety rules and when to call 112 (CG-1)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Hot, Sharp and Electric",
+      "homeConnection": "Show your child which things at home are hot, sharp or electric.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: safety sentences",
+          "objective": "Read safety sentences.",
+          "materials": "Sentence strips",
+          "steps": [
+            "Read: 'The pan is hot.' 'Do not go there.'",
+            "Children act each sentence.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Add or take away?",
+          "objective": "Decide the operation in stories.",
+          "materials": "Story cards, counters",
+          "steps": [
+            "Listen to a story: is it more or less?",
+            "Choose + or -.",
+            "Solve and write."
+          ],
+          "assessment": "Child solves three stories.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन भ — भ से भालू",
+          "objective": "Recognise and write भ.",
+          "materials": "भ card, bear picture",
+          "steps": [
+            "Say 'भ से भालू'.",
+            "Compare ब and भ.",
+            "Write भ."
+          ],
+          "assessment": "Child writes भ.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Safety poster",
+          "objective": "Make a home safety poster.",
+          "materials": "Chart paper, crayons",
+          "steps": [
+            "Draw a hot, sharp or electric thing.",
+            "Copy a rule: 'Do not touch.'",
+            "Display posters."
+          ],
+          "assessment": "Child makes a poster with a rule.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Safety Around the House",
+      "homeConnection": "Practise holding the railing on stairs and walking, not running.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: short paragraph",
+          "objective": "Read three linked sentences.",
+          "materials": "Paragraph chart",
+          "steps": [
+            "Read: 'This is my home. Look at my red bed. Come and sit here.'",
+            "Read again with expression.",
+            "Answer two questions."
+          ],
+          "assessment": "Child reads the paragraph with help.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Mixed sums practice",
+          "objective": "Solve addition and subtraction within 10.",
+          "materials": "Light worksheet",
+          "steps": [
+            "Solve mixed sums.",
+            "Use a number line if needed.",
+            "Check with a partner."
+          ],
+          "assessment": "Child solves six sums.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Safe and unsafe places",
+          "objective": "Know safety rules for stairs, balcony, kitchen and water.",
+          "materials": "House picture",
+          "steps": [
+            "Mark safe and unsafe places.",
+            "Make rules for each.",
+            "Talk: never open the door to strangers."
+          ],
+          "assessment": "Child says three rules.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement: traffic light game",
+          "objective": "Stop and go on signals.",
+          "materials": "Red, yellow and green cards",
+          "steps": [
+            "Green: run; yellow: walk; red: stop.",
+            "Add skips and hops.",
+            "Cool down."
+          ],
+          "assessment": "Child follows all signals.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "My Name and Address",
+      "homeConnection": "Practise your child's full name, a parent's name, address and phone number.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Writing my name and address",
+          "objective": "Write own name and a parent's name.",
+          "materials": "Name card, pencil, paper",
+          "steps": [
+            "Copy your full name.",
+            "Copy a parent's name.",
+            "Say your address and area aloud."
+          ],
+          "assessment": "Child writes both names.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Time: o'clock and days recap",
+          "objective": "Read o'clock times and days.",
+          "materials": "Toy clock, day cards",
+          "steps": [
+            "Set the clock to times called out.",
+            "What day is today? Yesterday?",
+            "Order the days."
+          ],
+          "assessment": "Child sets two times.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "प-group recap and words",
+          "objective": "Read प फ ब भ म in words.",
+          "materials": "Word cards: पल, फल, बस, मन",
+          "steps": [
+            "Read letters in mixed order.",
+            "Read words.",
+            "Write one word."
+          ],
+          "assessment": "Child reads three words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"Lost in the Market\"",
+          "objective": "Know what to do if lost.",
+          "materials": "Picture cards",
+          "steps": [
+            "Meena gets lost; she stays still and asks a shopkeeper or a police officer.",
+            "She tells her name and papa's phone number.",
+            "Ask: what should you do?"
+          ],
+          "assessment": "Child says what to do if lost.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Emergency Helpers",
+      "homeConnection": "Teach your child the emergency number 112 and when to use it.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Phone talk: asking for help",
+          "objective": "Speak clearly on the phone.",
+          "materials": "Toy phone",
+          "steps": [
+            "Practise: 'Hello, my name is ... I need help.'",
+            "Give address.",
+            "Role-play in pairs."
+          ],
+          "assessment": "Child gives name and address on the toy phone.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number recap: tens and ones, add, subtract",
+          "objective": "Revise July maths.",
+          "materials": "Quiz cards",
+          "steps": [
+            "Build a number to 50.",
+            "Solve two sums.",
+            "Compare two numbers."
+          ],
+          "assessment": "Child answers four questions.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Emergency helpers and 112",
+          "objective": "Know helpers and the emergency number.",
+          "materials": "Pictures: police, fire officer, ambulance, doctor",
+          "steps": [
+            "Who helps when there is a fire? An accident?",
+            "112 is for real emergencies only.",
+            "Role-play calling for help."
+          ],
+          "assessment": "Child names a helper and says 112.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Song: safety rules",
+          "objective": "Sing safety rules.",
+          "materials": "None",
+          "steps": [
+            "Sing a simple safety song with actions.",
+            "Children make a new verse.",
+            "Sing in groups."
+          ],
+          "assessment": "Child sings a verse.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Safety Day (theme day)",
+      "homeConnection": "Weekend: walk around your home together and check for safe and unsafe places.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "July reading check",
+          "objective": "Revise July phonics and sight words.",
+          "materials": "Word and sentence cards",
+          "steps": [
+            "Read word family and digraph words.",
+            "Read sight words: here, there, come, go, my, look.",
+            "Read one sentence."
+          ],
+          "assessment": "Teacher fills the July observation sheet.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "July number check",
+          "objective": "Revise numbers and operations.",
+          "materials": "Counters, cards",
+          "steps": [
+            "Tens and ones.",
+            "Add and subtract within 10.",
+            "Before, after and compare."
+          ],
+          "assessment": "Teacher records number skills.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन म and Hindi check",
+          "objective": "Write म and read त to म groups.",
+          "materials": "म card, letter chart",
+          "steps": [
+            "Say 'म से मछली'; write म.",
+            "Read त थ द ध न and प फ ब भ म.",
+            "Read two words."
+          ],
+          "assessment": "Teacher records letters known.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Safety quiz and celebration",
+          "objective": "Revise safety and celebrate the month.",
+          "materials": "Safe and unsafe cards, music",
+          "steps": [
+            "Thumbs up or down for each card.",
+            "Say the rule.",
+            "Sing and dance to July songs."
+          ],
+          "assessment": "Child answers three cards.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

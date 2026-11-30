@@ -1,0 +1,350 @@
+{
+  "weekNo": 7,
+  "title": "My Home",
+  "learningOutcome": "Children settle back after the break, know the sounds /m/ and /d/, read mat, map, dad, mad with pictures, recognise क and ख, count and write 11 to 15, and talk about their home.",
+  "assessmentChecklist": [
+    "Gives the sound for m and d (CG-11)",
+    "Reads mat, dad, map with a picture (CG-11)",
+    "Identifies क and ख (CG-10)",
+    "Counts and writes 11 to 15 (CG-8)",
+    "Speaks two sentences about their home (CG-9)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Welcome Back: My Home",
+      "homeConnection": "Talk with your child about their home in Hindi and English.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Conversation: my summer and my home",
+          "objective": "Speak about the holidays and home.",
+          "materials": "Holiday photos, picture of a house",
+          "steps": [
+            "Model: 'In the holidays I went to my nani's house.'",
+            "Children share in pairs.",
+            "Ask: 'What is your home like?'"
+          ],
+          "assessment": "Child speaks two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Revision 1 to 10, then 11",
+          "objective": "Revise 1 to 10 and meet 11.",
+          "materials": "Number line, ten-frames, counters",
+          "steps": [
+            "Count 1 to 10 forward and back.",
+            "Fill a ten-frame and add one more: 11.",
+            "Write 11 on the slate."
+          ],
+          "assessment": "Child counts eleven objects.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन क — क से कबूतर",
+          "objective": "Recognise and air-write क.",
+          "materials": "क card, pigeon picture",
+          "steps": [
+            "Say 'क से कबूतर'.",
+            "Air-write क, then write on the slate.",
+            "Find क among swar and vyanjan cards."
+          ],
+          "assessment": "Child identifies क.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Draw my home",
+          "objective": "Draw a home with doors and windows.",
+          "materials": "Drawing sheet, crayons",
+          "steps": [
+            "Draw your house and the people in it.",
+            "Teacher labels: door, window, roof.",
+            "Share with a friend."
+          ],
+          "assessment": "Child draws and names three parts of the home.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Sound /m/ and Kinds of Houses",
+      "homeConnection": "Find two things at home starting with /m/.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics /m/",
+          "objective": "Hear and say /m/.",
+          "materials": "Pictures: mango, monkey, milk, mat",
+          "steps": [
+            "Action: rub the tummy, mmm.",
+            "Name /m/ pictures.",
+            "Read: mat, map, man."
+          ],
+          "assessment": "Child gives the /m/ sound and two /m/ words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Numbers 12 and 13",
+          "objective": "Count and write 12 and 13.",
+          "materials": "Ten-frames, counters, slate",
+          "steps": [
+            "Show ten and two more: 12.",
+            "Show ten and three more: 13.",
+            "Write 12 and 13."
+          ],
+          "assessment": "Child shows 12 and 13 with counters.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Kinds of houses",
+          "objective": "Know different houses people live in.",
+          "materials": "Pictures: hut, flat, bungalow, houseboat, igloo, tent",
+          "steps": [
+            "Show each picture.",
+            "Ask: where is it? What is it made of?",
+            "Match houses to places: snow, water, village, city."
+          ],
+          "assessment": "Child names three kinds of houses.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Three Little Pigs\"",
+          "objective": "Listen and talk about strong homes.",
+          "materials": "Picture cards, straw, stick, brick",
+          "steps": [
+            "Tell the story; children huff and puff.",
+            "Ask: which house was strong? Why?",
+            "Act the story in groups."
+          ],
+          "assessment": "Child tells which house was strong and why.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Reading /m/ Words",
+      "homeConnection": "Read mat and map with your child using the letters learned.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: mat, map, man, mop",
+          "objective": "Blend and read m-words.",
+          "materials": "Word cards, pictures",
+          "steps": [
+            "Teacher blends m-a-t slowly.",
+            "Children read the words together.",
+            "Match words to pictures."
+          ],
+          "assessment": "Child reads two words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Numbers 14 and 15",
+          "objective": "Count and write 14 and 15.",
+          "materials": "Bundles of ten sticks, loose sticks",
+          "steps": [
+            "One bundle and four sticks: 14.",
+            "One bundle and five sticks: 15.",
+            "Write 11 to 15 in order."
+          ],
+          "assessment": "Child writes 11 to 15.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन ख — ख से खरगोश",
+          "objective": "Recognise ख and tell it from क.",
+          "materials": "ख card, rabbit picture",
+          "steps": [
+            "Say 'ख से खरगोश'.",
+            "Compare क and ख.",
+            "Sort pictures under क or ख."
+          ],
+          "assessment": "Child sorts three pictures.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Hut craft",
+          "objective": "Make a hut with natural material.",
+          "materials": "Ice-cream sticks, dry grass, glue, card",
+          "steps": [
+            "Paste sticks for walls.",
+            "Add grass for the roof.",
+            "Tell who lives in your hut."
+          ],
+          "assessment": "Child finishes the hut.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Sound /d/ and Parts of a House",
+      "homeConnection": "Let your child help you sweep one room.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics /d/",
+          "objective": "Hear and say /d/.",
+          "materials": "Pictures: drum, duck, door, doll",
+          "steps": [
+            "Action: beat a drum, d-d-d.",
+            "Name /d/ pictures.",
+            "Read: dad, dip, den."
+          ],
+          "assessment": "Child gives the /d/ sound and reads one word.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Count 1 to 15 forward and back",
+          "objective": "Count to 15 in order.",
+          "materials": "Floor number line 1 to 15",
+          "steps": [
+            "Walk the number line counting.",
+            "Count back from 15.",
+            "Find the missing number."
+          ],
+          "assessment": "Child counts 1 to 15.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Parts of a house",
+          "objective": "Name parts of a house.",
+          "materials": "House model or picture: roof, wall, door, window, floor",
+          "steps": [
+            "Point and name each part.",
+            "Ask: why do we need a roof? A window?",
+            "Label a house picture with picture cards."
+          ],
+          "assessment": "Child names four parts.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Chhota Sa Ghar\" / \"This Is My House\"",
+          "objective": "Recite in two languages.",
+          "materials": "None",
+          "steps": [
+            "Teach a short Hindi rhyme about a house.",
+            "Teach the English action rhyme.",
+            "Act both rhymes."
+          ],
+          "assessment": "Child recites one rhyme.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "My Home (theme day)",
+      "homeConnection": "Weekend: ask your child to show and name every room in your home.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sound recap: s a t p i n c e h r m d",
+          "objective": "Revise twelve sounds.",
+          "materials": "Sound cards",
+          "steps": [
+            "Flash cards; class says the sound.",
+            "Read: mat, dad, hen, red.",
+            "Children give a word for any sound."
+          ],
+          "assessment": "Teacher records sounds known.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number recap 1 to 15",
+          "objective": "Write and order 1 to 15.",
+          "materials": "Slate, number cards",
+          "steps": [
+            "Order the cards.",
+            "Write 11 to 15 on the slate.",
+            "Before-and-after game."
+          ],
+          "assessment": "Child writes 11 to 15.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "क ख recap and words",
+          "objective": "Read क and ख in words.",
+          "materials": "Letter cards, pictures",
+          "steps": [
+            "Read क ख in mixed cards.",
+            "Words: कमल, खत.",
+            "Find क or ख in the picture word."
+          ],
+          "assessment": "Child reads both letters.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Show-and-tell: my home",
+          "objective": "Speak about home with confidence.",
+          "materials": "Home drawing",
+          "steps": [
+            "Each child shares two sentences.",
+            "Friends ask one question.",
+            "Display drawings."
+          ],
+          "assessment": "Child speaks two sentences.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

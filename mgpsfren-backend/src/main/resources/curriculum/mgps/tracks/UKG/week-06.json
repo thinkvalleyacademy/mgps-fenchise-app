@@ -1,0 +1,350 @@
+{
+  "weekNo": 6,
+  "title": "Family Love",
+  "learningOutcome": "Children read -ug and -un words, use sight words was, said, add within 10, write ड, ढ and ण, and talk about caring for family.",
+  "assessmentChecklist": [
+    "Reads 4 -ug and -un words (CG-11)",
+    "Reads was and said in sentences (CG-11)",
+    "Adds within 10 using objects or a number line (CG-8)",
+    "Writes ड, ढ and ण (CG-10)",
+    "Describes one way to care for a family member (CG-4)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Love and Care",
+      "homeConnection": "Give a hug to every family member today.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "-ug word family",
+          "objective": "Read bug, hug, mug, rug, jug.",
+          "materials": "Letter cards, pictures",
+          "steps": [
+            "Blend h-ug, hug!",
+            "Change the first letter.",
+            "Match to pictures."
+          ],
+          "assessment": "Child reads four -ug words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Addition within 10 with objects",
+          "objective": "Add two groups to 10.",
+          "materials": "Counters, ten-frames",
+          "steps": [
+            "Put 4 and 3 on a ten-frame; count all.",
+            "Children make their own sums.",
+            "Write 4 + 3 = 7."
+          ],
+          "assessment": "Child adds correctly.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन ड — ड से डमरू",
+          "objective": "Recognise and write ड.",
+          "materials": "ड card, damru",
+          "steps": [
+            "Say 'ड से डमरू'; play the damru.",
+            "Show strokes.",
+            "Write a row of ड."
+          ],
+          "assessment": "Child writes ड.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Thank-you card for a parent",
+          "objective": "Write and decorate a card.",
+          "materials": "Card paper",
+          "steps": [
+            "Write 'Thank you, Mom/Dad'.",
+            "Decorate.",
+            "Read it aloud."
+          ],
+          "assessment": "Child writes the message.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Sight Words was, said",
+      "homeConnection": "Read 'Mom said, \"Hug me.\"' together.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: was, said",
+          "objective": "Read sight words in sentences.",
+          "materials": "Sentence strips",
+          "steps": [
+            "Read: 'The bug was on the rug. Dad said, \"Run!\"'",
+            "Find the sight words.",
+            "Make sentences."
+          ],
+          "assessment": "Child reads a sentence with the sight words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Addition on a number line to 10",
+          "objective": "Add by hopping.",
+          "materials": "Floor number line",
+          "steps": [
+            "Start at 5, hop 4.",
+            "Children solve by hopping.",
+            "Write the sum."
+          ],
+          "assessment": "Child solves three sums.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Caring for family members",
+          "objective": "Show empathy and care.",
+          "materials": "Scenario cards",
+          "steps": [
+            "Grandpa cannot see well: how can you help?",
+            "Little sister is crying: what can you do?",
+            "Act out caring answers."
+          ],
+          "assessment": "Child gives a caring answer.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Family song performance",
+          "objective": "Sing together.",
+          "materials": "None",
+          "steps": [
+            "Practise the family song.",
+            "Add actions.",
+            "Perform."
+          ],
+          "assessment": "Child performs.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Reading and -un Words",
+      "homeConnection": "Read 'Fun in the Sun' together.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "-un word family",
+          "objective": "Read sun, fun, run, bun, gun.",
+          "materials": "Letter cards",
+          "steps": [
+            "Blend s-un, sun!",
+            "Change the first letter.",
+            "Read 'Run in the sun.'"
+          ],
+          "assessment": "Child reads four -un words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Number names sixteen to twenty",
+          "objective": "Read number names 16 to 20.",
+          "materials": "Number-name cards",
+          "steps": [
+            "Read sixteen to twenty.",
+            "Match to numerals.",
+            "Write 'twenty'."
+          ],
+          "assessment": "Child matches the names.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन ढ — ढ से ढक्कन",
+          "objective": "Recognise and write ढ.",
+          "materials": "ढ card, lid",
+          "steps": [
+            "Say 'ढ से ढक्कन'.",
+            "Show strokes; compare with ड.",
+            "Write a row of ढ."
+          ],
+          "assessment": "Child writes ढ.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Addition story writing",
+          "objective": "Make up and draw an addition story.",
+          "materials": "Paper, crayons",
+          "steps": [
+            "Example: 3 apples and 2 apples.",
+            "Children draw their own story.",
+            "Write the sum under it."
+          ],
+          "assessment": "Child draws and writes a correct sum.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Family Fun",
+      "homeConnection": "Play a board game together.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: \"Fun in the Sun\"",
+          "objective": "Read a short decodable text.",
+          "materials": "Text: 'Dad and I run in the sun. It is fun. We get a bun.'",
+          "steps": [
+            "Teacher reads first.",
+            "Children read in pairs.",
+            "Answer: what did they get?"
+          ],
+          "assessment": "Child reads the text.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Addition mixed practice",
+          "objective": "Solve sums within 10.",
+          "materials": "Light worksheet",
+          "steps": [
+            "Solve picture sums.",
+            "Check with counters.",
+            "Swap and check a partner's sums."
+          ],
+          "assessment": "Child solves eight of ten.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Games families play",
+          "objective": "Play a traditional family game.",
+          "materials": "Ludo board or outdoor space for kho-kho",
+          "steps": [
+            "Play a short kho-kho or ludo.",
+            "Talk about taking turns and losing gracefully.",
+            "Cheer everyone."
+          ],
+          "assessment": "Child plays fairly.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Lion and the Mouse\"",
+          "objective": "Understand kindness.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell the story.",
+            "Ask: how did the small mouse help?",
+            "Talk: everyone can help."
+          ],
+          "assessment": "Child explains the moral.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Family Love Day (theme day)",
+      "homeConnection": "Summer break: read together daily; practise number names and the vyanjan learned.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "May reading check",
+          "objective": "Revise word families and sight words.",
+          "materials": "Word cards, texts",
+          "steps": [
+            "Each child reads words and a short text.",
+            "Others play word games.",
+            "Praise effort."
+          ],
+          "assessment": "Teacher records the May observation.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "May number check",
+          "objective": "Revise numbers to 100 and addition to 10.",
+          "materials": "Counters, quiz cards",
+          "steps": [
+            "Write numbers called out.",
+            "Solve two sums.",
+            "Number names quiz."
+          ],
+          "assessment": "Teacher records the May observation.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन ण and ट-varg recap",
+          "objective": "Recognise ण; read ट ठ ड ढ ण.",
+          "materials": "Letter cards",
+          "steps": [
+            "Show ण; it rarely starts words, it comes inside words like बाण.",
+            "Read the five letters.",
+            "Write ण."
+          ],
+          "assessment": "Child reads the five letters.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Summer safety and goodbye",
+          "objective": "Know summer safety.",
+          "materials": "Pictures",
+          "steps": [
+            "Drink water, wear a cap, avoid noon sun.",
+            "Never swim alone; stay with adults.",
+            "Goodbye till July."
+          ],
+          "assessment": "Child says two summer rules.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

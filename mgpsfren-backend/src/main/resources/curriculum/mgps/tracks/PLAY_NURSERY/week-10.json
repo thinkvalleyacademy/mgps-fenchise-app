@@ -1,0 +1,350 @@
+{
+  "weekNo": 10,
+  "title": "Safety at Home",
+  "learningOutcome": "Children know simple safety rules at home (hot, sharp, electric, stairs), know their own and a parent's name, and revise colours, numbers 1 to 5 and the July strokes.",
+  "assessmentChecklist": [
+    "Says one safety rule at home (CG-1)",
+    "Says own name and a parent's name (CG-9)",
+    "Names seven colours including pink, purple and brown (CG-2)",
+    "Counts and picks 1 to 5 objects (CG-8)",
+    "Nursery: draws zigzag, wavy and circle lines (CG-10)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Hot and Sharp",
+      "homeConnection": "Show your child which things at home are hot or sharp and should not be touched.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Safe or not safe?",
+          "objective": "Know hot and sharp things are not safe to touch.",
+          "materials": "Picture cards: stove, iron, knife, scissors, toy, ball",
+          "steps": [
+            "Show each card: safe or not safe?",
+            "Show a red cross on not-safe cards.",
+            "Children say 'Don't touch! Call an adult.'"
+          ],
+          "assessment": "Child picks two not-safe things.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting 1 to 5: safety signs",
+          "objective": "Count and match to five.",
+          "materials": "Red cross stickers, number cards",
+          "steps": [
+            "Put the right number of stickers by each card.",
+            "Count aloud.",
+            "Show fingers."
+          ],
+          "assessment": "Child matches up to five.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Hot and cold feel",
+          "objective": "Feel warm and cool safely.",
+          "materials": "Warm water bottle (not hot), cold water bottle",
+          "steps": [
+            "Touch each bottle gently.",
+            "Say warm or cold.",
+            "Talk: very hot things hurt, so we don't touch."
+          ],
+          "assessment": "Child says warm or cold.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"Chintu and the Hot Tawa\"",
+          "objective": "Learn to ask for help.",
+          "materials": "Picture cards",
+          "steps": [
+            "Chintu wants to touch the hot tawa; mummy says stop.",
+            "Ask: what should Chintu do?",
+            "Children say: 'Ask mummy!'"
+          ],
+          "assessment": "Child says one thing Chintu should do.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Electric and Stairs",
+      "homeConnection": "Practise holding the railing on stairs with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Plugs and switches",
+          "objective": "Know not to touch plugs and wires.",
+          "materials": "Picture of a socket and a wire",
+          "steps": [
+            "Show the picture: no fingers in sockets.",
+            "Children make a stop hand.",
+            "Say: 'Only grown-ups touch switches.'"
+          ],
+          "assessment": "Child shows the stop hand for sockets.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Up and down",
+          "objective": "Understand 'up' and 'down'.",
+          "materials": "Steps or a small slide, balls",
+          "steps": [
+            "Walk up and down steps holding the rail.",
+            "Throw a ball up; let it come down.",
+            "Point up and down."
+          ],
+          "assessment": "Child follows 'up' and 'down'.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Safety sign craft",
+          "objective": "Make a stop sign.",
+          "materials": "Red paper circle, ice-cream stick, glue",
+          "steps": [
+            "Paste the circle on the stick.",
+            "Teacher writes STOP.",
+            "Use the sign in a game."
+          ],
+          "assessment": "Child makes a stop sign.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement: red light, green light",
+          "objective": "Stop and go on a signal.",
+          "materials": "Red and green cards",
+          "steps": [
+            "Green: walk; red: stop.",
+            "Add hop, jump, tiptoe.",
+            "Rest at the end."
+          ],
+          "assessment": "Child stops on red.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "My Name and Address",
+      "homeConnection": "Practise your child's full name and a parent's name every day.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "My name, my parent's name",
+          "objective": "Say own name and a parent's name.",
+          "materials": "Name cards with photos",
+          "steps": [
+            "'My name is Riya. My mummy is Seema.'",
+            "Practise in pairs.",
+            "Say it into a toy microphone."
+          ],
+          "assessment": "Child says own name and a parent's name.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Colour recap: seven colours",
+          "objective": "Name seven colours.",
+          "materials": "Colour cards and objects",
+          "steps": [
+            "Show red, yellow, blue, green, orange, pink, purple, brown.",
+            "Children name each.",
+            "Colour hunt in class."
+          ],
+          "assessment": "Child names five colours.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: July strokes recap",
+          "objective": "Revise zigzag, wavy and circle lines.",
+          "materials": "Sand tray, crayons, chart",
+          "steps": [
+            "Air-draw: mountains, waves, round and round.",
+            "Practise in the sand.",
+            "Nursery: draw on chart paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws two strokes.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Rhyme: \"Johny Johny Yes Papa\"",
+          "objective": "Recite and talk about honesty.",
+          "materials": "None",
+          "steps": [
+            "Recite with actions.",
+            "Ask: was Johny telling the truth?",
+            "Talk: we tell the truth to mummy and papa."
+          ],
+          "assessment": "Child recites the rhyme.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Helpers at Home",
+      "homeConnection": "Show your child who to call for help at home.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Who helps us?",
+          "objective": "Know who to go to for help.",
+          "materials": "Picture cards: mother, father, grandparent, teacher",
+          "steps": [
+            "If you are hurt, who do you call?",
+            "Practise: 'Mummy, help me please!'",
+            "Role-play a small fall."
+          ],
+          "assessment": "Child names a helper.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Five little ducks",
+          "objective": "Count down from five.",
+          "materials": "Duck finger puppets",
+          "steps": [
+            "Sing 'Five Little Ducks'.",
+            "Take one duck away each verse.",
+            "Count how many are left."
+          ],
+          "assessment": "Child counts down from five.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "First-aid play",
+          "objective": "Care for a hurt friend in play.",
+          "materials": "Doll, plasters (play), cotton",
+          "steps": [
+            "The doll is hurt; what do we do?",
+            "Call a grown-up and put a pretend plaster.",
+            "Say 'Are you okay?'"
+          ],
+          "assessment": "Child uses a caring sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Music: safety song",
+          "objective": "Sing safety rules.",
+          "materials": "None",
+          "steps": [
+            "Sing: 'Hot is hot, don't touch!'",
+            "Add verses for sharp and stairs.",
+            "Children act each verse."
+          ],
+          "assessment": "Child sings one verse.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Safety Day (theme day)",
+      "homeConnection": "Weekend: walk around your home and spot one safe and one unsafe place together.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Safety quiz with pictures",
+          "objective": "Revise safety rules.",
+          "materials": "Safe and not-safe cards",
+          "steps": [
+            "Show a card; thumbs up or thumbs down.",
+            "Say the rule.",
+            "Clap for every answer."
+          ],
+          "assessment": "Child answers three cards.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "July recap game",
+          "objective": "Revise 1 to 5, colours and shapes.",
+          "materials": "Coloured shapes, number cards",
+          "steps": [
+            "Pick five pink circles, three brown squares.",
+            "Name colour and shape.",
+            "Praise every try."
+          ],
+          "assessment": "Teacher fills the July observation sheet.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "My safe home drawing",
+          "objective": "Draw home with a safety sign.",
+          "materials": "Paper, crayons, stop sign stickers",
+          "steps": [
+            "Draw your home.",
+            "Put a stop sticker on something hot or sharp.",
+            "Tell the class."
+          ],
+          "assessment": "Child places a sticker and explains.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Celebration and goodbye",
+          "objective": "Celebrate the month.",
+          "materials": "Music, stickers",
+          "steps": [
+            "Sing the songs from July.",
+            "Dance together.",
+            "Stickers and goodbye."
+          ],
+          "assessment": "Child joins the celebration.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "weekNo": 9,
+  "title": "Good Habits",
+  "learningOutcome": "Children know the sounds /u/ and /l/, read sun, cup, leg, lip, recognise च and छ, say the number before and after to 20, use morning and night, and practise good habits and manners.",
+  "assessmentChecklist": [
+    "Gives the sound for u and l (CG-11)",
+    "Reads sun, cup, leg with a picture (CG-11)",
+    "Identifies च and छ (CG-10)",
+    "Says the number before and after within 20 (CG-8)",
+    "Names three good habits and uses magic words (CG-1)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Clean Body Habits",
+      "homeConnection": "Follow a fixed bath, brush and hand-wash routine with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Conversation: my morning routine",
+          "objective": "Speak about the morning routine in order.",
+          "materials": "Routine picture cards",
+          "steps": [
+            "Model: 'I wake up, I brush my teeth, I take a bath.'",
+            "Children order picture cards.",
+            "Tell the routine to a friend."
+          ],
+          "assessment": "Child tells three steps in order.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Before and after to 20",
+          "objective": "Say the number before and after.",
+          "materials": "Number line, number cards",
+          "steps": [
+            "Point to 12: what comes before? After?",
+            "Children play in pairs with cards.",
+            "Write the before and after numbers on the slate."
+          ],
+          "assessment": "Child says before and after for three numbers.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन च — च से चम्मच",
+          "objective": "Recognise and write च.",
+          "materials": "च card, spoon",
+          "steps": [
+            "Say 'च से चम्मच'.",
+            "Air-write च, then on the slate.",
+            "Find च among cards."
+          ],
+          "assessment": "Child identifies च.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Hand-washing steps",
+          "objective": "Wash hands in the right steps.",
+          "materials": "Soap, water, steps chart",
+          "steps": [
+            "Show the steps: wet, soap, palms, backs, fingers, nails, rinse, dry.",
+            "Count to twenty while rubbing.",
+            "Each child practises."
+          ],
+          "assessment": "Child washes hands in the right steps.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Sound /u/ and Healthy Food",
+      "homeConnection": "Let your child choose a fruit and help wash it.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics /u/",
+          "objective": "Hear and say /u/.",
+          "materials": "Pictures: umbrella, up, under; cup",
+          "steps": [
+            "Action: open an umbrella, u-u-u.",
+            "Name /u/ pictures.",
+            "Read: sun, cup, mug, bus."
+          ],
+          "assessment": "Child gives the /u/ sound and reads one word.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "More and less to 20",
+          "objective": "Compare two groups.",
+          "materials": "Counters, two plates",
+          "steps": [
+            "Put 12 on one plate, 9 on the other.",
+            "Which has more? Which has less?",
+            "Children make their own groups."
+          ],
+          "assessment": "Child says which group has more.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Healthy food plate",
+          "objective": "Know healthy foods.",
+          "materials": "Picture cards: fruits, vegetables, dal, rice, chips, sweets",
+          "steps": [
+            "Sort healthy and junk food.",
+            "Make a healthy plate with cards.",
+            "Ask: what did you eat for breakfast?"
+          ],
+          "assessment": "Child picks three healthy foods.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Positive learning habits · CG-13",
+          "topic": "Story: \"The Thirsty Crow\"",
+          "objective": "Talk about trying again and not giving up.",
+          "materials": "Pot, pebbles, water",
+          "steps": [
+            "Tell the story and drop pebbles into the pot.",
+            "Ask: what did the crow do?",
+            "Talk: when do you keep trying?"
+          ],
+          "assessment": "Child retells how the crow got water.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Reading /u/ Words and Manners",
+      "homeConnection": "Praise your child each time they say please, thank you or sorry.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: sun, cup, mug, bus, up",
+          "objective": "Blend and read u-words.",
+          "materials": "Word cards, pictures",
+          "steps": [
+            "Teacher blends s-u-n.",
+            "Children read together.",
+            "Match words to pictures."
+          ],
+          "assessment": "Child reads two words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Morning, afternoon and night",
+          "objective": "Order times of the day.",
+          "materials": "Picture cards: sunrise, lunch, moon",
+          "steps": [
+            "What do we do in the morning? At night?",
+            "Order the cards.",
+            "Children act a time; friends guess."
+          ],
+          "assessment": "Child orders three cards.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन छ — छ से छतरी",
+          "objective": "Recognise छ and tell it from च.",
+          "materials": "छ card, umbrella",
+          "steps": [
+            "Say 'छ से छतरी'.",
+            "Compare च and छ.",
+            "Sort pictures under च or छ."
+          ],
+          "assessment": "Child sorts three pictures.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Magic words role-play",
+          "objective": "Use polite words.",
+          "materials": "Role cards",
+          "steps": [
+            "Show situations: you want a crayon, you bump a friend, you get a gift.",
+            "Children act with the right words.",
+            "Clap for good manners."
+          ],
+          "assessment": "Child uses the right magic word.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Sound /l/ and Sharing",
+      "homeConnection": "Let your child share a snack with someone at home.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics /l/",
+          "objective": "Hear and say /l/.",
+          "materials": "Pictures: lion, leaf, lamp, leg",
+          "steps": [
+            "Action: lick a lolly, l-l-l.",
+            "Name /l/ pictures.",
+            "Read: leg, lip, lid, log."
+          ],
+          "assessment": "Child gives the /l/ sound and reads one word.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Sharing equally",
+          "objective": "Share objects equally between two.",
+          "materials": "Counters, two plates",
+          "steps": [
+            "Share 10 counters one by one.",
+            "Count each plate.",
+            "Try 8 and 6."
+          ],
+          "assessment": "Child shares equally and says how many each.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Good and bad habits sort",
+          "objective": "Tell good habits from bad.",
+          "materials": "Habit picture cards",
+          "steps": [
+            "Show: throwing litter, tidying up, nail biting, brushing.",
+            "Sort into good and bad.",
+            "Say how to change a bad habit."
+          ],
+          "assessment": "Child sorts four cards.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Song: \"Brush Your Teeth\"",
+          "objective": "Sing healthy habits.",
+          "materials": "Toothbrush model",
+          "steps": [
+            "Sing with brushing actions.",
+            "Add verses: comb your hair, wash your face.",
+            "Children lead a verse."
+          ],
+          "assessment": "Child leads or joins a verse.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Good Habits Day (theme day)",
+      "homeConnection": "Weekend: make a 'good habits' star chart at home with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sound recap: sixteen sounds",
+          "objective": "Revise all sounds learned.",
+          "materials": "Sound and word cards",
+          "steps": [
+            "Flash sounds.",
+            "Read: sun, leg, dog, cup.",
+            "Make words with letter cards."
+          ],
+          "assessment": "Teacher records sounds known.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number check: before, after, more, less",
+          "objective": "Revise number ideas to 20.",
+          "materials": "Number cards, counters",
+          "steps": [
+            "Before and after game.",
+            "Which is more: 14 or 17?",
+            "Write numbers called out."
+          ],
+          "assessment": "Child answers four questions.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "च छ recap and words",
+          "objective": "Read च and छ in words.",
+          "materials": "Letter cards",
+          "steps": [
+            "Read in mixed cards.",
+            "Words: चना, छत.",
+            "Read all six vyanjan learned."
+          ],
+          "assessment": "Child reads six vyanjan.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Positive learning habits · CG-13",
+          "topic": "Good habits star chart",
+          "objective": "Make a chart for home.",
+          "materials": "Chart strips, star stickers, crayons",
+          "steps": [
+            "Draw pictures of three habits.",
+            "Colour and label with help.",
+            "Take home to add stars."
+          ],
+          "assessment": "Child completes the chart.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

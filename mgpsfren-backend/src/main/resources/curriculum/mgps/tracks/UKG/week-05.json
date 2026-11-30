@@ -1,0 +1,350 @@
+{
+  "weekNo": 5,
+  "title": "My Family",
+  "learningOutcome": "Children read -op and -ot words, use sight words you, they, are, write 51 to 100, write ट and ठ, and draw a family tree naming relations.",
+  "assessmentChecklist": [
+    "Reads 4 -op and -ot words (CG-11)",
+    "Reads you, they, are in sentences (CG-11)",
+    "Writes 51 to 100 in order (CG-8)",
+    "Writes ट and ठ (CG-10)",
+    "Names relations on a family tree (CG-7)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "My Family",
+      "homeConnection": "Talk about who is in your extended family.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "-op word family",
+          "objective": "Read hop, top, mop, pop, cop.",
+          "materials": "Letter cards, pictures",
+          "steps": [
+            "Blend h-op, hop!",
+            "Change the first letter.",
+            "Match to pictures."
+          ],
+          "assessment": "Child reads four -op words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Numbers 51 to 75",
+          "objective": "Read and write 51 to 75.",
+          "materials": "Number chart",
+          "steps": [
+            "Read 51 to 75 together.",
+            "Notice the tens pattern.",
+            "Write 51 to 75."
+          ],
+          "assessment": "Child writes 51 to 75.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन ट — ट से टमाटर",
+          "objective": "Recognise and write ट.",
+          "materials": "ट card, tomato",
+          "steps": [
+            "Say 'ट से टमाटर'.",
+            "Show strokes.",
+            "Write a row of ट."
+          ],
+          "assessment": "Child writes ट.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Family portrait with labels",
+          "objective": "Draw and label family.",
+          "materials": "Drawing sheet",
+          "steps": [
+            "Draw family members.",
+            "Label: mother, father, sister.",
+            "Present to a friend."
+          ],
+          "assessment": "Child labels three people.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Sight Words and Relations",
+      "homeConnection": "Read 'They are my family.' together.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: you, they, are",
+          "objective": "Read sight words in sentences.",
+          "materials": "Sentence strips",
+          "steps": [
+            "Read: 'You are my friend. They are my family.'",
+            "Find the sight words.",
+            "Build sentences."
+          ],
+          "assessment": "Child reads a sentence with the sight words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Numbers 76 to 100",
+          "objective": "Read and write 76 to 100.",
+          "materials": "Number chart",
+          "steps": [
+            "Read 76 to 100.",
+            "Count in tens to 100.",
+            "Write 76 to 100."
+          ],
+          "assessment": "Child writes 76 to 100.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Family tree and relations",
+          "objective": "Understand relations.",
+          "materials": "Family tree template",
+          "steps": [
+            "Talk: father's father is grandfather (dada).",
+            "Fill in the family tree with names.",
+            "Share with the class."
+          ],
+          "assessment": "Child names relations correctly.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Rhyme: \"My Family\" action song",
+          "objective": "Sing and act.",
+          "materials": "None",
+          "steps": [
+            "Teach the song.",
+            "Act each family member.",
+            "Perform in groups."
+          ],
+          "assessment": "Child sings and acts.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Reading About Family",
+      "homeConnection": "Read 'The Big Pot' text together.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "-ot word family",
+          "objective": "Read pot, hot, dot, cot, not.",
+          "materials": "Letter cards, pictures",
+          "steps": [
+            "Blend p-ot, pot!",
+            "Change the first letter.",
+            "Read in a sentence: 'The pot is hot.'"
+          ],
+          "assessment": "Child reads four -ot words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Number names eleven to fifteen",
+          "objective": "Read number names 11 to 15.",
+          "materials": "Number-name cards",
+          "steps": [
+            "Read eleven to fifteen.",
+            "Match to numerals.",
+            "Write 'eleven'."
+          ],
+          "assessment": "Child matches the names.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन ठ — ठ से ठठेरा",
+          "objective": "Recognise and write ठ.",
+          "materials": "ठ card, picture of utensils",
+          "steps": [
+            "Say 'ठ से ठठेरा'.",
+            "Show strokes; compare with ट.",
+            "Write a row of ठ."
+          ],
+          "assessment": "Child writes ठ.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Helping at home chart",
+          "objective": "Take on home jobs.",
+          "materials": "Chart template",
+          "steps": [
+            "List jobs children can do at home.",
+            "Each child picks two jobs.",
+            "Take the chart home to tick daily."
+          ],
+          "assessment": "Child chooses two jobs.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Family Stories",
+      "homeConnection": "Ask a grandparent to tell a story.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: \"The Big Pot\"",
+          "objective": "Read a short decodable text.",
+          "materials": "Text: 'Mom has a big pot. The pot is hot. Do not tap the hot pot.'",
+          "steps": [
+            "Teacher reads first.",
+            "Children read in pairs.",
+            "Answer: why should we not tap the pot?"
+          ],
+          "assessment": "Child reads the text.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Numbers to 100: before, after, between",
+          "objective": "Find neighbours of numbers to 100.",
+          "materials": "Number chart",
+          "steps": [
+            "What comes before 70? After 89?",
+            "Between 55 and 57?",
+            "Partner quiz."
+          ],
+          "assessment": "Child answers four of five.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Families are different",
+          "objective": "Respect different kinds of families.",
+          "materials": "Pictures of small, big, joint families",
+          "steps": [
+            "Show different families.",
+            "Talk: all families love each other.",
+            "Children share who lives with them."
+          ],
+          "assessment": "Child shares respectfully.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Positive learning habits · CG-13",
+          "topic": "Story: \"Grandpa's Magic Box\"",
+          "objective": "Listen and retell.",
+          "materials": "Picture cards",
+          "steps": [
+            "Grandpa keeps old photos in a box and tells stories.",
+            "Children retell in order.",
+            "Ask three questions."
+          ],
+          "assessment": "Child retells in order.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Family Day (theme day)",
+      "homeConnection": "Weekend: write the names of your family members.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Writing: \"My Family\"",
+          "objective": "Write two sentences about family.",
+          "materials": "Notebooks",
+          "steps": [
+            "Brainstorm sentences.",
+            "Write two sentences.",
+            "Read aloud."
+          ],
+          "assessment": "Child writes two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Week quiz: numbers to 100",
+          "objective": "Revise numbers to 100.",
+          "materials": "Quiz cards",
+          "steps": [
+            "Write numbers called out.",
+            "Count in tens.",
+            "Before and after."
+          ],
+          "assessment": "Teacher records the weekly observation.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "ट ठ recap and words",
+          "objective": "Read and write ट ठ.",
+          "materials": "Letter cards",
+          "steps": [
+            "Read ट ठ in mixed cards.",
+            "Write both.",
+            "Find words with each."
+          ],
+          "assessment": "Child reads and writes both.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Family tree presentation",
+          "objective": "Present with confidence.",
+          "materials": "Family trees",
+          "steps": [
+            "Each child presents their family tree.",
+            "Class claps.",
+            "Display."
+          ],
+          "assessment": "Child presents clearly.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

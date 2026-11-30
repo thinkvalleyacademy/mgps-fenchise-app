@@ -1,0 +1,350 @@
+{
+  "weekNo": 7,
+  "title": "My Home",
+  "learningOutcome": "Children settle back after the summer break, talk about their home, recognise pink, understand 'five', and draw a zigzag line.",
+  "assessmentChecklist": [
+    "Says one thing about their home (CG-9)",
+    "Picks pink from three colours (CG-2)",
+    "Picks five objects for 'five' (CG-8)",
+    "Follows the class routine again after the break (CG-13)",
+    "Uses 'in' and 'out' correctly (CG-7)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Welcome Back",
+      "homeConnection": "Talk with your child about going back to school; keep the bedtime early this week.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Welcome circle: my summer",
+          "objective": "Speak about the holidays.",
+          "materials": "Holiday photo or a favourite toy from home",
+          "steps": [
+            "Sit in a circle and sing the hello song.",
+            "Each child shows a toy or photo and says one word or sentence.",
+            "Teacher models: 'I went to nani's house.'"
+          ],
+          "assessment": "Child says one word or sentence about the summer.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number 5: count and show",
+          "objective": "Understand 'five' as a quantity.",
+          "materials": "Blocks, number 5 card, a hand chart",
+          "steps": [
+            "Show five fingers on one hand.",
+            "Count five claps and five jumps.",
+            "Children pick five blocks and put them on the 5 card."
+          ],
+          "assessment": "Child picks exactly five blocks.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Positive learning habits · CG-13",
+          "topic": "Routine refresh: where things go",
+          "objective": "Remember the classroom routine.",
+          "materials": "Bag hooks, water bottle shelf, routine picture chart",
+          "steps": [
+            "Walk around the class: bag hook, bottle shelf, toilet, wash basin.",
+            "Practise: bag, bottle, wash hands, sit on the mat.",
+            "Praise each child who finds their place."
+          ],
+          "assessment": "Child keeps bag and bottle in the right place.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Rhyme: \"Five Little Monkeys\"",
+          "objective": "Recite with actions and feel happy in the group.",
+          "materials": "Monkey finger puppets (optional)",
+          "steps": [
+            "Sing with five fingers jumping.",
+            "Take away one monkey each verse.",
+            "Children take turns being the doctor."
+          ],
+          "assessment": "Child joins the rhyme and counts down.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "This Is My Home",
+      "homeConnection": "Show your child the front door, kitchen and bedroom and name them together.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Home picture talk",
+          "objective": "Name places in a home.",
+          "materials": "Big picture of a house with rooms",
+          "steps": [
+            "Show the picture: door, window, roof, kitchen, bedroom.",
+            "Children point and name.",
+            "Ask: what is near your door?"
+          ],
+          "assessment": "Child names two parts of a home.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "In and out",
+          "objective": "Understand 'in' and 'out'.",
+          "materials": "A box, a basket, soft toys",
+          "steps": [
+            "Put a toy in the box; take it out.",
+            "Children follow: 'Put the ball in.'",
+            "Play 'in the circle, out of the circle'."
+          ],
+          "assessment": "Child follows 'in' and 'out' instructions.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "House from boxes",
+          "objective": "Build a house together.",
+          "materials": "Empty cartons, blocks, tape",
+          "steps": [
+            "Stack cartons and blocks to make a house.",
+            "Add a door and windows.",
+            "Talk: who lives in our house?"
+          ],
+          "assessment": "Child adds a part to the group house.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Three Little Pigs\"",
+          "objective": "Listen to a story about homes.",
+          "materials": "Picture cards, a straw, a stick, a brick",
+          "steps": [
+            "Tell the story with the three materials.",
+            "Children huff and puff with the wolf.",
+            "Ask: which house was strong?"
+          ],
+          "assessment": "Child says which house was strong.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Pink Day",
+      "homeConnection": "Find something pink at home: a flower, a cloth, a toy.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Pink talk: what is pink?",
+          "objective": "Use the word 'pink'.",
+          "materials": "Pink flowers, pink cloth, pink toys",
+          "steps": [
+            "Show pink things and say 'pink'.",
+            "Children say 'This is pink.'",
+            "Mix red and white paint to make pink."
+          ],
+          "assessment": "Child names pink.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Pink sort",
+          "objective": "Recognise pink.",
+          "materials": "Pink, red and orange objects",
+          "steps": [
+            "Put pink things in one basket.",
+            "Sort a mixed tray: pink or not pink.",
+            "Count the pink things."
+          ],
+          "assessment": "Child picks pink from three colours.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Pink flower printing",
+          "objective": "Print with a natural tool.",
+          "materials": "Lady finger (bhindi) cut across, pink paint, paper",
+          "steps": [
+            "Show the star shape inside the bhindi.",
+            "Dip and print flowers.",
+            "Add a green stem with a finger."
+          ],
+          "assessment": "Child prints three flowers.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement: in the house, out of the house",
+          "objective": "Jump in and out on a signal.",
+          "materials": "Hoops or a chalk square",
+          "steps": [
+            "The hoop is the house.",
+            "'In the house!' jump in; 'Out!' jump out.",
+            "Play faster, then slow down."
+          ],
+          "assessment": "Child jumps in and out on the signal.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Zigzag Lines",
+      "homeConnection": "Count five spoons or five shoes with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: zigzag line",
+          "objective": "Draw a zigzag line.",
+          "materials": "Sand tray, rope, crayons, chart paper",
+          "steps": [
+            "Lay a rope in a zigzag; children walk on it.",
+            "Draw zigzags in the sand: up-down, up-down like mountains.",
+            "Nursery: draw zigzags on chart paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws a zigzag line.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting 1 to 5",
+          "objective": "Count objects to five.",
+          "materials": "Counters, number cards 1 to 5",
+          "steps": [
+            "Count aloud 1 to 5 with claps.",
+            "Put the right number of counters on each card.",
+            "Hold up fingers to match."
+          ],
+          "assessment": "Child counts five objects correctly.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Roof and mountain art",
+          "objective": "Use zigzags in a picture.",
+          "materials": "Paper, crayons, cut paper triangles",
+          "steps": [
+            "Draw zigzag mountains or paste triangle roofs.",
+            "Add a sun.",
+            "Show the picture to a friend."
+          ],
+          "assessment": "Child makes a zigzag or triangle picture.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Music: \"This Is the Way We Clean Our House\"",
+          "objective": "Sing and act home jobs.",
+          "materials": "None",
+          "steps": [
+            "Sing to 'Here we go round the mulberry bush'.",
+            "Verses: sweep the floor, fold the clothes, water the plants.",
+            "Children act each job."
+          ],
+          "assessment": "Child acts out two home jobs.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "My Home (theme day)",
+      "homeConnection": "Weekend: let your child help put toys back in place.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: my home",
+          "objective": "Speak about home in front of the group.",
+          "materials": "Drawing or photo of home",
+          "steps": [
+            "Each child says: 'My home has a ...'",
+            "Friends listen and clap.",
+            "Pin pictures on the 'Our Homes' board."
+          ],
+          "assessment": "Child says one sentence about their home.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Recap: five, pink, in and out",
+          "objective": "Revise the week's ideas.",
+          "materials": "Pink blocks, a box",
+          "steps": [
+            "Put five pink blocks in the box.",
+            "Take them out and count.",
+            "Find pink in the class."
+          ],
+          "assessment": "Teacher fills the weekly checklist.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "House craft",
+          "objective": "Make a house from shapes.",
+          "materials": "Square and triangle paper, glue, crayons",
+          "steps": [
+            "Paste a square house and a triangle roof.",
+            "Draw a door and windows.",
+            "Colour the house pink or any colour."
+          ],
+          "assessment": "Child pastes a house and roof.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Tidy-up song and goodbye",
+          "objective": "Put things back together.",
+          "materials": "Classroom toys",
+          "steps": [
+            "Sing 'Clean up, clean up, everybody everywhere'.",
+            "Each child puts five toys back.",
+            "Stickers and goodbye."
+          ],
+          "assessment": "Child helps tidy up.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

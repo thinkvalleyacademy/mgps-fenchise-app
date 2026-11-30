@@ -1,0 +1,350 @@
+{
+  "weekNo": 8,
+  "title": "Rooms and Things at Home",
+  "learningOutcome": "Children read -et words and the sh sound, use sight words come and go, subtract on a number line, write ध and न and read the त group, and sort things by room and use.",
+  "assessmentChecklist": [
+    "Reads -et words and sh words (CG-11)",
+    "Reads come and go in a sentence (CG-11)",
+    "Subtracts within 10 on a number line (CG-8)",
+    "Writes ध and न and reads त थ द ध न (CG-10)",
+    "Sorts home things by room and use (CG-7)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Rooms in My Home",
+      "homeConnection": "Ask your child to label two rooms at home with paper notes.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Word family -et: net, pet, wet, jet",
+          "objective": "Read and build -et words.",
+          "materials": "Letter cards, pictures",
+          "steps": [
+            "Build -et words.",
+            "Read: 'My pet is wet.'",
+            "Match words to pictures."
+          ],
+          "assessment": "Child reads four -et words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Subtraction on a number line",
+          "objective": "Subtract by hopping back.",
+          "materials": "Floor number line",
+          "steps": [
+            "Start at 8, hop back 3.",
+            "Where did you land?",
+            "Children solve on a paper line."
+          ],
+          "assessment": "Child solves three sums.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन ध — ध से धनुष",
+          "objective": "Recognise and write ध.",
+          "materials": "ध card, bow picture",
+          "steps": [
+            "Say 'ध से धनुष'.",
+            "Compare द and ध.",
+            "Write ध."
+          ],
+          "assessment": "Child writes ध.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Floor plan drawing",
+          "objective": "Draw a simple plan of rooms.",
+          "materials": "Paper, crayons",
+          "steps": [
+            "Draw boxes for rooms.",
+            "Label: kitchen, bedroom.",
+            "Draw one thing in each room."
+          ],
+          "assessment": "Child draws and labels two rooms.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Sound sh and Things We Use",
+      "homeConnection": "Find things at home with the sh sound: shoe, shirt, dish.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Digraph sh: ship, shop, fish, dish",
+          "objective": "Read words with sh.",
+          "materials": "Pictures, word cards",
+          "steps": [
+            "Action: finger on lips, shhh.",
+            "Two letters, one sound.",
+            "Read: ship, shop, fish, dish."
+          ],
+          "assessment": "Child reads three sh words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Subtraction stories with home things",
+          "objective": "Solve subtraction stories.",
+          "materials": "Story cards, toy cups",
+          "steps": [
+            "'There were 9 cups; 4 broke.'",
+            "Act and solve.",
+            "Write the number sentence."
+          ],
+          "assessment": "Child writes two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Things and their use",
+          "objective": "Group things by use.",
+          "materials": "Object cards: broom, pan, soap, comb, bucket",
+          "steps": [
+            "What is it used for?",
+            "Group by cleaning, cooking, bathing.",
+            "Find one thing used in two rooms."
+          ],
+          "assessment": "Child groups five cards.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Story: \"The Messy Room\"",
+          "objective": "Talk about keeping things in place.",
+          "materials": "Picture cards",
+          "steps": [
+            "Raju cannot find his book in his messy room.",
+            "Ask: what should he do?",
+            "Make a 'tidy room' rule list."
+          ],
+          "assessment": "Child gives one tidy rule.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Come and Go",
+      "homeConnection": "Play 'come here, go there' at home.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: come, go",
+          "objective": "Read come and go.",
+          "materials": "Sight word cards",
+          "steps": [
+            "Read the words.",
+            "'Come here.' 'Go there.'",
+            "Children act the sentences."
+          ],
+          "assessment": "Child reads both words in a sentence.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Fact families to 10",
+          "objective": "See how addition and subtraction connect.",
+          "materials": "Counters, triangle cards",
+          "steps": [
+            "3 + 4 = 7, 7 - 4 = 3.",
+            "Children find a family with counters.",
+            "Write two sums."
+          ],
+          "assessment": "Child writes one fact family.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन न — न से नल",
+          "objective": "Recognise and write न.",
+          "materials": "न card, tap picture",
+          "steps": [
+            "Say 'न से नल'.",
+            "Read त थ द ध न.",
+            "Write न."
+          ],
+          "assessment": "Child writes न.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Kitchen still life drawing",
+          "objective": "Draw real objects.",
+          "materials": "Pots, fruit, paper, crayons",
+          "steps": [
+            "Look closely at the objects.",
+            "Draw shapes first.",
+            "Colour and name each object."
+          ],
+          "assessment": "Child draws three objects.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Electric Things at Home",
+      "homeConnection": "Show your child the electric things at home and the rule not to touch plugs.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: sh and -et sentences",
+          "objective": "Read short sentences.",
+          "materials": "Sentence strips",
+          "steps": [
+            "Read: 'The fish is wet.' 'Go to the shop.'",
+            "Match to pictures.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Subtraction practice",
+          "objective": "Subtract within 10.",
+          "materials": "Light worksheet",
+          "steps": [
+            "Solve picture and number sums.",
+            "Use the number line if needed.",
+            "Check with a partner."
+          ],
+          "assessment": "Child solves six sums.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Things that use electricity",
+          "objective": "Know electric things and saving power.",
+          "materials": "Pictures: fan, TV, fridge, lamp, broom, bucket",
+          "steps": [
+            "Sort: needs electricity or not.",
+            "Talk: switch off lights and fans when leaving.",
+            "Never touch plugs or wires."
+          ],
+          "assessment": "Child sorts four pictures and gives one rule.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Hickory Dickory Dock\" and time",
+          "objective": "Recite and read o'clock times.",
+          "materials": "Toy clock",
+          "steps": [
+            "Recite the rhyme.",
+            "Show one o'clock, two o'clock.",
+            "Children set the clock."
+          ],
+          "assessment": "Child sets one o'clock time.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Rooms Day (theme day)",
+      "homeConnection": "Weekend: let your child help you put groceries in place.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics recap: -et, sh",
+          "objective": "Read words learned.",
+          "materials": "Word cards",
+          "steps": [
+            "Sort sh and -et words.",
+            "Read aloud.",
+            "Make a new word."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number check: subtraction",
+          "objective": "Revise subtraction to 10.",
+          "materials": "Quiz cards",
+          "steps": [
+            "Mixed sums.",
+            "Fact families.",
+            "Write answers."
+          ],
+          "assessment": "Child solves five sums.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "त-group recap and words",
+          "objective": "Read words with त थ द ध न.",
+          "materials": "Word cards: तब, दस, नल, धन",
+          "steps": [
+            "Read letters in mixed order.",
+            "Read two-letter words.",
+            "Write one word."
+          ],
+          "assessment": "Child reads three words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Pretend play: home shop",
+          "objective": "Play and share jobs.",
+          "materials": "Toy items, pretend money",
+          "steps": [
+            "Set up a shop and a home.",
+            "Buy and arrange things.",
+            "Tidy up together."
+          ],
+          "assessment": "Child plays a role and tidies up.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

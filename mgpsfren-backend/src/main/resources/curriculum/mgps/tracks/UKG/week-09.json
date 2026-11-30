@@ -1,0 +1,350 @@
+{
+  "weekNo": 9,
+  "title": "Good Habits",
+  "learningOutcome": "Children read ch and th words, use sight words my and look, show numbers to 50 as tens and ones, name the days of the week, write प, फ and ब, and practise good habits.",
+  "assessmentChecklist": [
+    "Reads ch and th words (CG-11)",
+    "Reads my and look in a sentence (CG-11)",
+    "Shows a number to 50 as tens and ones (CG-8)",
+    "Writes प, फ and ब (CG-10)",
+    "Names the days of the week in order (CG-7)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Clean Body Habits",
+      "homeConnection": "Follow a fixed bath, brush and hand-wash routine with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Digraph ch: chin, chip, chat, much",
+          "objective": "Read words with ch.",
+          "materials": "Pictures, word cards",
+          "steps": [
+            "Action: train sound, ch-ch-ch.",
+            "Read ch words.",
+            "Find ch at the start and end."
+          ],
+          "assessment": "Child reads three ch words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Tens and ones to 30",
+          "objective": "Show numbers as tens and ones.",
+          "materials": "Bundles of ten sticks, loose sticks",
+          "steps": [
+            "Show 23 as two bundles and three sticks.",
+            "Children make numbers called out.",
+            "Write tens and ones."
+          ],
+          "assessment": "Child shows three numbers.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन प — प से पतंग",
+          "objective": "Recognise and write प.",
+          "materials": "प card, kite",
+          "steps": [
+            "Say 'प से पतंग'.",
+            "Show strokes.",
+            "Write a row of प."
+          ],
+          "assessment": "Child writes प.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Hand-washing and germs",
+          "objective": "Wash hands well and know why.",
+          "materials": "Soap, water, glitter",
+          "steps": [
+            "Glitter as germs: try water only, then soap.",
+            "Practise the steps.",
+            "Talk: when must we wash hands?"
+          ],
+          "assessment": "Child says three times to wash hands.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Days of the Week and Routine",
+      "homeConnection": "Say the day of the week with your child each morning.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Digraph th: thin, thick, this, that",
+          "objective": "Read words with th.",
+          "materials": "Word cards",
+          "steps": [
+            "Action: tongue out, th.",
+            "Read th words.",
+            "Compare thin and thick objects."
+          ],
+          "assessment": "Child reads three th words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Tens and ones to 50",
+          "objective": "Read and build numbers to 50.",
+          "materials": "Bundles, number cards",
+          "steps": [
+            "Show 45 as four tens and five ones.",
+            "Partner game: build and read.",
+            "Write the number."
+          ],
+          "assessment": "Child builds and writes three numbers.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Days of the week",
+          "objective": "Name days in order.",
+          "materials": "Day cards, calendar",
+          "steps": [
+            "Sing the days song.",
+            "Order the day cards.",
+            "Ask: what day is today? Tomorrow?"
+          ],
+          "assessment": "Child says the days in order.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Positive learning habits · CG-13",
+          "topic": "Story: \"The Ant and the Grasshopper\"",
+          "objective": "Talk about hard work and planning.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell the story.",
+            "Ask: who was ready for winter?",
+            "Talk about doing work on time."
+          ],
+          "assessment": "Child gives the moral.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "My and Look",
+      "homeConnection": "Ask your child to read the habit chart with you.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: my, look",
+          "objective": "Read my and look.",
+          "materials": "Sight word cards",
+          "steps": [
+            "Read the words.",
+            "'Look at my clean hands.'",
+            "Children make sentences."
+          ],
+          "assessment": "Child reads both words in a sentence.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Compare numbers to 50",
+          "objective": "Use greater than and less than in words.",
+          "materials": "Number cards",
+          "steps": [
+            "Which is bigger: 34 or 43?",
+            "Look at the tens first.",
+            "Partner card game."
+          ],
+          "assessment": "Child compares three pairs.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन फ — फ से फल",
+          "objective": "Recognise and write फ.",
+          "materials": "फ card, fruit",
+          "steps": [
+            "Say 'फ से फल'.",
+            "Compare प and फ.",
+            "Write फ."
+          ],
+          "assessment": "Child writes फ.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Good manners role-play",
+          "objective": "Use polite words and wait for a turn.",
+          "materials": "Situation cards",
+          "steps": [
+            "Act situations: asking, thanking, sorry, waiting in a line.",
+            "Friends say what was polite.",
+            "Make a manners poster."
+          ],
+          "assessment": "Child acts one situation politely.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Healthy Food",
+      "homeConnection": "Pack a healthy tiffin with your child and talk about it.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: habits sentences",
+          "objective": "Read short sentences.",
+          "materials": "Sentence strips",
+          "steps": [
+            "Read: 'Look at my chin.' 'This is a thick bun.'",
+            "Match to pictures.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Tens and ones practice",
+          "objective": "Write numbers as tens and ones.",
+          "materials": "Light worksheet",
+          "steps": [
+            "Count bundles and sticks.",
+            "Write the number.",
+            "Check with a partner."
+          ],
+          "assessment": "Child completes five items.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Healthy food groups",
+          "objective": "Know energy, body-building and protective foods.",
+          "materials": "Food pictures",
+          "steps": [
+            "Sort food: grains, dal and milk, fruits and vegetables.",
+            "Make a balanced plate.",
+            "Talk about junk food."
+          ],
+          "assessment": "Child makes a balanced plate.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Song: \"Healthy Habits\"",
+          "objective": "Move and sing habits.",
+          "materials": "None",
+          "steps": [
+            "Sing with actions: brush, bathe, exercise, sleep.",
+            "Children lead verses.",
+            "Stretch and cool down."
+          ],
+          "assessment": "Child leads or joins a verse.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Good Habits Day (theme day)",
+      "homeConnection": "Weekend: make a 'good habits' chart with your child and add stars each day.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics recap: sh, ch, th",
+          "objective": "Read digraph words.",
+          "materials": "Word cards",
+          "steps": [
+            "Sort words by sh, ch, th.",
+            "Read aloud.",
+            "Write one word for each."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number check: tens and ones",
+          "objective": "Revise numbers to 50.",
+          "materials": "Bundles, cards",
+          "steps": [
+            "Build numbers.",
+            "Compare pairs.",
+            "Write numbers called out."
+          ],
+          "assessment": "Child answers four questions.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन ब — ब से बतख",
+          "objective": "Recognise and write ब.",
+          "materials": "ब card, duck",
+          "steps": [
+            "Say 'ब से बतख'.",
+            "Read प फ ब.",
+            "Write ब."
+          ],
+          "assessment": "Child writes ब.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Positive learning habits · CG-13",
+          "topic": "Good habits chart",
+          "objective": "Make a weekly habit chart.",
+          "materials": "Chart paper, crayons, stickers",
+          "steps": [
+            "Write days of the week across.",
+            "Draw three habits down.",
+            "Take home to add stars."
+          ],
+          "assessment": "Child completes the chart.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

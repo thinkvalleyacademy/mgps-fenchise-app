@@ -1,0 +1,350 @@
+{
+  "weekNo": 8,
+  "title": "Rooms and Things at Home",
+  "learningOutcome": "Children know the sounds /g/ and /o/, read dog, pot, got, hot, recognise ग and घ, count and write 16 to 20, recognise an oval, and match things to rooms.",
+  "assessmentChecklist": [
+    "Gives the sound for g and o (CG-11)",
+    "Reads dog, pot, hot with a picture (CG-11)",
+    "Identifies ग and घ (CG-10)",
+    "Counts and writes 16 to 20 (CG-8)",
+    "Matches five things to their rooms (CG-7)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Rooms in My Home",
+      "homeConnection": "Name each room and two things in it with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Conversation: rooms and what we do",
+          "objective": "Speak about rooms and their use.",
+          "materials": "Room picture cards",
+          "steps": [
+            "Model: 'We cook in the kitchen.'",
+            "Children make sentences for each room.",
+            "Game: I say a job, you say the room."
+          ],
+          "assessment": "Child makes two room sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Numbers 16 and 17",
+          "objective": "Count and write 16 and 17.",
+          "materials": "Bundles of ten sticks, loose sticks",
+          "steps": [
+            "One bundle and six sticks: 16.",
+            "One bundle and seven: 17.",
+            "Write 16 and 17."
+          ],
+          "assessment": "Child shows 16 and 17.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन ग — ग से गमला",
+          "objective": "Recognise and write ग.",
+          "materials": "ग card, flower pot",
+          "steps": [
+            "Say 'ग से गमला'.",
+            "Air-write ग, then on the slate.",
+            "Find ग among cards."
+          ],
+          "assessment": "Child identifies ग.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Room collage",
+          "objective": "Make a room picture.",
+          "materials": "Magazine cut-outs, glue, paper",
+          "steps": [
+            "Choose a room.",
+            "Paste things that belong there.",
+            "Tell the class about your room."
+          ],
+          "assessment": "Child pastes four things that belong.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Sound /g/ and Things We Use",
+      "homeConnection": "Find two things at home starting with /g/.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics /g/",
+          "objective": "Hear and say /g/.",
+          "materials": "Pictures: goat, gate, gift, girl",
+          "steps": [
+            "Action: gulp water, g-g-g.",
+            "Name /g/ pictures.",
+            "Read: gap, gas, dig."
+          ],
+          "assessment": "Child gives the /g/ sound and two words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Numbers 18 and 19",
+          "objective": "Count and write 18 and 19.",
+          "materials": "Ten-frames, counters",
+          "steps": [
+            "Two ten-frames: ten and eight more.",
+            "Ten and nine more.",
+            "Write 18 and 19."
+          ],
+          "assessment": "Child shows 18 and 19.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Things and their rooms",
+          "objective": "Sort objects by room.",
+          "materials": "Object cards, four room charts",
+          "steps": [
+            "Show a card: pressure cooker, pillow, soap, TV.",
+            "Children place it on the right room.",
+            "Talk about things found in more than one room."
+          ],
+          "assessment": "Child sorts five cards correctly.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Story: \"The Messy Room\"",
+          "objective": "Talk about keeping our room tidy.",
+          "materials": "Picture cards",
+          "steps": [
+            "Raju cannot find his shoe in his messy room.",
+            "Ask: what should Raju do?",
+            "Tidy the class corner together."
+          ],
+          "assessment": "Child says one way to keep a room tidy.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Reading /g/ Words and Oval",
+      "homeConnection": "Read dig and gap with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: dig, gap, gas, gum",
+          "objective": "Blend and read g-words.",
+          "materials": "Word cards, pictures",
+          "steps": [
+            "Teacher blends d-i-g.",
+            "Children read together.",
+            "Match words to pictures."
+          ],
+          "assessment": "Child reads two words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number 20 and oval shape",
+          "objective": "Count to 20 and recognise an oval.",
+          "materials": "Two bundles of ten, oval cut-outs, egg",
+          "steps": [
+            "Two bundles of ten: 20.",
+            "Show an egg: oval, like a stretched circle.",
+            "Find ovals: mirror, egg, face shape."
+          ],
+          "assessment": "Child shows 20 and picks the oval.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन घ — घ से घड़ी",
+          "objective": "Recognise घ and tell it from ग.",
+          "materials": "घ card, clock",
+          "steps": [
+            "Say 'घ से घड़ी'.",
+            "Compare ग and घ.",
+            "Sort pictures under ग or घ."
+          ],
+          "assessment": "Child sorts three pictures.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Oval mirror craft",
+          "objective": "Make a mirror frame.",
+          "materials": "Oval card, foil, beads, glue",
+          "steps": [
+            "Paste foil in the oval.",
+            "Decorate the frame.",
+            "Say which room the mirror goes in."
+          ],
+          "assessment": "Child finishes the mirror.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Sound /o/ and Home Materials",
+      "homeConnection": "Let your child set the table for dinner.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics /o/",
+          "objective": "Hear and say /o/.",
+          "materials": "Pictures: octopus, orange, ox; pot",
+          "steps": [
+            "Action: open mouth wide, o-o-o.",
+            "Name /o/ pictures.",
+            "Read: pot, hot, dog, top."
+          ],
+          "assessment": "Child gives the /o/ sound and reads one word.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Count 1 to 20",
+          "objective": "Count to 20 in order.",
+          "materials": "Floor number line 1 to 20",
+          "steps": [
+            "Hop and count to 20.",
+            "Count back from 20.",
+            "Missing number game."
+          ],
+          "assessment": "Child counts 1 to 20.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "What is it made of?",
+          "objective": "Sort home things by material.",
+          "materials": "Steel spoon, wooden spoon, plastic cup, cloth, clay pot",
+          "steps": [
+            "Feel each object.",
+            "Sort: metal, wood, plastic, cloth, clay.",
+            "Ask: which things are in your kitchen?"
+          ],
+          "assessment": "Child sorts four objects by material.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Hickory Dickory Dock\"",
+          "objective": "Recite with actions and talk about the clock.",
+          "materials": "Toy clock",
+          "steps": [
+            "Recite with mouse actions.",
+            "Move the clock hand.",
+            "Make up a Hindi line: 'Ghadi mein chooha'."
+          ],
+          "assessment": "Child recites the rhyme.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Rooms Day (theme day)",
+      "homeConnection": "Weekend: ask your child to tidy their toys into one place.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sound recap and reading",
+          "objective": "Read words with fourteen sounds.",
+          "materials": "Sound and word cards",
+          "steps": [
+            "Flash sounds.",
+            "Read: dog, pot, dig, mat, hen.",
+            "Children make a word with letter cards."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number recap 1 to 20",
+          "objective": "Write and order 11 to 20.",
+          "materials": "Slate, number cards",
+          "steps": [
+            "Order 11 to 20.",
+            "Write 16 to 20 on the slate.",
+            "Before-and-after game."
+          ],
+          "assessment": "Child writes 16 to 20.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "क ख ग घ recap",
+          "objective": "Read four vyanjan.",
+          "materials": "Letter cards",
+          "steps": [
+            "Read together.",
+            "Pointing game.",
+            "Match letters to pictures."
+          ],
+          "assessment": "Child reads four letters.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Pretend play: my home corner",
+          "objective": "Play home jobs and tidy up.",
+          "materials": "Toy kitchen, dolls, broom",
+          "steps": [
+            "Children share jobs: cook, clean, care for the baby.",
+            "Use sentences while playing.",
+            "Tidy up together."
+          ],
+          "assessment": "Child does a job and tidies up.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "weekNo": 6,
+  "title": "Family Love",
+  "learningOutcome": "Children show love and care for family, revise colours red to orange, count 1 to 4, name four shapes, and make a gift for a family member.",
+  "assessmentChecklist": [
+    "Names five colours: red, yellow, blue, green, orange (CG-2)",
+    "Counts and picks 1 to 4 objects (CG-8)",
+    "Names circle, square, triangle and rectangle (CG-8)",
+    "Says one way to show love at home (CG-4)",
+    "Finishes a craft with little help (CG-13)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Showing Love",
+      "homeConnection": "Ask your child to give a hug and say 'I love you' to someone at home.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Words of love and care",
+          "objective": "Use caring words.",
+          "materials": "Picture cards: hugging, helping, sharing",
+          "steps": [
+            "Show cards; what is happening?",
+            "Practise: 'I love you', 'Thank you, Mummy', 'Are you okay?'",
+            "Role-play a family moment."
+          ],
+          "assessment": "Child uses one caring sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting 1 to 4 with family members",
+          "objective": "Count people in a picture.",
+          "materials": "Family pictures with 1 to 4 people",
+          "steps": [
+            "Count people in each picture.",
+            "Match pictures to number cards 1 to 4.",
+            "Show fingers for each count."
+          ],
+          "assessment": "Child counts people up to four.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Heart printing",
+          "objective": "Print with a heart shape.",
+          "materials": "Heart cut from potato or sponge, red paint",
+          "steps": [
+            "Dip the heart shape in paint.",
+            "Print hearts on paper.",
+            "Count the hearts."
+          ],
+          "assessment": "Child prints and counts hearts.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Song: \"Mummy, Papa, I Love You\" (action song)",
+          "objective": "Express love through song.",
+          "materials": "None",
+          "steps": [
+            "Teach the simple song with actions.",
+            "Sing in two groups.",
+            "Hug yourself at the end."
+          ],
+          "assessment": "Child sings and acts.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Colour Revision Day",
+      "homeConnection": "Play 'find the colour' at home.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Colour names in Hindi and English",
+          "objective": "Name colours in two languages.",
+          "materials": "Colour cards",
+          "steps": [
+            "Red is laal, yellow is peela, blue is neela, green is hara, orange is naarangi.",
+            "Show a card; children say both names.",
+            "Find each colour in class."
+          ],
+          "assessment": "Child names three colours in either language.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Colour sorting relay",
+          "objective": "Sort by five colours.",
+          "materials": "Mixed coloured balls, five baskets",
+          "steps": [
+            "Each child picks a ball and runs it to the right basket.",
+            "Cheer each other.",
+            "Count balls in one basket."
+          ],
+          "assessment": "Child puts balls in the right basket.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Rainbow painting",
+          "objective": "Paint with five colours.",
+          "materials": "Paints, chart paper with a rainbow outline",
+          "steps": [
+            "Paint one band at a time.",
+            "Name each colour as you paint.",
+            "Display the class rainbow."
+          ],
+          "assessment": "Child names colours while painting.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Colour hop game",
+          "objective": "Jump and balance.",
+          "materials": "Coloured paper circles on the floor",
+          "steps": [
+            "Teacher calls a colour; children hop to it.",
+            "Hop on one foot to orange.",
+            "Cool down."
+          ],
+          "assessment": "Child hops to the right colour.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Shape Revision Day",
+      "homeConnection": "Find shapes at home: round plate, square tile.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: all strokes recap",
+          "objective": "Revise standing, sleeping, slanting, curve and plus.",
+          "materials": "Sand tray, crayons, chart",
+          "steps": [
+            "Draw each stroke in the air with a story: rain, road, slide, rainbow, plus.",
+            "Practise in the sand tray.",
+            "Nursery: draw on chart paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws three strokes.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Shape hunt",
+          "objective": "Find four shapes in class.",
+          "materials": "Shape cards",
+          "steps": [
+            "Show circle, square, triangle, rectangle.",
+            "Children find objects for each.",
+            "Bring them to the shape mats."
+          ],
+          "assessment": "Child finds two shapes.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Shape house collage",
+          "objective": "Make a picture using shapes.",
+          "materials": "Paper shapes, glue",
+          "steps": [
+            "Use a square for the house, a triangle for the roof, rectangles for doors.",
+            "Add a circle sun.",
+            "Name the shapes used."
+          ],
+          "assessment": "Child names shapes in the collage.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Shape musical mats",
+          "objective": "Move and stop on a shape.",
+          "materials": "Shape mats, music",
+          "steps": [
+            "Dance; when the music stops, stand on a shape.",
+            "Name the shape you are on.",
+            "Repeat."
+          ],
+          "assessment": "Child names the shape.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Gift for My Family",
+      "homeConnection": "Keep the gift hidden until Friday!",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Making a card: what to say",
+          "objective": "Plan words for a card.",
+          "materials": "None",
+          "steps": [
+            "Who will you give your card to?",
+            "What will you say? 'I love you, Nani.'",
+            "Practise saying it."
+          ],
+          "assessment": "Child says the message.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting decorations",
+          "objective": "Count stickers onto a card.",
+          "materials": "Stickers, cards",
+          "steps": [
+            "Put four stickers on the card.",
+            "Count together.",
+            "Add one more: how many now?"
+          ],
+          "assessment": "Child counts four stickers.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Card making",
+          "objective": "Make a card with decorations.",
+          "materials": "Folded card paper, crayons, stickers",
+          "steps": [
+            "Draw the family member on the front.",
+            "Teacher writes the child's message inside.",
+            "Decorate with stickers."
+          ],
+          "assessment": "Child finishes the card.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Best Gift\"",
+          "objective": "Understand that love matters more than things.",
+          "materials": "Picture cards",
+          "steps": [
+            "A boy has no money for a gift and makes a drawing for his mother.",
+            "She is very happy.",
+            "Ask: what makes a good gift?"
+          ],
+          "assessment": "Child answers the question.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Family Love Day (theme day)",
+      "homeConnection": "Summer break: read a story with your child every day and keep the bedtime fixed.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Giving my card (role play)",
+          "objective": "Practise giving a gift politely.",
+          "materials": "Cards made this week",
+          "steps": [
+            "Role-play giving the card: 'This is for you.'",
+            "Practise thank you.",
+            "Put cards in bags to take home."
+          ],
+          "assessment": "Child practises the sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "May recap game",
+          "objective": "Revise 1 to 4, five colours and four shapes.",
+          "materials": "Coloured shapes, number cards",
+          "steps": [
+            "Pick three blue squares, four orange rectangles.",
+            "Name colour and shape.",
+            "Praise every try."
+          ],
+          "assessment": "Teacher fills the May observation sheet.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Summer safety talk",
+          "objective": "Know how to stay safe in summer.",
+          "materials": "Pictures: water bottle, cap, sun",
+          "steps": [
+            "Drink water, wear a cap, stay in the shade.",
+            "Do not go near water alone.",
+            "Children repeat the rules with actions."
+          ],
+          "assessment": "Child says one summer rule.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Goodbye party",
+          "objective": "Celebrate the end of term.",
+          "materials": "Music, stickers",
+          "steps": [
+            "Dance and sing the songs learned.",
+            "Say goodbye to friends till July.",
+            "Stickers for everyone."
+          ],
+          "assessment": "Child joins the celebration.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}
