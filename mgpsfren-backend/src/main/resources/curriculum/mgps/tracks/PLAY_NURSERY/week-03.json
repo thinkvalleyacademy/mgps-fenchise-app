@@ -1,0 +1,350 @@
+{
+  "weekNo": 3,
+  "title": "My Body and Senses",
+  "learningOutcome": "Children name body parts and the five senses, recognise blue, count to three, draw a slanting line, and recognise a triangle.",
+  "assessmentChecklist": [
+    "Names hands, legs, head, tummy and feet (CG-9)",
+    "Says what we do with eyes, ears and nose (CG-2)",
+    "Picks blue from three colours (CG-2)",
+    "Counts three objects one by one (CG-8)",
+    "Hops, jumps and balances on one foot briefly (CG-3)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, keep everything play-based and skip pencil or crayon strokes (use finger, sand and big body movements instead). Nursery: full 25-minute blocks.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "My Body Parts",
+      "homeConnection": "At bath time, name the body parts together.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Body parts with a big doll",
+          "objective": "Name major body parts.",
+          "materials": "Large doll or body chart",
+          "steps": [
+            "Point to the doll's head, hands, legs, tummy, feet; children name them.",
+            "Play 'touch your tummy, touch your feet'.",
+            "Children point on their own body."
+          ],
+          "assessment": "Child names four body parts.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number 3",
+          "objective": "Understand 'three' as a quantity.",
+          "materials": "Blocks, number 3 card",
+          "steps": [
+            "Count three claps, three jumps.",
+            "Children pick three blocks.",
+            "Show the 3 card; trace it in the air."
+          ],
+          "assessment": "Child picks exactly three blocks.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Body tracing",
+          "objective": "Notice the shape of the body.",
+          "materials": "Chart paper roll, crayons",
+          "steps": [
+            "Trace one child lying on chart paper.",
+            "Children colour hair, clothes and shoes.",
+            "Label the parts together and display it."
+          ],
+          "assessment": "Child colours part of the tracing.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Rhyme: \"Head, Shoulders, Knees and Toes\" (faster)",
+          "objective": "Move body parts quickly and with control.",
+          "materials": "None",
+          "steps": [
+            "Sing slowly, then faster each round.",
+            "Leave out a word and only do the action.",
+            "Stretch and breathe to calm down."
+          ],
+          "assessment": "Child keeps up with the actions.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Blue Day: I Can See",
+      "homeConnection": "Find blue things at home with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Eyes: I spy",
+          "objective": "Describe things we see.",
+          "materials": "Classroom objects",
+          "steps": [
+            "Play 'I spy something blue/round'.",
+            "Children take turns giving the clue with help.",
+            "Talk: we see with our eyes."
+          ],
+          "assessment": "Child finds an object from the clue.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Blue: find and sort",
+          "objective": "Recognise the colour blue.",
+          "materials": "Blue objects, mixed beads",
+          "steps": [
+            "Show blue things; say 'blue' together.",
+            "Sort beads into blue and not-blue.",
+            "Name: the sky is blue, water looks blue."
+          ],
+          "assessment": "Child picks blue from three colours.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Blue water play with droppers",
+          "objective": "Use eyes and fingers together; strengthen grip.",
+          "materials": "Blue-coloured water, droppers, ice trays",
+          "steps": [
+            "Show how to squeeze and release a dropper.",
+            "Children fill each tray pocket.",
+            "Count the pockets filled."
+          ],
+          "assessment": "Child uses the dropper to fill one pocket.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"Bunny Can't Find Her Ears\"",
+          "objective": "Listen to a story; link senses with body parts.",
+          "materials": "Bunny puppet",
+          "steps": [
+            "Bunny cannot hear her mother because she has covered her ears.",
+            "Children tell Bunny to open her ears.",
+            "Ask: what do we do with ears?"
+          ],
+          "assessment": "Child answers the story question.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "I Can Hear and Smell",
+      "homeConnection": "Close your eyes at home and guess sounds together.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: slanting line",
+          "objective": "Draw a slanting line (slide).",
+          "materials": "Picture of a slide, sand tray, crayons",
+          "steps": [
+            "Show a slide; draw a slanting line from top to bottom.",
+            "Trace in the sand tray.",
+            "Nursery: draw slides on chart paper. Playgroup: slide toy cars down a tilted board."
+          ],
+          "assessment": "Nursery child draws a slanting line.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Triangle shape",
+          "objective": "Recognise a triangle.",
+          "materials": "Triangle cut-outs, sticks",
+          "steps": [
+            "Show a triangle: three sides, three corners.",
+            "Make a triangle with three sticks.",
+            "Find triangles in pictures (roof, samosa)."
+          ],
+          "assessment": "Child picks the triangle from three shapes.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Sound and smell guessing",
+          "objective": "Use ears and nose to identify things.",
+          "materials": "Bell, drum, shaker; jars with lemon, flowers, coffee",
+          "steps": [
+            "Children close eyes and guess the sound.",
+            "Smell the jars: nice or not nice? What is it?",
+            "Talk: we hear with ears and smell with the nose."
+          ],
+          "assessment": "Child guesses two sounds or smells.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Music: loud and soft",
+          "objective": "Feel loud and soft sounds.",
+          "materials": "Drum or plates and spoons",
+          "steps": [
+            "Teacher plays loud, children stamp; soft, children tiptoe.",
+            "Children play the drum loud and soft.",
+            "End with a quiet whisper song."
+          ],
+          "assessment": "Child changes movement with the sound.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "I Can Taste and Touch",
+      "homeConnection": "Let your child taste one new fruit and describe it.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Feelings words: yummy, sour, soft, rough",
+          "objective": "Use describing words.",
+          "materials": "Small tasting pieces: sugar, lemon, salt (check allergies)",
+          "steps": [
+            "Taste each item; make a face and say the word.",
+            "Touch cotton, sandpaper, stone; say soft, rough, hard.",
+            "Ask: what do you like to taste?"
+          ],
+          "assessment": "Child uses one describing word.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting 1, 2, 3 with movement",
+          "objective": "Count actions up to three.",
+          "materials": "None",
+          "steps": [
+            "Jump 1, 2, 3; clap 1, 2, 3.",
+            "Children call a number and the class does that many jumps.",
+            "Count fingers up to three."
+          ],
+          "assessment": "Child counts three actions.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Feely bag",
+          "objective": "Identify objects by touch.",
+          "materials": "Cloth bag with ball, spoon, block, brush",
+          "steps": [
+            "Child puts a hand in without looking.",
+            "Feel and guess the object.",
+            "Pull it out to check; class claps."
+          ],
+          "assessment": "Child guesses one object by touch.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Animal walks and balance",
+          "objective": "Build balance and strength.",
+          "materials": "Open space, masking tape line",
+          "steps": [
+            "Hop like a frog, jump like a kangaroo.",
+            "Stand on one foot like a flamingo for a count of 3.",
+            "Walk on the line."
+          ],
+          "assessment": "Child balances on one foot briefly.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Senses Fun Day (theme day)",
+      "homeConnection": "Weekend: go for a short walk and listen to sounds together.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Recap: body parts and senses game",
+          "objective": "Revise body parts and senses.",
+          "materials": "Picture cards of eye, ear, nose, tongue, hand",
+          "steps": [
+            "Show a card: what do we do with it?",
+            "Children act out see, hear, smell, taste, touch.",
+            "Sing the body parts song."
+          ],
+          "assessment": "Teacher fills the weekly checklist.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Recap: three, blue, triangle",
+          "objective": "Revise number, colour and shape.",
+          "materials": "Blue triangles and other shapes",
+          "steps": [
+            "Find three blue triangles.",
+            "Count and sort shapes by colour.",
+            "Clap for each child."
+          ],
+          "assessment": "Child completes one sorting task.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Five-senses collage",
+          "objective": "Create using different textures.",
+          "materials": "Cotton, sand, leaves, coloured paper, glue",
+          "steps": [
+            "Paste soft cotton, rough sand and leaves on a chart.",
+            "Talk about each texture while pasting.",
+            "Display the class collage."
+          ],
+          "assessment": "Child pastes two textures.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Freeze dance",
+          "objective": "Control movement and listen for stop.",
+          "materials": "Music",
+          "steps": [
+            "Dance when music plays, freeze when it stops.",
+            "Freeze in funny poses.",
+            "Goodbye song and stickers."
+          ],
+          "assessment": "Child freezes when the music stops.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

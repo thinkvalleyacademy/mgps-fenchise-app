@@ -1,0 +1,350 @@
+{
+  "weekNo": 4,
+  "title": "Healthy, Happy Me",
+  "learningOutcome": "Children revise s, a, t, p, i, n and read three-letter words with pictures, recognise ए and ऐ, compare numbers to 10, and practise healthy habits.",
+  "assessmentChecklist": [
+    "Reads sat, pat, pin and tap with a picture (CG-11)",
+    "Identifies ए and ऐ (CG-10)",
+    "Tells which of two numbers to 10 is bigger (CG-8)",
+    "Washes hands correctly before snack (CG-1)",
+    "Names two healthy foods and two unhealthy foods (CG-7)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Clean Hands, Healthy Me",
+      "homeConnection": "Wash hands together before every meal this week.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics revision game: sound bingo",
+          "objective": "Revise s, a, t, p, i, n.",
+          "materials": "Bingo boards with six letters, counters",
+          "steps": [
+            "Teacher says a sound; children cover the letter.",
+            "First full board says 'Bingo!'.",
+            "Play two rounds."
+          ],
+          "assessment": "Child covers the right letter for each sound.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Numbers 1 to 10: bigger and smaller",
+          "objective": "Compare two numbers to 10.",
+          "materials": "Number cards, counters",
+          "steps": [
+            "Pick two cards; count counters for each.",
+            "Which number is bigger?",
+            "Line up children holding cards from smallest to biggest."
+          ],
+          "assessment": "Child tells the bigger number.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "स्वर ए — ए से एड़ी",
+          "objective": "Recognise ए.",
+          "materials": "ए card",
+          "steps": [
+            "Say 'ए से एड़ी' and touch your heel.",
+            "Air-write ए.",
+            "Find ए among cards."
+          ],
+          "assessment": "Child identifies ए.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Handwashing in 6 steps",
+          "objective": "Wash hands properly.",
+          "materials": "Soap, water, step chart",
+          "steps": [
+            "Show the six steps on the chart.",
+            "Children practise with a song.",
+            "Germ glitter test: rub glitter on hands, then wash it off."
+          ],
+          "assessment": "Child follows all steps.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Healthy Food",
+      "homeConnection": "Pack a fruit in the tiffin tomorrow.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading three-letter words with pictures",
+          "objective": "Read sat, pat, pin, tap, nap.",
+          "materials": "Word cards and picture cards",
+          "steps": [
+            "Teacher blends a word card slowly; children read it together.",
+            "Match word cards to pictures.",
+            "Each child reads one word to the teacher."
+          ],
+          "assessment": "Child reads two words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Sorting food by type",
+          "objective": "Group foods into fruits, vegetables and grains.",
+          "materials": "Real foods or pictures",
+          "steps": [
+            "Name each item.",
+            "Sort into three baskets.",
+            "Count how many in each basket."
+          ],
+          "assessment": "Child sorts four items correctly.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Healthy and junk food",
+          "objective": "Choose healthy food.",
+          "materials": "Food picture cards",
+          "steps": [
+            "Show a card; thumbs up for healthy, thumbs down for junk.",
+            "Talk: why do we need healthy food?",
+            "Make a 'healthy plate' on paper."
+          ],
+          "assessment": "Child names two healthy foods.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Vegetable printing",
+          "objective": "Print with vegetables.",
+          "materials": "Cut okra, potato, onion; paint; paper",
+          "steps": [
+            "Dip vegetable halves in paint.",
+            "Print patterns.",
+            "Name the shapes the prints make."
+          ],
+          "assessment": "Child makes a pattern.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Exercise and Rest",
+      "homeConnection": "Do five minutes of exercise with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Letters on slate: s, a, t, p, i, n",
+          "objective": "Write the six letters.",
+          "materials": "Slate, chalk",
+          "steps": [
+            "Teacher says a sound; children write the letter.",
+            "Check and correct formation.",
+            "Read all six together."
+          ],
+          "assessment": "Child writes four letters correctly.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Patterns: AB patterns",
+          "objective": "Copy and continue an AB pattern.",
+          "materials": "Beads, blocks of two colours",
+          "steps": [
+            "Make red-blue-red-blue; children say the pattern.",
+            "Children continue it.",
+            "Make a clap-jump pattern."
+          ],
+          "assessment": "Child continues an AB pattern.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "स्वर ऐ — ऐ से ऐनक",
+          "objective": "Recognise ऐ and tell ए from ऐ.",
+          "materials": "ऐ card, spectacles",
+          "steps": [
+            "Say 'ऐ से ऐनक'; try on spectacles.",
+            "Compare ए and ऐ.",
+            "Sort pictures under ए or ऐ."
+          ],
+          "assessment": "Child sorts three pictures.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Yoga for kids",
+          "objective": "Stretch and balance.",
+          "materials": "Mats",
+          "steps": [
+            "Tree pose, cat-cow, butterfly.",
+            "Hold each for a count of five.",
+            "Lie down and relax."
+          ],
+          "assessment": "Child holds two poses.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Safety and Good Habits",
+      "homeConnection": "Teach your child your phone number this week.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Conversation: good habits",
+          "objective": "Speak about daily habits.",
+          "materials": "Habit picture cards",
+          "steps": [
+            "Show cards: brushing, bathing, sleeping early.",
+            "Children say 'I brush my teeth every morning.'",
+            "Talk about bad habits: nail biting."
+          ],
+          "assessment": "Child speaks a full sentence about a habit.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number recap 1 to 10 with a number walk",
+          "objective": "Recognise numbers 1 to 10 in any order.",
+          "materials": "Number mats on floor",
+          "steps": [
+            "Teacher calls a number; child jumps on it.",
+            "Count objects and step on the matching number.",
+            "Play in teams."
+          ],
+          "assessment": "Child jumps on the right number.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Safety: safe and unsafe",
+          "objective": "Know basic safety rules.",
+          "materials": "Safety picture cards (road, stove, socket)",
+          "steps": [
+            "Show each card: safe or unsafe?",
+            "Talk about what to do instead.",
+            "Learn: never go with strangers."
+          ],
+          "assessment": "Child explains one safety rule.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Positive learning habits · CG-13",
+          "topic": "Story: \"Rohan and the Hot Pan\"",
+          "objective": "Listen and answer.",
+          "materials": "Picture cards",
+          "steps": [
+            "Rohan nearly touches a hot pan and learns to ask an adult.",
+            "Children predict what happens next.",
+            "Ask three questions."
+          ],
+          "assessment": "Child answers two questions.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Healthy Me Day (theme day)",
+      "homeConnection": "Weekend: let your child help make a salad.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "April sound and word check",
+          "objective": "Revise sounds and words.",
+          "materials": "Sound cards, word cards",
+          "steps": [
+            "Each child reads a few sounds and one word to the teacher.",
+            "Others play with sound puzzles.",
+            "Praise effort."
+          ],
+          "assessment": "Teacher records the April observation.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "April number check",
+          "objective": "Revise numbers and shapes.",
+          "materials": "Counters, shapes, number cards",
+          "steps": [
+            "Count out a number of counters.",
+            "Name three shapes.",
+            "Write 1 to 6 on slate."
+          ],
+          "assessment": "Teacher records the April observation.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "अ to ऐ swar song and recap",
+          "objective": "Read eight swar.",
+          "materials": "Swar chart",
+          "steps": [
+            "Sing the swar song.",
+            "Read the eight letters.",
+            "Match letters to pictures."
+          ],
+          "assessment": "Child reads eight swar.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Healthy plate show-and-tell",
+          "objective": "Speak confidently.",
+          "materials": "Healthy plates made on Tuesday",
+          "steps": [
+            "Each child shows their healthy plate.",
+            "Say what is on it and why it is healthy.",
+            "Stickers and goodbye song."
+          ],
+          "assessment": "Child speaks about their plate.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

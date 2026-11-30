@@ -18,10 +18,11 @@ public final class LibraryModels {
     }
 
     /**
+     * @param phase          Aadharshila phase: INITIATION, EXPLORATION or REINFORCEMENT
      * @param gapWeeksBefore non-teaching weeks (summer, Diwali, winter break) between the previous week and this one
      */
     @JsonIgnoreProperties(ignoreUnknown = true)
-    public record CalendarWeek(int weekNo, String month, String theme, String title, int gapWeeksBefore) {
+    public record CalendarWeek(int weekNo, String month, String phase, String theme, String title, int gapWeeksBefore) {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)

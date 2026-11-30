@@ -1,0 +1,350 @@
+{
+  "weekNo": 3,
+  "title": "My Body and Senses",
+  "learningOutcome": "Children read -en and -et words, use sight words he, she, we, add within 5 using objects, write च and छ, and describe body parts, joints and how exercise helps.",
+  "assessmentChecklist": [
+    "Reads 4 -en and -et words (CG-11)",
+    "Reads he, she, we in sentences (CG-11)",
+    "Adds two groups within 5 using objects (CG-8)",
+    "Writes च and छ (CG-10)",
+    "Names joints and says why exercise is good (CG-3)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "My Body",
+      "homeConnection": "Point to elbows, knees and shoulders at home.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "-en word family",
+          "objective": "Read hen, pen, ten, men, den.",
+          "materials": "Letter cards, pictures",
+          "steps": [
+            "Blend h-en, hen!",
+            "Change the first letter.",
+            "Match words to pictures."
+          ],
+          "assessment": "Child reads four -en words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Addition with objects (sum to 5)",
+          "objective": "Put two groups together and count all.",
+          "materials": "Counters, two plates",
+          "steps": [
+            "2 counters and 1 counter: put together, how many?",
+            "Children make their own sums.",
+            "Say the sum: 2 and 1 make 3."
+          ],
+          "assessment": "Child adds two small groups correctly.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन च — च से चम्मच",
+          "objective": "Recognise and write च.",
+          "materials": "च card, spoon",
+          "steps": [
+            "Say 'च से चम्मच'.",
+            "Show the strokes.",
+            "Write a row of च."
+          ],
+          "assessment": "Child writes च.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Body outline labelling",
+          "objective": "Label body parts.",
+          "materials": "Chart paper, word cards",
+          "steps": [
+            "Trace a child on chart paper.",
+            "Stick word cards: head, neck, shoulder, elbow, knee.",
+            "Read the labels together."
+          ],
+          "assessment": "Child places three labels correctly.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Joints and Movement",
+      "homeConnection": "Do a stretching exercise together.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: he, she, we",
+          "objective": "Read sight words in sentences.",
+          "materials": "Sentence strips",
+          "steps": [
+            "Read: 'He is a man. She is ten. We can run.'",
+            "Children point to the sight words.",
+            "Make sentences about classmates."
+          ],
+          "assessment": "Child reads a sentence with he or she.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Addition stories",
+          "objective": "Solve spoken addition stories.",
+          "materials": "Counters",
+          "steps": [
+            "Story: 2 birds sat on a tree, 2 more came. How many?",
+            "Children act it out with counters.",
+            "Make their own story."
+          ],
+          "assessment": "Child solves two stories.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Joints: bend and move",
+          "objective": "Find joints and how they help us move.",
+          "materials": "Paper puppet with split pins",
+          "steps": [
+            "Bend elbows, knees, wrists, neck.",
+            "Try walking without bending knees: hard!",
+            "Make a paper puppet with moving joints."
+          ],
+          "assessment": "Child names three joints.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Rhyme: \"Hokey Pokey\"",
+          "objective": "Move body parts in rhythm.",
+          "materials": "Music",
+          "steps": [
+            "Sing and do the actions.",
+            "Name each part as it moves.",
+            "Cool down."
+          ],
+          "assessment": "Child follows the actions.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Senses Review",
+      "homeConnection": "Read 'The hen is in the den.' with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "-et word family",
+          "objective": "Read net, wet, jet, pet, vet.",
+          "materials": "Letter cards, pictures",
+          "steps": [
+            "Blend n-et, net!",
+            "Change the first letter.",
+            "Read words in a short sentence."
+          ],
+          "assessment": "Child reads four -et words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Number names six to ten",
+          "objective": "Read number names six to ten.",
+          "materials": "Number-name cards",
+          "steps": [
+            "Read six to ten.",
+            "Match names to numerals.",
+            "Write 'six' and 'seven'."
+          ],
+          "assessment": "Child matches the names.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन छ — छ से छतरी",
+          "objective": "Recognise and write छ.",
+          "materials": "छ card, umbrella",
+          "steps": [
+            "Say 'छ से छतरी'.",
+            "Show strokes; compare with च.",
+            "Write a row of छ."
+          ],
+          "assessment": "Child writes छ.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Senses experiments",
+          "objective": "Test senses with simple experiments.",
+          "materials": "Blindfold, food samples, sound shakers",
+          "steps": [
+            "Taste with nose closed: is it harder?",
+            "Guess shakers by sound.",
+            "Record results with smileys."
+          ],
+          "assessment": "Child explains one result.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Exercise and Health",
+      "homeConnection": "Go for a walk together this weekend.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: \"The Pet Hen\"",
+          "objective": "Read a short decodable text.",
+          "materials": "Text: 'Ben has a pet hen. The hen is red. The hen is in a net.'",
+          "steps": [
+            "Teacher reads first.",
+            "Children read in pairs.",
+            "Answer: what colour is the hen?"
+          ],
+          "assessment": "Child reads the text.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Addition on a number line",
+          "objective": "Add by hopping on a number line.",
+          "materials": "Floor number line",
+          "steps": [
+            "Start at 2, hop 3: where do we land?",
+            "Children solve sums by hopping.",
+            "Write one sum: 2 + 3 = 5."
+          ],
+          "assessment": "Child solves sums by hopping.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Why exercise?",
+          "objective": "Notice heartbeat and breathing after exercise.",
+          "materials": "Open space",
+          "steps": [
+            "Feel the heartbeat while sitting.",
+            "Run on the spot for 30 seconds.",
+            "Feel it again: faster! Talk about why."
+          ],
+          "assessment": "Child says why exercise is good.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Positive learning habits · CG-13",
+          "topic": "Story: \"Lazy Leo Learns to Play\"",
+          "objective": "Listen, predict and retell.",
+          "materials": "Picture cards",
+          "steps": [
+            "Leo watches TV all day and feels tired.",
+            "Children predict what he should do.",
+            "Retell the story in order with picture cards."
+          ],
+          "assessment": "Child retells in order.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "My Body Day (theme day)",
+      "homeConnection": "Weekend: write the names of five body parts.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Write sentences about my body",
+          "objective": "Write two sentences.",
+          "materials": "Notebooks",
+          "steps": [
+            "Brainstorm: I have two eyes. I can run.",
+            "Write two sentences.",
+            "Read to a buddy."
+          ],
+          "assessment": "Child writes two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Addition quiz",
+          "objective": "Revise addition within 5.",
+          "materials": "Counters, quiz cards",
+          "steps": [
+            "Solve sums with counters.",
+            "Team quiz.",
+            "Correct mistakes together."
+          ],
+          "assessment": "Teacher records the weekly observation.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "क to छ recap",
+          "objective": "Read and write six vyanjan.",
+          "materials": "Letter cards",
+          "steps": [
+            "Read cards in mixed order.",
+            "Write the six letters.",
+            "Say one word for each."
+          ],
+          "assessment": "Child reads six letters.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement relay",
+          "objective": "Run, hop and balance in a relay.",
+          "materials": "Cones, beanbags",
+          "steps": [
+            "Teams run, hop and walk carrying a beanbag on the head.",
+            "Cheer for all teams.",
+            "Cool down and stretch."
+          ],
+          "assessment": "Child completes the relay.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

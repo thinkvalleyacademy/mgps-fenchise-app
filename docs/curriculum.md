@@ -24,9 +24,14 @@ pick up newly written weeks.
 
 ```
 mgpsfren-backend/src/main/resources/curriculum/mgps/
-  calendar.json                 38 teaching weeks: weekNo, month, theme, title, gapWeeksBefore
+  calendar.json                 38 teaching weeks: weekNo, month, phase, theme, title, gapWeeksBefore
   tracks/{TRACK}/week-NN.json   one file per written week per track
 ```
+
+Standards: NCF-FS 2022 (domains and curricular goals CG-1 to CG-13), Aadharshila 2024 (year phases:
+`INITIATION` weeks 1-4, `EXPLORATION` weeks 5-32, `REINFORCEMENT` weeks 33-38) and NCERT Learning Outcomes
+(weekly observation checklist). Every period's `learningDomain` is `<Domain> · CG-n`, every checklist item ends
+with `(CG-n)`, and periods are play blocks, not textbook subjects. Play/Nursery/LKG files use no worksheets.
 
 `gapWeeksBefore` is the number of non-teaching weeks before that week (summer, Diwali, winter break).
 Schools adjust real dates afterwards with the shift endpoint.

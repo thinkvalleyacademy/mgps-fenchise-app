@@ -3,34 +3,39 @@
     {
       "weekNo": 1,
       "month": "April",
-      "theme": "Myself and My Body",
+      "phase": "INITIATION",
+      "theme": "Settling In: Me and My School",
       "title": "This Is Me",
       "gapWeeksBefore": 0
     },
     {
       "weekNo": 2,
       "month": "April",
-      "theme": "Myself and My Body",
-      "title": "My Body",
+      "phase": "INITIATION",
+      "theme": "Settling In: Me and My School",
+      "title": "My School and My Friends",
       "gapWeeksBefore": 0
     },
     {
       "weekNo": 3,
       "month": "April",
-      "theme": "Myself and My Body",
-      "title": "My Senses",
+      "phase": "INITIATION",
+      "theme": "Settling In: Me and My School",
+      "title": "My Body and Senses",
       "gapWeeksBefore": 0
     },
     {
       "weekNo": 4,
       "month": "April",
-      "theme": "Myself and My Body",
-      "title": "Healthy Me",
+      "phase": "INITIATION",
+      "theme": "Settling In: Me and My School",
+      "title": "Healthy, Happy Me",
       "gapWeeksBefore": 0
     },
     {
       "weekNo": 5,
       "month": "May",
+      "phase": "EXPLORATION",
       "theme": "My Family",
       "title": "My Family",
       "gapWeeksBefore": 0
@@ -38,6 +43,7 @@
     {
       "weekNo": 6,
       "month": "May",
+      "phase": "EXPLORATION",
       "theme": "My Family",
       "title": "Family Love",
       "gapWeeksBefore": 0
@@ -45,6 +51,7 @@
     {
       "weekNo": 7,
       "month": "July",
+      "phase": "EXPLORATION",
       "theme": "My Home and Good Habits",
       "title": "My Home",
       "gapWeeksBefore": 7
@@ -52,6 +59,7 @@
     {
       "weekNo": 8,
       "month": "July",
+      "phase": "EXPLORATION",
       "theme": "My Home and Good Habits",
       "title": "Rooms and Things at Home",
       "gapWeeksBefore": 0
@@ -59,6 +67,7 @@
     {
       "weekNo": 9,
       "month": "July",
+      "phase": "EXPLORATION",
       "theme": "My Home and Good Habits",
       "title": "Good Habits",
       "gapWeeksBefore": 0
@@ -66,6 +75,7 @@
     {
       "weekNo": 10,
       "month": "July",
+      "phase": "EXPLORATION",
       "theme": "My Home and Good Habits",
       "title": "Safety at Home",
       "gapWeeksBefore": 0
@@ -73,6 +83,7 @@
     {
       "weekNo": 11,
       "month": "August",
+      "phase": "EXPLORATION",
       "theme": "Food: Fruits and Vegetables",
       "title": "Fruits",
       "gapWeeksBefore": 0
@@ -80,6 +91,7 @@
     {
       "weekNo": 12,
       "month": "August",
+      "phase": "EXPLORATION",
       "theme": "Food: Fruits and Vegetables",
       "title": "Vegetables",
       "gapWeeksBefore": 0
@@ -87,6 +99,7 @@
     {
       "weekNo": 13,
       "month": "August",
+      "phase": "EXPLORATION",
       "theme": "Food: Fruits and Vegetables",
       "title": "Healthy Food",
       "gapWeeksBefore": 0
@@ -94,6 +107,7 @@
     {
       "weekNo": 14,
       "month": "August",
+      "phase": "EXPLORATION",
       "theme": "Food: Fruits and Vegetables",
       "title": "Food We Share",
       "gapWeeksBefore": 0
@@ -101,6 +115,7 @@
     {
       "weekNo": 15,
       "month": "September",
+      "phase": "EXPLORATION",
       "theme": "Animals and Birds",
       "title": "Pet Animals",
       "gapWeeksBefore": 0
@@ -108,6 +123,7 @@
     {
       "weekNo": 16,
       "month": "September",
+      "phase": "EXPLORATION",
       "theme": "Animals and Birds",
       "title": "Farm Animals",
       "gapWeeksBefore": 0
@@ -115,6 +131,7 @@
     {
       "weekNo": 17,
       "month": "September",
+      "phase": "EXPLORATION",
       "theme": "Animals and Birds",
       "title": "Wild Animals",
       "gapWeeksBefore": 0
@@ -122,6 +139,7 @@
     {
       "weekNo": 18,
       "month": "September",
+      "phase": "EXPLORATION",
       "theme": "Animals and Birds",
       "title": "Birds and Insects",
       "gapWeeksBefore": 0
@@ -129,6 +147,7 @@
     {
       "weekNo": 19,
       "month": "October",
+      "phase": "EXPLORATION",
       "theme": "Plants and Our Festivals",
       "title": "Plants Around Us",
       "gapWeeksBefore": 0
@@ -136,6 +155,7 @@
     {
       "weekNo": 20,
       "month": "October",
+      "phase": "EXPLORATION",
       "theme": "Plants and Our Festivals",
       "title": "Parts of a Plant",
       "gapWeeksBefore": 0
@@ -143,6 +163,7 @@
     {
       "weekNo": 21,
       "month": "October",
+      "phase": "EXPLORATION",
       "theme": "Plants and Our Festivals",
       "title": "Festival of Lights",
       "gapWeeksBefore": 0
@@ -150,6 +171,7 @@
     {
       "weekNo": 22,
       "month": "November",
+      "phase": "EXPLORATION",
       "theme": "Transport and Safety",
       "title": "Road Transport",
       "gapWeeksBefore": 2
@@ -157,6 +179,7 @@
     {
       "weekNo": 23,
       "month": "November",
+      "phase": "EXPLORATION",
       "theme": "Transport and Safety",
       "title": "Water and Air Transport",
       "gapWeeksBefore": 0
@@ -164,6 +187,7 @@
     {
       "weekNo": 24,
       "month": "November",
+      "phase": "EXPLORATION",
       "theme": "Transport and Safety",
       "title": "Road Safety",
       "gapWeeksBefore": 0
@@ -171,6 +195,7 @@
     {
       "weekNo": 25,
       "month": "November",
+      "phase": "EXPLORATION",
       "theme": "Transport and Safety",
       "title": "Transport Review",
       "gapWeeksBefore": 0
@@ -178,6 +203,7 @@
     {
       "weekNo": 26,
       "month": "December",
+      "phase": "EXPLORATION",
       "theme": "Community Helpers",
       "title": "Helpers Who Keep Us Safe",
       "gapWeeksBefore": 0
@@ -185,6 +211,7 @@
     {
       "weekNo": 27,
       "month": "December",
+      "phase": "EXPLORATION",
       "theme": "Community Helpers",
       "title": "Helpers Who Keep Us Healthy",
       "gapWeeksBefore": 0
@@ -192,6 +219,7 @@
     {
       "weekNo": 28,
       "month": "December",
+      "phase": "EXPLORATION",
       "theme": "Community Helpers",
       "title": "Christmas and Sharing",
       "gapWeeksBefore": 0
@@ -199,6 +227,7 @@
     {
       "weekNo": 29,
       "month": "January",
+      "phase": "EXPLORATION",
       "theme": "Seasons and Weather",
       "title": "Winter",
       "gapWeeksBefore": 2
@@ -206,6 +235,7 @@
     {
       "weekNo": 30,
       "month": "January",
+      "phase": "EXPLORATION",
       "theme": "Seasons and Weather",
       "title": "Seasons",
       "gapWeeksBefore": 0
@@ -213,6 +243,7 @@
     {
       "weekNo": 31,
       "month": "January",
+      "phase": "EXPLORATION",
       "theme": "Seasons and Weather",
       "title": "Our Country",
       "gapWeeksBefore": 0
@@ -220,49 +251,56 @@
     {
       "weekNo": 32,
       "month": "February",
+      "phase": "EXPLORATION",
       "theme": "Water, Air and Our Earth",
-      "title": "Water",
+      "title": "Water, Air and Sky",
       "gapWeeksBefore": 1
     },
     {
       "weekNo": 33,
       "month": "February",
-      "theme": "Water, Air and Our Earth",
-      "title": "Air",
+      "phase": "REINFORCEMENT",
+      "theme": "Reinforcement: Revisit and Observe",
+      "title": "Revisit: Me, Family and Home",
       "gapWeeksBefore": 0
     },
     {
       "weekNo": 34,
       "month": "February",
-      "theme": "Water, Air and Our Earth",
-      "title": "Sun, Moon and Stars",
+      "phase": "REINFORCEMENT",
+      "theme": "Reinforcement: Revisit and Observe",
+      "title": "Revisit: Food, Animals and Plants",
       "gapWeeksBefore": 0
     },
     {
       "weekNo": 35,
       "month": "February",
-      "theme": "Water, Air and Our Earth",
-      "title": "Our Earth",
+      "phase": "REINFORCEMENT",
+      "theme": "Reinforcement: Revisit and Observe",
+      "title": "Revisit: Transport, Helpers and Seasons",
       "gapWeeksBefore": 0
     },
     {
       "weekNo": 36,
       "month": "March",
-      "theme": "Revision and Celebration",
+      "phase": "REINFORCEMENT",
+      "theme": "Reinforcement: Celebrate and Observe",
       "title": "Colours of Holi",
       "gapWeeksBefore": 0
     },
     {
       "weekNo": 37,
       "month": "March",
-      "theme": "Revision and Celebration",
-      "title": "Revision and Assessment",
+      "phase": "REINFORCEMENT",
+      "theme": "Reinforcement: Celebrate and Observe",
+      "title": "Progress Observation Week",
       "gapWeeksBefore": 0
     },
     {
       "weekNo": 38,
       "month": "March",
-      "theme": "Revision and Celebration",
+      "phase": "REINFORCEMENT",
+      "theme": "Reinforcement: Celebrate and Observe",
       "title": "Annual Day and Goodbye",
       "gapWeeksBefore": 0
     }

@@ -1,0 +1,350 @@
+{
+  "weekNo": 4,
+  "title": "Healthy, Happy Me",
+  "learningOutcome": "Children read -ig and -in words and simple sentences, take away within 5, write ज and झ, and explain healthy food, hygiene and safety rules.",
+  "assessmentChecklist": [
+    "Reads 4 -ig and -in words (CG-11)",
+    "Reads a three-sentence text (CG-11)",
+    "Takes away within 5 using objects (CG-8)",
+    "Writes ज and झ (CG-10)",
+    "Explains three healthy habits and two safety rules (CG-1)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Healthy Food",
+      "homeConnection": "Make a healthy breakfast together.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "-ig word family",
+          "objective": "Read pig, big, dig, wig, fig.",
+          "materials": "Letter cards, pictures",
+          "steps": [
+            "Blend p-ig, pig!",
+            "Change the first letter.",
+            "Match words to pictures."
+          ],
+          "assessment": "Child reads four -ig words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Take away with objects",
+          "objective": "Take away and count what is left.",
+          "materials": "Counters",
+          "steps": [
+            "5 counters, take away 2: how many left?",
+            "Children make their own.",
+            "Say: 5 take away 2 is 3."
+          ],
+          "assessment": "Child solves take-away correctly.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन ज — ज से जहाज़",
+          "objective": "Recognise and write ज.",
+          "materials": "ज card, ship picture",
+          "steps": [
+            "Say 'ज से जहाज़'.",
+            "Show strokes.",
+            "Write a row of ज."
+          ],
+          "assessment": "Child writes ज.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Healthy plate collage",
+          "objective": "Make a balanced plate.",
+          "materials": "Paper plates, food pictures, glue",
+          "steps": [
+            "Choose foods for a healthy plate.",
+            "Paste and label two foods.",
+            "Explain the plate to a friend."
+          ],
+          "assessment": "Child explains their plate.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Hygiene",
+      "homeConnection": "Cut nails and check them together.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "-in word family",
+          "objective": "Read pin, bin, tin, win, fin.",
+          "materials": "Letter cards, pictures",
+          "steps": [
+            "Blend p-in, pin!",
+            "Change the first letter.",
+            "Read in a sentence: 'The pin is in the tin.'"
+          ],
+          "assessment": "Child reads four -in words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Take-away stories",
+          "objective": "Solve spoken take-away stories.",
+          "materials": "Counters",
+          "steps": [
+            "Story: 4 mangoes, I ate 1. How many left?",
+            "Act out with counters.",
+            "Make their own story."
+          ],
+          "assessment": "Child solves two stories.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Hygiene habits",
+          "objective": "Know daily hygiene habits.",
+          "materials": "Toothbrush, comb, nail cutter, soap",
+          "steps": [
+            "Talk through each item and when to use it.",
+            "Demonstrate brushing for two minutes.",
+            "Make a daily hygiene tick chart for home."
+          ],
+          "assessment": "Child names three hygiene habits.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Song: \"Brush, Brush, Brush Your Teeth\"",
+          "objective": "Sing and act.",
+          "materials": "None",
+          "steps": [
+            "Sing with actions.",
+            "Add verses for other habits.",
+            "Perform in groups."
+          ],
+          "assessment": "Child sings and acts.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Exercise and Sleep",
+      "homeConnection": "Keep a fixed bedtime this week.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: \"Pig Can Dig\"",
+          "objective": "Read a short decodable text.",
+          "materials": "Text: 'The big pig can dig. It digs in the mud. The pig is hot.'",
+          "steps": [
+            "Teacher reads first.",
+            "Children read in pairs.",
+            "Answer: where does the pig dig?"
+          ],
+          "assessment": "Child reads the text.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Addition and take away mix",
+          "objective": "Choose to add or take away.",
+          "materials": "Counters, picture problems",
+          "steps": [
+            "Show a picture problem: more came or some left?",
+            "Decide add or take away.",
+            "Solve with counters."
+          ],
+          "assessment": "Child chooses the right operation.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन झ — झ से झंडा",
+          "objective": "Recognise and write झ.",
+          "materials": "झ card, flag",
+          "steps": [
+            "Say 'झ से झंडा'.",
+            "Show strokes; compare with ज.",
+            "Write a row of झ."
+          ],
+          "assessment": "Child writes झ.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Yoga and relaxation",
+          "objective": "Stretch and relax.",
+          "materials": "Mats",
+          "steps": [
+            "Tree, cobra, butterfly poses.",
+            "Hold each for a count of five.",
+            "Guided rest for two minutes."
+          ],
+          "assessment": "Child holds three poses.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Safety Rules",
+      "homeConnection": "Practise your address and phone number together.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Write -ig and -in words",
+          "objective": "Write words to match pictures.",
+          "materials": "Light worksheet",
+          "steps": [
+            "Revise blending.",
+            "Write pig, big, pin, bin, tin.",
+            "Read to a partner."
+          ],
+          "assessment": "Child writes four words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number check to 50",
+          "objective": "Revise numbers, tens and before/after.",
+          "materials": "Number cards",
+          "steps": [
+            "Order mixed cards from 30 to 40.",
+            "Count in tens to 50.",
+            "Before and after quiz."
+          ],
+          "assessment": "Child orders the cards.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Safety: road, home and strangers",
+          "objective": "Know basic safety rules.",
+          "materials": "Safety picture cards, traffic light model",
+          "steps": [
+            "Traffic lights: red stop, yellow wait, green go.",
+            "Home: no touching sockets or the stove.",
+            "Good touch, bad touch; say no, go, tell."
+          ],
+          "assessment": "Child explains two safety rules.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Role play: what would you do?",
+          "objective": "Practise safe choices.",
+          "materials": "Scenario cards",
+          "steps": [
+            "A stranger offers chocolate: what do you do?",
+            "You get lost in a market: what do you do?",
+            "Children act out safe answers."
+          ],
+          "assessment": "Child gives a safe answer.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Healthy Me Day (theme day)",
+      "homeConnection": "Weekend: help make a salad and name the vegetables.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "April reading check",
+          "objective": "Revise word families and sight words.",
+          "materials": "Word cards, short texts",
+          "steps": [
+            "Each child reads a few words and a short text to the teacher.",
+            "Others play word-building games.",
+            "Praise effort."
+          ],
+          "assessment": "Teacher records the April observation.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "April number check",
+          "objective": "Revise numbers to 50, addition and take away.",
+          "materials": "Counters, quiz cards",
+          "steps": [
+            "Write 1 to 50 quickly in groups.",
+            "Solve two sums and two take-aways.",
+            "Count in tens."
+          ],
+          "assessment": "Teacher records the April observation.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "क to झ recap",
+          "objective": "Read and write eight vyanjan.",
+          "materials": "Letter cards",
+          "steps": [
+            "Read the letters in order and mixed.",
+            "Write the eight letters.",
+            "Match letters to pictures."
+          ],
+          "assessment": "Child reads eight letters.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Healthy habits presentation",
+          "objective": "Speak confidently.",
+          "materials": "Hygiene tick charts",
+          "steps": [
+            "Each child shares one habit they did every day.",
+            "Class claps.",
+            "Stickers and goodbye."
+          ],
+          "assessment": "Child presents clearly.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

@@ -108,7 +108,7 @@ public class CurriculumService {
     @Transactional(readOnly = true)
     public LibrarySummary getLibrary() {
         List<LibraryCalendarWeek> calendar = library.calendarWeeks().stream()
-            .map(w -> new LibraryCalendarWeek(w.weekNo(), w.month(), w.theme(), w.title(), w.gapWeeksBefore()))
+            .map(w -> new LibraryCalendarWeek(w.weekNo(), w.month(), w.phase(), w.theme(), w.title(), w.gapWeeksBefore()))
             .toList();
         return new LibrarySummary(calendar, library.availableWeeks());
     }
