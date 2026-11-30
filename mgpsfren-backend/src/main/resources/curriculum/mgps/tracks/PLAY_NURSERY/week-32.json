@@ -1,0 +1,350 @@
+{
+  "weekNo": 32,
+  "title": "Water, Air and Sky",
+  "learningOutcome": "Children settle back after the short break, talk about uses of water and saving it, feel moving air, name the sun, moon and stars, tell day from night, and count to 10.",
+  "assessmentChecklist": [
+    "Names two uses of water (CG-6)",
+    "Says one way to save water (CG-5)",
+    "Tells day from night (CG-7)",
+    "Counts and picks 1 to 10 objects (CG-8)",
+    "Feels and names moving air (CG-2)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Water Everywhere",
+      "homeConnection": "Let your child help water plants and turn off the tap tightly.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Welcome back and water talk",
+          "objective": "Speak about water.",
+          "materials": "Pictures: drinking, bathing, plants, cooking",
+          "steps": [
+            "Hello song.",
+            "What do we use water for?",
+            "Each child says one use."
+          ],
+          "assessment": "Child names one use.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting cups to 10",
+          "objective": "Count to ten.",
+          "materials": "Cups, jug",
+          "steps": [
+            "Pour water into ten cups.",
+            "Count.",
+            "Full and empty."
+          ],
+          "assessment": "Child counts ten.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Water play: pour and sieve",
+          "objective": "Feel water.",
+          "materials": "Tubs, sieves, cups",
+          "steps": [
+            "Pour through a sieve.",
+            "Warm and cool water.",
+            "Wipe up."
+          ],
+          "assessment": "Child pours and talks.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Machhli Jal Ki Rani Hai\"",
+          "objective": "Recite a Hindi rhyme.",
+          "materials": "None",
+          "steps": [
+            "Recite with fish actions.",
+            "Repeat.",
+            "Add an English water rhyme."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Save Water",
+      "homeConnection": "Close the tap while brushing with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Saving water",
+          "objective": "Know how to save water.",
+          "materials": "Tap picture, bucket",
+          "steps": [
+            "Close the tap while brushing.",
+            "Use a mug, not a running tap.",
+            "Children act."
+          ],
+          "assessment": "Child says one way.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Big and small containers",
+          "objective": "Compare which holds more.",
+          "materials": "Bottles, jug, cup",
+          "steps": [
+            "Which holds more?",
+            "Fill and check.",
+            "Order three."
+          ],
+          "assessment": "Child orders three.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Water drop craft",
+          "objective": "Make a drop.",
+          "materials": "Blue paper drop, crayons",
+          "steps": [
+            "Draw a happy face.",
+            "Write 'Save water' (teacher).",
+            "Hang."
+          ],
+          "assessment": "Child makes the drop.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement: be a river",
+          "objective": "Move in a line like water.",
+          "materials": "Music",
+          "steps": [
+            "Flow slowly in a line.",
+            "Splash fast.",
+            "Rest."
+          ],
+          "assessment": "Child moves with the group.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Moving Air",
+      "homeConnection": "Fly a paper pinwheel with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Feel the air",
+          "objective": "Feel moving air.",
+          "materials": "Fan, paper strips, balloon",
+          "steps": [
+            "Wave paper strips near a fan.",
+            "Blow up a balloon; let air out on hands.",
+            "Air is all around us."
+          ],
+          "assessment": "Child names moving air.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Light things fly",
+          "objective": "Find what air can move.",
+          "materials": "Feather, paper, stone, block",
+          "steps": [
+            "Blow each object.",
+            "Which moved?",
+            "Sort moved and not moved."
+          ],
+          "assessment": "Child sorts three.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Pinwheel craft",
+          "objective": "Make a pinwheel.",
+          "materials": "Pre-cut square, pin, straw (teacher helps)",
+          "steps": [
+            "Colour the square.",
+            "Teacher folds and pins.",
+            "Blow and watch it spin."
+          ],
+          "assessment": "Child spins the pinwheel.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Wind and the Sun\"",
+          "objective": "Listen and talk about kindness.",
+          "materials": "Picture cards",
+          "steps": [
+            "The wind blows hard; the sun shines gently.",
+            "Who made the man take off his coat?",
+            "Talk: gentle is strong."
+          ],
+          "assessment": "Child says who won.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Day and Night Sky",
+      "homeConnection": "Look at the moon and stars with your child tonight.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Day and night",
+          "objective": "Tell day from night.",
+          "materials": "Day and night picture cards",
+          "steps": [
+            "Sun in the day; moon and stars at night.",
+            "Sort activities: play, sleep.",
+            "Act day and night."
+          ],
+          "assessment": "Child sorts three.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting stars to 10",
+          "objective": "Count to ten.",
+          "materials": "Star stickers, dark paper",
+          "steps": [
+            "Stick stars.",
+            "Count.",
+            "Show fingers."
+          ],
+          "assessment": "Child counts ten.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing recap: all strokes",
+          "objective": "Revise the year's strokes.",
+          "materials": "Sand tray, crayons",
+          "steps": [
+            "Air-draw lines, curves, zigzags, circles.",
+            "Practise in the sand.",
+            "Nursery: draw on chart paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws four strokes.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Twinkle, Twinkle\" and \"Chanda Mama\"",
+          "objective": "Recite in two languages.",
+          "materials": "None",
+          "steps": [
+            "Recite both.",
+            "Act.",
+            "Sing softly."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Water, Air and Sky Day (theme day)",
+      "homeConnection": "Weekend: look at the sky with your child in the day and at night.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: the sky",
+          "objective": "Speak about the sky.",
+          "materials": "Drawings",
+          "steps": [
+            "'I saw the moon.'",
+            "Friends listen.",
+            "Display."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Recap: day and night, counting",
+          "objective": "Revise the week.",
+          "materials": "Cards",
+          "steps": [
+            "Day or night.",
+            "Count to ten.",
+            "Save water quiz."
+          ],
+          "assessment": "Teacher fills the weekly checklist.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Night sky painting",
+          "objective": "Paint a sky.",
+          "materials": "Dark paper, chalk, star stickers",
+          "steps": [
+            "Draw the moon.",
+            "Add stars.",
+            "Name them."
+          ],
+          "assessment": "Child makes the sky.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Goodbye song",
+          "objective": "Celebrate the week.",
+          "materials": "Music",
+          "steps": [
+            "Sing.",
+            "Wave.",
+            "Stickers."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

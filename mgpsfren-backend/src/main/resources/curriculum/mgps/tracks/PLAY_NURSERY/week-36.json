@@ -1,0 +1,350 @@
+{
+  "weekNo": 36,
+  "title": "Colours of Holi",
+  "learningOutcome": "Children talk about Holi, mix colours to make new ones, use safe natural colours, play together kindly, and revise the colours learned this year.",
+  "assessmentChecklist": [
+    "Names six colours (CG-2)",
+    "Says what happens when two colours mix (CG-7)",
+    "Says one Holi safety rule (CG-1)",
+    "Plays kindly in a group (CG-4)",
+    "Joins a Holi song or dance (CG-12)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks. Holi week: dry natural colours or flower petals only, and only with parents' consent.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Holi Is Coming",
+      "homeConnection": "Talk with your child about Holi and safe colours.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Holi talk",
+          "objective": "Speak about Holi.",
+          "materials": "Pictures",
+          "steps": [
+            "What do we see?",
+            "Colours, gujiya, friends.",
+            "Children share."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Colour count",
+          "objective": "Count colour pots.",
+          "materials": "Colour pots",
+          "steps": [
+            "Count pots.",
+            "Match numbers.",
+            "More or less."
+          ],
+          "assessment": "Child counts.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Colour recap",
+          "objective": "Name colours.",
+          "materials": "Colour cards",
+          "steps": [
+            "Name.",
+            "Hunt.",
+            "Sort."
+          ],
+          "assessment": "Child names six.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Holi song",
+          "objective": "Sing.",
+          "materials": "Music",
+          "steps": [
+            "Sing a simple Holi song.",
+            "Clap.",
+            "Dance."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Mixing Colours",
+      "homeConnection": "Mix two paints with your child and see the new colour.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Colour mixing",
+          "objective": "Mix colours.",
+          "materials": "Red, yellow, blue paint",
+          "steps": [
+            "Red + yellow = orange.",
+            "Blue + yellow = green.",
+            "Red + blue = purple."
+          ],
+          "assessment": "Child says one mix.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Colour patterns",
+          "objective": "Make patterns.",
+          "materials": "Coloured blocks",
+          "steps": [
+            "Make.",
+            "Continue.",
+            "Own."
+          ],
+          "assessment": "Child continues.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Bubble wrap printing",
+          "objective": "Print with colours.",
+          "materials": "Bubble wrap, paint",
+          "steps": [
+            "Paint.",
+            "Print.",
+            "Name colours."
+          ],
+          "assessment": "Child prints.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement: colour run",
+          "objective": "Run to colours.",
+          "materials": "Colour mats",
+          "steps": [
+            "Run to the colour called.",
+            "Jump.",
+            "Rest."
+          ],
+          "assessment": "Child runs to the right colour.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Natural Colours",
+      "homeConnection": "Show your child flowers and spices that give colour.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Colours from nature",
+          "objective": "Know natural colours.",
+          "materials": "Turmeric, beetroot, marigold petals, spinach",
+          "steps": [
+            "Turmeric is yellow, beetroot pink.",
+            "Make a little colour water.",
+            "Natural colours are safe."
+          ],
+          "assessment": "Child names one natural colour.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting petals",
+          "objective": "Count.",
+          "materials": "Petals",
+          "steps": [
+            "Count.",
+            "Sort colours.",
+            "Order."
+          ],
+          "assessment": "Child counts.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: colour strokes",
+          "objective": "Draw strokes with colours.",
+          "materials": "Crayons",
+          "steps": [
+            "Draw lines in different colours.",
+            "Name colours.",
+            "Nursery: on paper. Playgroup: finger painting."
+          ],
+          "assessment": "Nursery child draws three colour strokes.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"Prahlad and Holika\" (simple)",
+          "objective": "Listen to the Holi story.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell simply: good wins over bad.",
+            "Ask: who was kind?",
+            "Talk."
+          ],
+          "assessment": "Child answers.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Safe and Kind Holi",
+      "homeConnection": "Play Holi gently with your child using dry natural colours.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Holi safety",
+          "objective": "Know Holi safety.",
+          "materials": "Pictures",
+          "steps": [
+            "Keep colour away from eyes and mouth.",
+            "Ask before putting colour on someone.",
+            "Wash hands after."
+          ],
+          "assessment": "Child says one rule.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Gujiya counting and sharing",
+          "objective": "Count and share.",
+          "materials": "Toy gujiya",
+          "steps": [
+            "Count.",
+            "Share.",
+            "Fair?"
+          ],
+          "assessment": "Child shares.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Kind play",
+          "objective": "Play kindly.",
+          "materials": "None",
+          "steps": [
+            "Talk: some people don't like colour.",
+            "Ask first.",
+            "Practise asking."
+          ],
+          "assessment": "Child asks politely.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Holi dance",
+          "objective": "Dance.",
+          "materials": "Music, scarves",
+          "steps": [
+            "Dance.",
+            "Throw petals.",
+            "Rest."
+          ],
+          "assessment": "Child dances.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Holi Celebration (theme day)",
+      "homeConnection": "Weekend: celebrate Holi safely with natural colours.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: my favourite colour",
+          "objective": "Speak.",
+          "materials": "None",
+          "steps": [
+            "One sentence.",
+            "Clap.",
+            "Display."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Colour quiz",
+          "objective": "Revise colours.",
+          "materials": "Cards",
+          "steps": [
+            "Name.",
+            "Mix.",
+            "Sort."
+          ],
+          "assessment": "Teacher fills the weekly checklist.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Flower petal Holi",
+          "objective": "Celebrate with petals.",
+          "materials": "Flower petals",
+          "steps": [
+            "Ask friends.",
+            "Shower petals.",
+            "Clean up together."
+          ],
+          "assessment": "Child asks and cleans up.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Goodbye song",
+          "objective": "Celebrate.",
+          "materials": "Stickers",
+          "steps": [
+            "Sing.",
+            "Wave.",
+            "Stickers."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

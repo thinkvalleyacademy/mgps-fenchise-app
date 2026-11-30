@@ -1,0 +1,350 @@
+{
+  "weekNo": 33,
+  "title": "Revisit: Me, Family and Home",
+  "learningOutcome": "Children revisit April to July themes: their name and body, feelings, family and home, colours, numbers 1 to 5 and good habits, while the teacher observes and records progress.",
+  "assessmentChecklist": [
+    "Says own name, age and a parent's name (CG-9)",
+    "Names five body parts (CG-2)",
+    "Names four colours (CG-2)",
+    "Counts and picks 1 to 5 objects (CG-8)",
+    "Shows a good habit without reminders (CG-1)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks. Reinforcement week: repeat favourite activities and note each child's progress on the checklist.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "All About Me Again",
+      "homeConnection": "Look at your child's baby photos together and talk about how they have grown.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "My name, age and family",
+          "objective": "Speak about self.",
+          "materials": "Name cards, photos",
+          "steps": [
+            "'My name is ... I am ... years old.'",
+            "Name a parent.",
+            "Friends clap."
+          ],
+          "assessment": "Child says name, age and a parent's name.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Then and now",
+          "objective": "Notice growth.",
+          "materials": "Baby photos, hand prints from April",
+          "steps": [
+            "Compare hand prints from April with now.",
+            "Which is bigger?",
+            "We have grown!"
+          ],
+          "assessment": "Child compares.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Body parts game",
+          "objective": "Name body parts.",
+          "materials": "Music",
+          "steps": [
+            "Touch your knees, elbows, shoulders.",
+            "Head, Shoulders, Knees and Toes.",
+            "Faster!"
+          ],
+          "assessment": "Child names five parts.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Favourite rhymes from April",
+          "objective": "Recite favourites.",
+          "materials": "None",
+          "steps": [
+            "Children choose rhymes.",
+            "Sing together.",
+            "Clap."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Feelings and Family",
+      "homeConnection": "Ask your child how they feel today and why.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Feelings faces",
+          "objective": "Name feelings.",
+          "materials": "Feeling cards",
+          "steps": [
+            "Happy, sad, angry, scared.",
+            "Show a face; friends guess.",
+            "When do you feel happy?"
+          ],
+          "assessment": "Child names three feelings.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting family members 1 to 5",
+          "objective": "Count to five.",
+          "materials": "Family pictures",
+          "steps": [
+            "Count people.",
+            "Match numbers.",
+            "Show fingers."
+          ],
+          "assessment": "Child counts to five.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Family portrait",
+          "objective": "Draw the family.",
+          "materials": "Paper, crayons",
+          "steps": [
+            "Draw your family.",
+            "Name each person.",
+            "Compare with April drawing."
+          ],
+          "assessment": "Child names family members.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: favourite family story",
+          "objective": "Retell.",
+          "materials": "Picture cards",
+          "steps": [
+            "Children choose a story.",
+            "Retell together.",
+            "Act."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "My Home Again",
+      "homeConnection": "Let your child show you how they tidy their toys.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Rooms and things",
+          "objective": "Match things to rooms.",
+          "materials": "Cards",
+          "steps": [
+            "Match.",
+            "Name rooms.",
+            "Talk."
+          ],
+          "assessment": "Child matches three.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Colour recap",
+          "objective": "Name colours.",
+          "materials": "Objects",
+          "steps": [
+            "Colour hunt.",
+            "Sort.",
+            "Name."
+          ],
+          "assessment": "Child names four.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: lines and curves",
+          "objective": "Revise strokes.",
+          "materials": "Sand tray, crayons",
+          "steps": [
+            "Air-draw.",
+            "Practise.",
+            "Nursery: draw on chart paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws three strokes.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Tidy-up race",
+          "objective": "Put things back.",
+          "materials": "Toys",
+          "steps": [
+            "Song timer.",
+            "Tidy.",
+            "Clap."
+          ],
+          "assessment": "Child tidies.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Good Habits Again",
+      "homeConnection": "Praise your child for one good habit each day.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Good habits check",
+          "objective": "Show good habits.",
+          "materials": "Soap, water, habit cards",
+          "steps": [
+            "Wash hands in steps.",
+            "Magic words.",
+            "Sort good and bad habits."
+          ],
+          "assessment": "Child shows hand washing.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Shapes recap: circle, square, triangle",
+          "objective": "Name shapes.",
+          "materials": "Shapes",
+          "steps": [
+            "Name.",
+            "Find.",
+            "Sort."
+          ],
+          "assessment": "Child names three.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Pretend play: home corner",
+          "objective": "Play roles and share.",
+          "materials": "Toy kitchen",
+          "steps": [
+            "Play.",
+            "Share.",
+            "Tidy."
+          ],
+          "assessment": "Child shares.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Music: favourite songs",
+          "objective": "Sing and dance.",
+          "materials": "Music",
+          "steps": [
+            "Sing.",
+            "Dance.",
+            "Rest."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Revisit Day (theme day)",
+      "homeConnection": "Weekend: tell your child what you are proud of.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Positive learning habits · CG-13",
+          "topic": "Show-and-tell: I can ...",
+          "objective": "Speak about what I can do.",
+          "materials": "None",
+          "steps": [
+            "'I can wear my shoes.'",
+            "Friends clap.",
+            "Make an 'I can' chart."
+          ],
+          "assessment": "Child says one thing.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Observation games: numbers and colours",
+          "objective": "Teacher observes.",
+          "materials": "Counters, colour cards",
+          "steps": [
+            "Count to five.",
+            "Name colours.",
+            "Match."
+          ],
+          "assessment": "Teacher records progress.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Then-and-now hand print",
+          "objective": "Make a new hand print.",
+          "materials": "Paint, paper",
+          "steps": [
+            "Print hands.",
+            "Compare with April.",
+            "Keep for the memory book."
+          ],
+          "assessment": "Child prints.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Goodbye song",
+          "objective": "Celebrate.",
+          "materials": "Stickers",
+          "steps": [
+            "Sing.",
+            "Wave.",
+            "Stickers."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}
