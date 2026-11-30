@@ -1,0 +1,350 @@
+{
+  "weekNo": 14,
+  "title": "Food We Share",
+  "learningOutcome": "Children read a short paragraph with August words, write ह क्ष त्र ज्ञ, revise addition and subtraction within 20, celebrate Independence Day and Raksha Bandhan, and talk about food helpers and sharing.",
+  "assessmentChecklist": [
+    "Reads a short paragraph with long vowel words (CG-11)",
+    "Writes ह, क्ष, त्र and ज्ञ (CG-10)",
+    "Solves mixed sums within 20 (CG-8)",
+    "Names three food helpers and their work (CG-5)",
+    "Writes a two-line thank-you note with help (CG-11)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Food Helpers",
+      "homeConnection": "Tell your child who grows, sells and cooks your food.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: food helpers paragraph",
+          "objective": "Read three linked sentences.",
+          "materials": "Paragraph chart",
+          "steps": [
+            "Read: 'The farmer grows food. The cook makes it. We say thank you.'",
+            "Read again.",
+            "Answer two questions."
+          ],
+          "assessment": "Child reads with help and answers.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Mixed sums to 20",
+          "objective": "Add and subtract within 20.",
+          "materials": "Quiz cards",
+          "steps": [
+            "Solve mixed sums.",
+            "Explain how.",
+            "Check with a partner."
+          ],
+          "assessment": "Child solves five sums.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन ह — ह से हल",
+          "objective": "Recognise and write ह.",
+          "materials": "ह card, plough picture",
+          "steps": [
+            "Say 'ह से हल'; talk about the farmer's plough.",
+            "Show strokes.",
+            "Write ह."
+          ],
+          "assessment": "Child writes ह.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Farmer thank-you card",
+          "objective": "Make a card.",
+          "materials": "Card paper, crayons",
+          "steps": [
+            "Draw a farmer.",
+            "Copy 'Thank you, farmer.'",
+            "Present."
+          ],
+          "assessment": "Child copies the message.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Independence Day",
+      "homeConnection": "Talk with your child about Independence Day and our flag.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Writing: my flag",
+          "objective": "Write a sentence about the flag.",
+          "materials": "Flag, sentence starter",
+          "steps": [
+            "Talk about the flag colours.",
+            "Write: 'My flag has three colours.'",
+            "Read to a partner."
+          ],
+          "assessment": "Child writes the sentence.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Number patterns",
+          "objective": "Find and continue number patterns.",
+          "materials": "Number chart",
+          "steps": [
+            "Count by 2s, 5s, 10s.",
+            "Fill gaps in a pattern.",
+            "Make a pattern."
+          ],
+          "assessment": "Child continues two patterns.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Our country",
+          "objective": "Know India's flag, national bird and animal.",
+          "materials": "Flag, pictures of peacock, tiger, map",
+          "steps": [
+            "Name the flag, peacock, tiger.",
+            "Show India on the map.",
+            "Talk about freedom fighters simply."
+          ],
+          "assessment": "Child names two national symbols.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Patriotic song and march",
+          "objective": "Sing and march.",
+          "materials": "Paper flags, music",
+          "steps": [
+            "March with flags.",
+            "Sing a patriotic song.",
+            "Stand still for the anthem."
+          ],
+          "assessment": "Child sings and stands still.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Raksha Bandhan",
+      "homeConnection": "Talk with your child about caring for siblings and cousins.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: Raksha Bandhan",
+          "objective": "Understand caring and promises.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell the story.",
+            "Ask: what promise would you make?",
+            "Write one word for caring."
+          ],
+          "assessment": "Child shares a promise.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Bead pattern rakhi",
+          "objective": "Make and describe patterns.",
+          "materials": "Beads, thread",
+          "steps": [
+            "Make an AB or ABC pattern.",
+            "Describe it.",
+            "Count beads."
+          ],
+          "assessment": "Child describes the pattern.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "संयुक्त व्यंजन क्ष, त्र, ज्ञ",
+          "objective": "Recognise and write क्ष, त्र and ज्ञ.",
+          "materials": "Letter cards",
+          "steps": [
+            "Say 'क्ष से क्षत्रिय', 'त्र से त्रिशूल', 'ज्ञ से ज्ञानी'.",
+            "Each joins two sounds.",
+            "Write the three letters."
+          ],
+          "assessment": "Child writes the three letters.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Rakhi making",
+          "objective": "Make a rakhi.",
+          "materials": "Thread, foam, beads",
+          "steps": [
+            "Make the rakhi.",
+            "Tie on a friend.",
+            "Say a kind sentence."
+          ],
+          "assessment": "Child makes a rakhi.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Sharing Is Caring",
+      "homeConnection": "Let your child share a snack with someone.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Writing: thank-you note",
+          "objective": "Write a short note.",
+          "materials": "Note paper",
+          "steps": [
+            "Model: 'Dear Mummy, thank you for my food.'",
+            "Copy and complete.",
+            "Take home."
+          ],
+          "assessment": "Child writes the note with help.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Sharing equally",
+          "objective": "Share into equal groups.",
+          "materials": "Counters",
+          "steps": [
+            "Share 12 among 2, 3, 4.",
+            "Count each group.",
+            "Talk about fair shares."
+          ],
+          "assessment": "Child shares equally.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Where does food come from?",
+          "objective": "Trace food from farm to plate.",
+          "materials": "Picture cards: field, mill, shop, kitchen, roti",
+          "steps": [
+            "Order the cards: wheat field, mill, flour, shop, kitchen, roti.",
+            "Tell the journey.",
+            "Name who helps at each step."
+          ],
+          "assessment": "Child orders four cards.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Story: \"Stone Soup\"",
+          "objective": "Learn sharing makes more.",
+          "materials": "Pot, vegetable cards",
+          "steps": [
+            "Tell and act.",
+            "Ask: why did the soup taste good?",
+            "Talk about sharing."
+          ],
+          "assessment": "Child explains.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Food We Share Day (theme day)",
+      "homeConnection": "Weekend: share a meal with grandparents or neighbours.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "August reading check",
+          "objective": "Revise long vowels and sight words.",
+          "materials": "Word and sentence cards",
+          "steps": [
+            "Read ee, oo, ai, ay words.",
+            "Read sight words: like, have, do, what, some, of.",
+            "Read one paragraph."
+          ],
+          "assessment": "Teacher fills the August observation sheet.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "August number check",
+          "objective": "Revise operations to 20.",
+          "materials": "Quiz cards",
+          "steps": [
+            "Add and subtract.",
+            "Patterns.",
+            "Stories."
+          ],
+          "assessment": "Teacher records number skills.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi check: full vyanjan",
+          "objective": "Read all vyanjan.",
+          "materials": "Vyanjan chart",
+          "steps": [
+            "Read the full chart.",
+            "Find letters called out.",
+            "Write three letters."
+          ],
+          "assessment": "Teacher records letters known.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Class sharing party",
+          "objective": "Wash hands and share.",
+          "materials": "Fruit pieces",
+          "steps": [
+            "Wash hands.",
+            "Share and thank.",
+            "Clean up."
+          ],
+          "assessment": "Child shares and cleans up.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

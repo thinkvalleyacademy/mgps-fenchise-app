@@ -1,0 +1,350 @@
+{
+  "weekNo": 18,
+  "title": "Birds and Insects",
+  "learningOutcome": "Children read word family words in phrases, recognise भ and म and read क to म, add and take away within 5, count to 50, and name birds and insects and how they live.",
+  "assessmentChecklist": [
+    "Reads two-word phrases with -at and -an words (CG-11)",
+    "Reads क to म (CG-10)",
+    "Adds and takes away within 5 (CG-8)",
+    "Names three birds and three insects (CG-9)",
+    "Says birds lay eggs and build nests (CG-6)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Birds Around Us",
+      "homeConnection": "Look at birds outside with your child and name them.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Conversation: birds I see",
+          "objective": "Speak about birds.",
+          "materials": "Bird pictures",
+          "steps": [
+            "Model: 'I saw a sparrow. It was small and brown.'",
+            "Children share.",
+            "Bird guessing game."
+          ],
+          "assessment": "Child speaks two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Add or take away?",
+          "objective": "Choose joining or taking away.",
+          "materials": "Toy birds, story cards",
+          "steps": [
+            "'3 birds came, 2 more came.' or '5 birds, 2 flew.'",
+            "Act each story.",
+            "Say the answer."
+          ],
+          "assessment": "Child solves three stories.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन भ — भ से भालू",
+          "objective": "Recognise and write भ.",
+          "materials": "भ card, bear picture",
+          "steps": [
+            "Say 'भ से भालू'.",
+            "Compare ब and भ.",
+            "Write भ."
+          ],
+          "assessment": "Child identifies भ.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Nest making",
+          "objective": "Make a nest.",
+          "materials": "Paper bowl, grass, twigs",
+          "steps": [
+            "Paste grass and twigs.",
+            "Add eggs and count.",
+            "Name a bird that builds nests."
+          ],
+          "assessment": "Child makes a nest.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Wings and Nests",
+      "homeConnection": "Look for a nest with your child without touching it.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading phrases: a fat cat, a tan van",
+          "objective": "Read two- and three-word phrases.",
+          "materials": "Phrase cards",
+          "steps": [
+            "Read phrases with the teacher.",
+            "Match to pictures.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads two phrases.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Count to 50 by tens and ones",
+          "objective": "Count on from any number.",
+          "materials": "Number chart",
+          "steps": [
+            "Count on from 27 to 35.",
+            "Count by tens.",
+            "Missing number game."
+          ],
+          "assessment": "Child counts on from a number.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Birds: wings, beaks, eggs",
+          "objective": "Know bird body parts and eggs.",
+          "materials": "Bird picture, feathers",
+          "steps": [
+            "Name wings, beak, feathers, claws.",
+            "Talk about eggs and chicks.",
+            "Look at feathers closely."
+          ],
+          "assessment": "Child names three bird parts.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Positive learning habits · CG-13",
+          "topic": "Story: \"The Thirsty Crow\"",
+          "objective": "Talk about clever thinking.",
+          "materials": "Pot, pebbles",
+          "steps": [
+            "Tell and show.",
+            "Ask: what did the crow do?",
+            "Talk about trying ideas."
+          ],
+          "assessment": "Child retells the story.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Little Insects",
+      "homeConnection": "Watch ants with your child without hurting them.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Insect words and sounds",
+          "objective": "Read and say insect words.",
+          "materials": "Pictures: ant, bug, bee, moth",
+          "steps": [
+            "Read: ant, bug.",
+            "Say beginning sounds of bee, moth.",
+            "Spot sounds in insect names."
+          ],
+          "assessment": "Child reads two words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Symmetry: butterfly",
+          "objective": "Make matching halves.",
+          "materials": "Paper, paint",
+          "steps": [
+            "Paint one half; fold and press.",
+            "Open: both sides match.",
+            "Find other things that match."
+          ],
+          "assessment": "Child makes a matching butterfly.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन म — म से मछली",
+          "objective": "Recognise म; read प फ ब भ म.",
+          "materials": "म card",
+          "steps": [
+            "Say 'म से मछली'.",
+            "Read the प group.",
+            "Write म."
+          ],
+          "assessment": "Child reads the प group.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Ant and the Dove\"",
+          "objective": "Learn friends help each other.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell the story.",
+            "Act it.",
+            "Ask: how did they help?"
+          ],
+          "assessment": "Child explains.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Useful Insects",
+      "homeConnection": "Show your child honey and talk about bees.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: word families mixed",
+          "objective": "Read mixed word family words.",
+          "materials": "Word cards",
+          "steps": [
+            "Read -at and -an words mixed.",
+            "Sort them.",
+            "Write one word."
+          ],
+          "assessment": "Child reads five words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Insect legs counting",
+          "objective": "Count legs and parts.",
+          "materials": "Insect pictures",
+          "steps": [
+            "Count six legs.",
+            "Count spots on a ladybird.",
+            "Add spots on two wings."
+          ],
+          "assessment": "Child counts and adds spots.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Useful and harmful insects",
+          "objective": "Know bees and butterflies help, flies and mosquitoes spread germs.",
+          "materials": "Insect pictures",
+          "steps": [
+            "Sort helpful and harmful.",
+            "Talk: cover food, no standing water.",
+            "Make a rule card."
+          ],
+          "assessment": "Child gives one rule.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Song: \"Bumble Bee\"",
+          "objective": "Move and buzz.",
+          "materials": "None",
+          "steps": [
+            "Buzz around.",
+            "Freeze on a flower.",
+            "Rest."
+          ],
+          "assessment": "Child moves and freezes.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Birds and Insects Day (theme day)",
+      "homeConnection": "Weekend: put out a bowl of water for birds with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "September sound and word check",
+          "objective": "Revise sounds, letters and word families.",
+          "materials": "Cards",
+          "steps": [
+            "Alphabet names.",
+            "Sounds.",
+            "Read six words."
+          ],
+          "assessment": "Teacher fills the September observation sheet.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "September number check",
+          "objective": "Revise adding and taking away within 5 and counting to 50.",
+          "materials": "Counters, chart",
+          "steps": [
+            "Stories.",
+            "Count on.",
+            "Write numbers called out."
+          ],
+          "assessment": "Teacher records number skills.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi check: क to म",
+          "objective": "Read twenty-five vyanjan.",
+          "materials": "Letter chart",
+          "steps": [
+            "Read the chart.",
+            "Find letters called out.",
+            "Write three letters."
+          ],
+          "assessment": "Teacher records letters known.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Bird feeder for school",
+          "objective": "Care for birds.",
+          "materials": "Clay bowl, water, grains",
+          "steps": [
+            "Set up the feeder.",
+            "Place outside.",
+            "Watch and talk."
+          ],
+          "assessment": "Child helps.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

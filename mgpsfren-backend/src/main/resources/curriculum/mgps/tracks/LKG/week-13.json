@@ -1,0 +1,350 @@
+{
+  "weekNo": 13,
+  "title": "Healthy Food",
+  "learningOutcome": "Children know the sounds /w/ and /y/, read wet, web, yes, yak, recognise ड ढ ण, count and write 41 to 50, and sort healthy and junk food.",
+  "assessmentChecklist": [
+    "Gives the sound for w and y (CG-11)",
+    "Reads wet, web, yes with a picture (CG-11)",
+    "Identifies ड, ढ and ण (CG-10)",
+    "Counts and writes 41 to 50 (CG-8)",
+    "Sorts healthy and junk food (CG-1)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Healthy or Junk?",
+      "homeConnection": "Pack a healthy tiffin with your child this week.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Conversation: my breakfast",
+          "objective": "Speak about meals.",
+          "materials": "Food picture cards",
+          "steps": [
+            "Model: 'I eat poha and milk for breakfast.'",
+            "Children share.",
+            "Is it healthy?"
+          ],
+          "assessment": "Child speaks two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Numbers 41 to 45",
+          "objective": "Count and write 41 to 45.",
+          "materials": "Bundles, sticks",
+          "steps": [
+            "Four bundles and one: 41.",
+            "Build to 45.",
+            "Write 41 to 45."
+          ],
+          "assessment": "Child writes 41 to 45.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन ड — ड से डमरू",
+          "objective": "Recognise and write ड.",
+          "materials": "ड card, damru",
+          "steps": [
+            "Say 'ड से डमरू'.",
+            "Play the damru.",
+            "Write ड."
+          ],
+          "assessment": "Child identifies ड.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Healthy plate craft",
+          "objective": "Make a healthy plate.",
+          "materials": "Paper plates, food pictures",
+          "steps": [
+            "Choose healthy foods.",
+            "Paste on the plate.",
+            "Name the foods."
+          ],
+          "assessment": "Child pastes four healthy foods.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Sound /w/ and Water",
+      "homeConnection": "Make sure your child drinks water through the day.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics /w/",
+          "objective": "Hear and say /w/.",
+          "materials": "Pictures: web, window, watch, water",
+          "steps": [
+            "Action: blow on a windmill, w-w-w.",
+            "Name /w/ pictures.",
+            "Read: wet, web, wig."
+          ],
+          "assessment": "Child gives the /w/ sound and two words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Numbers 46 to 50",
+          "objective": "Count and write 46 to 50.",
+          "materials": "Bundles, ten-frames",
+          "steps": [
+            "Build 46 to 50.",
+            "Five bundles: 50.",
+            "Write 46 to 50."
+          ],
+          "assessment": "Child writes 46 to 50.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Why we need water",
+          "objective": "Know water keeps us healthy.",
+          "materials": "Water bottle, plant",
+          "steps": [
+            "Talk about thirst and a wilted plant.",
+            "How many glasses should we drink?",
+            "Fill a 'water chart' for the day."
+          ],
+          "assessment": "Child says why we need water.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"Raju and the Fizzy Drink\"",
+          "objective": "Choose healthy drinks.",
+          "materials": "Picture cards",
+          "steps": [
+            "Raju drinks only cola and feels unwell.",
+            "He tries buttermilk and coconut water.",
+            "Ask: which drinks are healthy?"
+          ],
+          "assessment": "Child names one healthy drink.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Reading /w/ Words and Food Groups",
+      "homeConnection": "Read wet and web with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: wet, web, wig, win",
+          "objective": "Blend and read w-words.",
+          "materials": "Word cards, pictures",
+          "steps": [
+            "Teacher blends w-e-t.",
+            "Children read together.",
+            "Match to pictures."
+          ],
+          "assessment": "Child reads two words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Count to 50 by tens",
+          "objective": "Count by tens to 50.",
+          "materials": "Number chart, bundles",
+          "steps": [
+            "Count bundles: 10, 20, 30, 40, 50.",
+            "Count on from 42 to 50.",
+            "Missing number game."
+          ],
+          "assessment": "Child counts by tens to 50.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन ढ — ढ से ढोलक",
+          "objective": "Recognise ढ and tell it from ड.",
+          "materials": "ढ card, dholak",
+          "steps": [
+            "Say 'ढ से ढोलक'.",
+            "Compare ड and ढ.",
+            "Sort pictures."
+          ],
+          "assessment": "Child sorts three pictures.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Healthy and junk food sort",
+          "objective": "Sort foods.",
+          "materials": "Food picture cards",
+          "steps": [
+            "Sort into happy and sad plates.",
+            "Talk: junk food once in a while.",
+            "Make a class chart."
+          ],
+          "assessment": "Child sorts five cards.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Sound /y/ and Meal Manners",
+      "homeConnection": "Eat one meal a day together at the table with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics /y/",
+          "objective": "Hear and say /y/.",
+          "materials": "Pictures: yak, yo-yo, yellow, yam",
+          "steps": [
+            "Action: yawn, y-y-y.",
+            "Name /y/ pictures.",
+            "Read: yes, yak, yam."
+          ],
+          "assessment": "Child gives the /y/ sound and reads one word.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Tens and ones to 50",
+          "objective": "Show numbers as tens and ones.",
+          "materials": "Bundles, sticks",
+          "steps": [
+            "Show 43 as four bundles and three sticks.",
+            "Children build numbers called out.",
+            "Write the number."
+          ],
+          "assessment": "Child builds three numbers.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Meal time manners",
+          "objective": "Know good meal habits.",
+          "materials": "Routine cards",
+          "steps": [
+            "Wash hands, sit, chew slowly, do not waste, clean up.",
+            "Order the cards.",
+            "Practise at snack time."
+          ],
+          "assessment": "Child follows meal manners.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Song: \"Healthy Food Song\"",
+          "objective": "Move and sing.",
+          "materials": "None",
+          "steps": [
+            "Sing with actions.",
+            "Jump for healthy food, sit for junk food.",
+            "Cool down."
+          ],
+          "assessment": "Child moves correctly.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Healthy Food Day (theme day)",
+      "homeConnection": "Weekend: cook one simple healthy dish with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sound recap: twenty-two sounds",
+          "objective": "Revise sounds.",
+          "materials": "Sound and word cards",
+          "steps": [
+            "Flash sounds.",
+            "Read: wet, yes, jam, van.",
+            "Make words."
+          ],
+          "assessment": "Teacher records sounds known.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number recap 1 to 50",
+          "objective": "Write and order 41 to 50.",
+          "materials": "Slate, cards",
+          "steps": [
+            "Order 41 to 50.",
+            "Write the numbers.",
+            "Before-and-after game."
+          ],
+          "assessment": "Child writes 41 to 50.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन ण and ट-group recap",
+          "objective": "Recognise ण; read ट ठ ड ढ ण.",
+          "materials": "Letter cards",
+          "steps": [
+            "Show ण; it comes inside words like बाण.",
+            "Read the ट group.",
+            "Write ण."
+          ],
+          "assessment": "Child reads the ट group.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Sprout salad making",
+          "objective": "Make and taste a healthy snack.",
+          "materials": "Sprouts, tomato, cucumber (after allergy check)",
+          "steps": [
+            "Wash hands.",
+            "Mix the salad.",
+            "Taste and share."
+          ],
+          "assessment": "Child helps and tastes or politely declines.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

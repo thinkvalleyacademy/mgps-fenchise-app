@@ -1,0 +1,350 @@
+{
+  "weekNo": 13,
+  "title": "Healthy Food",
+  "learningOutcome": "Children know healthy and junk food, drink water and eat at meal times, count 1 to 7, recognise black, and compare full and empty.",
+  "assessmentChecklist": [
+    "Picks three healthy foods (CG-1)",
+    "Picks black from three colours (CG-2)",
+    "Counts and picks 1 to 7 objects (CG-8)",
+    "Uses 'full' and 'empty' correctly (CG-7)",
+    "Washes hands before eating without reminders (CG-1)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks. Check food allergies with parents before any tasting activity.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Healthy or Junk?",
+      "homeConnection": "Pack a healthy tiffin with your child this week.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Healthy and junk food sort",
+          "objective": "Tell healthy from junk food.",
+          "materials": "Picture cards: fruits, dal, roti, milk, chips, cola, candy",
+          "steps": [
+            "Show each card.",
+            "Happy plate or sad plate?",
+            "Talk: healthy food makes us strong."
+          ],
+          "assessment": "Child picks three healthy foods.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting 1 to 7",
+          "objective": "Count objects to seven.",
+          "materials": "Toy food items, number cards 1 to 7",
+          "steps": [
+            "Count claps to seven.",
+            "Put food on the number cards.",
+            "Show fingers."
+          ],
+          "assessment": "Child counts seven correctly.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Tiffin talk",
+          "objective": "Speak about tiffin food.",
+          "materials": "Children's tiffins",
+          "steps": [
+            "Open tiffins at snack time.",
+            "'I have roti and sabzi.'",
+            "Is it healthy?"
+          ],
+          "assessment": "Child names their tiffin food.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Chubby Cheeks\" / healthy food song",
+          "objective": "Recite and act.",
+          "materials": "None",
+          "steps": [
+            "Sing with actions.",
+            "Add a line: 'I eat my fruits and veggies.'",
+            "Repeat in a group."
+          ],
+          "assessment": "Child joins the song.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Water Is Best",
+      "homeConnection": "Make sure your child drinks water from their bottle every day.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Why we drink water",
+          "objective": "Know water keeps us healthy.",
+          "materials": "Water bottle, a wilted and a fresh plant",
+          "steps": [
+            "Show the wilted plant: no water. Fresh plant: water.",
+            "We need water too.",
+            "Everyone drinks from their bottle."
+          ],
+          "assessment": "Child drinks water and says why.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Full and empty",
+          "objective": "Understand 'full' and 'empty'.",
+          "materials": "Glasses, jug of water",
+          "steps": [
+            "Fill one glass: full. Leave one: empty.",
+            "Children fill and empty.",
+            "Half full: show it."
+          ],
+          "assessment": "Child shows full and empty.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Water play: pouring",
+          "objective": "Pour carefully.",
+          "materials": "Tubs, cups, funnels",
+          "steps": [
+            "Pour water through a funnel.",
+            "Fill cups full.",
+            "Wipe up together."
+          ],
+          "assessment": "Child pours with little spill.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"Raju and the Fizzy Drink\"",
+          "objective": "Choose water and milk over fizzy drinks.",
+          "materials": "Picture cards",
+          "steps": [
+            "Raju drinks only cola and gets a tummy ache.",
+            "Dadi gives him water and buttermilk.",
+            "Ask: what should Raju drink?"
+          ],
+          "assessment": "Child says one healthy drink.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Black Day",
+      "homeConnection": "Find something black at home: a pan, black grapes, black chana.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Black talk",
+          "objective": "Use the word 'black'.",
+          "materials": "Black grapes, black chana, black cloth",
+          "steps": [
+            "Show black things; say 'black'.",
+            "Children say 'This is black.'",
+            "Find black in the class."
+          ],
+          "assessment": "Child names black.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Black and white sort",
+          "objective": "Tell black from white.",
+          "materials": "Black and white objects",
+          "steps": [
+            "Two baskets: black and white.",
+            "Sort.",
+            "Count each basket."
+          ],
+          "assessment": "Child picks black from three colours.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: spiral",
+          "objective": "Draw a spiral.",
+          "materials": "Sand tray, crayons, jalebi picture",
+          "steps": [
+            "Show a jalebi: round and round inside.",
+            "Draw a spiral in the sand.",
+            "Nursery: draw on chart paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws a spiral.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Black and white art",
+          "objective": "Make a picture with two colours.",
+          "materials": "Black paper, white chalk",
+          "steps": [
+            "Draw with white chalk on black paper.",
+            "Draw fruits or a moon.",
+            "Talk about the colours."
+          ],
+          "assessment": "Child draws with chalk.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Meal Time Manners",
+      "homeConnection": "Eat one meal a day together at the table with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Meal time routine",
+          "objective": "Know the steps of eating a meal.",
+          "materials": "Routine cards",
+          "steps": [
+            "Wash hands, sit down, eat slowly, do not waste, wash hands again.",
+            "Order the cards.",
+            "Practise at snack time."
+          ],
+          "assessment": "Child follows the routine.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "One plate, one spoon",
+          "objective": "Match one to one.",
+          "materials": "Plates, spoons, cups for dolls",
+          "steps": [
+            "Set one plate for each doll.",
+            "One spoon on each plate.",
+            "Count plates and spoons."
+          ],
+          "assessment": "Child matches one to one.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Pretend play: family dinner",
+          "objective": "Serve and share in play.",
+          "materials": "Toy kitchen, dolls",
+          "steps": [
+            "Cook and serve food in play.",
+            "Say please and thank you.",
+            "Clean up together."
+          ],
+          "assessment": "Child serves and says thank you.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Music: food song with actions",
+          "objective": "Move to music.",
+          "materials": "Music",
+          "steps": [
+            "Stir, roll rotis, pour milk in actions.",
+            "Freeze when music stops.",
+            "Cool down."
+          ],
+          "assessment": "Child does the actions.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Healthy Food Day (theme day)",
+      "homeConnection": "Weekend: cook one simple healthy dish with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: my healthy tiffin",
+          "objective": "Speak about healthy food.",
+          "materials": "Tiffins",
+          "steps": [
+            "'I have fruit. It is healthy.'",
+            "Friends clap.",
+            "Make a class healthy food list with pictures."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Recap: 1 to 7, black, full and empty",
+          "objective": "Revise the week.",
+          "materials": "Black counters, cups",
+          "steps": [
+            "Put seven black counters in a cup.",
+            "Full or empty?",
+            "Find black."
+          ],
+          "assessment": "Teacher fills the weekly checklist.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Healthy plate craft",
+          "objective": "Paste healthy foods on a plate.",
+          "materials": "Paper plates, food pictures, glue",
+          "steps": [
+            "Choose healthy food pictures.",
+            "Paste on the plate.",
+            "Name the foods."
+          ],
+          "assessment": "Child pastes three healthy foods.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Sprout tasting",
+          "objective": "Taste a healthy snack.",
+          "materials": "Sprouted moong (after allergy check)",
+          "steps": [
+            "Wash hands.",
+            "Taste sprouts.",
+            "Say how it tastes."
+          ],
+          "assessment": "Child tries the snack or says no thank you politely.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

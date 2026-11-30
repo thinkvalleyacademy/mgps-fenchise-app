@@ -1,0 +1,350 @@
+{
+  "weekNo": 12,
+  "title": "Vegetables",
+  "learningOutcome": "Children read words with oo, use sight words do and what, add three small numbers and solve addition stories within 20, write ल and व, and sort vegetables by the part we eat.",
+  "assessmentChecklist": [
+    "Reads oo words: moon, food, pool, zoo (CG-11)",
+    "Reads do and what in a question (CG-11)",
+    "Solves addition stories within 20 (CG-8)",
+    "Writes ल and व (CG-10)",
+    "Sorts vegetables by the part we eat (CG-6)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Vegetable Market",
+      "homeConnection": "Let your child read the vegetable list before shopping.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Long sound oo: moon, food, pool, zoo",
+          "objective": "Read words with oo.",
+          "materials": "Word cards, pictures",
+          "steps": [
+            "Two letters oo say 'oo'.",
+            "Read oo words.",
+            "Read: 'Look at the moon.'"
+          ],
+          "assessment": "Child reads four oo words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Adding three numbers",
+          "objective": "Add three small numbers.",
+          "materials": "Counters",
+          "steps": [
+            "3 + 4 + 2: make three groups.",
+            "Add two, then the third.",
+            "Write the sum."
+          ],
+          "assessment": "Child solves two sums.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन ल — ल से लट्टू",
+          "objective": "Recognise and write ल.",
+          "materials": "ल card, top",
+          "steps": [
+            "Say 'ल से लट्टू'.",
+            "Spin a top.",
+            "Write ल."
+          ],
+          "assessment": "Child writes ल.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Vegetable printing pattern",
+          "objective": "Make a printed pattern.",
+          "materials": "Vegetable halves, paint",
+          "steps": [
+            "Print a repeating pattern.",
+            "Name vegetables used.",
+            "Describe the pattern."
+          ],
+          "assessment": "Child makes a pattern.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Parts We Eat",
+      "homeConnection": "Show your child a root, leaf, stem and fruit vegetable.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: do, what",
+          "objective": "Read do and what.",
+          "materials": "Sight word cards",
+          "steps": [
+            "Read the words.",
+            "'What do you like?'",
+            "Children ask and answer."
+          ],
+          "assessment": "Child reads both words in a question.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Addition stories at the market",
+          "objective": "Solve money-free shopping stories.",
+          "materials": "Toy vegetables, story cards",
+          "steps": [
+            "'Mummy bought 8 potatoes and 6 onions.'",
+            "Solve and write.",
+            "Make your own story."
+          ],
+          "assessment": "Child solves two stories.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Root, stem, leaf, fruit vegetables",
+          "objective": "Know which part of the plant we eat.",
+          "materials": "Carrot, potato, spinach, cauliflower, tomato",
+          "steps": [
+            "Show each vegetable.",
+            "Which part do we eat?",
+            "Sort on a plant chart."
+          ],
+          "assessment": "Child sorts four vegetables.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Story: \"The Giant Turnip\"",
+          "objective": "Talk about teamwork.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell and act.",
+            "Retell in order.",
+            "Talk about teamwork in class."
+          ],
+          "assessment": "Child retells in order.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "What Do You Like?",
+      "homeConnection": "Ask and answer 'What do you like?' with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: oo sentences",
+          "objective": "Read short sentences.",
+          "materials": "Sentence strips",
+          "steps": [
+            "Read: 'The food is good.' 'What do you see?'",
+            "Match to pictures.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Addition practice",
+          "objective": "Add within 20.",
+          "materials": "Light worksheet",
+          "steps": [
+            "Solve sums and stories.",
+            "Use a number line.",
+            "Check with a partner."
+          ],
+          "assessment": "Child solves six sums.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन व — व से वन",
+          "objective": "Recognise and write व.",
+          "materials": "व card, forest picture",
+          "steps": [
+            "Say 'व से वन'.",
+            "Compare ब and व.",
+            "Write व."
+          ],
+          "assessment": "Child writes व.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Heavy and light with a balance",
+          "objective": "Compare weights.",
+          "materials": "Balance, vegetables",
+          "steps": [
+            "Compare two vegetables.",
+            "Order three from light to heavy.",
+            "Record with pictures."
+          ],
+          "assessment": "Child orders three by weight.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Clean and Fresh",
+      "homeConnection": "Let your child wash and dry vegetables for cooking.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Describing vegetables",
+          "objective": "Use describing words.",
+          "materials": "Vegetables",
+          "steps": [
+            "'The carrot is long and orange.'",
+            "Children describe a vegetable; friends guess.",
+            "Make a word wall."
+          ],
+          "assessment": "Child describes a vegetable.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Number names one to ten",
+          "objective": "Read number names.",
+          "materials": "Number name cards",
+          "steps": [
+            "Match one to 1, two to 2.",
+            "Read number names.",
+            "Copy three number names."
+          ],
+          "assessment": "Child reads five number names.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Washing fruits and vegetables",
+          "objective": "Know why we wash produce.",
+          "materials": "Tub of water, vegetables",
+          "steps": [
+            "Talk about soil and germs.",
+            "Wash and dry.",
+            "Make a rule card."
+          ],
+          "assessment": "Child explains why we wash.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Aloo Kachaloo\"",
+          "objective": "Recite and make new lines.",
+          "materials": "None",
+          "steps": [
+            "Recite.",
+            "Make a new line with a vegetable.",
+            "Act in groups."
+          ],
+          "assessment": "Child adds a line.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Vegetables Day (theme day)",
+      "homeConnection": "Weekend: cook a simple vegetable dish with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics recap: ee and oo",
+          "objective": "Read words learned.",
+          "materials": "Word cards",
+          "steps": [
+            "Sort ee and oo words.",
+            "Read aloud.",
+            "Write one of each."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number check: addition",
+          "objective": "Revise addition to 20.",
+          "materials": "Quiz cards",
+          "steps": [
+            "Three-number sums.",
+            "Stories.",
+            "Doubles."
+          ],
+          "assessment": "Child solves five sums.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "य र ल व recap and words",
+          "objective": "Read words with these letters.",
+          "materials": "Word cards: रथ, लट, वन",
+          "steps": [
+            "Read letters.",
+            "Read words.",
+            "Write one word."
+          ],
+          "assessment": "Child reads three words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Show-and-tell: my vegetable",
+          "objective": "Speak with confidence.",
+          "materials": "Vegetables",
+          "steps": [
+            "Each child speaks three sentences.",
+            "Friends ask one question.",
+            "Display."
+          ],
+          "assessment": "Child speaks three sentences.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "weekNo": 18,
+  "title": "Birds and Insects",
+  "learningOutcome": "Children name common birds and insects, know birds fly and lay eggs, count 1 to 10, compare up and down and high and low, and revise colours, shapes and September strokes.",
+  "assessmentChecklist": [
+    "Names three birds and two insects (CG-9)",
+    "Says birds have wings and lay eggs (CG-6)",
+    "Counts and picks 1 to 10 objects (CG-8)",
+    "Names circle, square, triangle, rectangle, oval, heart and star (CG-8)",
+    "Nursery: draws u and hump curves (CG-10)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks. Use pictures and toys for animals; no live animals in class.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Birds Around Us",
+      "homeConnection": "Look at birds outside with your child and name them.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Bird names",
+          "objective": "Name common birds.",
+          "materials": "Pictures: crow, sparrow, parrot, pigeon, peacock",
+          "steps": [
+            "Show each bird and copy its sound.",
+            "Which one is our national bird? Peacock!",
+            "Bird guessing game."
+          ],
+          "assessment": "Child names three birds.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting 1 to 10: feathers",
+          "objective": "Count to ten.",
+          "materials": "Paper feathers, number cards",
+          "steps": [
+            "Put the right number of feathers on each card.",
+            "Count aloud.",
+            "Show fingers."
+          ],
+          "assessment": "Child counts to ten.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Feathers feel",
+          "objective": "Feel soft and light feathers.",
+          "materials": "Clean craft feathers",
+          "steps": [
+            "Touch a feather.",
+            "Blow it up: it floats.",
+            "Compare with a stone: light and heavy."
+          ],
+          "assessment": "Child describes a feather.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Two Little Dicky Birds\"",
+          "objective": "Recite with fingers.",
+          "materials": "None",
+          "steps": [
+            "Recite with finger birds.",
+            "Fly away, come back.",
+            "Add a Hindi rhyme about a chidiya."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Wings and Nests",
+      "homeConnection": "Look for a nest in a tree with your child, without touching it.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Birds fly and lay eggs",
+          "objective": "Know birds have wings and lay eggs.",
+          "materials": "Picture of a nest with eggs, toy eggs",
+          "steps": [
+            "Show a nest with eggs.",
+            "Eggs hatch into chicks.",
+            "Act: egg, crack, chick, fly."
+          ],
+          "assessment": "Child says birds lay eggs.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "High and low",
+          "objective": "Understand high and low.",
+          "materials": "Toy birds, shelf",
+          "steps": [
+            "Put a bird high on the shelf, one low.",
+            "Children follow: 'Put it high.'",
+            "Fly arms high, then low."
+          ],
+          "assessment": "Child follows high and low.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Nest making",
+          "objective": "Make a nest with natural material.",
+          "materials": "Paper bowl, dry grass, twigs, cotton eggs",
+          "steps": [
+            "Paste grass and twigs in the bowl.",
+            "Add cotton eggs.",
+            "Count the eggs."
+          ],
+          "assessment": "Child makes a nest.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement: fly like a bird",
+          "objective": "Move arms like wings.",
+          "materials": "Music",
+          "steps": [
+            "Fly slowly, then fast.",
+            "Land on one foot.",
+            "Peck like a hen."
+          ],
+          "assessment": "Child balances on one foot briefly.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Little Insects",
+      "homeConnection": "Watch ants or a butterfly with your child without hurting them.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Insect names",
+          "objective": "Name insects.",
+          "materials": "Pictures: ant, butterfly, bee, ladybird, housefly",
+          "steps": [
+            "Show each insect.",
+            "Count legs on a big picture: six.",
+            "Which insect makes honey?"
+          ],
+          "assessment": "Child names two insects.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Up and down",
+          "objective": "Understand up and down.",
+          "materials": "Toy butterfly, stairs picture",
+          "steps": [
+            "Butterfly flies up, comes down.",
+            "Children move up and down.",
+            "Point up and down."
+          ],
+          "assessment": "Child follows up and down.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Butterfly blot painting",
+          "objective": "Make a mirror painting.",
+          "materials": "Paper, paints",
+          "steps": [
+            "Put paint on one half; fold and press.",
+            "Open: a butterfly!",
+            "Name the colours."
+          ],
+          "assessment": "Child makes a butterfly.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Ant and the Dove\"",
+          "objective": "Learn that friends help each other.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell the story.",
+            "Ask: how did they help each other?",
+            "Act it out."
+          ],
+          "assessment": "Child says how they helped.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Colours and Shapes in Nature",
+      "homeConnection": "Find shapes and colours on a walk with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Colour hunt: birds and flowers",
+          "objective": "Name colours in nature.",
+          "materials": "Pictures of birds, flowers, insects",
+          "steps": [
+            "Name colours on a peacock, a parrot, a ladybird.",
+            "Find each colour in class.",
+            "Colour quiz."
+          ],
+          "assessment": "Child names five colours.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Shape recap",
+          "objective": "Name seven shapes.",
+          "materials": "Shape cards: circle, square, triangle, rectangle, oval, heart, star",
+          "steps": [
+            "Show each shape.",
+            "Children name and find one in class.",
+            "Shape sorting."
+          ],
+          "assessment": "Child names five shapes.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: September strokes recap",
+          "objective": "Revise u and hump curves.",
+          "materials": "Sand tray, crayons, chart",
+          "steps": [
+            "Air-draw: cup and camel hump.",
+            "Practise in the sand.",
+            "Nursery: draw on chart paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws both curves.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Music: \"Bumble Bee\" song",
+          "objective": "Move and buzz.",
+          "materials": "None",
+          "steps": [
+            "Buzz around the room.",
+            "Freeze on a flower when music stops.",
+            "Rest."
+          ],
+          "assessment": "Child moves and freezes.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Birds and Insects Day (theme day)",
+      "homeConnection": "Weekend: put out a bowl of water for birds with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: a bird or insect I saw",
+          "objective": "Speak about nature.",
+          "materials": "None",
+          "steps": [
+            "'I saw a crow. It was black.'",
+            "Friends listen.",
+            "Draw it on the class board."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "September recap game",
+          "objective": "Revise 1 to 10, shapes and colours.",
+          "materials": "Coloured shapes, number cards",
+          "steps": [
+            "Pick ten stars, eight hearts.",
+            "Name colour and shape.",
+            "Praise every try."
+          ],
+          "assessment": "Teacher fills the September observation sheet.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Bird feeder for school",
+          "objective": "Care for birds.",
+          "materials": "Clay bowl, water, grains",
+          "steps": [
+            "Fill a bowl with water and grains.",
+            "Place it outside.",
+            "Watch for birds."
+          ],
+          "assessment": "Child helps set up the feeder.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Celebration and goodbye",
+          "objective": "Celebrate the month.",
+          "materials": "Music, stickers",
+          "steps": [
+            "Sing September songs.",
+            "Animal dance.",
+            "Stickers."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

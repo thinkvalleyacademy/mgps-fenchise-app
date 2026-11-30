@@ -1,0 +1,350 @@
+{
+  "weekNo": 17,
+  "title": "Wild Animals",
+  "learningOutcome": "Children read -at and -an word families, match capital and small letters n to z, recognise प फ ब, understand taking away within 5, and name wild animals and where they live.",
+  "assessmentChecklist": [
+    "Reads -at and -an words (CG-11)",
+    "Matches capital and small letters (CG-11)",
+    "Identifies प, फ and ब (CG-10)",
+    "Takes away within 5 with objects (CG-8)",
+    "Matches four wild animals to their homes (CG-6)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "In the Forest",
+      "homeConnection": "Look at a wild animal picture book with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Conversation: wild animals",
+          "objective": "Speak about wild animals.",
+          "materials": "Animal pictures",
+          "steps": [
+            "Model: 'The lion lives in a den. It roars.'",
+            "Children make sentences.",
+            "Animal guessing game."
+          ],
+          "assessment": "Child makes two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Taking away within 5",
+          "objective": "Understand take away.",
+          "materials": "Toy monkeys, tree picture",
+          "steps": [
+            "5 monkeys on a tree; 2 jump off.",
+            "How many left?",
+            "Children act with counters."
+          ],
+          "assessment": "Child solves two take-away stories.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन प — प से पतंग",
+          "objective": "Recognise and write प.",
+          "materials": "प card, kite",
+          "steps": [
+            "Say 'प से पतंग'.",
+            "Air-write प.",
+            "Find प among cards."
+          ],
+          "assessment": "Child identifies प.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Animal mask craft",
+          "objective": "Make a mask.",
+          "materials": "Paper plates, crayons",
+          "steps": [
+            "Make a lion or tiger mask.",
+            "Wear and act.",
+            "Say one sentence as the animal."
+          ],
+          "assessment": "Child makes and uses a mask.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Word Family -at and Animal Homes",
+      "homeConnection": "Read cat, bat, rat, mat with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Word family -at: cat, bat, rat, mat, hat",
+          "objective": "Read -at words.",
+          "materials": "Word family house chart",
+          "steps": [
+            "Read -at.",
+            "Change the first letter.",
+            "Read five words."
+          ],
+          "assessment": "Child reads four -at words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Take away stories",
+          "objective": "Solve take-away stories.",
+          "materials": "Story cards",
+          "steps": [
+            "'4 birds; 1 flew away.'",
+            "Act and solve.",
+            "Say how many are left."
+          ],
+          "assessment": "Child solves two stories.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Wild animal homes",
+          "objective": "Match animals to homes.",
+          "materials": "Pictures: den, tree, river, cave, burrow",
+          "steps": [
+            "Show homes.",
+            "Match animals.",
+            "Ask: why can't a lion live at home?"
+          ],
+          "assessment": "Child matches four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Lion and the Mouse\"",
+          "objective": "Learn small friends help too.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell the story.",
+            "Retell in order.",
+            "Ask: how did the mouse help?"
+          ],
+          "assessment": "Child retells in order.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Word Family -an",
+      "homeConnection": "Read can, fan, man, pan with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Word family -an: can, fan, man, pan, van",
+          "objective": "Read -an words.",
+          "materials": "Word family house chart",
+          "steps": [
+            "Read -an.",
+            "Change the first letter.",
+            "Read five words."
+          ],
+          "assessment": "Child reads four -an words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Fast and slow, big and small",
+          "objective": "Compare animals.",
+          "materials": "Animal pictures",
+          "steps": [
+            "Sort fast and slow.",
+            "Order big to small.",
+            "Explain one choice."
+          ],
+          "assessment": "Child sorts and explains.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन फ — फ से फल",
+          "objective": "Recognise फ and tell it from प.",
+          "materials": "फ card",
+          "steps": [
+            "Say 'फ से फल'.",
+            "Compare प and फ.",
+            "Sort pictures."
+          ],
+          "assessment": "Child sorts three pictures.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Jungle collage",
+          "objective": "Make a jungle picture.",
+          "materials": "Leaves, cut-outs, glue",
+          "steps": [
+            "Paste leaves.",
+            "Add animals.",
+            "Label two animals with help."
+          ],
+          "assessment": "Child labels two animals.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Capital Letters n to z",
+      "homeConnection": "Find capital letters on signboards with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Capital and small letters n to z",
+          "objective": "Match capital and small letters.",
+          "materials": "Letter cards",
+          "steps": [
+            "Show N and n.",
+            "Match pairs n to z.",
+            "Find capitals in names."
+          ],
+          "assessment": "Child matches six pairs.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Taking away practice",
+          "objective": "Take away within 5.",
+          "materials": "Picture cards",
+          "steps": [
+            "Cross out and count.",
+            "Say the answer.",
+            "Write on the slate."
+          ],
+          "assessment": "Child solves three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Zoo safety",
+          "objective": "Know zoo rules.",
+          "materials": "Zoo picture",
+          "steps": [
+            "Stay with adults; do not feed or tease animals.",
+            "Thumbs up or down quiz.",
+            "Make a rule poster."
+          ],
+          "assessment": "Child says two rules.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Hathi Raja\" / \"Walking Through the Jungle\"",
+          "objective": "Recite in two languages.",
+          "materials": "None",
+          "steps": [
+            "Recite the Hindi rhyme.",
+            "Recite the English rhyme.",
+            "Act."
+          ],
+          "assessment": "Child recites one.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Wild Animals Day (theme day)",
+      "homeConnection": "Weekend: look at animal pictures and name them in two languages.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Word families recap",
+          "objective": "Read -at and -an words.",
+          "materials": "Word cards",
+          "steps": [
+            "Sort -at and -an.",
+            "Read aloud.",
+            "Make a new word."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number recap: add and take away",
+          "objective": "Revise joining and taking away within 5.",
+          "materials": "Counters",
+          "steps": [
+            "Stories.",
+            "Act and solve.",
+            "Write answers."
+          ],
+          "assessment": "Child solves four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन ब — ब से बतख",
+          "objective": "Recognise ब; read प फ ब.",
+          "materials": "ब card",
+          "steps": [
+            "Say 'ब से बतख'.",
+            "Read प फ ब.",
+            "Write ब."
+          ],
+          "assessment": "Child reads three letters.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Pretend play: zoo visit",
+          "objective": "Play roles in a zoo.",
+          "materials": "Toy animals, blocks",
+          "steps": [
+            "Build a zoo.",
+            "Visit and talk.",
+            "Tidy up."
+          ],
+          "assessment": "Child plays a role and tidies.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

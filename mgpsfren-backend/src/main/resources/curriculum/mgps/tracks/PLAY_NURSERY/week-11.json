@@ -1,0 +1,350 @@
+{
+  "weekNo": 11,
+  "title": "Fruits",
+  "learningOutcome": "Children name common fruits, taste sweet and sour, recognise white, understand 'six', and draw a curve like the letter c.",
+  "assessmentChecklist": [
+    "Names four fruits (CG-9)",
+    "Says sweet or sour after tasting (CG-2)",
+    "Picks white from three colours (CG-2)",
+    "Picks six objects for 'six' (CG-8)",
+    "Nursery: draws a c-curve (CG-10)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks. Check food allergies with parents before any tasting activity.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Fruit Basket",
+      "homeConnection": "Show your child the fruits at home and name them together.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Fruit names",
+          "objective": "Name common fruits.",
+          "materials": "Real fruits: apple, banana, mango, orange, grapes, guava",
+          "steps": [
+            "Show each fruit; say its name.",
+            "Children repeat and touch.",
+            "Teacher hides one fruit: which one is missing?"
+          ],
+          "assessment": "Child names four fruits.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number 6: count and show",
+          "objective": "Understand 'six' as a quantity.",
+          "materials": "Toy fruits, number 6 card",
+          "steps": [
+            "Count five fingers and one more: six.",
+            "Put six toy fruits in a basket.",
+            "Clap and jump six times."
+          ],
+          "assessment": "Child picks exactly six fruits.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Fruit feel and smell",
+          "objective": "Use touch and smell.",
+          "materials": "Fruits, a blindfold (optional)",
+          "steps": [
+            "Touch: smooth apple, rough pineapple skin, soft banana.",
+            "Smell an orange and a guava.",
+            "Guess a fruit by smell."
+          ],
+          "assessment": "Child describes one fruit by touch or smell.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Aam Ras Bhara\" / \"Apple Round, Apple Red\"",
+          "objective": "Recite fruit rhymes in two languages.",
+          "materials": "None",
+          "steps": [
+            "Teach a short Hindi fruit rhyme.",
+            "Teach 'Apple round, apple red, apple juicy, apple sweet'.",
+            "Act eating and enjoying."
+          ],
+          "assessment": "Child joins one rhyme.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Sweet and Sour",
+      "homeConnection": "Let your child taste a sweet and a sour fruit and say which is which.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Fruit talk: my favourite fruit",
+          "objective": "Speak about a favourite fruit.",
+          "materials": "Fruit picture cards",
+          "steps": [
+            "Model: 'I like mango. It is yellow.'",
+            "Each child picks a card and speaks.",
+            "Count how many like each fruit."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Sweet and sour tasting",
+          "objective": "Taste and name sweet and sour.",
+          "materials": "Banana pieces, lemon or amla pieces (after allergy check)",
+          "steps": [
+            "Wash hands first.",
+            "Taste banana: sweet. Taste a little lemon: sour.",
+            "Make a happy face or a funny face."
+          ],
+          "assessment": "Child says sweet or sour.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Fruit stamp printing",
+          "objective": "Print with cut fruit.",
+          "materials": "Apple halves, okra, paint, paper",
+          "steps": [
+            "Cut an apple to show the star of seeds.",
+            "Dip and print.",
+            "Count the prints up to six."
+          ],
+          "assessment": "Child prints and counts.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement: fruit salad game",
+          "objective": "Move on a signal.",
+          "materials": "Fruit picture badges",
+          "steps": [
+            "Children wear fruit badges and sit in a circle.",
+            "'Mangoes, swap!' Mangoes change places.",
+            "'Fruit salad!' everyone swaps."
+          ],
+          "assessment": "Child moves when their fruit is called.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "White Day",
+      "homeConnection": "Find something white at home: milk, rice, a coconut.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "White talk",
+          "objective": "Use the word 'white'.",
+          "materials": "Coconut, rice, cotton, milk, white cloth",
+          "steps": [
+            "Show white things; say 'white'.",
+            "Children say 'This is white.'",
+            "Look inside a coconut: white!"
+          ],
+          "assessment": "Child names white.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Physical · CG-2",
+          "topic": "White and not white",
+          "objective": "Recognise white.",
+          "materials": "White and coloured objects",
+          "steps": [
+            "Sort into white and not white.",
+            "Count white things.",
+            "Find white in the class."
+          ],
+          "assessment": "Child picks white from three colours.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: c curve",
+          "objective": "Draw a curve like c.",
+          "materials": "Sand tray, crayons, banana",
+          "steps": [
+            "Show a banana: a curve.",
+            "Draw the curve in the sand from top, round, to bottom.",
+            "Nursery: draw c curves on chart paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws a c curve.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Cotton ball coconut tree",
+          "objective": "Paste soft material.",
+          "materials": "Tree outline, cotton balls, brown crayon",
+          "steps": [
+            "Colour the trunk brown.",
+            "Paste white cotton for coconut flesh in a cut coconut drawing.",
+            "Talk: soft, white."
+          ],
+          "assessment": "Child pastes cotton inside the outline.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Seeds and Peels",
+      "homeConnection": "Let your child help peel a banana or an orange.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Inside a fruit",
+          "objective": "See seeds inside fruits.",
+          "materials": "Cut papaya, watermelon slice, apple",
+          "steps": [
+            "Cut the fruits in front of the children.",
+            "Find the seeds.",
+            "Ask: many seeds or few seeds?"
+          ],
+          "assessment": "Child points to seeds.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting 1 to 6: seeds",
+          "objective": "Count seeds to six.",
+          "materials": "Big seeds (washed, dried), cups with dots",
+          "steps": [
+            "Count seeds into cups.",
+            "Match seeds to the dots.",
+            "Show fingers."
+          ],
+          "assessment": "Child counts six seeds.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Banana peeling and sharing",
+          "objective": "Peel and share a fruit.",
+          "materials": "Bananas, plates",
+          "steps": [
+            "Wash hands.",
+            "Peel a banana with help.",
+            "Break it and share with a friend: 'This is for you.'"
+          ],
+          "assessment": "Child peels and shares.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Hungry Caterpillar\" style fruit story",
+          "objective": "Listen and count fruits.",
+          "materials": "Picture cards of fruits, caterpillar puppet",
+          "steps": [
+            "The caterpillar eats one apple, two pears, three plums...",
+            "Children count the fruits.",
+            "Ask: what did he eat most?"
+          ],
+          "assessment": "Child counts fruits in the story.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Fruit Party (theme day)",
+      "homeConnection": "Send one cut fruit in the tiffin for the fruit party.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: my fruit",
+          "objective": "Speak about a fruit.",
+          "materials": "Fruits from home",
+          "steps": [
+            "Each child shows a fruit: 'This is a guava. It is green.'",
+            "Friends say if it is sweet or sour.",
+            "Put fruits on the class plate."
+          ],
+          "assessment": "Child says the name and colour.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Recap: six, white, sweet and sour",
+          "objective": "Revise the week.",
+          "materials": "White counters, fruits",
+          "steps": [
+            "Count six white counters.",
+            "Sort fruit cards: sweet or sour.",
+            "Find white things."
+          ],
+          "assessment": "Teacher fills the weekly checklist.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Fruit chaat party",
+          "objective": "Wash hands and eat together.",
+          "materials": "Fruit pieces from home, bowls, spoons",
+          "steps": [
+            "Wash hands.",
+            "Mix fruit pieces in a bowl.",
+            "Eat together and say thank you."
+          ],
+          "assessment": "Child washes hands and eats politely.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Fruit song and goodbye",
+          "objective": "Celebrate the week.",
+          "materials": "Music",
+          "steps": [
+            "Sing the fruit rhymes.",
+            "Dance like a banana and an apple.",
+            "Stickers and goodbye."
+          ],
+          "assessment": "Child joins the song.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

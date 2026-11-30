@@ -1,0 +1,350 @@
+{
+  "weekNo": 15,
+  "title": "Pet Animals",
+  "learningOutcome": "Children read ar words, use sight words she and he, know coins and notes to 10 rupees, read words with the aa matra (ा), and write about pet care.",
+  "assessmentChecklist": [
+    "Reads ar words: car, star, jar, farm (CG-11)",
+    "Reads she and he in a sentence (CG-11)",
+    "Names coins and notes to 10 rupees and adds small amounts (CG-8)",
+    "Reads words with ा (CG-10)",
+    "Writes one sentence about caring for a pet (CG-11)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Pets at Home",
+      "homeConnection": "Ask your child to read a pet story with you.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sound ar: car, star, jar, farm",
+          "objective": "Read ar words.",
+          "materials": "Word cards, pictures",
+          "steps": [
+            "ar says 'ar' like a pirate.",
+            "Read ar words.",
+            "Read: 'The car is far.'"
+          ],
+          "assessment": "Child reads four ar words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Coins: 1, 2, 5 and 10 rupees",
+          "objective": "Recognise coins.",
+          "materials": "Real or play coins",
+          "steps": [
+            "Show each coin.",
+            "Sort coins.",
+            "Count 1-rupee coins to 10."
+          ],
+          "assessment": "Child names four coins.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "मात्रा ा — आ की मात्रा",
+          "objective": "Read words with ा.",
+          "materials": "Word cards: नल-नाल, कल-काल",
+          "steps": [
+            "Show the ा sign after a letter.",
+            "Read: का खा गा.",
+            "Read words: नाक, कान, दाल."
+          ],
+          "assessment": "Child reads three ा words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Pet puppet show",
+          "objective": "Make and use a puppet.",
+          "materials": "Paper bags, crayons",
+          "steps": [
+            "Make a pet puppet.",
+            "Write the pet's name.",
+            "Act a short scene."
+          ],
+          "assessment": "Child writes the name and acts.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Caring for Pets",
+      "homeConnection": "Talk with your child about how pets need food, water and love.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: she, he",
+          "objective": "Read she and he.",
+          "materials": "Sight word cards",
+          "steps": [
+            "Read the words.",
+            "'She has a cat. He has a dog.'",
+            "Children make sentences."
+          ],
+          "assessment": "Child reads both words in a sentence.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Notes and paying",
+          "objective": "Recognise notes and pay small amounts.",
+          "materials": "Play notes and coins, price tags",
+          "steps": [
+            "Show 10, 20, 50 rupee notes.",
+            "Buy a pet toy for 5 rupees.",
+            "Which coins can make 5?"
+          ],
+          "assessment": "Child pays two amounts.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Pet needs and responsibility",
+          "objective": "Know pet care and who looks after pets.",
+          "materials": "Picture cards",
+          "steps": [
+            "Food, water, cleaning, vet, walks, love.",
+            "Make a pet care chart.",
+            "Talk about stray animals and kindness."
+          ],
+          "assessment": "Child lists three needs.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"Moti the Puppy\"",
+          "objective": "Talk about kindness.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell the story.",
+            "Retell in order.",
+            "Ask: what would you do?"
+          ],
+          "assessment": "Child retells in order.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "She and He Sentences",
+      "homeConnection": "Read 'she' and 'he' sentences with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: ar and she/he sentences",
+          "objective": "Read short sentences.",
+          "materials": "Sentence strips",
+          "steps": [
+            "Read: 'She has a star.' 'He is in the car.'",
+            "Match to pictures.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Money practice",
+          "objective": "Add coins to 10.",
+          "materials": "Light worksheet, play coins",
+          "steps": [
+            "Count coins in pictures.",
+            "Add two prices.",
+            "Check with coins."
+          ],
+          "assessment": "Child solves five items.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "ा मात्रा words and sentence",
+          "objective": "Read and write ा words.",
+          "materials": "Word cards",
+          "steps": [
+            "Read: राम, आम, बाल.",
+            "Write two words.",
+            "Read: 'राम आम खा.'"
+          ],
+          "assessment": "Child writes two words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Pet shop role-play",
+          "objective": "Buy and sell pet items.",
+          "materials": "Play money, pet items",
+          "steps": [
+            "Set up a pet shop.",
+            "Buy food and toys.",
+            "Say please and thank you."
+          ],
+          "assessment": "Child pays correctly.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Pet Homes",
+      "homeConnection": "Look at where a pet lives with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Writing: my pet",
+          "objective": "Write a sentence about a pet.",
+          "materials": "Sentence starter",
+          "steps": [
+            "Talk about a pet.",
+            "Write: 'I like my ... It is ...'",
+            "Read to a partner."
+          ],
+          "assessment": "Child writes one sentence.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Shop and count",
+          "objective": "Use money in a shop game.",
+          "materials": "Price cards, coins",
+          "steps": [
+            "Two items: add prices.",
+            "Pay with coins.",
+            "How much change from 10? (with help)"
+          ],
+          "assessment": "Child adds two prices.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Pet homes and animal groups",
+          "objective": "Group animals by where they live.",
+          "materials": "Animal cards",
+          "steps": [
+            "Sort: lives on land, in water, flies.",
+            "Match pets to homes.",
+            "Explain one choice."
+          ],
+          "assessment": "Child sorts and explains.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Bow Wow Says the Dog\"",
+          "objective": "Recite in two languages.",
+          "materials": "None",
+          "steps": [
+            "Recite in English and Hindi.",
+            "Make a new verse.",
+            "Act."
+          ],
+          "assessment": "Child adds a verse.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Pet Day (theme day)",
+      "homeConnection": "Weekend: watch pets in your area from a safe distance.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics recap: ar and long vowels",
+          "objective": "Read words learned.",
+          "materials": "Word cards",
+          "steps": [
+            "Sort ar, ee, oo, ai words.",
+            "Read aloud.",
+            "Write one word."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number check: money",
+          "objective": "Revise coins and notes.",
+          "materials": "Play money",
+          "steps": [
+            "Name coins and notes.",
+            "Make 10 rupees.",
+            "Add two prices."
+          ],
+          "assessment": "Child solves four items.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "ा मात्रा recap",
+          "objective": "Read ा words.",
+          "materials": "Word cards",
+          "steps": [
+            "Read a word list.",
+            "Read a short sentence.",
+            "Write three words."
+          ],
+          "assessment": "Child reads five words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Pet care poster",
+          "objective": "Make a poster.",
+          "materials": "Chart paper, crayons",
+          "steps": [
+            "Draw a pet.",
+            "Write two care rules.",
+            "Present."
+          ],
+          "assessment": "Child writes two rules.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

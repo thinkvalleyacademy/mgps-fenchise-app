@@ -1,0 +1,350 @@
+{
+  "weekNo": 11,
+  "title": "Fruits",
+  "learningOutcome": "Children read words with ee, use sight words like and have, add within 20, write य and र, and describe fruits by colour, taste and seeds.",
+  "assessmentChecklist": [
+    "Reads ee words: see, tree, bee, feet (CG-11)",
+    "Reads like and have in a sentence (CG-11)",
+    "Adds within 20 (CG-8)",
+    "Writes य and र (CG-10)",
+    "Describes a fruit by colour, taste and seeds (CG-7)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Fruit Basket",
+      "homeConnection": "Ask your child to read the names of fruits on packets or in a book.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Long sound ee: see, tree, bee, feet",
+          "objective": "Read words with ee.",
+          "materials": "Word cards, pictures",
+          "steps": [
+            "Two letters ee say 'ee'.",
+            "Read ee words.",
+            "Find ee in a sentence: 'I see a bee.'"
+          ],
+          "assessment": "Child reads four ee words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Addition to 20: counting on",
+          "objective": "Add by counting on.",
+          "materials": "Counters, number line",
+          "steps": [
+            "12 + 3: start at 12, count on 3.",
+            "Children solve with counters.",
+            "Write the sum."
+          ],
+          "assessment": "Child solves three sums.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन य — य से यज्ञ",
+          "objective": "Recognise and write य.",
+          "materials": "य card",
+          "steps": [
+            "Say 'य से यज्ञ'.",
+            "Show strokes.",
+            "Write a row of य."
+          ],
+          "assessment": "Child writes य.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Fruit still life drawing",
+          "objective": "Draw real fruits.",
+          "materials": "Fruits, paper, crayons",
+          "steps": [
+            "Look closely at shape and colour.",
+            "Draw shapes first.",
+            "Colour and label."
+          ],
+          "assessment": "Child draws and labels two fruits.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Fruits Inside and Out",
+      "homeConnection": "Let your child cut a soft fruit with a child-safe knife and help.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: like, have",
+          "objective": "Read like and have.",
+          "materials": "Sight word cards",
+          "steps": [
+            "Read the words.",
+            "'I like mangoes. I have a banana.'",
+            "Children make sentences."
+          ],
+          "assessment": "Child reads both words in a sentence.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Addition stories to 20",
+          "objective": "Solve addition stories.",
+          "materials": "Story cards, counters",
+          "steps": [
+            "'11 apples and 4 more.'",
+            "Act and solve.",
+            "Write the number sentence."
+          ],
+          "assessment": "Child writes two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Seeds and fruits",
+          "objective": "Know fruits carry seeds for new plants.",
+          "materials": "Cut fruits, magnifier",
+          "steps": [
+            "Look at seeds with a magnifier.",
+            "Count seeds in a slice.",
+            "Plant seeds and keep a growth chart."
+          ],
+          "assessment": "Child says seeds grow into plants.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Fox and the Grapes\"",
+          "objective": "Retell and talk about feelings.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell the story.",
+            "Retell in order.",
+            "Ask: what does 'sour grapes' mean?"
+          ],
+          "assessment": "Child retells in order.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "I Like Fruits",
+      "homeConnection": "Read 'I like ...' sentences with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading sentences with ee",
+          "objective": "Read short sentences.",
+          "materials": "Sentence strips",
+          "steps": [
+            "Read: 'I see a green tree.' 'I like the bee.'",
+            "Match to pictures.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Addition practice",
+          "objective": "Add within 20.",
+          "materials": "Light worksheet",
+          "steps": [
+            "Solve picture and number sums.",
+            "Use the number line.",
+            "Check with a partner."
+          ],
+          "assessment": "Child solves six sums.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन र — र से रथ",
+          "objective": "Recognise and write र.",
+          "materials": "र card, chariot picture",
+          "steps": [
+            "Say 'र से रथ'.",
+            "Compare य and र.",
+            "Write र."
+          ],
+          "assessment": "Child writes र.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Fruit graph",
+          "objective": "Make a picture graph.",
+          "materials": "Fruit stickers, chart",
+          "steps": [
+            "Each child puts a sticker for their favourite fruit.",
+            "Count each column.",
+            "Which is most liked?"
+          ],
+          "assessment": "Child reads the graph.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Fruit Words and Taste",
+      "homeConnection": "Let your child taste a sweet and a sour fruit and describe them.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Describing words: sweet, sour, juicy",
+          "objective": "Use describing words.",
+          "materials": "Fruits",
+          "steps": [
+            "Taste and describe (after allergy check).",
+            "'The orange is juicy and sour.'",
+            "Make a word wall."
+          ],
+          "assessment": "Child uses two describing words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Doubles to 20",
+          "objective": "Know doubles facts.",
+          "materials": "Counters, mirror",
+          "steps": [
+            "Show 5 + 5 with a mirror.",
+            "Doubles to 10 + 10.",
+            "Doubles game."
+          ],
+          "assessment": "Child says four doubles.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Taste map",
+          "objective": "Sort fruits by taste.",
+          "materials": "Fruit pieces",
+          "steps": [
+            "Taste sweet, sour and both.",
+            "Sort on a chart.",
+            "Talk about favourites."
+          ],
+          "assessment": "Child sorts three fruits.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Five Little Apples\"",
+          "objective": "Recite and count back.",
+          "materials": "None",
+          "steps": [
+            "Recite with fingers.",
+            "Count back from five.",
+            "Make a Hindi version."
+          ],
+          "assessment": "Child recites.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Fruit Day (theme day)",
+      "homeConnection": "Send one cut fruit for the class fruit party.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics recap: ee and digraphs",
+          "objective": "Read words learned.",
+          "materials": "Word cards",
+          "steps": [
+            "Sort ee, sh, ch, th words.",
+            "Read aloud.",
+            "Write one word."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number check: addition to 20",
+          "objective": "Revise addition.",
+          "materials": "Quiz cards",
+          "steps": [
+            "Count on.",
+            "Doubles.",
+            "Stories."
+          ],
+          "assessment": "Child solves five sums.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "य र recap and words",
+          "objective": "Read words with य and र.",
+          "materials": "Word cards: रथ, रस",
+          "steps": [
+            "Read letters in mixed order.",
+            "Read words.",
+            "Write one word."
+          ],
+          "assessment": "Child reads two words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Fruit chaat party",
+          "objective": "Wash hands and share.",
+          "materials": "Fruit pieces",
+          "steps": [
+            "Wash hands.",
+            "Mix and share.",
+            "Clean up."
+          ],
+          "assessment": "Child shares and cleans up.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}
