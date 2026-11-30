@@ -1,0 +1,350 @@
+{
+  "weekNo": 2,
+  "title": "My School and My Friends",
+  "learningOutcome": "Children name their teacher and two friends, find the toilet, water and bag shelf on their own, recognise yellow, understand 'two', and draw a sleeping line.",
+  "assessmentChecklist": [
+    "Names the class teacher and two friends (CG-9)",
+    "Goes to the toilet and bag shelf without help (CG-13)",
+    "Picks yellow from three colours (CG-2)",
+    "Shows two fingers or picks two objects for 'two' (CG-8)",
+    "Uses please or thank you at least once without a reminder (CG-4)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, keep everything play-based and skip pencil or crayon strokes (use finger, sand and big body movements instead). Nursery: full 25-minute blocks.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "My Teacher, My Friends",
+      "homeConnection": "Ask your child the name of one friend from class.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "\"This is my friend...\" name game",
+          "objective": "Introduce a friend by name.",
+          "materials": "Soft ball",
+          "steps": [
+            "Sit in a circle; teacher introduces the helper didi and herself.",
+            "Roll the ball to a child, who says the name of the child next to them: 'This is my friend Aarav.'",
+            "Clap after each introduction."
+          ],
+          "assessment": "Child says one friend's name.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number 2: two hands, two eyes",
+          "objective": "Understand 'two' as a pair.",
+          "materials": "Pairs of socks, shoes, bangles",
+          "steps": [
+            "Show two hands, two eyes, two ears; count 'one, two' together.",
+            "Children pick two blocks from the basket.",
+            "Match pairs of socks and bangles."
+          ],
+          "assessment": "Child picks exactly two objects.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Positive learning habits · CG-13",
+          "topic": "Class tour with picture labels",
+          "objective": "Find toilet, water, bag shelf and dustbin independently.",
+          "materials": "Picture labels on doors and shelves",
+          "steps": [
+            "Walk around the class and school in a line holding hands.",
+            "Stop at each picture label: what happens here?",
+            "Back in class, call a child to 'show me where the water is'."
+          ],
+          "assessment": "Child finds two places when asked.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Rhyme: \"The More We Get Together\"",
+          "objective": "Feel part of the class group.",
+          "materials": "None",
+          "steps": [
+            "Sing in a circle holding hands, moving round.",
+            "Each child says their name in the song line.",
+            "End with a group hug."
+          ],
+          "assessment": "Child joins the circle song.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Yellow Day",
+      "homeConnection": "Find three yellow things at home and tell the teacher tomorrow.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Picture talk: our classroom",
+          "objective": "Name objects and people in a classroom picture.",
+          "materials": "Big classroom picture chart",
+          "steps": [
+            "Show the chart: what do you see? Who is this?",
+            "Point to things one by one; children name them.",
+            "Ask: what do you like to do in class?"
+          ],
+          "assessment": "Child names two objects in the picture.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Yellow: find and sort",
+          "objective": "Recognise the colour yellow.",
+          "materials": "Yellow objects (banana, duster, ball), mixed blocks",
+          "steps": [
+            "Show yellow things and say 'yellow' together.",
+            "Children find yellow things in class.",
+            "Sort blocks into yellow and not-yellow trays."
+          ],
+          "assessment": "Child picks yellow from three colours.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Sponge-print sun",
+          "objective": "Explore printing with paint.",
+          "materials": "Yellow paint, sponges, chart paper with a circle drawn",
+          "steps": [
+            "Dab the sponge in paint and press inside the circle.",
+            "Add rays with finger painting.",
+            "Talk: the sun is yellow and gives us light."
+          ],
+          "assessment": "Child makes prints inside the circle.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Puppet story: \"Meena's First Day\"",
+          "objective": "Talk about feeling shy and making friends.",
+          "materials": "Hand puppet",
+          "steps": [
+            "Puppet Meena is scared on her first day and cries.",
+            "Ask: what can we do to help Meena? Children suggest.",
+            "Meena plays with a friend and smiles; children wave to Meena."
+          ],
+          "assessment": "Child says one way to help a friend.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Sleeping Line",
+      "homeConnection": "Count two things at home: two shoes, two spoons.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: sleeping line",
+          "objective": "Draw a line from left to right.",
+          "materials": "Masking tape road on floor, toy cars, crayons, chart paper",
+          "steps": [
+            "Children drive toy cars along the tape road from left to right.",
+            "Draw sleeping lines in the air and on the floor.",
+            "Nursery: draw roads with crayon on chart paper. Playgroup: drive cars only."
+          ],
+          "assessment": "Nursery child draws a line from left to right.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Square shape",
+          "objective": "Recognise a square.",
+          "materials": "Square cut-outs, square blocks, napkin",
+          "steps": [
+            "Show a square: four sides, four corners; count corners together.",
+            "Find square things in class.",
+            "Make a square with four ice-cream sticks."
+          ],
+          "assessment": "Child picks the square from three shapes.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Sand and water play",
+          "objective": "Explore pouring, filling and feeling textures.",
+          "materials": "Sand tray, water tub, cups, spoons",
+          "steps": [
+            "Free play pouring sand and water between cups.",
+            "Ask: is it wet or dry? Heavy or light?",
+            "Children help clean up the area."
+          ],
+          "assessment": "Child pours without spilling much.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Action rhyme: \"Open, Shut Them\"",
+          "objective": "Control hand and body movements.",
+          "materials": "None",
+          "steps": [
+            "Teach the rhyme slowly with actions.",
+            "Repeat fast and slow.",
+            "Children lead the actions in turn."
+          ],
+          "assessment": "Child follows the actions.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Sharing and Caring",
+      "homeConnection": "Practise please and thank you at home today.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Magic words: please, thank you, sorry",
+          "objective": "Use polite words in play.",
+          "materials": "Toy tea set",
+          "steps": [
+            "Teacher shows a tea party: 'May I have tea, please?' 'Thank you!'",
+            "Children role-play in pairs.",
+            "Praise children who use a magic word."
+          ],
+          "assessment": "Child uses one magic word in the role play.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Pairs: match shoes and socks",
+          "objective": "Match objects into pairs of two.",
+          "materials": "Real or picture pairs of shoes, socks, gloves",
+          "steps": [
+            "Mix up the pairs on a mat.",
+            "Children find the matching pair.",
+            "Count each pair: one, two."
+          ],
+          "assessment": "Child matches three pairs.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Follow the leader",
+          "objective": "Move with balance and control.",
+          "materials": "Open space",
+          "steps": [
+            "Teacher leads: march, tiptoe, jump, swing arms.",
+            "Children take turns being the leader.",
+            "Cool down with slow stretches."
+          ],
+          "assessment": "Child copies the leader's movement.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Song: \"If You're Happy and You Know It\"",
+          "objective": "Express feelings with actions.",
+          "materials": "None",
+          "steps": [
+            "Sing with clap, stamp and shout 'hooray'.",
+            "Add a sad verse: rub your eyes.",
+            "Ask: what makes you happy at school?"
+          ],
+          "assessment": "Child does the actions for happy.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Friends Day (theme day)",
+      "homeConnection": "Ask your child: what did you play with your friends this week?",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: my favourite toy",
+          "objective": "Speak about a toy in front of the group.",
+          "materials": "Toys brought from home",
+          "steps": [
+            "Each child shows their toy: 'This is my car. It is red.'",
+            "Friends ask one question.",
+            "Children may swap toys to play for five minutes."
+          ],
+          "assessment": "Child says one sentence about the toy.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Week recap: two, yellow, square",
+          "objective": "Revise the week's concepts.",
+          "materials": "Sorting tray, yellow and other blocks, shapes",
+          "steps": [
+            "Give me two yellow blocks. Find the square.",
+            "Play 'teacher says' with the week's words.",
+            "Clap for every try."
+          ],
+          "assessment": "Teacher fills the weekly checklist.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Paper-chain friendship band",
+          "objective": "Make a class chain; practise pasting.",
+          "materials": "Coloured paper strips, glue",
+          "steps": [
+            "Each child makes one loop with help.",
+            "Join all loops into one long class chain.",
+            "Hang it across the class: we are all friends."
+          ],
+          "assessment": "Child pastes the strip into a loop.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Dupatta parachute game",
+          "objective": "Play cooperatively in a group.",
+          "materials": "Large dupatta or bedsheet, soft ball",
+          "steps": [
+            "Everyone holds the edge; move it up and down.",
+            "Bounce the ball without letting it fall.",
+            "End with a goodbye song and stickers."
+          ],
+          "assessment": "Child holds on and plays with the group.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "weekNo": 3,
+  "title": "My Body and Senses",
+  "learningOutcome": "Children know /i/ and /n/ and blend three-sound words orally, recognise उ and ऊ, write 5 and 6 and count to 20 aloud, identify circle, square and triangle, and link sense organs with what they do.",
+  "assessmentChecklist": [
+    "Gives the sound for i and n (CG-11)",
+    "Blends sat, pin and nap orally (CG-11)",
+    "Identifies उ and ऊ (CG-10)",
+    "Writes 1 to 6 (CG-8)",
+    "Names the five sense organs and their use (CG-2)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Body Parts and Sound /i/",
+      "homeConnection": "Name five body parts in Hindi and English together.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics /i/",
+          "objective": "Hear and say /i/.",
+          "materials": "Pictures: ink, insect, igloo; a toy insect",
+          "steps": [
+            "Action: wiggle fingers like an insect, say i-i-i.",
+            "Name /i/ pictures.",
+            "Odd one out: ink, insect, sun."
+          ],
+          "assessment": "Child gives the /i/ sound.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting to 20 aloud",
+          "objective": "Say numbers 1 to 20 in order.",
+          "materials": "Number line 1 to 20",
+          "steps": [
+            "Count aloud while jumping along the floor number line.",
+            "Count in a whisper, then loud.",
+            "Stop on a number: what comes next?"
+          ],
+          "assessment": "Child counts to 20 aloud.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "स्वर उ — उ से उल्लू",
+          "objective": "Recognise उ.",
+          "materials": "उ card, owl picture",
+          "steps": [
+            "Say 'उ से उल्लू'; hoot like an owl.",
+            "Air-write उ.",
+            "Find उ among letter cards."
+          ],
+          "assessment": "Child identifies उ.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Body puzzle",
+          "objective": "Assemble a body and name the parts.",
+          "materials": "Cut-out body parts of a figure",
+          "steps": [
+            "In groups, children put the body parts together.",
+            "Name each part as they place it.",
+            "Check with the body chart."
+          ],
+          "assessment": "Group completes the puzzle; child names parts.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Sound /n/ and Eyes",
+      "homeConnection": "Play 'I spy' at home with first sounds.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics /n/",
+          "objective": "Hear and say /n/.",
+          "materials": "Pictures: net, nose, nest, nut",
+          "steps": [
+            "Action: pretend to be a noisy plane, n-n-n.",
+            "Name /n/ pictures.",
+            "Touch your nose for every /n/ word."
+          ],
+          "assessment": "Child gives two /n/ words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number 5: write and count",
+          "objective": "Write 5 and show five.",
+          "materials": "Slate, chalk, fingers",
+          "steps": [
+            "Show five fingers; count.",
+            "Write 5 on the slate.",
+            "Make five dots under it."
+          ],
+          "assessment": "Child writes 5 and shows five.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Eyes: what can we see?",
+          "objective": "Use eyes to observe details.",
+          "materials": "Tray of 8 objects, cloth",
+          "steps": [
+            "Look at the tray for 20 seconds.",
+            "Cover it and remove one object.",
+            "What is missing? Talk: eyes help us see."
+          ],
+          "assessment": "Child finds the missing object.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Blindfold walk with a partner",
+          "objective": "Trust and help a partner.",
+          "materials": "Soft cloth, open space",
+          "steps": [
+            "One child closes eyes; the partner guides them by the hand.",
+            "Swap roles.",
+            "Talk: how did it feel? How do we help people who cannot see?"
+          ],
+          "assessment": "Child guides the partner safely.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Oral Blending and Shapes",
+      "homeConnection": "Say a word in sounds at home (c-a-t) and let your child guess.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Oral blending: s-a-t, p-i-n, n-a-p",
+          "objective": "Blend three sounds into a word by listening.",
+          "materials": "Picture cards: sat, pin, nap, tap, pan",
+          "steps": [
+            "Say sounds slowly; children shout the word.",
+            "Children pick the matching picture.",
+            "Children try saying a word in sounds for the class."
+          ],
+          "assessment": "Child blends three words orally.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Shapes: circle, square, triangle",
+          "objective": "Name and sort three shapes.",
+          "materials": "Shape cut-outs, objects",
+          "steps": [
+            "Show each shape and count sides.",
+            "Sort objects by shape.",
+            "Make shapes with your body in pairs."
+          ],
+          "assessment": "Child names three shapes.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "स्वर ऊ — ऊ से ऊन",
+          "objective": "Recognise ऊ and tell उ from ऊ.",
+          "materials": "ऊ card, wool ball",
+          "steps": [
+            "Say 'ऊ से ऊन'; feel the wool.",
+            "Compare उ and ऊ.",
+            "Sort pictures under उ or ऊ."
+          ],
+          "assessment": "Child sorts three pictures correctly.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Shape collage of a face",
+          "objective": "Make a face with shapes.",
+          "materials": "Paper circles, squares, triangles, glue",
+          "steps": [
+            "Choose shapes for face, eyes, nose, mouth.",
+            "Paste and add hair with crayons.",
+            "Name the shapes used."
+          ],
+          "assessment": "Child names shapes in the collage.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Ears, Nose, Tongue and Skin",
+      "homeConnection": "Taste something sweet, sour and salty at home.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Letter Ii and Nn on slate",
+          "objective": "Write i and n.",
+          "materials": "Slate, chalk",
+          "steps": [
+            "Show i: standing line and a dot. n: down, up and over.",
+            "Write in the air, then on the slate.",
+            "Read: s, a, t, p, i, n."
+          ],
+          "assessment": "Child writes i and n.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number 6: write and count",
+          "objective": "Write 6 and show six.",
+          "materials": "Slate, chalk, dice",
+          "steps": [
+            "Count six claps.",
+            "Write 6 on the slate.",
+            "Roll a dice; find the 6 face."
+          ],
+          "assessment": "Child writes 6.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Taste and smell test",
+          "objective": "Identify tastes and smells.",
+          "materials": "Sugar, lemon, salt, jars with flowers, coffee (check allergies)",
+          "steps": [
+            "Taste: sweet, sour, salty. Smell: nice or strong.",
+            "Name the sense organ used.",
+            "Fill a class chart with smiley faces."
+          ],
+          "assessment": "Child names three tastes.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Positive learning habits · CG-13",
+          "topic": "Story: \"The Five Friends Who Helped\" (senses)",
+          "objective": "Listen and answer questions.",
+          "materials": "Five finger puppets: Eye, Ear, Nose, Tongue, Hand",
+          "steps": [
+            "Each puppet tells how it helps the child in the story.",
+            "Children guess who is speaking.",
+            "Ask three questions."
+          ],
+          "assessment": "Child answers two questions.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "My Senses Day (theme day)",
+      "homeConnection": "Weekend: listen to five sounds outside and tell them on Monday.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sound recap: s, a, t, p, i, n",
+          "objective": "Revise six sounds.",
+          "materials": "Sound cards",
+          "steps": [
+            "Flash cards; class says the sound.",
+            "Oral blending: sit, tin, pan.",
+            "Children give one word for any sound."
+          ],
+          "assessment": "Teacher records sounds known.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number recap 1 to 6",
+          "objective": "Recognise and order 1 to 6.",
+          "materials": "Number cards",
+          "steps": [
+            "Put cards in order.",
+            "Remove one: which is missing?",
+            "Children write any two numbers on the slate."
+          ],
+          "assessment": "Child orders 1 to 6.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "अ to ऊ swar recap",
+          "objective": "Read six swar.",
+          "materials": "Swar chart",
+          "steps": [
+            "Read अ to ऊ together.",
+            "Pointing game: show me ई.",
+            "Air-write two letters."
+          ],
+          "assessment": "Child reads six swar.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Senses walk in the garden",
+          "objective": "Observe nature with all senses.",
+          "materials": "School garden",
+          "steps": [
+            "See: find a flower. Hear: a bird. Smell: a leaf. Touch: bark.",
+            "Collect one leaf each.",
+            "Back in class: share what you noticed."
+          ],
+          "assessment": "Child shares one observation.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

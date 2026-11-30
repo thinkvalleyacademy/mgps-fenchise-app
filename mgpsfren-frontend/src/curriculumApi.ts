@@ -103,7 +103,7 @@ export interface LoadLibraryResult {
 }
 
 export interface LibrarySummary {
-  calendar: { weekNo: number; month: string; theme: string; title: string; gapWeeksBefore: number }[];
+  calendar: { weekNo: number; month: string; phase: string; theme: string; title: string; gapWeeksBefore: number }[];
   contentWeeks: Record<CurriculumTrack, number[]>;
 }
 

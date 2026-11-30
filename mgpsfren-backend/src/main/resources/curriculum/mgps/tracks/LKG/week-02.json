@@ -1,0 +1,350 @@
+{
+  "weekNo": 2,
+  "title": "My School and My Friends",
+  "learningOutcome": "Children know the sounds /t/ and /p/, recognise इ and ई, count objects to 10 and write 3 and 4, name places and people in school, and follow class rules.",
+  "assessmentChecklist": [
+    "Gives the sound for t and p and a word for each (CG-11)",
+    "Identifies इ and ई (CG-10)",
+    "Counts 10 objects one by one (CG-8)",
+    "Names three places and two helpers in school (CG-7)",
+    "Follows two class rules without reminders (CG-13)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "My Friends",
+      "homeConnection": "Ask your child to name two friends and what they played.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Conversation: \"This is my friend ___\"",
+          "objective": "Introduce a friend in a full sentence.",
+          "materials": "None",
+          "steps": [
+            "Model: 'This is my friend Riya. She likes drawing.'",
+            "Pairs talk for a minute, then introduce each other.",
+            "Ask the class one question about each friend."
+          ],
+          "assessment": "Child introduces a friend in a full sentence.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting to 10 with objects",
+          "objective": "Touch and count up to 10 objects.",
+          "materials": "Counters, seeds, small toys",
+          "steps": [
+            "Count 10 children standing up, one by one.",
+            "Each child counts 10 seeds into a cup.",
+            "Partners recount each other's cup."
+          ],
+          "assessment": "Child counts 10 objects correctly.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "स्वर इ — इ से इमली",
+          "objective": "Recognise and say इ.",
+          "materials": "इ card, इमली picture or real tamarind",
+          "steps": [
+            "Show इमली; say 'इ से इमली' together.",
+            "Write इ big on the board; children air-write it.",
+            "Find इ among three letter cards."
+          ],
+          "assessment": "Child identifies इ.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Friendship handprint tree",
+          "objective": "Make a class artwork together.",
+          "materials": "Paint, chart paper with a tree trunk",
+          "steps": [
+            "Each child makes a handprint as a leaf.",
+            "Write names under the prints.",
+            "Talk: we are all one class tree."
+          ],
+          "assessment": "Child adds a print and says their name.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Sound /t/ and My School",
+      "homeConnection": "Find two things at home that start with /t/.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics /t/",
+          "objective": "Hear and say /t/; name /t/ words.",
+          "materials": "Pictures: tap, top, tiger, tomato",
+          "steps": [
+            "Action: tap fingers on the table and say t-t-t.",
+            "Show pictures; children say the first sound.",
+            "Stand up for /t/ words, sit for /s/ and /a/ words."
+          ],
+          "assessment": "Child gives two /t/ words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number 3: write and count",
+          "objective": "Write 3 and match it to three objects.",
+          "materials": "Slate and chalk, counters",
+          "steps": [
+            "Show how to write 3 (two bumps) in the air.",
+            "Write 3 on the slate.",
+            "Put three counters next to it."
+          ],
+          "assessment": "Child writes 3 and shows three counters.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "My school: places and people",
+          "objective": "Name places and helpers in school.",
+          "materials": "School walk",
+          "steps": [
+            "Walk to the office, playground, toilet, library corner.",
+            "Meet the principal, guard and helper didi; say namaste.",
+            "Back in class: where did we go? Who did we meet?"
+          ],
+          "assessment": "Child names three places and two helpers.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Rhyme: \"The Wheels on the Bus\" (school bus)",
+          "objective": "Sing with actions.",
+          "materials": "None",
+          "steps": [
+            "Sing the verses with actions.",
+            "Add a verse about our school.",
+            "Act it out as a bus line."
+          ],
+          "assessment": "Child does the actions.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Letter Tt and Numbers 6 to 10",
+      "homeConnection": "Count up to 10 steps at home.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Letter Tt: write on slate",
+          "objective": "Write T and t.",
+          "materials": "Slate, chalk, sand tray",
+          "steps": [
+            "Show T: standing line, then sleeping line on top.",
+            "Trace in the sand tray.",
+            "Write on the slate; check each child's starting point."
+          ],
+          "assessment": "Child writes T starting at the top.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Numbers 6 to 10: match to dots",
+          "objective": "Recognise 6 to 10.",
+          "materials": "Number cards and dot cards",
+          "steps": [
+            "Count dots together.",
+            "Match number cards to dot cards.",
+            "Game: show a card, children clap that many times."
+          ],
+          "assessment": "Child matches three of five cards.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "स्वर ई — ई से ईख",
+          "objective": "Recognise ई and tell इ from ई.",
+          "materials": "ई card, picture of sugarcane",
+          "steps": [
+            "Say 'ई से ईख'; show the long line.",
+            "Compare इ and ई on the board.",
+            "Sort picture cards under इ or ई."
+          ],
+          "assessment": "Child sorts three pictures correctly.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Paper-plate clock face for the school day",
+          "objective": "Craft and talk about routine.",
+          "materials": "Paper plates, crayons, pictures of routine",
+          "steps": [
+            "Children draw pictures of four parts of the school day around the plate.",
+            "Talk about what comes first and next.",
+            "Take it home to show parents."
+          ],
+          "assessment": "Child places routine pictures in order.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Sound /p/ and Class Rules",
+      "homeConnection": "Talk about one rule at home, like putting toys away.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics /p/",
+          "objective": "Hear and say /p/.",
+          "materials": "Pictures: pen, pot, parrot, pumpkin; a feather",
+          "steps": [
+            "Hold a feather near lips: p-p-p makes it move!",
+            "Name /p/ pictures.",
+            "Sound hunt: s, a, t or p?"
+          ],
+          "assessment": "Child gives two /p/ words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number 4: write and count",
+          "objective": "Write 4 and show four objects.",
+          "materials": "Slate, chalk, beads",
+          "steps": [
+            "Show how to write 4 in the air.",
+            "Write 4 on the slate.",
+            "String four beads."
+          ],
+          "assessment": "Child writes 4 and strings four beads.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Positive learning habits · CG-13",
+          "topic": "Our class rules",
+          "objective": "Agree and follow class rules.",
+          "materials": "Chart paper, picture symbols",
+          "steps": [
+            "Ask: how should we behave in class? Children suggest.",
+            "Choose four rules with pictures: listen, share, walk, tidy up.",
+            "Children put a thumbprint on the chart to agree."
+          ],
+          "assessment": "Child explains one rule.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Game: musical chairs (no one is out)",
+          "objective": "Play fairly and handle excitement.",
+          "materials": "Chairs, music",
+          "steps": [
+            "Play musical chairs but children share chairs instead of leaving.",
+            "Talk about taking turns.",
+            "End with a calm breathing count."
+          ],
+          "assessment": "Child shares a chair without fuss.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "School Day Celebration (theme day)",
+      "homeConnection": "Weekend: draw your school and bring it on Monday.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sound recap: s, a, t, p",
+          "objective": "Revise four sounds.",
+          "materials": "Objects for each sound in a box",
+          "steps": [
+            "Pull an object; class says the first sound.",
+            "Children sort objects into four sound baskets.",
+            "Blend orally: s-a-t, sat! p-a-t, pat!"
+          ],
+          "assessment": "Teacher records sounds known per child.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Count and compare to 10",
+          "objective": "Count two groups and tell which has more.",
+          "materials": "Two plates, counters",
+          "steps": [
+            "Put 5 and 8 counters; count each.",
+            "Which has more? Which has less?",
+            "Children make their own groups and compare."
+          ],
+          "assessment": "Child tells which group has more.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "अ आ इ ई recap with a song",
+          "objective": "Revise four swar.",
+          "materials": "Swar chart",
+          "steps": [
+            "Sing the swar song for अ to ई.",
+            "Point and read the four letters.",
+            "Air-write each letter."
+          ],
+          "assessment": "Child reads अ आ इ ई.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Show-and-tell: my school drawing",
+          "objective": "Speak about school with confidence.",
+          "materials": "Children's drawings",
+          "steps": [
+            "Each child shows a drawing: 'This is my class.'",
+            "Friends say one nice thing.",
+            "Display on the wall."
+          ],
+          "assessment": "Child speaks one sentence about the drawing.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

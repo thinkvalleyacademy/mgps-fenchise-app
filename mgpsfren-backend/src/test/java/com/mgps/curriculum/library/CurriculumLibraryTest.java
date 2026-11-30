@@ -27,6 +27,7 @@ class CurriculumLibraryTest {
             assertThat(w.theme()).isNotBlank();
             assertThat(w.month()).isNotBlank();
             assertThat(w.gapWeeksBefore()).isBetween(0, 10);
+            assertThat(w.phase()).isIn("INITIATION", "EXPLORATION", "REINFORCEMENT");
         });
     }
 
@@ -45,7 +46,8 @@ class CurriculumLibraryTest {
             String where = track + " week " + weekNo;
             assertThat(weekNo).as(where).isBetween(1, 38);
             assertThat(week.learningOutcome()).as(where).isNotBlank();
-            assertThat(week.assessmentChecklist()).as(where).isNotEmpty();
+            assertThat(week.assessmentChecklist()).as(where).isNotEmpty()
+                .allSatisfy(item -> assertThat(item).containsPattern("\\(CG-(1[0-3]|[1-9])\\)$"));
             assertThat(week.days()).as(where).extracting(LibraryModels.LibraryDay::day)
                 .containsExactly(DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY, DayOfWeek.THURSDAY, DayOfWeek.FRIDAY);
             week.days().forEach(day -> {
@@ -59,6 +61,7 @@ class CurriculumLibraryTest {
                     assertThat(p.objective()).as(at).isNotBlank();
                     assertThat(p.steps()).as(at).isNotEmpty();
                     assertThat(p.assessment()).as(at).isNotBlank();
+                    assertThat(p.learningDomain()).as(at).containsPattern("CG-(1[0-3]|[1-9])$");
                 });
             });
         }));

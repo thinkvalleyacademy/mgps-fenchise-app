@@ -3,11 +3,11 @@
   "title": "Myself",
   "learningOutcome": "Children say 'My name is ___, I am ___ years old', know the sounds /s/ and /a/, recognise अ and आ, count and recognise 1 to 5, and name external body parts with their use.",
   "assessmentChecklist": [
-    "Speaks the name-and-age sentence",
-    "Gives the sound for s and a",
-    "Identifies अ and आ",
-    "Recognises numerals 1 to 5 out of order",
-    "Names 5 body parts with their use"
+    "Speaks the name-and-age sentence (CG-9)",
+    "Gives the sound for s and a (CG-11)",
+    "Identifies अ and आ (CG-10)",
+    "Recognises numerals 1 to 5 out of order (CG-8)",
+    "Names 5 body parts and what each does (CG-7)"
   ],
   "trackNote": null,
   "days": [
@@ -18,8 +18,8 @@
       "periods": [
         {
           "periodNo": 1,
-          "subject": "English",
-          "learningDomain": "Language and literacy",
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
           "topic": "Conversation: name and age",
           "objective": "Speak a full sentence to introduce oneself.",
           "materials": "Name cards, a toy microphone",
@@ -33,8 +33,8 @@
         },
         {
           "periodNo": 2,
-          "subject": "Mathematics",
-          "learningDomain": "Cognitive: numeracy",
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
           "topic": "Oral counting 1 to 10",
           "objective": "Count aloud 1 to 10 and count fingers.",
           "materials": "Number song chart",
@@ -48,8 +48,8 @@
         },
         {
           "periodNo": 3,
-          "subject": "Hindi",
-          "learningDomain": "Language and literacy",
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-9",
           "topic": "स्वर अ — अ से अनार",
           "objective": "Recognise and say अ.",
           "materials": "अ flashcard, अनार picture or real pomegranate",
@@ -63,8 +63,8 @@
         },
         {
           "periodNo": 4,
-          "subject": "Art",
-          "learningDomain": "Aesthetic and cultural",
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
           "topic": "Self-portrait with a mirror",
           "objective": "Observe and draw own face.",
           "materials": "Mirrors, drawing sheet, crayons",
@@ -85,8 +85,8 @@
       "periods": [
         {
           "periodNo": 1,
-          "subject": "English",
-          "learningDomain": "Language and literacy",
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
           "topic": "Phonics /s/",
           "objective": "Hear and say the /s/ sound; name /s/ objects.",
           "materials": "Picture cards: sun, sock, star, snake; a bag of objects",
@@ -100,23 +100,23 @@
         },
         {
           "periodNo": 2,
-          "subject": "Mathematics",
-          "learningDomain": "Cognitive: numeracy",
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
           "topic": "Numbers 1 and 2",
           "objective": "Recognise and trace 1 and 2; count 1 to 2 objects.",
           "materials": "Sandpaper numbers 1 and 2, counters",
           "steps": [
             "Children trace sandpaper 1 and 2 with a finger.",
             "Show me 2 counters; show me 1.",
-            "Trace 1 and 2 on a worksheet."
+            "Draw 1 and 2 in the sand tray."
           ],
           "assessment": "Child matches 1 and 2 to the right number of counters.",
           "durationMinutes": 35
         },
         {
           "periodNo": 3,
-          "subject": "EVS",
-          "learningDomain": "Cognitive: EVS",
+          "subject": "Discovery corner",
+          "learningDomain": "Cognitive · CG-7",
           "topic": "Parts of my body",
           "objective": "Name external body parts and their use.",
           "materials": "Body chart, label cards",
@@ -130,8 +130,8 @@
         },
         {
           "periodNo": 4,
-          "subject": "Rhyme and story",
-          "learningDomain": "Aesthetic and cultural",
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-3",
           "topic": "Head, Shoulders, Knees and Toes; story \"The Busy Body\"",
           "objective": "Link body parts with actions; listen to a story.",
           "materials": "None",
@@ -152,23 +152,23 @@
       "periods": [
         {
           "periodNo": 1,
-          "subject": "English",
-          "learningDomain": "Language and literacy",
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
           "topic": "Letter Ss writing",
           "objective": "Trace capital S and small s.",
-          "materials": "Sand tray, Ss worksheet, crayons",
+          "materials": "Sand tray, chalk and slate, playdough snakes",
           "steps": [
             "Show how S curves like a snake: start at the top.",
             "Children trace S in the sand tray.",
-            "Trace Ss on the worksheet and colour the snake."
+            "Roll a playdough snake into an S, then write S on the slate."
           ],
           "assessment": "Child traces S starting from the top.",
           "durationMinutes": 35
         },
         {
           "periodNo": 2,
-          "subject": "Mathematics",
-          "learningDomain": "Cognitive: numeracy",
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
           "topic": "Numbers 1 to 5",
           "objective": "Match numerals to quantities 1 to 5.",
           "materials": "Dot cards 1 to 5, number cards 1 to 5",
@@ -182,8 +182,8 @@
         },
         {
           "periodNo": 3,
-          "subject": "Hindi",
-          "learningDomain": "Language and literacy",
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
           "topic": "स्वर आ — आ से आम",
           "objective": "Recognise आ and tell अ from आ.",
           "materials": "आ flashcard, आम picture, अ/आ picture cards",
@@ -197,8 +197,8 @@
         },
         {
           "periodNo": 4,
-          "subject": "Art and counting",
-          "learningDomain": "Aesthetic and cultural",
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
           "topic": "Thumb-print caterpillar",
           "objective": "Fine motor control; count to 5.",
           "materials": "Poster colours, drawing sheet",
@@ -219,8 +219,8 @@
       "periods": [
         {
           "periodNo": 1,
-          "subject": "English",
-          "learningDomain": "Language and literacy",
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
           "topic": "Phonics /a/",
           "objective": "Hear and say the /a/ sound.",
           "materials": "Pictures: ant, apple, axe, astronaut",
@@ -234,8 +234,8 @@
         },
         {
           "periodNo": 2,
-          "subject": "Mathematics",
-          "learningDomain": "Cognitive: numeracy",
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
           "topic": "One-to-one counting",
           "objective": "Touch and count objects one by one up to 5.",
           "materials": "Beads and strings, number cards",
@@ -249,23 +249,23 @@
         },
         {
           "periodNo": 3,
-          "subject": "EVS",
-          "learningDomain": "Cognitive: EVS",
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-2",
           "topic": "My five senses",
           "objective": "Link senses to body parts.",
           "materials": "Feely bag (cotton, stone, sponge, sandpaper), a lemon, a bell",
           "steps": [
             "Smell the lemon, hear the bell, see colours, taste (sugar crystal), touch.",
             "Feely bag: children touch and say soft, hard, rough.",
-            "Match sense to body part on a worksheet."
+            "Children point to the body part for each sense as you name it."
           ],
           "assessment": "Child names the body part for each sense.",
           "durationMinutes": 35
         },
         {
           "periodNo": 4,
-          "subject": "GK and game",
-          "learningDomain": "Socio-emotional",
+          "subject": "Art, story and movement",
+          "learningDomain": "Positive learning habits · CG-13",
           "topic": "My school; Simon Says",
           "objective": "Know the school's and teacher's names; follow instructions.",
           "materials": "School photo",
@@ -286,13 +286,13 @@
       "periods": [
         {
           "periodNo": 1,
-          "subject": "English",
-          "learningDomain": "Language and literacy",
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
           "topic": "Letter Aa; sound hunt",
           "objective": "Trace Aa; revise /s/ and /a/.",
-          "materials": "Aa worksheet, objects hidden in class",
+          "materials": "Chalk and slate, objects hidden in class",
           "steps": [
-            "Trace A and a in the air, then on the worksheet.",
+            "Trace A and a in the air, then on the slate.",
             "Sound hunt: find things in class starting with /s/ or /a/.",
             "Share findings in the circle."
           ],
@@ -301,8 +301,8 @@
         },
         {
           "periodNo": 2,
-          "subject": "Mathematics",
-          "learningDomain": "Cognitive: numeracy",
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
           "topic": "Big-small, tall-short",
           "objective": "Compare sizes using children themselves.",
           "materials": "None",
@@ -316,14 +316,14 @@
         },
         {
           "periodNo": 3,
-          "subject": "Hindi",
-          "learningDomain": "Language and literacy",
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
           "topic": "अ आ रंग भरो",
           "objective": "Revise अ and आ.",
-          "materials": "Colouring worksheet with अ and आ pictures",
+          "materials": "Picture cards of अ and आ words, crayons, chart paper",
           "steps": [
             "Revise अ से अनार, आ से आम with flashcards.",
-            "Colour अ pictures red and आ pictures yellow.",
+            "Stick अ pictures on the red chart and आ pictures on the yellow chart.",
             "Read the letters aloud together."
           ],
           "assessment": "Child colours pictures under the right letter.",
@@ -331,8 +331,8 @@
         },
         {
           "periodNo": 4,
-          "subject": "Show-and-tell",
-          "learningDomain": "Socio-emotional",
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
           "topic": "Baby photo show-and-tell",
           "objective": "Speak confidently about oneself.",
           "materials": "Children's baby photos",

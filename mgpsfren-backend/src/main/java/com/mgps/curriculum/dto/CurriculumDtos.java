@@ -16,7 +16,7 @@ public final class CurriculumDtos {
 
     // ---- Library ----
 
-    public record LibraryCalendarWeek(int weekNo, String month, String theme, String title, int gapWeeksBefore) {
+    public record LibraryCalendarWeek(int weekNo, String month, String phase, String theme, String title, int gapWeeksBefore) {
     }
 
     public record LibrarySummary(List<LibraryCalendarWeek> calendar, Map<CurriculumTrack, List<Integer>> contentWeeks) {

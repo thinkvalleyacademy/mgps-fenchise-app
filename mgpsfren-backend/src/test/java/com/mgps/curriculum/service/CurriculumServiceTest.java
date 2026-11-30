@@ -142,9 +142,9 @@ class CurriculumServiceTest {
         assertThat(result.dayPlansFilled()).isGreaterThanOrEqualTo(10);
 
         DayDetail monday = service.getDay(SCHOOL, LKG, FIRST_MONDAY);
-        assertThat(monday.week().theme()).isEqualTo("Myself and My Body");
+        assertThat(monday.week().theme()).isEqualTo("Settling In: Me and My School");
         assertThat(monday.day().periods()).hasSize(4);
-        assertThat(monday.day().periods().get(0).subject()).isEqualTo("English");
+        assertThat(monday.day().periods().get(0).subject()).isEqualTo("Language play (English)");
         assertThat(monday.assessmentChecklist()).isNotEmpty();
 
         // Summer break: week 7 starts 8 weeks after week 6.
@@ -216,7 +216,7 @@ class CurriculumServiceTest {
 
         ParentWeekSummary summary = service.getParentWeek(weekId, NURSERY);
 
-        assertThat(summary.theme()).isEqualTo("Myself and My Body");
+        assertThat(summary.theme()).isEqualTo("Settling In: Me and My School");
         assertThat(summary.days()).hasSize(5);
         assertThat(summary.days().get(0).dayOfWeek()).isEqualTo(DayOfWeek.MONDAY);
         assertThat(summary.days().get(0).topics()).hasSize(4);

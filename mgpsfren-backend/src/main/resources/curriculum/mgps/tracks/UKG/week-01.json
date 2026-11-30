@@ -3,12 +3,12 @@
   "title": "Myself",
   "learningOutcome": "Children read and write -at family words, use sight words I, am, a, my, write numbers 1 to 20 and say before and after, revise all स्वर and begin क and ख, and tell their full name, age, parents' names and address.",
   "assessmentChecklist": [
-    "Blends and reads 4 -at words",
-    "Reads the sight words I, am, a, my",
-    "Writes 1 to 20 correctly",
-    "Tells before and after up to 20",
-    "Says full name, age, parents' names and address",
-    "Writes क and ख"
+    "Blends and reads 4 -at words (CG-11)",
+    "Reads the sight words I, am, a, my (CG-11)",
+    "Writes 1 to 20 correctly (CG-8)",
+    "Tells the number before and after up to 20 (CG-8)",
+    "Says full name, age, parents' names and address (CG-9)",
+    "Writes क and ख (CG-10)"
   ],
   "trackNote": null,
   "days": [
@@ -19,8 +19,8 @@
       "periods": [
         {
           "periodNo": 1,
-          "subject": "English",
-          "learningDomain": "Language and literacy",
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
           "topic": "Letter sounds a to z",
           "objective": "Revise all 26 letter sounds.",
           "materials": "Letter flashcards, bingo cards",
@@ -34,8 +34,8 @@
         },
         {
           "periodNo": 2,
-          "subject": "Mathematics",
-          "learningDomain": "Cognitive: numeracy",
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
           "topic": "Counting 1 to 50; tens",
           "objective": "Count to 50; count in tens with bundles.",
           "materials": "Ice-cream sticks, rubber bands, number chart 1 to 50",
@@ -49,8 +49,8 @@
         },
         {
           "periodNo": 3,
-          "subject": "Hindi",
-          "learningDomain": "Language and literacy",
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
           "topic": "स्वर अ से अः",
           "objective": "Recite and match all स्वर.",
           "materials": "स्वर chart, picture cards",
@@ -64,8 +64,8 @@
         },
         {
           "periodNo": 4,
-          "subject": "Art",
-          "learningDomain": "Aesthetic and cultural",
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
           "topic": "Labelled self-portrait",
           "objective": "Draw self and label body parts.",
           "materials": "Drawing sheet, crayons, word strips",
@@ -86,8 +86,8 @@
       "periods": [
         {
           "periodNo": 1,
-          "subject": "English",
-          "learningDomain": "Language and literacy",
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
           "topic": "Blending -at words",
           "objective": "Blend c-a-t, b-a-t, m-a-t, h-a-t, r-a-t.",
           "materials": "Picture cards, letter cards c b m h r, an '-at' card",
@@ -101,8 +101,8 @@
         },
         {
           "periodNo": 2,
-          "subject": "Mathematics",
-          "learningDomain": "Cognitive: numeracy",
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
           "topic": "Writing 1 to 20",
           "objective": "Write numbers 1 to 20 correctly.",
           "materials": "Four-line or square notebook, number strip",
@@ -116,8 +116,8 @@
         },
         {
           "periodNo": 3,
-          "subject": "EVS",
-          "learningDomain": "Cognitive: EVS",
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-4",
           "topic": "My personal details",
           "objective": "Tell name, age, parents' names and address.",
           "materials": "'All About Me' card for each child (filled by parents earlier)",
@@ -131,8 +131,8 @@
         },
         {
           "periodNo": 4,
-          "subject": "Rhyme",
-          "learningDomain": "Aesthetic and cultural",
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
           "topic": "\"I Am Special\" action song",
           "objective": "Build self-esteem through song.",
           "materials": "None",
@@ -153,8 +153,8 @@
       "periods": [
         {
           "periodNo": 1,
-          "subject": "English",
-          "learningDomain": "Language and literacy",
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
           "topic": "Sight words I, am, a, my",
           "objective": "Read the sight words and a simple sentence.",
           "materials": "Sight word cards, sentence strip",
@@ -168,8 +168,8 @@
         },
         {
           "periodNo": 2,
-          "subject": "Mathematics",
-          "learningDomain": "Cognitive: numeracy",
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
           "topic": "Before and after (1 to 20)",
           "objective": "Tell the number before and after.",
           "materials": "Floor number line 1 to 20",
@@ -183,8 +183,8 @@
         },
         {
           "periodNo": 3,
-          "subject": "Hindi",
-          "learningDomain": "Language and literacy",
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
           "topic": "व्यंजन क — क से कमल",
           "objective": "Recognise and write क.",
           "materials": "क flashcard, कमल picture, four-line notebook",
@@ -198,8 +198,8 @@
         },
         {
           "periodNo": 4,
-          "subject": "Craft",
-          "learningDomain": "Aesthetic and cultural",
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
           "topic": "My hand print with name and age",
           "objective": "Record oneself; fine motor control.",
           "materials": "Poster colour, chart paper, sketch pens",
@@ -220,8 +220,8 @@
       "periods": [
         {
           "periodNo": 1,
-          "subject": "English",
-          "learningDomain": "Language and literacy",
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
           "topic": "Write -at words",
           "objective": "Write -at words to match pictures.",
           "materials": "Worksheet with pictures and blanks",
@@ -235,8 +235,8 @@
         },
         {
           "periodNo": 2,
-          "subject": "Mathematics",
-          "learningDomain": "Cognitive: numeracy",
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
           "topic": "More and less",
           "objective": "Compare two groups up to 10.",
           "materials": "Counters, two plates",
@@ -250,8 +250,8 @@
         },
         {
           "periodNo": 3,
-          "subject": "EVS",
-          "learningDomain": "Positive habits",
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
           "topic": "Sense organs and hygiene",
           "objective": "Name sense organs and how to keep them clean.",
           "materials": "Sense organ chart, toothbrush, soap, nail cutter",
@@ -265,8 +265,8 @@
         },
         {
           "periodNo": 4,
-          "subject": "GK",
-          "learningDomain": "Cognitive: EVS",
+          "subject": "Art, story and movement",
+          "learningDomain": "Cognitive · CG-7",
           "topic": "National symbols",
           "objective": "Identify the national flag, bird and animal.",
           "materials": "Pictures: flag, peacock, tiger",
@@ -287,8 +287,8 @@
       "periods": [
         {
           "periodNo": 1,
-          "subject": "English",
-          "learningDomain": "Language and literacy",
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
           "topic": "Make a sentence: I am ___",
           "objective": "Say and write a simple sentence.",
           "materials": "Notebooks, sentence frames",
@@ -302,8 +302,8 @@
         },
         {
           "periodNo": 2,
-          "subject": "Mathematics",
-          "learningDomain": "Cognitive: numeracy",
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
           "topic": "Week recap quiz",
           "objective": "Revise 1 to 20, before/after, more/less.",
           "materials": "Quiz cards",
@@ -317,8 +317,8 @@
         },
         {
           "periodNo": 3,
-          "subject": "Hindi",
-          "learningDomain": "Language and literacy",
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
           "topic": "व्यंजन ख — ख से खरगोश",
           "objective": "Recognise and write ख; revise क ख.",
           "materials": "ख flashcard, खरगोश picture",
@@ -332,8 +332,8 @@
         },
         {
           "periodNo": 4,
-          "subject": "Presentation",
-          "learningDomain": "Socio-emotional",
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
           "topic": "My personal details card",
           "objective": "Speak confidently to the class.",
           "materials": "'All About Me' cards",

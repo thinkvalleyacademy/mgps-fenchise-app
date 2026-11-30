@@ -3,11 +3,11 @@
   "title": "This Is Me",
   "learningOutcome": "Children say their own name, point to five face parts, recognise red, and show one finger for 'one'.",
   "assessmentChecklist": [
-    "Says own name when asked",
-    "Points to eyes, nose, ears, mouth and hair",
-    "Picks red from three colours",
-    "Shows one finger / picks one object for 'one'",
-    "Separates from parent calmly and joins circle time"
+    "Says own name when asked (CG-9)",
+    "Points to eyes, nose, ears, mouth and hair when named (CG-9)",
+    "Picks red from three colours (CG-2)",
+    "Shows one finger or picks one object for 'one' (CG-8)",
+    "Separates from parent calmly and joins circle time (CG-4)"
   ],
   "trackNote": "Playgroup: run each period for about 20 minutes and keep it play-based; skip the pre-writing part of Wednesday P1 (free crayon scribbling only). Nursery: full 25-minute periods.",
   "days": [
@@ -18,8 +18,8 @@
       "periods": [
         {
           "periodNo": 1,
-          "subject": "Language",
-          "learningDomain": "Language and literacy",
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
           "topic": "\"My name is...\" name game",
           "objective": "Child says own name in a group.",
           "materials": "Soft ball, photo of a child (chart size)",
@@ -33,8 +33,8 @@
         },
         {
           "periodNo": 2,
-          "subject": "Pre-math",
-          "learningDomain": "Cognitive: numeracy",
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
           "topic": "Big and small",
           "objective": "Child tells big from small using own body and objects.",
           "materials": "Big and small balls, a basket for each",
@@ -48,8 +48,8 @@
         },
         {
           "periodNo": 3,
-          "subject": "Sensory and fine motor",
-          "learningDomain": "Physical",
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-2",
           "topic": "Play-dough free play",
           "objective": "Strengthen hand muscles; settle children with calm play.",
           "materials": "Play-dough (homemade atta dough is fine), mats",
@@ -63,8 +63,8 @@
         },
         {
           "periodNo": 4,
-          "subject": "Rhyme and movement",
-          "learningDomain": "Aesthetic and cultural",
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
           "topic": "Head, Shoulders, Knees and Toes",
           "objective": "Name body parts through action song.",
           "materials": "None (music player optional)",
@@ -85,8 +85,8 @@
       "periods": [
         {
           "periodNo": 1,
-          "subject": "Language",
-          "learningDomain": "Language and literacy",
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
           "topic": "Face parts with a mirror",
           "objective": "Name and point to eyes, nose, ears, mouth, hair.",
           "materials": "Hand mirror, a big face picture",
@@ -100,8 +100,8 @@
         },
         {
           "periodNo": 2,
-          "subject": "Pre-math and colours",
-          "learningDomain": "Cognitive: numeracy",
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
           "topic": "Red Day: find red",
           "objective": "Recognise the colour red.",
           "materials": "Red objects (ball, apple, block), mixed coloured blocks, tray",
@@ -115,8 +115,8 @@
         },
         {
           "periodNo": 3,
-          "subject": "Sensory and fine motor",
-          "learningDomain": "Aesthetic and cultural",
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
           "topic": "Red palm printing",
           "objective": "Explore paint; build hand-eye coordination.",
           "materials": "Red poster colour in a plate, chart paper, wet cloth",
@@ -130,8 +130,8 @@
         },
         {
           "periodNo": 4,
-          "subject": "Story",
-          "learningDomain": "Socio-emotional",
+          "subject": "Story, music and movement",
+          "learningDomain": "Positive learning habits · CG-13",
           "topic": "Puppet story: \"I Can Do It Myself\"",
           "objective": "Encourage self-help (shoes, bag, water bottle).",
           "materials": "Hand puppet, child's own bag and bottle",
@@ -152,8 +152,8 @@
       "periods": [
         {
           "periodNo": 1,
-          "subject": "Language",
-          "learningDomain": "Language and literacy",
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-10",
           "topic": "Pre-writing: standing line",
           "objective": "Draw a standing line (top to bottom).",
           "materials": "Sand tray, crayons, chart paper",
@@ -167,8 +167,8 @@
         },
         {
           "periodNo": 2,
-          "subject": "Pre-math",
-          "learningDomain": "Cognitive: numeracy",
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
           "topic": "Number 1",
           "objective": "Understand 'one' as a single object.",
           "materials": "Basket of blocks, number 1 card",
@@ -182,8 +182,8 @@
         },
         {
           "periodNo": 3,
-          "subject": "Fine motor",
-          "learningDomain": "Physical",
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-2",
           "topic": "Tear and paste on a face",
           "objective": "Develop pincer grip through tearing.",
           "materials": "Red paper strips, glue, face outline sheet",
@@ -197,8 +197,8 @@
         },
         {
           "periodNo": 4,
-          "subject": "Rhyme",
-          "learningDomain": "Language and literacy",
+          "subject": "Story, music and movement",
+          "learningDomain": "Language and literacy · CG-9",
           "topic": "\"Two Little Eyes to Look Around\"",
           "objective": "Recite with actions; link body parts with uses.",
           "materials": "None",
@@ -219,8 +219,8 @@
       "periods": [
         {
           "periodNo": 1,
-          "subject": "Language",
-          "learningDomain": "Language and literacy",
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-4",
           "topic": "Happy and sad",
           "objective": "Recognise and name happy and sad feelings.",
           "materials": "Happy and sad face cards, mirror",
@@ -234,8 +234,8 @@
         },
         {
           "periodNo": 2,
-          "subject": "Pre-math",
-          "learningDomain": "Cognitive: numeracy",
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
           "topic": "Circle shape",
           "objective": "Recognise a circle.",
           "materials": "Circle cut-outs, round objects (plate, bangle, roti board)",
@@ -249,8 +249,8 @@
         },
         {
           "periodNo": 3,
-          "subject": "Gross motor",
-          "learningDomain": "Physical",
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-3",
           "topic": "Line walk and animal walks",
           "objective": "Balance and body control.",
           "materials": "Masking tape line on floor",
@@ -264,8 +264,8 @@
         },
         {
           "periodNo": 4,
-          "subject": "Music",
-          "learningDomain": "Aesthetic and cultural",
+          "subject": "Story, music and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
           "topic": "Clap your name",
           "objective": "Feel rhythm through name syllables.",
           "materials": "Small drum or tambourine (optional)",
@@ -286,8 +286,8 @@
       "periods": [
         {
           "periodNo": 1,
-          "subject": "Language",
-          "learningDomain": "Language and literacy",
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
           "topic": "Show-and-tell: my family photo",
           "objective": "Speak in front of the group.",
           "materials": "Family photos sent by parents",
@@ -301,8 +301,8 @@
         },
         {
           "periodNo": 2,
-          "subject": "Pre-math",
-          "learningDomain": "Cognitive: numeracy",
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
           "topic": "Week recap: big, small, red, one",
           "objective": "Revise the week's concepts.",
           "materials": "Sorting tray, red and other blocks, big and small balls",
@@ -316,8 +316,8 @@
         },
         {
           "periodNo": 3,
-          "subject": "Craft",
-          "learningDomain": "Aesthetic and cultural",
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
           "topic": "Paper-plate face",
           "objective": "Create a self-face using different materials.",
           "materials": "Paper plates, wool, buttons, glue, crayons",
@@ -331,8 +331,8 @@
         },
         {
           "periodNo": 4,
-          "subject": "Music and celebration",
-          "learningDomain": "Socio-emotional",
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
           "topic": "Dance party and stickers",
           "objective": "End the first week happily.",
           "materials": "Music, star stickers",

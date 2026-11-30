@@ -1,0 +1,350 @@
+{
+  "weekNo": 4,
+  "title": "Healthy, Happy Me",
+  "learningOutcome": "Children wash hands in steps, eat without waste, recognise green, count 1 to 3 and revise 1 to 3, draw a curve, and follow the class routine on their own.",
+  "assessmentChecklist": [
+    "Washes hands with soap in the right steps (CG-1)",
+    "Eats snack without wasting and cleans up (CG-1)",
+    "Picks green from three colours (CG-2)",
+    "Counts and picks 1, 2 or 3 objects on request (CG-8)",
+    "Follows the daily routine without reminders (CG-13)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, keep everything play-based and skip pencil or crayon strokes (use finger, sand and big body movements instead). Nursery: full 25-minute blocks.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Clean Hands",
+      "homeConnection": "Practise handwashing with your child before meals.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Handwashing song and steps",
+          "objective": "Wash hands in steps with soap.",
+          "materials": "Soap, water, towel, step picture chart",
+          "steps": [
+            "Show the steps on the chart: wet, soap, rub, rinse, dry.",
+            "Sing a handwashing song while each child washes.",
+            "Talk: when do we wash hands?"
+          ],
+          "assessment": "Child follows the steps with little help.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Numbers 1 to 3 recap",
+          "objective": "Match quantities 1, 2, 3.",
+          "materials": "Dot cards, blocks",
+          "steps": [
+            "Show a dot card; children pick that many blocks.",
+            "Hop the number shown.",
+            "Children show fingers for 1, 2, 3."
+          ],
+          "assessment": "Child matches all three cards.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Germs experiment with pepper",
+          "objective": "Notice that soap pushes germs away.",
+          "materials": "Plate of water, pepper, liquid soap",
+          "steps": [
+            "Sprinkle pepper (germs) on water.",
+            "Child dips a soapy finger: the pepper runs away!",
+            "Say: soap keeps germs away."
+          ],
+          "assessment": "Child tells what soap does.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Story: \"Chintu Learns to Wash\"",
+          "objective": "Understand why we stay clean.",
+          "materials": "Puppet",
+          "steps": [
+            "Chintu eats with dirty hands and gets a tummy ache.",
+            "His friends teach him to wash.",
+            "Children show the washing actions."
+          ],
+          "assessment": "Child answers why Chintu got sick.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Green Day: Healthy Food",
+      "homeConnection": "Add one green vegetable to your child's tiffin this week.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Food talk: healthy and not healthy",
+          "objective": "Name foods and talk about healthy choices.",
+          "materials": "Pictures of fruits, vegetables, chips, sweets",
+          "steps": [
+            "Show pictures; children name the food.",
+            "Sort into 'eat every day' and 'eat sometimes'.",
+            "Ask: what is in your tiffin today?"
+          ],
+          "assessment": "Child names two healthy foods.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Green: find and sort",
+          "objective": "Recognise the colour green.",
+          "materials": "Green leaves, vegetables, blocks",
+          "steps": [
+            "Show green things; say 'green' together.",
+            "Sort green and not-green items.",
+            "Find green in the garden through the window."
+          ],
+          "assessment": "Child picks green from three colours.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Leaf printing",
+          "objective": "Print with natural materials.",
+          "materials": "Leaves, green paint, chart paper",
+          "steps": [
+            "Collect leaves from the school garden.",
+            "Paint one side and press on paper.",
+            "Look at the lines on the leaf prints."
+          ],
+          "assessment": "Child makes a leaf print.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Rhyme: \"Chubby Cheeks\" and vegetable dance",
+          "objective": "Move to rhythm.",
+          "materials": "Music",
+          "steps": [
+            "Recite the rhyme with actions.",
+            "Dance like a bouncing tomato, a long bean, a round potato.",
+            "Rest and breathe."
+          ],
+          "assessment": "Child joins the dance.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Curves and Exercise",
+      "homeConnection": "Do five jumping jacks together in the morning.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: curve",
+          "objective": "Draw a curved line (rainbow).",
+          "materials": "Picture of a rainbow, sand tray, crayons",
+          "steps": [
+            "Show a rainbow; draw a curve in the air.",
+            "Trace curves in the sand tray.",
+            "Nursery: draw rainbows with crayons. Playgroup: make curves with wool on the mat."
+          ],
+          "assessment": "Nursery child draws a curve.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Big and small revisited: sorting food",
+          "objective": "Sort by size and type.",
+          "materials": "Real fruits and vegetables of different sizes",
+          "steps": [
+            "Sort into big and small.",
+            "Then sort into fruits and vegetables.",
+            "Count the small ones."
+          ],
+          "assessment": "Child sorts by size.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Exercise time",
+          "objective": "Build strength and stamina.",
+          "materials": "Open space",
+          "steps": [
+            "Warm up: arms round, toe touch.",
+            "Jumping jacks, running on the spot, bunny hops.",
+            "Cool down: lie down and breathe."
+          ],
+          "assessment": "Child completes three exercises.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Song: \"This Is the Way We Brush Our Teeth\"",
+          "objective": "Sing about daily habits.",
+          "materials": "Toothbrush prop",
+          "steps": [
+            "Sing verses: brush teeth, comb hair, wash face.",
+            "Children act each habit.",
+            "Ask: what do you do every morning?"
+          ],
+          "assessment": "Child names one morning habit.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Rest and Routine",
+      "homeConnection": "Keep a fixed bedtime this week.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Positive learning habits · CG-13",
+          "topic": "Picture sequence: my day",
+          "objective": "Order the parts of the school day.",
+          "materials": "Picture cards: arrive, circle, play, snack, story, home",
+          "steps": [
+            "Show the cards; talk about each.",
+            "Children put three cards in order with help.",
+            "Ask: what comes after snack?"
+          ],
+          "assessment": "Child places three cards in order.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting snack items",
+          "objective": "Count real objects to three.",
+          "materials": "Snack items such as biscuits or fruit pieces",
+          "steps": [
+            "Each child counts three pieces onto a plate.",
+            "Share one with a friend: how many now?",
+            "Eat together and clean up."
+          ],
+          "assessment": "Child counts three pieces.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Quiet corner: breathing and rest",
+          "objective": "Calm the body.",
+          "materials": "Mats, soft music",
+          "steps": [
+            "Lie down; breathe in like smelling a flower, out like blowing a candle.",
+            "Listen to soft music for two minutes.",
+            "Wake up slowly with stretches."
+          ],
+          "assessment": "Child lies calmly for two minutes.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Clean-up race",
+          "objective": "Take part in tidying the class.",
+          "materials": "Toys spread on the floor",
+          "steps": [
+            "Sing a tidy-up song.",
+            "Each child puts five toys back in the right box.",
+            "Clap for a clean class."
+          ],
+          "assessment": "Child puts toys back in the right place.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Healthy Me Day (theme day)",
+      "homeConnection": "Weekend: let your child help wash vegetables.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: my healthy tiffin",
+          "objective": "Describe one's food.",
+          "materials": "Children's tiffins",
+          "steps": [
+            "Each child shows their tiffin: 'I have roti and sabzi.'",
+            "Class claps for green food.",
+            "Talk about not wasting food."
+          ],
+          "assessment": "Child names their food.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "April recap game",
+          "objective": "Revise 1 to 3, colours red, yellow, blue, green, and shapes.",
+          "materials": "Coloured shapes, number cards",
+          "steps": [
+            "Pick two yellow squares; three blue triangles.",
+            "Name the colour and shape.",
+            "Praise every try."
+          ],
+          "assessment": "Teacher fills the April observation sheet.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Fruit salad (no knife for children)",
+          "objective": "Help prepare and serve food.",
+          "materials": "Pre-cut fruit, bowls, spoons",
+          "steps": [
+            "Wash hands first.",
+            "Children add fruit pieces to the bowl and mix.",
+            "Serve themselves without spilling and eat together."
+          ],
+          "assessment": "Child serves without spilling.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Healthy habits parade",
+          "objective": "Celebrate the month together.",
+          "materials": "Props: toothbrush, soap, fruit cut-outs",
+          "steps": [
+            "Children march holding props and say the habit.",
+            "Sing the songs of the month.",
+            "Stickers and goodbye."
+          ],
+          "assessment": "Child joins the parade.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

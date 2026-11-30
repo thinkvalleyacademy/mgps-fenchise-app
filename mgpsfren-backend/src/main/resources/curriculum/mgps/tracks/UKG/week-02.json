@@ -1,0 +1,351 @@
+{
+  "weekNo": 2,
+  "title": "My School and My Friends",
+  "learningOutcome": "Children read -an words, use sight words is, the, it, write numbers 21 to 50 and count in tens, read number names one to five, write ग and घ, and describe people who help at school.",
+  "assessmentChecklist": [
+    "Reads 4 -an words (CG-11)",
+    "Reads the sight words is, the, it in a sentence (CG-11)",
+    "Writes 21 to 50 in order (CG-8)",
+    "Reads number names one to five (CG-11)",
+    "Writes ग and घ (CG-10)",
+    "Names three school helpers and their work (CG-5)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "My School",
+      "homeConnection": "Ask your child the names of their principal and class teacher.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "-an word family",
+          "objective": "Blend and read can, fan, man, pan, van.",
+          "materials": "Letter cards, -an card, pictures",
+          "steps": [
+            "Place -an; add f: f-an, fan!",
+            "Change the first letter for man, can, pan, van.",
+            "Match words to pictures."
+          ],
+          "assessment": "Child reads four -an words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Numbers 21 to 50",
+          "objective": "Write 21 to 50.",
+          "materials": "Number chart, square notebook",
+          "steps": [
+            "Read 21 to 50 on the chart together.",
+            "Notice the pattern: twenty-one, twenty-two...",
+            "Write 21 to 50 in the notebook."
+          ],
+          "assessment": "Child writes 21 to 50 in order.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन ग — ग से गमला",
+          "objective": "Recognise and write ग.",
+          "materials": "ग card, flower pot, four-line notebook",
+          "steps": [
+            "Say 'ग से गमला'; show a gamla.",
+            "Show the strokes of ग.",
+            "Write a row of ग."
+          ],
+          "assessment": "Child writes ग with correct strokes.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Draw my school building",
+          "objective": "Draw from observation.",
+          "materials": "Drawing sheet, crayons",
+          "steps": [
+            "Look at the school building from the playground.",
+            "Draw it with the gate, windows and trees.",
+            "Label two parts."
+          ],
+          "assessment": "Child draws and labels two parts.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Sight Words and Helpers",
+      "homeConnection": "Read 'It is a fan.' with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: is, the, it",
+          "objective": "Read sight words in sentences.",
+          "materials": "Sight word cards, sentence strips",
+          "steps": [
+            "Show each word; read and find it on the wall.",
+            "Read 'It is a fan.' 'The man is ...'",
+            "Children build a sentence with cards."
+          ],
+          "assessment": "Child reads a sentence with the sight words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting in tens",
+          "objective": "Count 10, 20, 30, 40, 50.",
+          "materials": "Bundles of 10 sticks",
+          "steps": [
+            "Count bundles: 10, 20, 30, 40, 50.",
+            "Count back from 50 in tens.",
+            "Make 30 with bundles."
+          ],
+          "assessment": "Child counts in tens to 50.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "People who help us at school",
+          "objective": "Know helpers and thank them.",
+          "materials": "Visit or photos of guard, cleaner, driver, librarian",
+          "steps": [
+            "Visit or show each helper; what do they do?",
+            "Children make thank-you cards.",
+            "Give the cards to the helpers."
+          ],
+          "assessment": "Child names three helpers and their work.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Hello, How Are You?\" and greetings",
+          "objective": "Greet in English and Hindi.",
+          "materials": "None",
+          "steps": [
+            "Sing the greeting song.",
+            "Practise good morning, namaste, thank you, dhanyavaad.",
+            "Greet a friend in both languages."
+          ],
+          "assessment": "Child greets in both languages.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Number Names",
+      "homeConnection": "Write the number names one to five with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading a short text: \"The Van\"",
+          "objective": "Read a short decodable text.",
+          "materials": "Text on chart: 'The van is tan. A man is in the van.'",
+          "steps": [
+            "Teacher reads, pointing to each word.",
+            "Children read together, then in pairs.",
+            "Ask: what colour is the van?"
+          ],
+          "assessment": "Child reads the text with help.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Number names one to five",
+          "objective": "Read number names one to five.",
+          "materials": "Number-name cards, numeral cards",
+          "steps": [
+            "Read each number name.",
+            "Match number names to numerals.",
+            "Write 'one' and 'two' in the notebook."
+          ],
+          "assessment": "Child matches five names to numerals.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन घ — घ से घड़ी",
+          "objective": "Recognise and write घ.",
+          "materials": "घ card, clock",
+          "steps": [
+            "Say 'घ से घड़ी'.",
+            "Show the strokes; compare with ग.",
+            "Write a row of घ; read क ख ग घ."
+          ],
+          "assessment": "Child writes घ.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Positive learning habits · CG-13",
+          "topic": "Class job chart",
+          "objective": "Take responsibility in class.",
+          "materials": "Job chart with names",
+          "steps": [
+            "Jobs: line leader, plant waterer, book helper, lights monitor.",
+            "Children pick jobs for the week.",
+            "Practise each job once."
+          ],
+          "assessment": "Child does their job.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Friends and Feelings",
+      "homeConnection": "Ask your child about a time they helped a friend.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Write -an words",
+          "objective": "Write -an words to match pictures.",
+          "materials": "Light worksheet with pictures",
+          "steps": [
+            "Revise blending.",
+            "Write can, fan, man, pan, van under pictures.",
+            "Read to a partner."
+          ],
+          "assessment": "Child writes four words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Before, after and between to 50",
+          "objective": "Find before, after and between numbers.",
+          "materials": "Number line to 50",
+          "steps": [
+            "Show 34: what is before and after?",
+            "Find the number between 27 and 29.",
+            "Partners quiz each other."
+          ],
+          "assessment": "Child answers four of five.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Feelings and friendship",
+          "objective": "Name feelings and solve small fights.",
+          "materials": "Feelings cards",
+          "steps": [
+            "Show cards: happy, sad, angry, scared.",
+            "Act out: a friend takes your crayon. What can you do?",
+            "Learn: stop, think, talk."
+          ],
+          "assessment": "Child suggests a calm solution.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Group game: pass the parcel",
+          "objective": "Wait for a turn and play fairly.",
+          "materials": "Parcel, music",
+          "steps": [
+            "Pass the parcel; whoever holds it when music stops answers a question.",
+            "Questions about friends and school.",
+            "Clap for every answer."
+          ],
+          "assessment": "Child waits for the turn.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Friendship Day (theme day)",
+      "homeConnection": "Weekend: make a card for a friend.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Story writing: \"My Friend\"",
+          "objective": "Write a sentence about a friend.",
+          "materials": "Notebooks",
+          "steps": [
+            "Talk about a friend.",
+            "Write 'My friend is ___.' and one more sentence with help.",
+            "Read it to the class."
+          ],
+          "assessment": "Child writes one sentence correctly.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Week quiz",
+          "objective": "Revise numbers to 50 and tens.",
+          "materials": "Quiz cards",
+          "steps": [
+            "Teams answer: write 37, count in tens, before 41.",
+            "Score points.",
+            "Correct mistakes on the board."
+          ],
+          "assessment": "Teacher records the weekly observation.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "क ख ग घ recap",
+          "objective": "Read and write four vyanjan.",
+          "materials": "Letter cards",
+          "steps": [
+            "Read cards in mixed order.",
+            "Write the four letters.",
+            "Find words starting with each."
+          ],
+          "assessment": "Child reads and writes four letters.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Friendship card",
+          "objective": "Make a card and give it.",
+          "materials": "Card paper, crayons, stickers",
+          "steps": [
+            "Fold and decorate a card.",
+            "Write 'To ___, from ___.'",
+            "Give it to a friend."
+          ],
+          "assessment": "Child writes names on the card.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}
