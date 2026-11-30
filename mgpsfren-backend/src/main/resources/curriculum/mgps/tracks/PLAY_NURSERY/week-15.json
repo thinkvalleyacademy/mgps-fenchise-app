@@ -1,0 +1,350 @@
+{
+  "weekNo": 15,
+  "title": "Pet Animals",
+  "learningOutcome": "Children name pet animals and their sounds, know how to care for pets, understand 'eight', recognise a heart shape, and draw a u-curve.",
+  "assessmentChecklist": [
+    "Names four pet animals (CG-9)",
+    "Copies the sound of three animals (CG-2)",
+    "Picks eight objects for 'eight' (CG-8)",
+    "Picks the heart from three shapes (CG-8)",
+    "Says one way to care for a pet (CG-6)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks. Use pictures and toys for animals; no live animals in class.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Pets at Home",
+      "homeConnection": "Show your child a pet nearby or a picture and name it.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Pet names and sounds",
+          "objective": "Name pets and copy their sounds.",
+          "materials": "Pet picture cards, toy animals: dog, cat, fish, parrot, rabbit",
+          "steps": [
+            "Show each pet; say its name.",
+            "Copy its sound: woof, meow, squawk.",
+            "Guess the pet from the sound."
+          ],
+          "assessment": "Child names four pets.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number 8: count and show",
+          "objective": "Understand 'eight' as a quantity.",
+          "materials": "Toy animals, number 8 card",
+          "steps": [
+            "Count eight claps.",
+            "Put eight toy animals in a row.",
+            "Show eight fingers with two hands."
+          ],
+          "assessment": "Child picks exactly eight.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Animal sound guessing",
+          "objective": "Listen and match sounds.",
+          "materials": "Animal sound recordings, picture cards",
+          "steps": [
+            "Play a sound.",
+            "Children hold up the right card.",
+            "Make the sound together."
+          ],
+          "assessment": "Child matches three sounds.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Bow Wow Says the Dog\"",
+          "objective": "Recite with sounds.",
+          "materials": "None",
+          "steps": [
+            "Sing with each animal sound.",
+            "Children act each animal.",
+            "Add a Hindi verse: 'Billi boli meow'."
+          ],
+          "assessment": "Child joins the rhyme.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Caring for Pets",
+      "homeConnection": "Talk with your child about how pets need food, water and love.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "What do pets need?",
+          "objective": "Know pets need food, water, home and love.",
+          "materials": "Picture cards: bowl, water, kennel, brush",
+          "steps": [
+            "Show each card.",
+            "Match: dog bone, fish food, cat milk.",
+            "Pretend to feed and brush a toy dog."
+          ],
+          "assessment": "Child says one thing a pet needs.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Heart shape",
+          "objective": "Recognise a heart.",
+          "materials": "Heart cut-outs, mixed shapes",
+          "steps": [
+            "Show a heart: we love our pets.",
+            "Find hearts among shapes.",
+            "Trace a heart in the air."
+          ],
+          "assessment": "Child picks the heart.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Paper-plate pet puppet",
+          "objective": "Make a pet face.",
+          "materials": "Paper plates, ears cut-outs, crayons",
+          "steps": [
+            "Choose a dog or cat.",
+            "Paste ears; draw eyes and nose.",
+            "Make the pet's sound."
+          ],
+          "assessment": "Child makes the puppet.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement: move like a pet",
+          "objective": "Move like animals.",
+          "materials": "None",
+          "steps": [
+            "Hop like a rabbit.",
+            "Crawl like a cat.",
+            "Swim like a fish; wag like a dog."
+          ],
+          "assessment": "Child does three animal moves.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Gentle and Kind",
+      "homeConnection": "Remind your child to be gentle with animals and wash hands after touching them.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"Moti the Puppy\"",
+          "objective": "Talk about being kind to animals.",
+          "materials": "Picture cards",
+          "steps": [
+            "Moti is lost and hungry; a girl gives him water.",
+            "Ask: how did she help?",
+            "Talk: be gentle, do not tease animals."
+          ],
+          "assessment": "Child says one kind thing to do.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting 1 to 8",
+          "objective": "Count to eight.",
+          "materials": "Bone cut-outs, dog bowls with numbers",
+          "steps": [
+            "Feed each dog bowl the right number of bones.",
+            "Count aloud.",
+            "Show fingers."
+          ],
+          "assessment": "Child counts to eight.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: u curve",
+          "objective": "Draw a u curve.",
+          "materials": "Sand tray, crayons, cup",
+          "steps": [
+            "Show a cup shape: down, round, up.",
+            "Draw in the sand.",
+            "Nursery: draw on chart paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws a u curve.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Hand washing after animals",
+          "objective": "Wash hands after touching pets.",
+          "materials": "Soap, water",
+          "steps": [
+            "Talk: animals can carry germs.",
+            "Practise the steps.",
+            "Sing the hand-wash song."
+          ],
+          "assessment": "Child washes hands in steps.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Pet Homes",
+      "homeConnection": "Show your child where a dog, a bird or a fish lives.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Pet homes match",
+          "objective": "Match pets to homes.",
+          "materials": "Pictures: kennel, cage, fish bowl, hutch",
+          "steps": [
+            "Show homes.",
+            "Children match the pet.",
+            "Ask: who lives in water?"
+          ],
+          "assessment": "Child matches three pets to homes.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Big and small pets",
+          "objective": "Compare size.",
+          "materials": "Toy dog, toy mouse, toy cat",
+          "steps": [
+            "Which is big? Which is small?",
+            "Order three toys by size.",
+            "Find a bigger one."
+          ],
+          "assessment": "Child orders three.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Fish bowl art",
+          "objective": "Make a fish bowl picture.",
+          "materials": "Bowl outline, fish cut-outs, blue crayon",
+          "steps": [
+            "Colour water blue.",
+            "Paste fish.",
+            "Count the fish."
+          ],
+          "assessment": "Child pastes and counts fish.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Song: \"Mary Had a Little Lamb\"",
+          "objective": "Sing and act.",
+          "materials": "None",
+          "steps": [
+            "Sing with actions.",
+            "Children take turns as Mary and the lamb.",
+            "Sing softly."
+          ],
+          "assessment": "Child sings.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Pet Day (theme day)",
+      "homeConnection": "Weekend: look at pets in your area with your child from a safe distance.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: a pet I like",
+          "objective": "Speak about a pet.",
+          "materials": "Pet toys or pictures",
+          "steps": [
+            "'I like cats. They say meow.'",
+            "Friends make the sound.",
+            "Put pictures on the pet board."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Recap: eight, heart, pet sounds",
+          "objective": "Revise the week.",
+          "materials": "Heart cut-outs, toy animals",
+          "steps": [
+            "Count eight hearts.",
+            "Sound quiz.",
+            "Find a heart."
+          ],
+          "assessment": "Teacher fills the weekly checklist.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Pretend play: pet clinic",
+          "objective": "Care for pets in play.",
+          "materials": "Toy animals, play doctor kit",
+          "steps": [
+            "Children are doctors and pet owners.",
+            "Check and care for the pet.",
+            "Say kind words."
+          ],
+          "assessment": "Child cares for a pet in play.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Animal dance and goodbye",
+          "objective": "Celebrate the week.",
+          "materials": "Music",
+          "steps": [
+            "Dance like pets.",
+            "Freeze when music stops.",
+            "Stickers."
+          ],
+          "assessment": "Child joins the dance.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

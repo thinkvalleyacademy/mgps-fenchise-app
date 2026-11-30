@@ -1,0 +1,350 @@
+{
+  "weekNo": 12,
+  "title": "Vegetables",
+  "learningOutcome": "Children know the sounds /j/ and /v/, read jam, jet, van, vet, recognise ट and ठ, count and write 31 to 40, compare heavy and light, and know where vegetables grow.",
+  "assessmentChecklist": [
+    "Gives the sound for j and v (CG-11)",
+    "Reads jam, jet, van with a picture (CG-11)",
+    "Identifies ट and ठ (CG-10)",
+    "Counts and writes 31 to 40 (CG-8)",
+    "Sorts vegetables that grow under and above the ground (CG-6)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Vegetable Market",
+      "homeConnection": "Name five vegetables at the shop with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Conversation: at the sabzi shop",
+          "objective": "Speak in a shop role-play.",
+          "materials": "Toy vegetables, play money",
+          "steps": [
+            "Model: 'One kilo potatoes, please.'",
+            "Children buy and sell in pairs.",
+            "Swap roles."
+          ],
+          "assessment": "Child asks for a vegetable politely.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Numbers 31 to 35",
+          "objective": "Count and write 31 to 35.",
+          "materials": "Bundles, sticks",
+          "steps": [
+            "Three bundles and one: 31.",
+            "Build to 35.",
+            "Write 31 to 35."
+          ],
+          "assessment": "Child writes 31 to 35.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन ट — ट से टमाटर",
+          "objective": "Recognise and write ट.",
+          "materials": "ट card, tomato",
+          "steps": [
+            "Say 'ट से टमाटर'.",
+            "Air-write ट, then on the slate.",
+            "Find ट among cards."
+          ],
+          "assessment": "Child identifies ट.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Vegetable printing",
+          "objective": "Print with vegetables.",
+          "materials": "Potato, onion, okra halves, paint",
+          "steps": [
+            "Print a pattern.",
+            "Name the vegetables.",
+            "Talk about the shapes made."
+          ],
+          "assessment": "Child names two vegetables used.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Sound /j/ and Under the Ground",
+      "homeConnection": "Find two things at home starting with /j/.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics /j/",
+          "objective": "Hear and say /j/.",
+          "materials": "Pictures: jam, jug, jet, jeep",
+          "steps": [
+            "Action: jump, j-j-j.",
+            "Name /j/ pictures.",
+            "Read: jam, jet, jog."
+          ],
+          "assessment": "Child gives the /j/ sound and two words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Numbers 36 to 40",
+          "objective": "Count and write 36 to 40.",
+          "materials": "Bundles, ten-frames",
+          "steps": [
+            "Build 36 to 40.",
+            "Four bundles: 40.",
+            "Write 36 to 40."
+          ],
+          "assessment": "Child writes 36 to 40.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Where vegetables grow",
+          "objective": "Sort by under and above the ground.",
+          "materials": "Potato, carrot, radish, tomato, brinjal, spinach",
+          "steps": [
+            "Show soil on root vegetables.",
+            "Sort pictures under or above the ground.",
+            "Talk about leafy vegetables."
+          ],
+          "assessment": "Child sorts four vegetables.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Story: \"The Giant Turnip\"",
+          "objective": "Talk about working together.",
+          "materials": "Picture cards, rope",
+          "steps": [
+            "Tell the story; children pull together.",
+            "Ask: why did it come out?",
+            "Talk about helping at home."
+          ],
+          "assessment": "Child says why the turnip came out.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Reading /j/ Words and Heavy and Light",
+      "homeConnection": "Read jam and jet with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: jam, jet, jog, jab",
+          "objective": "Blend and read j-words.",
+          "materials": "Word cards, pictures",
+          "steps": [
+            "Teacher blends j-a-m.",
+            "Children read together.",
+            "Match to pictures."
+          ],
+          "assessment": "Child reads two words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Heavy and light: balance",
+          "objective": "Compare weights with a balance.",
+          "materials": "Simple balance, vegetables",
+          "steps": [
+            "Put a potato and a tomato on the balance.",
+            "Which side goes down? That is heavier.",
+            "Children compare two vegetables."
+          ],
+          "assessment": "Child says which is heavier.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन ठ — ठ से ठठेरा",
+          "objective": "Recognise ठ and tell it from ट.",
+          "materials": "ठ card, picture of a utensil maker",
+          "steps": [
+            "Say 'ठ से ठठेरा'.",
+            "Compare ट and ठ.",
+            "Sort pictures."
+          ],
+          "assessment": "Child sorts three pictures.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Vegetable people craft",
+          "objective": "Make a figure from vegetable cut-outs.",
+          "materials": "Paper vegetable shapes, glue",
+          "steps": [
+            "Make a person: brinjal body, pea eyes.",
+            "Name the vegetables used.",
+            "Give your person a name."
+          ],
+          "assessment": "Child names three vegetables.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Sound /v/ and Clean Vegetables",
+      "homeConnection": "Let your child wash vegetables before cooking.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics /v/",
+          "objective": "Hear and say /v/.",
+          "materials": "Pictures: van, vase, vet, violin",
+          "steps": [
+            "Action: drive a van, vvv.",
+            "Name /v/ pictures.",
+            "Read: van, vet."
+          ],
+          "assessment": "Child gives the /v/ sound and reads one word.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Count to 40 and skip count by tens",
+          "objective": "Count to 40 and by tens.",
+          "materials": "Number chart",
+          "steps": [
+            "Count to 40.",
+            "Count by tens: 10, 20, 30, 40.",
+            "Missing number game."
+          ],
+          "assessment": "Child counts by tens to 40.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Washing vegetables",
+          "objective": "Know why we wash vegetables.",
+          "materials": "Tub of water, vegetables",
+          "steps": [
+            "Why wash? Soil and germs.",
+            "Wash and dry vegetables.",
+            "Talk: wash fruits too."
+          ],
+          "assessment": "Child washes a vegetable and says why.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Aloo Kachaloo\"",
+          "objective": "Recite a Hindi rhyme.",
+          "materials": "Potato",
+          "steps": [
+            "Recite with actions.",
+            "Make a new line with another vegetable.",
+            "Act in groups."
+          ],
+          "assessment": "Child recites the rhyme.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Vegetables Day (theme day)",
+      "homeConnection": "Weekend: cook a simple vegetable dish with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sound recap and reading",
+          "objective": "Read words with twenty sounds.",
+          "materials": "Word cards",
+          "steps": [
+            "Flash sounds.",
+            "Read: jam, van, bun, fig.",
+            "Make a word."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number recap 1 to 40",
+          "objective": "Write and order 31 to 40.",
+          "materials": "Slate, cards",
+          "steps": [
+            "Order 31 to 40.",
+            "Write the numbers.",
+            "Before-and-after game."
+          ],
+          "assessment": "Child writes 31 to 40.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "ट ठ recap and words",
+          "objective": "Read ट and ठ.",
+          "materials": "Letter cards",
+          "steps": [
+            "Read in mixed cards.",
+            "Find ट or ठ in pictures.",
+            "Write both."
+          ],
+          "assessment": "Child reads both letters.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Show-and-tell: my vegetable",
+          "objective": "Speak with confidence.",
+          "materials": "Vegetables from home",
+          "steps": [
+            "Each child speaks two sentences.",
+            "Friends ask one question.",
+            "Put vegetables in the class basket."
+          ],
+          "assessment": "Child speaks two sentences.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

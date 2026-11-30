@@ -1,0 +1,350 @@
+{
+  "weekNo": 15,
+  "title": "Pet Animals",
+  "learningOutcome": "Children know the sounds /z/ and /x/, read zip, zig-zag, box, fox, recognise त थ द, add within 5 by putting together, and know how to care for pets.",
+  "assessmentChecklist": [
+    "Gives the sound for z and x (CG-11)",
+    "Reads zip, box, fox with a picture (CG-11)",
+    "Identifies त, थ and द (CG-10)",
+    "Adds two small groups within 5 (CG-8)",
+    "Says three things a pet needs (CG-6)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Pets at Home",
+      "homeConnection": "Name pets and their sounds in Hindi and English with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Conversation: pets I know",
+          "objective": "Speak about pets.",
+          "materials": "Pet picture cards",
+          "steps": [
+            "Model: 'My neighbour has a dog. It barks.'",
+            "Children speak in pairs.",
+            "Make a pet chart."
+          ],
+          "assessment": "Child speaks two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Putting together within 5",
+          "objective": "Add by joining groups.",
+          "materials": "Toy animals, two hoops",
+          "steps": [
+            "2 dogs and 1 cat: how many in all?",
+            "Join the hoops and count.",
+            "Children make their own stories."
+          ],
+          "assessment": "Child joins and counts two groups.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन त — त से तितली",
+          "objective": "Recognise and write त.",
+          "materials": "त card, butterfly picture",
+          "steps": [
+            "Say 'त से तितली'.",
+            "Air-write त, then on the slate.",
+            "Find त among cards."
+          ],
+          "assessment": "Child identifies त.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Pet puppet craft",
+          "objective": "Make a pet puppet.",
+          "materials": "Paper bag, cut-outs, crayons",
+          "steps": [
+            "Make a dog or cat puppet.",
+            "Give it a name.",
+            "Make it talk to a friend."
+          ],
+          "assessment": "Child makes and uses the puppet.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Sound /z/ and Pet Care",
+      "homeConnection": "Find things at home with /z/: zip, zebra in a book.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics /z/",
+          "objective": "Hear and say /z/.",
+          "materials": "Pictures: zip, zebra, zoo, zero",
+          "steps": [
+            "Action: buzz like a bee, zzz.",
+            "Name /z/ pictures.",
+            "Read: zip, zap."
+          ],
+          "assessment": "Child gives the /z/ sound and two words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Addition stories within 5",
+          "objective": "Solve joining stories.",
+          "materials": "Counters, story cards",
+          "steps": [
+            "'3 fish and 2 more fish.'",
+            "Act with counters.",
+            "Say the total."
+          ],
+          "assessment": "Child solves two stories.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "What pets need",
+          "objective": "Know pets need food, water, home, cleaning and love.",
+          "materials": "Picture cards, toy dog",
+          "steps": [
+            "Show needs cards.",
+            "Match food to each pet.",
+            "Pretend to care for the toy dog."
+          ],
+          "assessment": "Child names three needs.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"Moti the Puppy\"",
+          "objective": "Talk about kindness to animals.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell the story of a lost puppy.",
+            "Ask: how did the girl help?",
+            "Talk: never tease animals."
+          ],
+          "assessment": "Child says one kind action.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Reading /z/ Words",
+      "homeConnection": "Read zip and zap with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: zip, zap, zig, zag",
+          "objective": "Blend and read z-words.",
+          "materials": "Word cards",
+          "steps": [
+            "Teacher blends z-i-p.",
+            "Children read together.",
+            "Draw a zig-zag line."
+          ],
+          "assessment": "Child reads two words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "The plus sign",
+          "objective": "Meet + and = with objects.",
+          "materials": "Counters, sign cards",
+          "steps": [
+            "Show 2 + 1 = 3 with counters.",
+            "Read: two plus one is three.",
+            "Children make one sum with cards."
+          ],
+          "assessment": "Child reads one sum.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन थ — थ से थाली",
+          "objective": "Recognise थ and tell it from त.",
+          "materials": "थ card, plate",
+          "steps": [
+            "Say 'थ से थाली'.",
+            "Compare त and थ.",
+            "Sort pictures."
+          ],
+          "assessment": "Child sorts three pictures.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Fish bowl craft",
+          "objective": "Make a fish bowl.",
+          "materials": "Bowl outline, fish cut-outs",
+          "steps": [
+            "Colour the water.",
+            "Paste fish and count.",
+            "Write the number with help."
+          ],
+          "assessment": "Child pastes and counts fish.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Sound /x/ and Pet Homes",
+      "homeConnection": "Look at a pet's home nearby with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics /x/",
+          "objective": "Hear and say /x/ at the end of words.",
+          "materials": "Pictures: box, fox, six, ox",
+          "steps": [
+            "Action: x says 'ks'.",
+            "Name pictures; x comes at the end.",
+            "Read: box, fox, six."
+          ],
+          "assessment": "Child reads one x word.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Addition within 5 practice",
+          "objective": "Add with pictures.",
+          "materials": "Picture sum cards",
+          "steps": [
+            "Count two groups of pictures.",
+            "Say the total.",
+            "Write the answer on the slate."
+          ],
+          "assessment": "Child solves three cards.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Pet homes",
+          "objective": "Match pets to homes.",
+          "materials": "Pictures: kennel, cage, aquarium, hutch",
+          "steps": [
+            "Show homes.",
+            "Match pets.",
+            "Ask: why does a fish need water?"
+          ],
+          "assessment": "Child matches four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Bow Wow Says the Dog\"",
+          "objective": "Recite in two languages.",
+          "materials": "None",
+          "steps": [
+            "Recite in English.",
+            "Recite a Hindi version.",
+            "Act the animals."
+          ],
+          "assessment": "Child recites one.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Pet Day (theme day)",
+      "homeConnection": "Weekend: watch pets in your area from a safe distance.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sound recap: twenty-four sounds",
+          "objective": "Revise sounds.",
+          "materials": "Sound cards",
+          "steps": [
+            "Flash sounds.",
+            "Read: zip, box, fox, yes.",
+            "Make words."
+          ],
+          "assessment": "Teacher records sounds known.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number recap: adding within 5",
+          "objective": "Revise addition.",
+          "materials": "Counters",
+          "steps": [
+            "Joining stories.",
+            "Read sums with signs.",
+            "Write answers."
+          ],
+          "assessment": "Child solves four sums.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन द — द से दवात",
+          "objective": "Recognise द; read त थ द.",
+          "materials": "द card",
+          "steps": [
+            "Say 'द से दवात'.",
+            "Read त थ द.",
+            "Write द."
+          ],
+          "assessment": "Child reads three letters.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Pretend play: pet clinic",
+          "objective": "Care for pets in play.",
+          "materials": "Toy animals, doctor kit",
+          "steps": [
+            "Children are vets and owners.",
+            "Check and care.",
+            "Use kind words."
+          ],
+          "assessment": "Child plays a caring role.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "weekNo": 13,
+  "title": "Healthy Food",
+  "learningOutcome": "Children read words with ai and ay, use sight words some and of, subtract within 20, write श ष स, and sort food into food groups.",
+  "assessmentChecklist": [
+    "Reads ai and ay words: rain, tail, day, play (CG-11)",
+    "Reads some and of in a sentence (CG-11)",
+    "Subtracts within 20 (CG-8)",
+    "Writes श, ष and स (CG-10)",
+    "Sorts foods into three food groups (CG-1)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Healthy or Junk?",
+      "homeConnection": "Pack a healthy tiffin with your child and talk about it.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Long sound ai: rain, tail, mail, paint",
+          "objective": "Read words with ai.",
+          "materials": "Word cards, pictures",
+          "steps": [
+            "ai says 'ay'.",
+            "Read ai words.",
+            "Read: 'The rain is on the tail.'"
+          ],
+          "assessment": "Child reads four ai words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Subtraction to 20: counting back",
+          "objective": "Subtract by counting back.",
+          "materials": "Number line",
+          "steps": [
+            "15 - 3: start at 15, hop back 3.",
+            "Children solve.",
+            "Write the sum."
+          ],
+          "assessment": "Child solves three sums.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन श — श से शलगम",
+          "objective": "Recognise and write श.",
+          "materials": "श card, turnip",
+          "steps": [
+            "Say 'श से शलगम'.",
+            "Show strokes.",
+            "Write श."
+          ],
+          "assessment": "Child writes श.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Healthy plate poster",
+          "objective": "Make a balanced plate poster.",
+          "materials": "Paper plates, food pictures",
+          "steps": [
+            "Paste grains, dal and milk, fruits and vegetables.",
+            "Label each group.",
+            "Present."
+          ],
+          "assessment": "Child labels the groups.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Food Groups",
+      "homeConnection": "Talk with your child about what each food does for the body.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: some, of",
+          "objective": "Read some and of.",
+          "materials": "Sight word cards",
+          "steps": [
+            "Read the words.",
+            "'Some of the food is hot.'",
+            "Children make sentences."
+          ],
+          "assessment": "Child reads both words in a sentence.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Subtraction stories to 20",
+          "objective": "Solve take-away stories.",
+          "materials": "Story cards",
+          "steps": [
+            "'18 laddoos; 5 were eaten.'",
+            "Solve and write.",
+            "Make your own story."
+          ],
+          "assessment": "Child solves two stories.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Three food groups",
+          "objective": "Know energy, body-building and protective foods.",
+          "materials": "Food pictures, three baskets",
+          "steps": [
+            "Energy: rice, roti. Body-building: dal, milk, eggs. Protective: fruits, vegetables.",
+            "Sort pictures.",
+            "Plan a balanced meal."
+          ],
+          "assessment": "Child sorts four foods.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"Raju and the Fizzy Drink\"",
+          "objective": "Choose healthy drinks.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell the story.",
+            "Ask: what changed for Raju?",
+            "List healthy drinks."
+          ],
+          "assessment": "Child names two healthy drinks.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Play Day: ay Words",
+      "homeConnection": "Read 'play' and 'day' words with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Long sound ay: day, play, say, tray",
+          "objective": "Read words with ay.",
+          "materials": "Word cards",
+          "steps": [
+            "ay also says 'ay', usually at the end.",
+            "Read ay words.",
+            "Sort ai and ay words."
+          ],
+          "assessment": "Child reads four ay words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Subtraction practice",
+          "objective": "Subtract within 20.",
+          "materials": "Light worksheet",
+          "steps": [
+            "Solve picture and number sums.",
+            "Use a number line.",
+            "Check with a partner."
+          ],
+          "assessment": "Child solves six sums.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन ष — ष से षट्कोण",
+          "objective": "Recognise and write ष.",
+          "materials": "ष card, hexagon",
+          "steps": [
+            "Say 'ष से षट्कोण'.",
+            "Compare श and ष.",
+            "Write ष."
+          ],
+          "assessment": "Child writes ष.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Water and our body",
+          "objective": "Know water helps the body.",
+          "materials": "Water bottle, chart",
+          "steps": [
+            "Talk about thirst and sweat.",
+            "Keep a class water tally.",
+            "Count glasses at the end of the day."
+          ],
+          "assessment": "Child counts their tally.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Meal Manners",
+      "homeConnection": "Eat one meal a day together at the table with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: healthy food sentences",
+          "objective": "Read short sentences.",
+          "materials": "Sentence strips",
+          "steps": [
+            "Read: 'I play in the rain.' 'Some of the food is on the tray.'",
+            "Match to pictures.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Add or subtract?",
+          "objective": "Choose the operation.",
+          "materials": "Story cards",
+          "steps": [
+            "Listen: more or less?",
+            "Choose + or -.",
+            "Solve."
+          ],
+          "assessment": "Child solves three stories.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Meal manners and not wasting food",
+          "objective": "Know meal manners.",
+          "materials": "Role cards",
+          "steps": [
+            "Act good and bad manners; friends spot them.",
+            "Talk about not wasting food.",
+            "Make a class pledge."
+          ],
+          "assessment": "Child names two manners.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Song: \"Healthy Food Song\"",
+          "objective": "Move and sing.",
+          "materials": "None",
+          "steps": [
+            "Sing with actions.",
+            "Jump for healthy, sit for junk.",
+            "Cool down."
+          ],
+          "assessment": "Child moves correctly.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Healthy Food Day (theme day)",
+      "homeConnection": "Weekend: cook one simple healthy dish with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics recap: ee, oo, ai, ay",
+          "objective": "Read long vowel words.",
+          "materials": "Word cards",
+          "steps": [
+            "Sort words.",
+            "Read aloud.",
+            "Write one of each."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number check: add and subtract to 20",
+          "objective": "Revise operations.",
+          "materials": "Quiz cards",
+          "steps": [
+            "Mixed sums.",
+            "Stories.",
+            "Write answers."
+          ],
+          "assessment": "Child solves five sums.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन स and recap श ष स",
+          "objective": "Write स and read the three.",
+          "materials": "स card, apple",
+          "steps": [
+            "Say 'स से सेब'; write स.",
+            "Read श ष स.",
+            "Read words: सब, शहर."
+          ],
+          "assessment": "Child writes स.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Sprout salad making",
+          "objective": "Make and taste a healthy snack.",
+          "materials": "Sprouts, cucumber, tomato (after allergy check)",
+          "steps": [
+            "Wash hands.",
+            "Mix the salad.",
+            "Taste and share."
+          ],
+          "assessment": "Child helps and tastes or politely declines.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

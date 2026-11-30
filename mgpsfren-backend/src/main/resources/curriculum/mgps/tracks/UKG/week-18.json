@@ -1,0 +1,350 @@
+{
+  "weekNo": 18,
+  "title": "Birds and Insects",
+  "learningOutcome": "Children read a short story with September words, write a sentence about a bird, revise money and measurement, read words with ा ि ी matras, and know about birds, insects and their life cycles.",
+  "assessmentChecklist": [
+    "Reads a short story with ar, or and blend words (CG-11)",
+    "Writes one sentence about a bird or insect (CG-11)",
+    "Solves money and measurement questions (CG-8)",
+    "Reads short sentences with ा ि ी (CG-10)",
+    "Tells the life cycle of a butterfly in order (CG-6)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Birds Around Us",
+      "homeConnection": "Look at birds outside with your child and name them.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: bird story",
+          "objective": "Read a short story.",
+          "materials": "Story chart",
+          "steps": [
+            "Read: 'A little bird sat on a branch. She was black. She flew down to the farm.'",
+            "Answer questions.",
+            "Read with a partner."
+          ],
+          "assessment": "Child reads and answers two questions.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Money recap",
+          "objective": "Use coins and notes.",
+          "materials": "Play money, price tags",
+          "steps": [
+            "Buy bird seed for 7 rupees.",
+            "Make 10 in two ways.",
+            "Add two prices."
+          ],
+          "assessment": "Child solves three items.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "मात्रा recap: ा ि ी words",
+          "objective": "Read mixed matra words.",
+          "materials": "Word cards",
+          "steps": [
+            "Read: दिन, दीदी, दाल.",
+            "Sort by matra.",
+            "Write two words."
+          ],
+          "assessment": "Child sorts five words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Nest making",
+          "objective": "Make a nest.",
+          "materials": "Bowl, grass, twigs",
+          "steps": [
+            "Build a nest.",
+            "Add eggs.",
+            "Write the bird's name."
+          ],
+          "assessment": "Child makes and labels a nest.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Birds: Wings and Beaks",
+      "homeConnection": "Look for a nest with your child without touching it.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Writing: a bird sentence",
+          "objective": "Write a sentence.",
+          "materials": "Sentence starter",
+          "steps": [
+            "Talk about a bird.",
+            "Write: 'The parrot is green.'",
+            "Read to a partner."
+          ],
+          "assessment": "Child writes one sentence.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Measurement recap",
+          "objective": "Compare length, weight and capacity.",
+          "materials": "Objects",
+          "steps": [
+            "Measure with blocks.",
+            "Compare weight.",
+            "Compare capacity."
+          ],
+          "assessment": "Child answers three questions.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Beaks and feet",
+          "objective": "See how beaks and feet suit food.",
+          "materials": "Pictures: parrot, eagle, duck, woodpecker",
+          "steps": [
+            "Hooked beak, strong beak, flat beak.",
+            "Webbed feet for swimming.",
+            "Match birds to food."
+          ],
+          "assessment": "Child explains one beak.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Positive learning habits · CG-13",
+          "topic": "Story: \"The Thirsty Crow\"",
+          "objective": "Talk about problem solving.",
+          "materials": "Pot, pebbles",
+          "steps": [
+            "Tell and show.",
+            "Write the steps with pictures.",
+            "Talk about solving problems."
+          ],
+          "assessment": "Child retells the steps.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Little Insects",
+      "homeConnection": "Watch ants or a butterfly with your child without hurting them.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: insect facts",
+          "objective": "Read short facts.",
+          "materials": "Fact cards",
+          "steps": [
+            "Read: 'An ant has six legs.' 'A bee makes honey.'",
+            "True or false game.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads two facts.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Insect maths: legs and spots",
+          "objective": "Add and double.",
+          "materials": "Insect pictures",
+          "steps": [
+            "Count legs on two ants.",
+            "Double the spots on a ladybird.",
+            "Write the sums."
+          ],
+          "assessment": "Child solves two sums.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "ी and ि sentence reading",
+          "objective": "Read a short Hindi sentence.",
+          "materials": "Sentence strips",
+          "steps": [
+            "Read: 'मीना दिन में खीर खा.'",
+            "Find the matra words.",
+            "Write one word."
+          ],
+          "assessment": "Child reads the sentence.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Butterfly blot painting",
+          "objective": "Make a symmetric butterfly.",
+          "materials": "Paper, paint",
+          "steps": [
+            "Paint one half; fold.",
+            "Open and talk about matching halves.",
+            "Label body parts."
+          ],
+          "assessment": "Child labels two parts.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Life Cycles",
+      "homeConnection": "Read about a butterfly's life with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Writing: ordering words",
+          "objective": "Use first, next, last.",
+          "materials": "Picture cards",
+          "steps": [
+            "Order pictures of a story.",
+            "Say first, next, last.",
+            "Write one line with 'first'."
+          ],
+          "assessment": "Child orders and writes one line.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number patterns and skip counting",
+          "objective": "Skip count by 2s and 5s.",
+          "materials": "Number chart",
+          "steps": [
+            "Count by 2s to 20.",
+            "Count by 5s to 50.",
+            "Fill gaps."
+          ],
+          "assessment": "Child skip counts by 2s.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Butterfly life cycle",
+          "objective": "Know egg, caterpillar, pupa, butterfly.",
+          "materials": "Life cycle cards",
+          "steps": [
+            "Show each stage.",
+            "Order the cards.",
+            "Act the cycle."
+          ],
+          "assessment": "Child orders four stages.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Song: \"Bumble Bee\"",
+          "objective": "Move and buzz.",
+          "materials": "None",
+          "steps": [
+            "Buzz around.",
+            "Freeze on a flower.",
+            "Rest."
+          ],
+          "assessment": "Child moves and freezes.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Birds and Insects Day (theme day)",
+      "homeConnection": "Weekend: put out a bowl of water for birds with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "September reading check",
+          "objective": "Revise ar, or, blends and sight words.",
+          "materials": "Word and sentence cards",
+          "steps": [
+            "Read words.",
+            "Read sight words: she, he, we, be, little, down.",
+            "Read one paragraph."
+          ],
+          "assessment": "Teacher fills the September observation sheet.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "September number check",
+          "objective": "Revise money and measurement.",
+          "materials": "Play money, objects",
+          "steps": [
+            "Money questions.",
+            "Measurement questions.",
+            "Skip counting."
+          ],
+          "assessment": "Teacher records number skills.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi check: matras",
+          "objective": "Revise ा ि ी.",
+          "materials": "Word cards",
+          "steps": [
+            "Read words.",
+            "Read a sentence.",
+            "Write three words."
+          ],
+          "assessment": "Teacher records skills.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Bird feeder for school",
+          "objective": "Care for birds.",
+          "materials": "Clay bowl, water, grains",
+          "steps": [
+            "Set up the feeder.",
+            "Place outside.",
+            "Write a sign: 'Water for birds'."
+          ],
+          "assessment": "Child helps and copies the sign.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

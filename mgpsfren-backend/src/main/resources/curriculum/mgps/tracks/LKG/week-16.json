@@ -1,0 +1,350 @@
+{
+  "weekNo": 16,
+  "title": "Farm Animals",
+  "learningOutcome": "Children know /qu/, say the alphabet in order and match capital and small letters a to m, recognise ध and न, add within 9, and name farm animals, their babies and what they give us.",
+  "assessmentChecklist": [
+    "Gives the sound for qu (CG-11)",
+    "Says the alphabet in order (CG-11)",
+    "Identifies ध and न (CG-10)",
+    "Adds within 9 with objects (CG-8)",
+    "Matches four mother and baby animals (CG-7)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "On the Farm",
+      "homeConnection": "Name farm animals and their sounds with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Conversation: on the farm",
+          "objective": "Speak about farm animals.",
+          "materials": "Farm picture",
+          "steps": [
+            "Model: 'The cow gives us milk.'",
+            "Children make sentences.",
+            "Farm guessing game."
+          ],
+          "assessment": "Child makes two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Addition within 9",
+          "objective": "Join two groups within 9.",
+          "materials": "Toy animals, counters",
+          "steps": [
+            "4 cows and 3 goats.",
+            "Join and count.",
+            "Write the sum."
+          ],
+          "assessment": "Child solves two sums.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन ध — ध से धनुष",
+          "objective": "Recognise and write ध.",
+          "materials": "ध card, bow picture",
+          "steps": [
+            "Say 'ध से धनुष'.",
+            "Air-write ध.",
+            "Find ध among cards."
+          ],
+          "assessment": "Child identifies ध.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Farm mural",
+          "objective": "Make a group farm.",
+          "materials": "Chart, cut-outs, crayons",
+          "steps": [
+            "Each child adds an animal.",
+            "Draw a barn and grass.",
+            "Label with help."
+          ],
+          "assessment": "Child adds and names an animal.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Sound qu and Animal Gifts",
+      "homeConnection": "Show your child milk, eggs and wool and talk about them.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics qu",
+          "objective": "Hear and say qu.",
+          "materials": "Pictures: queen, quilt, quack",
+          "steps": [
+            "q is always with u: qu says 'kw'.",
+            "Duck says quack!",
+            "Read: quit, quack."
+          ],
+          "assessment": "Child gives the qu sound.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Addition stories within 9",
+          "objective": "Solve farm stories.",
+          "materials": "Story cards",
+          "steps": [
+            "'5 hens and 4 chicks.'",
+            "Act and solve.",
+            "Write the number."
+          ],
+          "assessment": "Child solves two stories.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "What animals give us",
+          "objective": "Know milk, eggs, wool and help on farms.",
+          "materials": "Milk, egg, wool, pictures",
+          "steps": [
+            "Match items to animals.",
+            "Talk: oxen help farmers plough.",
+            "Thank the animals."
+          ],
+          "assessment": "Child matches three items.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Story: \"The Little Red Hen\"",
+          "objective": "Talk about helping.",
+          "materials": "Picture cards",
+          "steps": [
+            "Retell and act.",
+            "Ask: why did the hen eat alone?",
+            "Talk about helping at home."
+          ],
+          "assessment": "Child explains the ending.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Alphabet Song",
+      "homeConnection": "Sing the alphabet song with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Alphabet in order",
+          "objective": "Say letter names in order.",
+          "materials": "Alphabet chart",
+          "steps": [
+            "Sing the alphabet song.",
+            "Point to letters while singing.",
+            "Letter names and sounds are different: 'bee' says /b/."
+          ],
+          "assessment": "Child sings the alphabet.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number recap: 1 to 50",
+          "objective": "Count and write numbers.",
+          "materials": "Number chart",
+          "steps": [
+            "Count by tens.",
+            "Write numbers called out.",
+            "Before-and-after game."
+          ],
+          "assessment": "Child writes three numbers.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन न — न से नल",
+          "objective": "Recognise न; read त थ द ध न.",
+          "materials": "न card",
+          "steps": [
+            "Say 'न से नल'.",
+            "Read the त group.",
+            "Write न."
+          ],
+          "assessment": "Child reads the त group.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Mother and baby match",
+          "objective": "Match animal mothers and babies.",
+          "materials": "Cards: cow-calf, hen-chick, goat-kid, sheep-lamb, horse-foal",
+          "steps": [
+            "Show pairs.",
+            "Memory game.",
+            "Say: 'The goat and her kid.'"
+          ],
+          "assessment": "Child matches four pairs.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Capital and Small Letters",
+      "homeConnection": "Point out capital letters on signs and packets with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Capital and small letters a to m",
+          "objective": "Match capital and small letters.",
+          "materials": "Letter cards",
+          "steps": [
+            "Show A and a: same letter, big and small.",
+            "Match pairs a to m.",
+            "Find capitals in a book title."
+          ],
+          "assessment": "Child matches six pairs.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "More and less to 50",
+          "objective": "Compare numbers.",
+          "materials": "Number cards",
+          "steps": [
+            "Which is more: 23 or 32?",
+            "Check on the chart.",
+            "Partner game."
+          ],
+          "assessment": "Child compares three pairs.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Milk to curd",
+          "objective": "See how milk changes.",
+          "materials": "Milk, curd",
+          "steps": [
+            "Show milk and curd.",
+            "Talk about how curd is made at home.",
+            "Name other milk foods: paneer, ghee."
+          ],
+          "assessment": "Child names two milk foods.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Old MacDonald\"",
+          "objective": "Recite with sounds.",
+          "materials": "Animal cards",
+          "steps": [
+            "Sing with cards.",
+            "Add a Hindi verse.",
+            "Children lead."
+          ],
+          "assessment": "Child leads or joins.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Farm Day (theme day)",
+      "homeConnection": "Weekend: drink milk together and talk about the cow.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Alphabet and sound recap",
+          "objective": "Revise letter names and sounds.",
+          "materials": "Alphabet chart",
+          "steps": [
+            "Sing the alphabet.",
+            "Name and sound game.",
+            "Read five words."
+          ],
+          "assessment": "Teacher records letters known.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number recap: adding within 9",
+          "objective": "Revise addition.",
+          "materials": "Counters",
+          "steps": [
+            "Joining stories.",
+            "Read sums.",
+            "Write answers."
+          ],
+          "assessment": "Child solves four sums.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi recap क to न",
+          "objective": "Read twenty vyanjan.",
+          "materials": "Letter chart",
+          "steps": [
+            "Read by groups.",
+            "Pointing game.",
+            "Write two letters."
+          ],
+          "assessment": "Child reads the chart.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Show-and-tell: farm animal",
+          "objective": "Speak with confidence.",
+          "materials": "Toy animals",
+          "steps": [
+            "Each child speaks two sentences.",
+            "Friends ask a question.",
+            "Display."
+          ],
+          "assessment": "Child speaks two sentences.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "weekNo": 17,
+  "title": "Wild Animals",
+  "learningOutcome": "Children read words with blends bl, cl, fl, use sight words little and down, compare weight and capacity, read words with the ee matra (ी), and describe wild animals and their habitats.",
+  "assessmentChecklist": [
+    "Reads bl, cl and fl words (CG-11)",
+    "Reads little and down in a sentence (CG-11)",
+    "Compares weight and capacity (CG-8)",
+    "Reads words with ी (CG-10)",
+    "Describes where three wild animals live and what they eat (CG-6)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "In the Forest",
+      "homeConnection": "Look at a wild animal book with your child and read the names.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Blend bl: black, blue, block, blink",
+          "objective": "Read bl words.",
+          "materials": "Word cards",
+          "steps": [
+            "Two sounds together: b-l.",
+            "Read bl words.",
+            "Read: 'The black block.'"
+          ],
+          "assessment": "Child reads three bl words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Heavy and light: balance",
+          "objective": "Compare weights.",
+          "materials": "Balance, objects",
+          "steps": [
+            "Compare two objects.",
+            "Order three from light to heavy.",
+            "Record."
+          ],
+          "assessment": "Child orders three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "मात्रा ी — ई की मात्रा",
+          "objective": "Read words with ी.",
+          "materials": "Word cards",
+          "steps": [
+            "Show the ी sign after a letter.",
+            "Read: की खी गी.",
+            "Read words: दीदी, नीला, खीर."
+          ],
+          "assessment": "Child reads three ी words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Animal mask and description",
+          "objective": "Make a mask and describe the animal.",
+          "materials": "Paper plates, crayons",
+          "steps": [
+            "Make the mask.",
+            "Write the animal's name.",
+            "Say two facts."
+          ],
+          "assessment": "Child writes the name and says two facts.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Habitats and Food",
+      "homeConnection": "Talk with your child about what wild animals eat.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Blends cl and fl: clap, clock, flag, flat",
+          "objective": "Read cl and fl words.",
+          "materials": "Word cards",
+          "steps": [
+            "Read cl words with claps.",
+            "Read fl words.",
+            "Sort cl and fl."
+          ],
+          "assessment": "Child reads four words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Full, half, empty: capacity",
+          "objective": "Compare how much containers hold.",
+          "materials": "Jugs, cups, water",
+          "steps": [
+            "Fill and empty.",
+            "How many cups fill the jug?",
+            "Which holds more?"
+          ],
+          "assessment": "Child says which holds more.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Habitats and food",
+          "objective": "Know where animals live and what they eat.",
+          "materials": "Animal and habitat cards",
+          "steps": [
+            "Match animals to forest, desert, water, ice.",
+            "Plant eaters and meat eaters.",
+            "Make a chart."
+          ],
+          "assessment": "Child places three animals correctly.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Lion and the Mouse\"",
+          "objective": "Retell and give the moral.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell the story.",
+            "Retell in order.",
+            "Ask: what is the lesson?"
+          ],
+          "assessment": "Child gives the moral.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Little and Down",
+      "homeConnection": "Read 'little' and 'down' sentences with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: little, down",
+          "objective": "Read little and down.",
+          "materials": "Sight word cards",
+          "steps": [
+            "Read the words.",
+            "'The little monkey came down.'",
+            "Children make sentences."
+          ],
+          "assessment": "Child reads both words in a sentence.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Measuring practice",
+          "objective": "Measure length, weight and capacity.",
+          "materials": "Light worksheet, objects",
+          "steps": [
+            "Choose the right word: longer, heavier, holds more.",
+            "Compare real objects.",
+            "Check with a partner."
+          ],
+          "assessment": "Child completes five items.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "ी मात्रा words and sentence",
+          "objective": "Read and write ी words.",
+          "materials": "Word cards",
+          "steps": [
+            "Read: नीला, पीला, मीना.",
+            "Write two words.",
+            "Read: 'मीना खीर खा.'"
+          ],
+          "assessment": "Child writes two words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Animal sounds and movement",
+          "objective": "Move like animals.",
+          "materials": "Drum",
+          "steps": [
+            "Fast: cheetah; slow: elephant.",
+            "Jump like a kangaroo.",
+            "Cool down."
+          ],
+          "assessment": "Child changes movement on the signal.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Save the Animals",
+      "homeConnection": "Talk with your child about protecting forests and animals.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: wild animal paragraph",
+          "objective": "Read three linked sentences.",
+          "materials": "Paragraph chart",
+          "steps": [
+            "Read: 'The little monkey is on a tree. It came down. It ate a banana.'",
+            "Answer two questions.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads and answers.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Estimate and check",
+          "objective": "Estimate weight or length, then check.",
+          "materials": "Objects, balance, blocks",
+          "steps": [
+            "Guess which is heavier.",
+            "Check on the balance.",
+            "Was the guess right?"
+          ],
+          "assessment": "Child estimates and checks.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Protecting animals and forests",
+          "objective": "Know why we protect wild animals.",
+          "materials": "Pictures of forests, zoo, sanctuary",
+          "steps": [
+            "Talk: forests are homes.",
+            "Do not cut trees; do not litter in parks.",
+            "Make a class pledge."
+          ],
+          "assessment": "Child gives one way to protect animals.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Hathi Raja\" / \"Walking Through the Jungle\"",
+          "objective": "Recite in two languages.",
+          "materials": "None",
+          "steps": [
+            "Recite both.",
+            "Make a new verse.",
+            "Act."
+          ],
+          "assessment": "Child adds a verse.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Wild Animals Day (theme day)",
+      "homeConnection": "Weekend: read a wild animal story with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics recap: blends",
+          "objective": "Read blend words.",
+          "materials": "Word cards",
+          "steps": [
+            "Sort bl, cl, fl.",
+            "Read aloud.",
+            "Write one of each."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number check: measurement",
+          "objective": "Revise length, weight and capacity.",
+          "materials": "Objects",
+          "steps": [
+            "Compare length.",
+            "Compare weight.",
+            "Compare capacity."
+          ],
+          "assessment": "Child answers three questions.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "ी मात्रा recap",
+          "objective": "Read ा ि ी words.",
+          "materials": "Word cards",
+          "steps": [
+            "Read mixed words.",
+            "Read a sentence.",
+            "Write three words."
+          ],
+          "assessment": "Child reads six words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Jungle poster",
+          "objective": "Make a habitat poster.",
+          "materials": "Chart, cut-outs",
+          "steps": [
+            "Draw a habitat.",
+            "Add and label animals.",
+            "Present."
+          ],
+          "assessment": "Child labels three animals.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

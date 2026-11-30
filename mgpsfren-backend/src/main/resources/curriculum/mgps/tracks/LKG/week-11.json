@@ -1,0 +1,350 @@
+{
+  "weekNo": 11,
+  "title": "Fruits",
+  "learningOutcome": "Children know the sounds /f/ and /b/, read fan, fig, bat, bun, recognise झ and ञ, count and write 21 to 30, name fruits and sort them by colour and taste.",
+  "assessmentChecklist": [
+    "Gives the sound for f and b (CG-11)",
+    "Reads fig, bat, bun with a picture (CG-11)",
+    "Identifies झ and ञ (CG-10)",
+    "Counts and writes 21 to 30 (CG-8)",
+    "Names six fruits and sorts them by colour (CG-7)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Fruit Basket",
+      "homeConnection": "Name fruits in Hindi and English with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Conversation: fruits I like",
+          "objective": "Speak about fruits.",
+          "materials": "Real fruits",
+          "steps": [
+            "Model: 'I like guava. It is green and sweet.'",
+            "Children speak in pairs.",
+            "Make a class fruit chart."
+          ],
+          "assessment": "Child speaks two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Numbers 21 to 25",
+          "objective": "Count and write 21 to 25.",
+          "materials": "Bundles of ten, loose sticks",
+          "steps": [
+            "Two bundles and one stick: 21.",
+            "Build 22 to 25.",
+            "Write 21 to 25."
+          ],
+          "assessment": "Child writes 21 to 25.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन झ — झ से झंडा",
+          "objective": "Recognise and write झ.",
+          "materials": "झ card, flag",
+          "steps": [
+            "Say 'झ से झंडा'.",
+            "Air-write झ, then on the slate.",
+            "Find झ among cards."
+          ],
+          "assessment": "Child identifies झ.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Fruit basket collage",
+          "objective": "Make a fruit basket picture.",
+          "materials": "Basket outline, fruit cut-outs, glue",
+          "steps": [
+            "Paste fruits in the basket.",
+            "Name each fruit.",
+            "Count the fruits."
+          ],
+          "assessment": "Child names and counts the fruits.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Sound /f/ and Fruit Senses",
+      "homeConnection": "Find two things at home starting with /f/.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics /f/",
+          "objective": "Hear and say /f/.",
+          "materials": "Pictures: fan, fish, fig, feather",
+          "steps": [
+            "Action: let air out of a tyre, fff.",
+            "Name /f/ pictures.",
+            "Read: fan, fig, fit."
+          ],
+          "assessment": "Child gives the /f/ sound and two words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Numbers 26 to 30",
+          "objective": "Count and write 26 to 30.",
+          "materials": "Bundles, ten-frames",
+          "steps": [
+            "Build 26 to 30.",
+            "Three bundles: 30.",
+            "Write 26 to 30."
+          ],
+          "assessment": "Child writes 26 to 30.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Fruit tasting: sweet, sour",
+          "objective": "Use taste to describe fruits.",
+          "materials": "Banana, orange, amla, grapes (after allergy check)",
+          "steps": [
+            "Wash hands.",
+            "Taste each fruit.",
+            "Sort on a chart: sweet, sour, both."
+          ],
+          "assessment": "Child sorts three fruits by taste.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Fox and the Grapes\"",
+          "objective": "Listen and talk about feelings.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell the story.",
+            "Ask: why did the fox say the grapes were sour?",
+            "Talk about trying again."
+          ],
+          "assessment": "Child retells the story.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Reading /f/ Words and Fruit Colours",
+      "homeConnection": "Read fan and fig with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: fan, fig, fit, fun",
+          "objective": "Blend and read f-words.",
+          "materials": "Word cards, pictures",
+          "steps": [
+            "Teacher blends f-a-n.",
+            "Children read together.",
+            "Match words to pictures."
+          ],
+          "assessment": "Child reads two words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Count to 30 forward and back",
+          "objective": "Count to 30.",
+          "materials": "Number chart 1 to 30",
+          "steps": [
+            "Count to 30 together.",
+            "Count back from 30 to 20.",
+            "Missing number game."
+          ],
+          "assessment": "Child counts 1 to 30.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन ञ — and recap च to ञ",
+          "objective": "Recognise ञ and read च-group.",
+          "materials": "Letter cards",
+          "steps": [
+            "Show ञ; it comes inside words.",
+            "Read च छ ज झ ञ.",
+            "Write ञ."
+          ],
+          "assessment": "Child reads the च group.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Fruit colour printing",
+          "objective": "Print fruits by colour.",
+          "materials": "Paint, cut fruits, paper",
+          "steps": [
+            "Print with apple and orange halves.",
+            "Name the colour of each fruit.",
+            "Count the prints."
+          ],
+          "assessment": "Child names colours used.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Sound /b/ and Seeds",
+      "homeConnection": "Let your child find the seeds inside a fruit.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics /b/",
+          "objective": "Hear and say /b/.",
+          "materials": "Pictures: ball, bat, banana, bus",
+          "steps": [
+            "Action: bounce a ball, b-b-b.",
+            "Name /b/ pictures.",
+            "Read: bat, bun, bed, big."
+          ],
+          "assessment": "Child gives the /b/ sound and reads one word.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Tens and ones to 30",
+          "objective": "Show numbers as bundles and sticks.",
+          "materials": "Bundles, sticks",
+          "steps": [
+            "Show 24 as two bundles and four sticks.",
+            "Children build numbers called out.",
+            "Write the number."
+          ],
+          "assessment": "Child builds three numbers.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Seeds inside fruits",
+          "objective": "Know fruits have seeds that grow into plants.",
+          "materials": "Papaya, watermelon, mango seed, cup with soil",
+          "steps": [
+            "Find seeds in cut fruits.",
+            "Many seeds or one seed?",
+            "Plant a seed in a cup."
+          ],
+          "assessment": "Child says seeds grow into plants.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Aam Ras Bhara\" / \"Five Little Apples\"",
+          "objective": "Recite in two languages.",
+          "materials": "None",
+          "steps": [
+            "Teach the Hindi rhyme.",
+            "Teach the English rhyme with counting.",
+            "Act both."
+          ],
+          "assessment": "Child recites one rhyme.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Fruit Day (theme day)",
+      "homeConnection": "Send one cut fruit for the class fruit party.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sound recap: eighteen sounds",
+          "objective": "Revise all sounds.",
+          "materials": "Sound and word cards",
+          "steps": [
+            "Flash sounds.",
+            "Read: fig, bat, bun, fan.",
+            "Make words with letter cards."
+          ],
+          "assessment": "Teacher records sounds known.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number recap 1 to 30",
+          "objective": "Write and order 21 to 30.",
+          "materials": "Slate, number cards",
+          "steps": [
+            "Order 21 to 30.",
+            "Write the numbers.",
+            "Before-and-after game."
+          ],
+          "assessment": "Child writes 21 to 30.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi recap क to ञ",
+          "objective": "Read ten vyanjan.",
+          "materials": "Letter chart",
+          "steps": [
+            "Read together.",
+            "Pointing game.",
+            "Match letters to pictures."
+          ],
+          "assessment": "Child reads ten vyanjan.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Fruit chaat party",
+          "objective": "Wash hands and share food.",
+          "materials": "Fruit pieces from home",
+          "steps": [
+            "Wash hands.",
+            "Mix and share.",
+            "Clean up together."
+          ],
+          "assessment": "Child washes hands and shares.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

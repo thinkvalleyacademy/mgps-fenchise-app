@@ -1,0 +1,350 @@
+{
+  "weekNo": 14,
+  "title": "Food We Share",
+  "learningOutcome": "Children share food, thank the people who grow and cook it, celebrate Independence Day and Raksha Bandhan, and revise numbers 1 to 7, colours, oval and the August strokes.",
+  "assessmentChecklist": [
+    "Shares food and says thank you (CG-4)",
+    "Names one person who grows or cooks food (CG-5)",
+    "Counts and picks 1 to 7 objects (CG-8)",
+    "Names nine colours including white and black (CG-2)",
+    "Joins a song for Independence Day (CG-12)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks. Check food allergies with parents before any tasting activity.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Who Gives Us Food?",
+      "homeConnection": "Tell your child who grows and cooks your food.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Food helpers",
+          "objective": "Know the farmer, cook and shopkeeper.",
+          "materials": "Picture cards: farmer, cook, vegetable seller",
+          "steps": [
+            "Who grows rice? Who cooks? Who sells?",
+            "Children act each helper.",
+            "Say 'Thank you, farmer!'"
+          ],
+          "assessment": "Child names one food helper.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting 1 to 7: grains",
+          "objective": "Count to seven.",
+          "materials": "Big grains like rajma, cups",
+          "steps": [
+            "Count rajma into cups.",
+            "Match to number cards.",
+            "Show fingers."
+          ],
+          "assessment": "Child counts to seven.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Grain feel and sort",
+          "objective": "Feel different grains.",
+          "materials": "Rice, wheat, dal, rajma in trays",
+          "steps": [
+            "Feel each grain.",
+            "Sort a mixed tray into big and small.",
+            "Name rice and dal."
+          ],
+          "assessment": "Child sorts big and small grains.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Song: \"Thank You for the Food\"",
+          "objective": "Thank the people who give us food.",
+          "materials": "None",
+          "steps": [
+            "Sing a short thank-you song before snack.",
+            "Fold hands.",
+            "Sing it every day this week."
+          ],
+          "assessment": "Child sings the song.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Independence Day",
+      "homeConnection": "Talk with your child about our flag and its colours.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Our flag",
+          "objective": "Name the flag and its colours.",
+          "materials": "Indian flag, colour cards",
+          "steps": [
+            "Show the flag: saffron, white, green, and a blue wheel.",
+            "Children point and name.",
+            "Say 'Jai Hind!'"
+          ],
+          "assessment": "Child names two colours of the flag.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Flag colour sort",
+          "objective": "Sort by flag colours.",
+          "materials": "Orange, white, green objects",
+          "steps": [
+            "Make three rows like the flag.",
+            "Count each row.",
+            "Wave a small flag."
+          ],
+          "assessment": "Child sorts into three colours.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Tricolour hand print",
+          "objective": "Make a flag with hand prints.",
+          "materials": "Orange and green paint, white paper",
+          "steps": [
+            "Print orange hands at the top.",
+            "Leave white in the middle; draw a blue circle.",
+            "Green hands at the bottom."
+          ],
+          "assessment": "Child makes the hand print flag.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Patriotic march and song",
+          "objective": "March and sing with the group.",
+          "materials": "Small paper flags, music",
+          "steps": [
+            "March in a line with flags.",
+            "Sing a simple patriotic song.",
+            "Stand still for the national anthem."
+          ],
+          "assessment": "Child marches and stands still.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Raksha Bandhan",
+      "homeConnection": "Talk about brothers, sisters and cousins and how we care for them.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Raksha Bandhan story",
+          "objective": "Understand caring for siblings.",
+          "materials": "Picture cards, a rakhi",
+          "steps": [
+            "A sister ties a rakhi; a brother promises to care.",
+            "Ask: who do you care for?",
+            "Talk about cousins and friends too."
+          ],
+          "assessment": "Child names someone they care for.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Bead counting",
+          "objective": "Count beads to seven.",
+          "materials": "Big beads, thread",
+          "steps": [
+            "String beads and count.",
+            "Seven beads for a rakhi.",
+            "Show fingers."
+          ],
+          "assessment": "Child strings seven beads.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Rakhi making",
+          "objective": "Make a simple rakhi.",
+          "materials": "Thread, foam flowers, glue, beads",
+          "steps": [
+            "Paste a foam flower on a thread.",
+            "Add beads.",
+            "Tie it on a friend's wrist."
+          ],
+          "assessment": "Child makes a rakhi.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Sweet sharing",
+          "objective": "Share sweets with friends.",
+          "materials": "Small sweets or dates",
+          "steps": [
+            "Wash hands.",
+            "Give a sweet to a friend.",
+            "Say thank you."
+          ],
+          "assessment": "Child shares and says thank you.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Sharing Is Caring",
+      "homeConnection": "Let your child share a snack with a neighbour or a friend.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Sharing my tiffin",
+          "objective": "Share food politely.",
+          "materials": "Tiffins",
+          "steps": [
+            "Talk: what can we share?",
+            "Offer: 'Would you like some?'",
+            "Say thank you."
+          ],
+          "assessment": "Child offers food politely.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: August strokes recap",
+          "objective": "Revise c curve, backward curve and spiral.",
+          "materials": "Sand tray, crayons, chart",
+          "steps": [
+            "Air-draw: banana, hill, jalebi.",
+            "Practise in the sand.",
+            "Nursery: draw on chart paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws two strokes.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Fair sharing",
+          "objective": "Share equally one by one.",
+          "materials": "Toy biscuits, plates",
+          "steps": [
+            "Share biscuits one for you, one for me.",
+            "Count each plate.",
+            "Is it fair?"
+          ],
+          "assessment": "Child shares one by one.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Story: \"The Stone Soup\"",
+          "objective": "Learn that sharing makes more.",
+          "materials": "Pot, stone, vegetable cards",
+          "steps": [
+            "Everyone adds one vegetable to the soup.",
+            "Children add cards to the pot.",
+            "Ask: why was the soup so good?"
+          ],
+          "assessment": "Child says everyone shared.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Food We Share Day (theme day)",
+      "homeConnection": "Weekend: share a meal with grandparents or neighbours.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: food we share at home",
+          "objective": "Speak about sharing.",
+          "materials": "None",
+          "steps": [
+            "'I share laddoos with my brother.'",
+            "Friends listen.",
+            "Clap for sharing."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "August recap game",
+          "objective": "Revise 1 to 7, colours and oval.",
+          "materials": "Coloured shapes, number cards",
+          "steps": [
+            "Pick seven white ovals, five black circles.",
+            "Name colour and shape.",
+            "Praise every try."
+          ],
+          "assessment": "Teacher fills the August observation sheet.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Class fruit chaat sharing",
+          "objective": "Wash hands and eat together.",
+          "materials": "Fruit pieces from home",
+          "steps": [
+            "Wash hands.",
+            "Put fruits together and share.",
+            "Clean up."
+          ],
+          "assessment": "Child washes hands and shares.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Celebration and goodbye",
+          "objective": "Celebrate the month.",
+          "materials": "Music, stickers",
+          "steps": [
+            "Sing August songs.",
+            "Dance together.",
+            "Stickers."
+          ],
+          "assessment": "Child joins the celebration.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

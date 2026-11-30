@@ -1,0 +1,350 @@
+{
+  "weekNo": 16,
+  "title": "Farm Animals",
+  "learningOutcome": "Children read or words, use sight words we and be, measure length with hand spans and blocks, read words with the i matra (ि), and know what farm animals give us.",
+  "assessmentChecklist": [
+    "Reads or words: corn, horn, fork, short (CG-11)",
+    "Reads we and be in a sentence (CG-11)",
+    "Measures length with hand spans or blocks (CG-8)",
+    "Reads words with ि (CG-10)",
+    "Names four things farm animals give us (CG-6)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "On the Farm",
+      "homeConnection": "Name farm animals and what they give us with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sound or: corn, horn, fork, storm",
+          "objective": "Read or words.",
+          "materials": "Word cards, pictures",
+          "steps": [
+            "or says 'or'.",
+            "Read or words.",
+            "Read: 'The horn is short.'"
+          ],
+          "assessment": "Child reads four or words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Long and short",
+          "objective": "Compare length.",
+          "materials": "Pencils, ribbons, sticks",
+          "steps": [
+            "Compare two objects: longer, shorter.",
+            "Order three by length.",
+            "Use the words."
+          ],
+          "assessment": "Child orders three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "मात्रा ि — इ की मात्रा",
+          "objective": "Read words with ि.",
+          "materials": "Word cards: दिन, किला",
+          "steps": [
+            "Show the ि sign before a letter.",
+            "Read: कि खि गि.",
+            "Read words: दिन, मिल, सिर."
+          ],
+          "assessment": "Child reads three ि words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Farm mural with labels",
+          "objective": "Make and label a farm.",
+          "materials": "Chart, cut-outs",
+          "steps": [
+            "Each child adds an animal.",
+            "Write its name.",
+            "Present."
+          ],
+          "assessment": "Child labels an animal.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Gifts from Animals",
+      "homeConnection": "Show your child milk, eggs and wool.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: we, be",
+          "objective": "Read we and be.",
+          "materials": "Sight word cards",
+          "steps": [
+            "Read the words.",
+            "'We will be on the farm.'",
+            "Children make sentences."
+          ],
+          "assessment": "Child reads both words in a sentence.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Measuring with hand spans",
+          "objective": "Measure with body units.",
+          "materials": "Tables, books",
+          "steps": [
+            "Measure a table with hand spans.",
+            "Compare with a friend: why different?",
+            "Record the number."
+          ],
+          "assessment": "Child measures and records.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "What animals give us",
+          "objective": "Know milk, eggs, wool, leather and farm help.",
+          "materials": "Items and pictures",
+          "steps": [
+            "Match items to animals.",
+            "Talk about how farmers care for animals.",
+            "Make a chart."
+          ],
+          "assessment": "Child names four gifts.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Story: \"The Little Red Hen\"",
+          "objective": "Talk about helping.",
+          "materials": "Picture cards",
+          "steps": [
+            "Retell in order.",
+            "Write one word for each step.",
+            "Talk about helping."
+          ],
+          "assessment": "Child retells in order.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "We Are on the Farm",
+      "homeConnection": "Read 'we' sentences with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: or and we/be sentences",
+          "objective": "Read short sentences.",
+          "materials": "Sentence strips",
+          "steps": [
+            "Read: 'We see corn.' 'Be kind to the horse.'",
+            "Match to pictures.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Measuring with blocks",
+          "objective": "Measure with uniform units.",
+          "materials": "Blocks, objects, light worksheet",
+          "steps": [
+            "Measure objects with blocks.",
+            "Record on the worksheet.",
+            "Which is longest?"
+          ],
+          "assessment": "Child measures three objects.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "ि मात्रा words and sentence",
+          "objective": "Read and write ि words.",
+          "materials": "Word cards",
+          "steps": [
+            "Read: किताब (with help), मिला, दिया.",
+            "Write two words.",
+            "Read a short sentence."
+          ],
+          "assessment": "Child writes two words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Mother and baby animals",
+          "objective": "Name animal babies.",
+          "materials": "Cards",
+          "steps": [
+            "Match: calf, kid, lamb, foal, chick.",
+            "Write one baby name.",
+            "Memory game."
+          ],
+          "assessment": "Child matches five pairs.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Farm Food",
+      "homeConnection": "Make curd or paneer at home and let your child watch.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Writing: farm sentence",
+          "objective": "Write a sentence.",
+          "materials": "Sentence starter",
+          "steps": [
+            "Talk about a farm animal.",
+            "Write: 'The cow gives us milk.'",
+            "Read to a partner."
+          ],
+          "assessment": "Child writes one sentence.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Tall and short, height",
+          "objective": "Compare heights.",
+          "materials": "Children, chart",
+          "steps": [
+            "Line up by height.",
+            "Who is tallest? Shortest?",
+            "Measure a friend with string."
+          ],
+          "assessment": "Child compares heights.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Milk products",
+          "objective": "Know what is made from milk.",
+          "materials": "Milk, curd, paneer, ghee pictures",
+          "steps": [
+            "Name each product.",
+            "Order: milk to curd to butter to ghee.",
+            "Talk about the dairy."
+          ],
+          "assessment": "Child names three milk products.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Old MacDonald\"",
+          "objective": "Recite and add verses.",
+          "materials": "None",
+          "steps": [
+            "Sing.",
+            "Add verses in Hindi.",
+            "Children lead."
+          ],
+          "assessment": "Child leads a verse.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Farm Day (theme day)",
+      "homeConnection": "Weekend: drink milk together and talk about the farm.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics recap: ar, or",
+          "objective": "Read words learned.",
+          "materials": "Word cards",
+          "steps": [
+            "Sort ar and or.",
+            "Read aloud.",
+            "Write one of each."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number check: length",
+          "objective": "Revise measuring.",
+          "materials": "Blocks, objects",
+          "steps": [
+            "Measure two objects.",
+            "Compare.",
+            "Record."
+          ],
+          "assessment": "Child measures correctly.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "ि मात्रा recap",
+          "objective": "Read ि words.",
+          "materials": "Word cards",
+          "steps": [
+            "Read ा and ि words mixed.",
+            "Read a sentence.",
+            "Write three words."
+          ],
+          "assessment": "Child reads five words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Show-and-tell: farm animal",
+          "objective": "Speak with confidence.",
+          "materials": "Toy animals",
+          "steps": [
+            "Each child speaks three sentences.",
+            "Friends ask a question.",
+            "Display."
+          ],
+          "assessment": "Child speaks three sentences.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

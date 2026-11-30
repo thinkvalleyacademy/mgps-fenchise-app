@@ -1,0 +1,350 @@
+{
+  "weekNo": 17,
+  "title": "Wild Animals",
+  "learningOutcome": "Children name wild animals and where they live, compare fast and slow, understand 'ten', recognise a star shape, and practise brave and safe behaviour.",
+  "assessmentChecklist": [
+    "Names four wild animals (CG-9)",
+    "Says that wild animals live in the forest (CG-6)",
+    "Picks ten objects for 'ten' (CG-8)",
+    "Picks the star from three shapes (CG-8)",
+    "Moves fast and slow on a signal (CG-3)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks. Use pictures and toys for animals; no live animals in class.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "In the Forest",
+      "homeConnection": "Look at a picture book of wild animals with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Wild animal names",
+          "objective": "Name wild animals.",
+          "materials": "Forest picture, toy animals: lion, tiger, elephant, monkey, bear, deer",
+          "steps": [
+            "Show each animal; name it and its sound.",
+            "Children act each one.",
+            "Hide-and-find with toys."
+          ],
+          "assessment": "Child names four wild animals.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number 10: count and show",
+          "objective": "Understand 'ten' as a quantity.",
+          "materials": "Ten-frame, toy animals, number 10 card",
+          "steps": [
+            "Show ten fingers.",
+            "Fill a ten-frame with animals.",
+            "Count ten jumps."
+          ],
+          "assessment": "Child picks exactly ten.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Animal homes: forest, water, tree",
+          "objective": "Know where wild animals live.",
+          "materials": "Pictures: forest, river, tree, cave",
+          "steps": [
+            "Lion in a den, monkey on a tree, crocodile in the river.",
+            "Match animals to homes.",
+            "Ask: can a lion live at home?"
+          ],
+          "assessment": "Child matches three animals to homes.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Hathi Raja Kahan Chale\"",
+          "objective": "Recite a Hindi rhyme.",
+          "materials": "None",
+          "steps": [
+            "Recite with a swinging trunk.",
+            "Children walk like elephants.",
+            "Repeat with an English rhyme 'Walking Through the Jungle'."
+          ],
+          "assessment": "Child joins the rhyme.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Fast and Slow",
+      "homeConnection": "Play a fast and slow walking game with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Fast and slow animals",
+          "objective": "Compare fast and slow.",
+          "materials": "Pictures: cheetah, deer, tortoise, snail",
+          "steps": [
+            "Who is fast? Who is slow?",
+            "Sort pictures.",
+            "Act fast and slow."
+          ],
+          "assessment": "Child sorts two fast and two slow.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Star shape",
+          "objective": "Recognise a star.",
+          "materials": "Star cut-outs, mixed shapes",
+          "steps": [
+            "Show a star with five points.",
+            "Find stars among shapes.",
+            "Count the points."
+          ],
+          "assessment": "Child picks the star.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Animal mask craft",
+          "objective": "Make a wild animal mask.",
+          "materials": "Paper plate, crayons, elastic",
+          "steps": [
+            "Choose lion, tiger or monkey.",
+            "Colour and paste parts.",
+            "Wear and roar."
+          ],
+          "assessment": "Child makes a mask.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement: jungle run",
+          "objective": "Move fast and slow on a signal.",
+          "materials": "Drum",
+          "steps": [
+            "Fast drum: run like a cheetah.",
+            "Slow drum: walk like a tortoise.",
+            "Stop when the drum stops."
+          ],
+          "assessment": "Child changes speed on the signal.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Big Animals, Small Animals",
+      "homeConnection": "Compare a big and a small animal in a book with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Elephant and mouse",
+          "objective": "Compare big and small.",
+          "materials": "Toy elephant and mouse, pictures",
+          "steps": [
+            "Show the elephant: big. The mouse: small.",
+            "Find big and small pairs.",
+            "Order three animals by size."
+          ],
+          "assessment": "Child orders three.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting 1 to 10",
+          "objective": "Count to ten.",
+          "materials": "Banana cut-outs, monkey picture",
+          "steps": [
+            "Feed the monkey ten bananas.",
+            "Count aloud.",
+            "Take some away and count again."
+          ],
+          "assessment": "Child counts to ten.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: zigzag and curve recap",
+          "objective": "Draw tiger stripes and snake curves.",
+          "materials": "Sand tray, crayons, tiger outline",
+          "steps": [
+            "Draw stripes on a tiger: standing lines.",
+            "Draw a wavy snake.",
+            "Nursery: draw on the tiger outline. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws stripes and a wavy line.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Lion and the Mouse\"",
+          "objective": "Learn that small friends can help.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell the story.",
+            "Ask: how did the mouse help?",
+            "Act it out."
+          ],
+          "assessment": "Child says how the mouse helped.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Brave and Safe",
+      "homeConnection": "Talk with your child about being brave and staying safe at the zoo.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Zoo safety",
+          "objective": "Know zoo safety rules.",
+          "materials": "Zoo picture",
+          "steps": [
+            "Stay with grown-ups; do not feed animals; do not climb fences.",
+            "Children repeat with actions.",
+            "Thumbs up or down quiz."
+          ],
+          "assessment": "Child says one zoo rule.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Animal footprints",
+          "objective": "Match footprints.",
+          "materials": "Footprint cards, animal cards",
+          "steps": [
+            "Show big and small footprints.",
+            "Match to animals.",
+            "Make your own footprint in sand."
+          ],
+          "assessment": "Child matches two footprints.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Pretend play: zoo visit",
+          "objective": "Play roles in a zoo.",
+          "materials": "Toy animals, blocks, tickets",
+          "steps": [
+            "Build cages with blocks.",
+            "Buy tickets and visit.",
+            "Talk about the animals."
+          ],
+          "assessment": "Child plays a role.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Music: jungle sounds",
+          "objective": "Copy animal sounds.",
+          "materials": "None",
+          "steps": [
+            "Roar, trumpet, chatter.",
+            "Loud and soft.",
+            "Make a jungle sound story."
+          ],
+          "assessment": "Child copies sounds.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Wild Animals Day (theme day)",
+      "homeConnection": "Weekend: watch a short animal video or look at animal pictures with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: my favourite wild animal",
+          "objective": "Speak about an animal.",
+          "materials": "Masks or pictures",
+          "steps": [
+            "'I like the lion. It roars.'",
+            "Friends act it.",
+            "Display."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Recap: ten, star, fast and slow",
+          "objective": "Revise the week.",
+          "materials": "Star cut-outs",
+          "steps": [
+            "Count ten stars.",
+            "Fast or slow quiz.",
+            "Find a star."
+          ],
+          "assessment": "Teacher fills the weekly checklist.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Jungle collage",
+          "objective": "Make a group jungle.",
+          "materials": "Chart paper, leaves, animal cut-outs",
+          "steps": [
+            "Paste leaves for trees.",
+            "Add animals.",
+            "Name each one."
+          ],
+          "assessment": "Child adds and names an animal.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Jungle dance and goodbye",
+          "objective": "Celebrate the week.",
+          "materials": "Music",
+          "steps": [
+            "Dance like animals.",
+            "Freeze game.",
+            "Stickers."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

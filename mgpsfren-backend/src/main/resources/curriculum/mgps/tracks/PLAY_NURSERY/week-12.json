@@ -1,0 +1,350 @@
+{
+  "weekNo": 12,
+  "title": "Vegetables",
+  "learningOutcome": "Children name common vegetables, compare heavy and light, understand 'seven', recognise an oval, and draw a backward curve.",
+  "assessmentChecklist": [
+    "Names four vegetables (CG-9)",
+    "Says which is heavy and which is light (CG-7)",
+    "Picks seven objects for 'seven' (CG-8)",
+    "Picks the oval from three shapes (CG-8)",
+    "Nursery: draws a backward curve (CG-10)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks. Check food allergies with parents before any tasting activity.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Vegetable Market",
+      "homeConnection": "Take your child to the vegetable shop and name five vegetables.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Vegetable names",
+          "objective": "Name common vegetables.",
+          "materials": "Real vegetables: potato, tomato, onion, carrot, brinjal, peas",
+          "steps": [
+            "Show each vegetable; say its name in Hindi and English.",
+            "Children repeat and touch.",
+            "What is missing? game."
+          ],
+          "assessment": "Child names four vegetables.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number 7: count and show",
+          "objective": "Understand 'seven' as a quantity.",
+          "materials": "Pea pods, number 7 card",
+          "steps": [
+            "Count seven claps.",
+            "Count seven peas from pods.",
+            "Put seven toy vegetables in a bag."
+          ],
+          "assessment": "Child picks exactly seven.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Pretend play: sabzi shop",
+          "objective": "Buy and sell in play.",
+          "materials": "Toy vegetables, baskets, play money",
+          "steps": [
+            "Children are shopkeepers and buyers.",
+            "'One potato, please.' 'Here you are.'",
+            "Tidy the shop together."
+          ],
+          "assessment": "Child uses a sentence while buying.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Aloo Kachaloo\"",
+          "objective": "Recite a Hindi rhyme.",
+          "materials": "Potato",
+          "steps": [
+            "Recite 'Aloo kachaloo beta kahan gaye the'.",
+            "Children act.",
+            "Recite slowly, then fast."
+          ],
+          "assessment": "Child joins the rhyme.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Heavy and Light",
+      "homeConnection": "Let your child lift a potato and a tomato and say which is heavy.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Heavy and light",
+          "objective": "Compare weight by lifting.",
+          "materials": "Pumpkin, pea pod, potato, leaf",
+          "steps": [
+            "Lift a pumpkin: heavy! A pea pod: light!",
+            "Children compare two vegetables in their hands.",
+            "Sort into heavy and light trays."
+          ],
+          "assessment": "Child says which is heavier.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Oval shape",
+          "objective": "Recognise an oval.",
+          "materials": "Egg, potato, oval cut-outs",
+          "steps": [
+            "Show an egg: oval, like a stretched circle.",
+            "Compare oval and circle.",
+            "Find ovals in class."
+          ],
+          "assessment": "Child picks the oval.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Vegetable printing",
+          "objective": "Print with vegetables.",
+          "materials": "Potato and onion halves, ladyfinger, paint, paper",
+          "steps": [
+            "Print with each vegetable.",
+            "Look at the pattern each makes.",
+            "Name the vegetable used."
+          ],
+          "assessment": "Child names two vegetables used.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement: lift heavy, lift light",
+          "objective": "Move like carrying heavy and light things.",
+          "materials": "None",
+          "steps": [
+            "Pretend to carry a heavy pumpkin: slow, bent.",
+            "Carry a feather: fast, light.",
+            "Switch on the signal."
+          ],
+          "assessment": "Child shows heavy and light movements.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Under the Ground, Above the Ground",
+      "homeConnection": "Show your child a potato with soil and a leafy vegetable.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Where do vegetables grow?",
+          "objective": "Know some grow under the ground and some above.",
+          "materials": "Potato, carrot, radish with leaves, tomato, spinach",
+          "steps": [
+            "Show soil on a potato: it grew under the ground.",
+            "Tomatoes grow on plants above.",
+            "Sort pictures: under or above."
+          ],
+          "assessment": "Child sorts two vegetables.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting 1 to 7: peas",
+          "objective": "Count to seven.",
+          "materials": "Pea pods, bowls",
+          "steps": [
+            "Open pods and count peas.",
+            "Who has seven?",
+            "Show fingers."
+          ],
+          "assessment": "Child counts to seven.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: backward curve",
+          "objective": "Draw a curve the other way.",
+          "materials": "Sand tray, crayons",
+          "steps": [
+            "Draw a hill-side curve from top, round, to bottom the other way.",
+            "Practise in the sand.",
+            "Nursery: draw on chart paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws a backward curve.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Giant Turnip\"",
+          "objective": "Listen and talk about teamwork.",
+          "materials": "Picture cards, rope",
+          "steps": [
+            "Grandpa pulls; then grandma, a girl, a dog, a cat, a mouse.",
+            "Children act pulling together.",
+            "Ask: who helped? Why did it come out?"
+          ],
+          "assessment": "Child says that everyone pulled together.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Colours of Vegetables",
+      "homeConnection": "Make a colourful salad with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Vegetable colours",
+          "objective": "Match vegetables to colours.",
+          "materials": "Vegetables, colour cards",
+          "steps": [
+            "Red tomato, orange carrot, green peas, purple brinjal, white radish.",
+            "Match each to a colour card.",
+            "Make a vegetable rainbow."
+          ],
+          "assessment": "Child matches four vegetables to colours.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Big and small vegetables",
+          "objective": "Order by size.",
+          "materials": "Big and small potatoes, onions",
+          "steps": [
+            "Order three potatoes from small to big.",
+            "Children order their own set.",
+            "Which is the biggest?"
+          ],
+          "assessment": "Child orders three.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Washing vegetables",
+          "objective": "Know we wash vegetables before eating.",
+          "materials": "Tub of water, vegetables, cloth",
+          "steps": [
+            "Why do we wash? Soil and germs.",
+            "Children wash vegetables in water.",
+            "Dry with a cloth."
+          ],
+          "assessment": "Child washes a vegetable.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Music: vegetable band",
+          "objective": "Make sounds with dry seeds.",
+          "materials": "Bottles with dry chana, rajma, rice",
+          "steps": [
+            "Shake each bottle; listen.",
+            "Loud and soft shakes.",
+            "Play along to a song."
+          ],
+          "assessment": "Child keeps the beat.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Vegetables Day (theme day)",
+      "homeConnection": "Weekend: let your child help wash vegetables for dinner.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: my vegetable",
+          "objective": "Speak about a vegetable.",
+          "materials": "Vegetables from home",
+          "steps": [
+            "'This is a carrot. It is orange.'",
+            "Friends say where it grows.",
+            "Put it in the class basket."
+          ],
+          "assessment": "Child names the vegetable and colour.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Recap: seven, oval, heavy and light",
+          "objective": "Revise the week.",
+          "materials": "Oval cut-outs, vegetables",
+          "steps": [
+            "Count seven oval shapes.",
+            "Heavy or light quiz.",
+            "Find ovals."
+          ],
+          "assessment": "Teacher fills the weekly checklist.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Vegetable face craft",
+          "objective": "Make a face with vegetable cut-outs.",
+          "materials": "Paper plate, paper vegetable shapes, glue",
+          "steps": [
+            "Paste peas for eyes, a carrot nose, a tomato mouth.",
+            "Name each vegetable.",
+            "Show a friend."
+          ],
+          "assessment": "Child names three vegetables in the face.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Goodbye dance",
+          "objective": "Celebrate the week.",
+          "materials": "Music",
+          "steps": [
+            "Dance to the vegetable song.",
+            "Wave goodbye.",
+            "Stickers."
+          ],
+          "assessment": "Child joins the dance.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "weekNo": 16,
+  "title": "Farm Animals",
+  "learningOutcome": "Children name farm animals and what they give us, match mothers and babies, understand 'nine', compare many and few, and draw a hump curve like n.",
+  "assessmentChecklist": [
+    "Names four farm animals (CG-9)",
+    "Says what a cow and a hen give us (CG-6)",
+    "Picks nine objects for 'nine' (CG-8)",
+    "Matches three mother and baby animals (CG-7)",
+    "Nursery: draws a hump curve (CG-10)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks. Use pictures and toys for animals; no live animals in class.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "On the Farm",
+      "homeConnection": "Show your child pictures of farm animals and name them.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Farm animal names",
+          "objective": "Name farm animals.",
+          "materials": "Farm picture, toy animals: cow, buffalo, goat, hen, horse, sheep",
+          "steps": [
+            "Show the farm picture.",
+            "Name each animal and its sound.",
+            "Hide-and-find game with toys."
+          ],
+          "assessment": "Child names four farm animals.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number 9: count and show",
+          "objective": "Understand 'nine' as a quantity.",
+          "materials": "Toy hens, number 9 card",
+          "steps": [
+            "Count nine claps.",
+            "Put nine hens in the farm.",
+            "Show nine fingers."
+          ],
+          "assessment": "Child picks exactly nine.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Farm small-world play",
+          "objective": "Play together with a farm set.",
+          "materials": "Farm set, blocks",
+          "steps": [
+            "Build fences with blocks.",
+            "Put animals in the farm.",
+            "Share toys and take turns."
+          ],
+          "assessment": "Child plays and shares.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Old MacDonald Had a Farm\"",
+          "objective": "Recite with sounds.",
+          "materials": "Animal cards",
+          "steps": [
+            "Sing with each animal.",
+            "Children hold up cards.",
+            "Add a Hindi verse."
+          ],
+          "assessment": "Child joins the song.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "What Animals Give Us",
+      "homeConnection": "Show your child milk, eggs and wool and say where they come from.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Gifts from animals",
+          "objective": "Know what animals give us.",
+          "materials": "Milk, egg, wool, pictures of cow, hen, sheep",
+          "steps": [
+            "Show each item.",
+            "Match to the animal.",
+            "Say thank you to animals."
+          ],
+          "assessment": "Child says what a cow and a hen give.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Many and few",
+          "objective": "Compare many and few.",
+          "materials": "Two groups of counters",
+          "steps": [
+            "One plate has many, one has few.",
+            "Which has many?",
+            "Children make many and few."
+          ],
+          "assessment": "Child picks the group with many.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Wool sheep craft",
+          "objective": "Paste wool or cotton.",
+          "materials": "Sheep outline, cotton, black crayon",
+          "steps": [
+            "Paste cotton on the body.",
+            "Colour the face and legs.",
+            "Make the 'baa' sound."
+          ],
+          "assessment": "Child pastes cotton inside the outline.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement: farm animal walk",
+          "objective": "Move like farm animals.",
+          "materials": "None",
+          "steps": [
+            "Gallop like a horse.",
+            "Peck like a hen.",
+            "Walk slowly like a cow."
+          ],
+          "assessment": "Child does three moves.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Mothers and Babies",
+      "homeConnection": "Talk with your child about baby animals: calf, kid, chick.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Mother and baby match",
+          "objective": "Match mother and baby animals.",
+          "materials": "Cards: cow-calf, hen-chick, goat-kid, dog-puppy",
+          "steps": [
+            "Show mothers; children find babies.",
+            "Say: 'The cow and her calf.'",
+            "Play a memory game."
+          ],
+          "assessment": "Child matches three pairs.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting 1 to 9: eggs",
+          "objective": "Count to nine.",
+          "materials": "Egg cartons, play eggs",
+          "steps": [
+            "Fill the carton with nine eggs.",
+            "Count aloud.",
+            "Take some out; count again."
+          ],
+          "assessment": "Child counts nine eggs.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: hump curve",
+          "objective": "Draw a hump like n.",
+          "materials": "Sand tray, crayons",
+          "steps": [
+            "Draw a camel's hump: up, over, down.",
+            "Practise in the sand.",
+            "Nursery: draw on chart paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws a hump curve.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Story: \"The Little Red Hen\" (retell)",
+          "objective": "Talk about helping.",
+          "materials": "Picture cards",
+          "steps": [
+            "Retell with puppets.",
+            "Children join 'Not I!'",
+            "Ask: who should help?"
+          ],
+          "assessment": "Child says who helped.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Farm Food",
+      "homeConnection": "Let your child pour milk or help make curd at home.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Milk to curd",
+          "objective": "See milk change.",
+          "materials": "Milk, curd, bowls",
+          "steps": [
+            "Show milk and curd.",
+            "Taste a little curd (after allergy check).",
+            "Talk: milk becomes curd."
+          ],
+          "assessment": "Child says curd comes from milk.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Big and small farm animals",
+          "objective": "Compare sizes.",
+          "materials": "Toy horse, hen, goat",
+          "steps": [
+            "Order by size.",
+            "Who is the biggest?",
+            "Find a smaller animal."
+          ],
+          "assessment": "Child orders three.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Hen and chicks finger painting",
+          "objective": "Paint with fingers.",
+          "materials": "Yellow paint, paper",
+          "steps": [
+            "Thumb print chicks.",
+            "Draw legs and beaks.",
+            "Count the chicks."
+          ],
+          "assessment": "Child prints and counts chicks.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Music: animal sounds band",
+          "objective": "Make animal sounds in rhythm.",
+          "materials": "None",
+          "steps": [
+            "Teacher points to a card; children make the sound.",
+            "Loud and soft.",
+            "Fast and slow."
+          ],
+          "assessment": "Child makes sounds on cue.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Farm Day (theme day)",
+      "homeConnection": "Weekend: drink a glass of milk together and talk about the cow.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: my favourite farm animal",
+          "objective": "Speak about an animal.",
+          "materials": "Toy animals",
+          "steps": [
+            "'I like the cow. It gives milk.'",
+            "Friends make the sound.",
+            "Put toys on the class farm."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Recap: nine, many and few",
+          "objective": "Revise the week.",
+          "materials": "Counters",
+          "steps": [
+            "Count nine counters.",
+            "Many or few?",
+            "Count again."
+          ],
+          "assessment": "Teacher fills the weekly checklist.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Class farm mural",
+          "objective": "Make a group picture.",
+          "materials": "Chart paper, animal cut-outs, crayons",
+          "steps": [
+            "Each child adds an animal.",
+            "Draw grass and a barn.",
+            "Name all the animals."
+          ],
+          "assessment": "Child adds and names an animal.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Animal dance and goodbye",
+          "objective": "Celebrate the week.",
+          "materials": "Music",
+          "steps": [
+            "Dance to Old MacDonald.",
+            "Wave goodbye.",
+            "Stickers."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}
