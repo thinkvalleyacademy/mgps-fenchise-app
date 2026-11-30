@@ -1,0 +1,350 @@
+{
+  "weekNo": 19,
+  "title": "Plants Around Us",
+  "learningOutcome": "Children read er, ir and ur words, use sight words when and where, show numbers to 100 as tens and ones, read words with ु and ू, and describe what plants need and how seeds grow.",
+  "assessmentChecklist": [
+    "Reads er, ir and ur words (CG-11)",
+    "Reads when and where in a question (CG-11)",
+    "Shows a number to 100 as tens and ones (CG-8)",
+    "Reads words with ु and ू (CG-10)",
+    "Records a seed's growth in a simple chart (CG-6)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Plants Around Us",
+      "homeConnection": "Name two trees and two flowers near your home with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sound er: her, fern, herb, letter",
+          "objective": "Read er words.",
+          "materials": "Word cards",
+          "steps": [
+            "er says 'er'.",
+            "Read er words.",
+            "Read: 'Her fern is green.'"
+          ],
+          "assessment": "Child reads three er words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Tens and ones to 100",
+          "objective": "Build numbers to 100.",
+          "materials": "Bundles, sticks, place value mat",
+          "steps": [
+            "Show 67 as six tens and seven ones.",
+            "Build numbers called out.",
+            "Write tens and ones."
+          ],
+          "assessment": "Child builds three numbers.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "मात्रा ु — उ की मात्रा",
+          "objective": "Read words with ु.",
+          "materials": "Word cards",
+          "steps": [
+            "Show ु under a letter.",
+            "Read: कु, गु, मु.",
+            "Read words: गुड़, फुल (with help), कुश."
+          ],
+          "assessment": "Child reads two ु words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Plant still life drawing",
+          "objective": "Draw a plant.",
+          "materials": "Potted plant, paper, crayons",
+          "steps": [
+            "Observe closely.",
+            "Draw and colour.",
+            "Label parts."
+          ],
+          "assessment": "Child labels two parts.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Plant Needs",
+      "homeConnection": "Let your child water a plant every day.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sounds ir and ur: bird, girl, turn, burn",
+          "objective": "Read ir and ur words.",
+          "materials": "Word cards",
+          "steps": [
+            "ir and ur also say 'er'.",
+            "Read words.",
+            "Sort er, ir, ur."
+          ],
+          "assessment": "Child reads four words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Place value: compare to 100",
+          "objective": "Compare two-digit numbers.",
+          "materials": "Number cards",
+          "steps": [
+            "Compare tens first.",
+            "Which is bigger: 58 or 85?",
+            "Partner game."
+          ],
+          "assessment": "Child compares three pairs.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Plant needs experiment",
+          "objective": "Test what plants need.",
+          "materials": "Three seed cups: water and sun, no water, no sun",
+          "steps": [
+            "Set up three cups.",
+            "Predict.",
+            "Observe each day and record."
+          ],
+          "assessment": "Child makes a prediction and records.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Little Seed\"",
+          "objective": "Retell and give the message.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell.",
+            "Retell in order.",
+            "Ask: what is the message?"
+          ],
+          "assessment": "Child retells.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "When and Where",
+      "homeConnection": "Ask your child 'when' and 'where' questions about their day.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: when, where",
+          "objective": "Read when and where.",
+          "materials": "Sight word cards",
+          "steps": [
+            "Read the words.",
+            "'Where is the bird? When will it rain?'",
+            "Ask and answer."
+          ],
+          "assessment": "Child reads both words in a question.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Place value practice",
+          "objective": "Write tens and ones.",
+          "materials": "Light worksheet",
+          "steps": [
+            "Count bundles.",
+            "Write numbers.",
+            "Check."
+          ],
+          "assessment": "Child completes five items.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "मात्रा ू — ऊ की मात्रा",
+          "objective": "Read words with ू.",
+          "materials": "Word cards",
+          "steps": [
+            "Show ू under a letter.",
+            "Read: कू, सू, भू.",
+            "Read words: सूरज, फूल, दूध."
+          ],
+          "assessment": "Child reads two ू words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Seed growth chart",
+          "objective": "Record and measure growth.",
+          "materials": "Growth chart, ruler, seed cups",
+          "steps": [
+            "Measure the sprout with blocks.",
+            "Draw it.",
+            "Compare with yesterday."
+          ],
+          "assessment": "Child records growth.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Seeds Grow",
+      "homeConnection": "Soak moong seeds with your child and watch them sprout.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: plant paragraph",
+          "objective": "Read three sentences.",
+          "materials": "Paragraph chart",
+          "steps": [
+            "Read: 'A girl had a seed. She put it in the dirt. Where will it grow?'",
+            "Answer questions.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads and answers.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Add tens: 10 + 20",
+          "objective": "Add whole tens.",
+          "materials": "Bundles",
+          "steps": [
+            "Add 2 tens and 3 tens.",
+            "Write 20 + 30 = 50.",
+            "Solve more."
+          ],
+          "assessment": "Child solves three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Seed dispersal",
+          "objective": "See how seeds travel.",
+          "materials": "Seeds: dandelion picture, burr, coconut",
+          "steps": [
+            "Wind, water, animals carry seeds.",
+            "Blow a light seed.",
+            "Match seeds to how they travel."
+          ],
+          "assessment": "Child explains one way.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Ped Hamare Saathi\"",
+          "objective": "Recite a Hindi poem.",
+          "materials": "Poem chart",
+          "steps": [
+            "Read the poem.",
+            "Recite.",
+            "Act."
+          ],
+          "assessment": "Child recites two lines.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Plants Day (theme day)",
+      "homeConnection": "Weekend: plant something small at home with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics recap: er, ir, ur",
+          "objective": "Read words.",
+          "materials": "Cards",
+          "steps": [
+            "Sort.",
+            "Read.",
+            "Write one of each."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number check: place value",
+          "objective": "Revise place value.",
+          "materials": "Bundles, cards",
+          "steps": [
+            "Build.",
+            "Compare.",
+            "Add tens."
+          ],
+          "assessment": "Child answers four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "ु ू recap",
+          "objective": "Read and write ु ू words.",
+          "materials": "Word cards",
+          "steps": [
+            "Read mixed words.",
+            "Write two.",
+            "Read a sentence: 'दूध पी.'"
+          ],
+          "assessment": "Child reads five words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Show-and-tell: my plant",
+          "objective": "Speak with confidence.",
+          "materials": "Seed cups",
+          "steps": [
+            "Three sentences.",
+            "Friends ask.",
+            "Display."
+          ],
+          "assessment": "Child speaks three sentences.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "weekNo": 21,
+  "title": "Festival of Lights",
+  "learningOutcome": "Children talk about Diwali, light and dark, make diyas and rangoli, count to 10, make simple patterns, and celebrate with care and safety.",
+  "assessmentChecklist": [
+    "Says one thing we do at Diwali (CG-12)",
+    "Tells light from dark (CG-2)",
+    "Counts ten diyas (CG-8)",
+    "Copies an AB pattern (CG-7)",
+    "Says one Diwali safety rule (CG-1)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks. Diwali week: no real flames or crackers in class; use LED or paper diyas.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Diwali Is Coming",
+      "homeConnection": "Clean one corner of your home with your child for Diwali.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Diwali talk",
+          "objective": "Speak about Diwali.",
+          "materials": "Pictures: diyas, rangoli, sweets, family",
+          "steps": [
+            "Show pictures; what do we see?",
+            "'We light diyas at Diwali.'",
+            "Children share one thing they do."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting diyas to 10",
+          "objective": "Count to ten.",
+          "materials": "Paper or LED diyas, number cards",
+          "steps": [
+            "Count diyas in a row.",
+            "Put the right number by each card.",
+            "Show fingers."
+          ],
+          "assessment": "Child counts ten diyas.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Cleaning for Diwali",
+          "objective": "Help clean the class.",
+          "materials": "Dusters, baskets",
+          "steps": [
+            "Dust shelves and arrange toys.",
+            "Everyone has one job.",
+            "Clap for a clean class."
+          ],
+          "assessment": "Child does one job.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Diwali Aayi\"",
+          "objective": "Recite a festival rhyme.",
+          "materials": "None",
+          "steps": [
+            "Teach a short Hindi Diwali rhyme.",
+            "Act lighting diyas.",
+            "Repeat."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Light and Dark",
+      "homeConnection": "Switch lights off and on with your child and talk about dark and light.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Light and dark",
+          "objective": "Tell light from dark.",
+          "materials": "Torch, dark box or cloth tent",
+          "steps": [
+            "Look inside a dark box.",
+            "Switch on the torch: light!",
+            "Talk: night is dark; we light diyas."
+          ],
+          "assessment": "Child says light or dark.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Patterns: diya, star, diya, star",
+          "objective": "Copy and continue an AB pattern.",
+          "materials": "Diya and star cut-outs",
+          "steps": [
+            "Show the pattern.",
+            "Children continue it.",
+            "Clap-stamp patterns."
+          ],
+          "assessment": "Child continues an AB pattern.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Diya decorating",
+          "objective": "Decorate a clay diya.",
+          "materials": "Clay diyas, paint, glitter glue",
+          "steps": [
+            "Paint the diya.",
+            "Add dots.",
+            "Take it home."
+          ],
+          "assessment": "Child decorates a diya.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement: shadow play",
+          "objective": "Make shadows with the body.",
+          "materials": "Torch, wall",
+          "steps": [
+            "Make animal shadows with hands.",
+            "Make big and small shadows.",
+            "Dance with shadows."
+          ],
+          "assessment": "Child makes a shadow.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Rangoli",
+      "homeConnection": "Make a small rangoli with your child at the door.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Rangoli with colours",
+          "objective": "Make a simple rangoli.",
+          "materials": "Coloured rice or flower petals, chalk outlines",
+          "steps": [
+            "Fill a chalk outline with petals.",
+            "Use two colours.",
+            "Admire the class rangoli."
+          ],
+          "assessment": "Child fills part of the rangoli.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Shapes in rangoli",
+          "objective": "Find shapes in a rangoli.",
+          "materials": "Rangoli pictures",
+          "steps": [
+            "Find circles, triangles and squares.",
+            "Name colours.",
+            "Count petals."
+          ],
+          "assessment": "Child finds two shapes.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: dots and lines",
+          "objective": "Join dots with lines.",
+          "materials": "Dot sheets, sand tray",
+          "steps": [
+            "Join two dots with a line in the sand.",
+            "Make a dot rangoli.",
+            "Nursery: join dots on paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child joins dots.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"Ram Comes Home\"",
+          "objective": "Listen to the Diwali story.",
+          "materials": "Picture cards",
+          "steps": [
+            "Ram, Sita and Lakshman come home to Ayodhya.",
+            "People light diyas to welcome them.",
+            "Ask: why do we light diyas?"
+          ],
+          "assessment": "Child answers the question.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Safe and Happy Diwali",
+      "homeConnection": "Talk with your child about crackers and keeping safe.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Diwali safety",
+          "objective": "Know Diwali safety rules.",
+          "materials": "Pictures: diya, cracker, water bucket, adult",
+          "steps": [
+            "Do not touch fire or crackers.",
+            "Stay with an adult; cover your ears.",
+            "Children repeat with actions."
+          ],
+          "assessment": "Child says one safety rule.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Sweet sharing and counting",
+          "objective": "Share and count.",
+          "materials": "Toy laddoos, plates",
+          "steps": [
+            "Share laddoos: one for you, one for me.",
+            "Count each plate.",
+            "Is it fair?"
+          ],
+          "assessment": "Child shares and counts.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Greeting card",
+          "objective": "Make a Diwali card.",
+          "materials": "Card paper, diya stickers, crayons",
+          "steps": [
+            "Paste diyas.",
+            "Colour.",
+            "Teacher writes 'Happy Diwali'."
+          ],
+          "assessment": "Child finishes the card.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Music: festival dance",
+          "objective": "Dance with the group.",
+          "materials": "Music, scarves",
+          "steps": [
+            "Dance to a festival song.",
+            "Follow simple steps.",
+            "Rest."
+          ],
+          "assessment": "Child dances with the group.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Diwali Celebration (theme day)",
+      "homeConnection": "Diwali break: celebrate safely and keep the bedtime fixed.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: my diya",
+          "objective": "Speak about a diya.",
+          "materials": "Diyas made this week",
+          "steps": [
+            "'My diya is yellow.'",
+            "Friends clap.",
+            "Arrange diyas in a row."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "October recap game",
+          "objective": "Revise 1 to 10, shapes and patterns.",
+          "materials": "Diyas, shapes",
+          "steps": [
+            "Count diyas.",
+            "Continue a pattern.",
+            "Name shapes."
+          ],
+          "assessment": "Teacher fills the October observation sheet.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Class Diwali party",
+          "objective": "Share and greet.",
+          "materials": "Sweets from home, cards",
+          "steps": [
+            "Greet friends: 'Happy Diwali!'",
+            "Share sweets.",
+            "Clean up."
+          ],
+          "assessment": "Child greets and shares.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Goodbye till after the break",
+          "objective": "Say goodbye.",
+          "materials": "Stickers",
+          "steps": [
+            "Sing the Diwali rhyme.",
+            "Wave goodbye.",
+            "Stickers."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

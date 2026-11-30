@@ -1,0 +1,350 @@
+{
+  "weekNo": 20,
+  "title": "Parts of a Plant",
+  "learningOutcome": "Children read ou and ow words, use sight words who and why, tell time to the hour and half hour, read words with े and ै, and name plant parts and their jobs.",
+  "assessmentChecklist": [
+    "Reads ou and ow words (CG-11)",
+    "Reads who and why in a question (CG-11)",
+    "Reads o'clock and half past times (CG-8)",
+    "Reads words with े and ै (CG-10)",
+    "Names five plant parts and one job of each (CG-6)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Roots and Stem",
+      "homeConnection": "Show your child the roots of a small plant.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sound ou: out, cloud, shout, round",
+          "objective": "Read ou words.",
+          "materials": "Word cards",
+          "steps": [
+            "ou says 'ow'.",
+            "Read ou words.",
+            "Read: 'Shout out loud.'"
+          ],
+          "assessment": "Child reads four ou words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Time: o'clock",
+          "objective": "Read o'clock times.",
+          "materials": "Toy clocks",
+          "steps": [
+            "Long hand on 12.",
+            "Set times called out.",
+            "Daily routine times."
+          ],
+          "assessment": "Child sets three times.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "मात्रा े — ए की मात्रा",
+          "objective": "Read words with े.",
+          "materials": "Word cards",
+          "steps": [
+            "Show े on top.",
+            "Read: के, से, मे.",
+            "Read words: सेब, केला, रेल."
+          ],
+          "assessment": "Child reads two े words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Plant parts poster",
+          "objective": "Make a labelled poster.",
+          "materials": "Chart, real parts",
+          "steps": [
+            "Paste real roots, stem, leaf, flower.",
+            "Label.",
+            "Present."
+          ],
+          "assessment": "Child labels five parts.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Leaves Make Food",
+      "homeConnection": "Look at leaves in the sun with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sound ow: cow, now, how, owl",
+          "objective": "Read ow words.",
+          "materials": "Word cards",
+          "steps": [
+            "ow also says 'ow'.",
+            "Read words.",
+            "Sort ou and ow."
+          ],
+          "assessment": "Child reads four words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Time: half past",
+          "objective": "Read half past times.",
+          "materials": "Toy clocks",
+          "steps": [
+            "Long hand on 6.",
+            "Set half past times.",
+            "Match clocks to times."
+          ],
+          "assessment": "Child sets two times.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Jobs of plant parts",
+          "objective": "Know what each part does.",
+          "materials": "Celery in coloured water, plant chart",
+          "steps": [
+            "Show coloured water moving up the stem.",
+            "Roots drink, stem carries, leaves make food.",
+            "Match parts to jobs."
+          ],
+          "assessment": "Child matches four parts to jobs.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Giving Tree\"",
+          "objective": "Talk about caring for trees.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell.",
+            "Retell.",
+            "Ask: why should we plant trees?"
+          ],
+          "assessment": "Child gives a reason.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Who and Why",
+      "homeConnection": "Ask your child 'who' and 'why' questions about a story.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: who, why",
+          "objective": "Read who and why.",
+          "materials": "Sight word cards",
+          "steps": [
+            "Read the words.",
+            "'Who has a cow? Why is it brown?'",
+            "Ask and answer."
+          ],
+          "assessment": "Child reads both words in a question.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Time practice",
+          "objective": "Read times.",
+          "materials": "Light worksheet",
+          "steps": [
+            "Draw hands for times.",
+            "Write times.",
+            "Check."
+          ],
+          "assessment": "Child completes four items.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "मात्रा ै — ऐ की मात्रा",
+          "objective": "Read words with ै.",
+          "materials": "Word cards",
+          "steps": [
+            "Show ै with two lines on top.",
+            "Compare े and ै.",
+            "Read: पैर, बैल, मैना."
+          ],
+          "assessment": "Child reads two ै words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "My day timeline",
+          "objective": "Order daily events with times.",
+          "materials": "Picture cards, clocks",
+          "steps": [
+            "Order: wake, school, lunch, play, sleep.",
+            "Add times.",
+            "Tell your day."
+          ],
+          "assessment": "Child orders and tells.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Plants Give Us",
+      "homeConnection": "Name plant foods and things at home with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: who and why questions",
+          "objective": "Read and answer questions.",
+          "materials": "Question cards",
+          "steps": [
+            "Read questions.",
+            "Answer in full sentences.",
+            "Ask a partner."
+          ],
+          "assessment": "Child reads and answers two questions.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Calendar: days and months",
+          "objective": "Know months of the year.",
+          "materials": "Calendar",
+          "steps": [
+            "Sing the months.",
+            "Find your birthday month.",
+            "Count months."
+          ],
+          "assessment": "Child names months in order with help.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Plants give us",
+          "objective": "Know food, wood, cotton, medicine and oxygen.",
+          "materials": "Items",
+          "steps": [
+            "Match items to plants.",
+            "Talk about tulsi and neem as medicine.",
+            "Make a chart."
+          ],
+          "assessment": "Child names three things.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Plant a Seed\"",
+          "objective": "Recite and act.",
+          "materials": "None",
+          "steps": [
+            "Recite.",
+            "Act.",
+            "Write one line."
+          ],
+          "assessment": "Child recites.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Parts of a Plant Day (theme day)",
+      "homeConnection": "Weekend: water plants with your child and check for new leaves.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics recap: ou, ow",
+          "objective": "Read words.",
+          "materials": "Cards",
+          "steps": [
+            "Sort.",
+            "Read.",
+            "Write one of each."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number check: time",
+          "objective": "Revise time.",
+          "materials": "Clocks",
+          "steps": [
+            "O'clock.",
+            "Half past.",
+            "Daily times."
+          ],
+          "assessment": "Child sets four times.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "े ै recap",
+          "objective": "Read and write े ै words.",
+          "materials": "Word cards",
+          "steps": [
+            "Read mixed.",
+            "Write two.",
+            "Read a sentence: 'सेब मेज़ पर है.'"
+          ],
+          "assessment": "Child reads five words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Flower to fruit drawing",
+          "objective": "Draw stages.",
+          "materials": "Paper, crayons",
+          "steps": [
+            "Draw flower, small fruit, ripe fruit.",
+            "Label.",
+            "Present."
+          ],
+          "assessment": "Child draws in order.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

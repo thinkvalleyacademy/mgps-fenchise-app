@@ -1,0 +1,350 @@
+{
+  "weekNo": 23,
+  "title": "Water and Air Transport",
+  "learningOutcome": "Children read magic e words with a_e and i_e, use sight words saw and very, add tens and ones without carrying, read two- and three-letter Hindi words and sentences, and sort transport by land, water and air.",
+  "assessmentChecklist": [
+    "Reads a_e and i_e words: cake, lake, kite, bike (CG-11)",
+    "Reads saw and very in a sentence (CG-11)",
+    "Adds two-digit numbers without carrying (CG-8)",
+    "Reads a short Hindi sentence with matras (CG-10)",
+    "Predicts and tests float or sink and records results (CG-7)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "On the Water",
+      "homeConnection": "Float a paper boat with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Magic e: a_e: cake, lake, gate, name",
+          "objective": "Read a_e words.",
+          "materials": "Word cards",
+          "steps": [
+            "Magic e makes a say its name.",
+            "cap to cape, tap to tape.",
+            "Read words."
+          ],
+          "assessment": "Child reads four a_e words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Add tens and ones",
+          "objective": "Add without carrying.",
+          "materials": "Bundles, place value mat",
+          "steps": [
+            "23 + 14: tens, then ones.",
+            "Build with bundles.",
+            "Write the sum."
+          ],
+          "assessment": "Child solves two sums.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi words with matras",
+          "objective": "Read three-letter words.",
+          "materials": "Word cards: नाव, जहाज़, पानी",
+          "steps": [
+            "Read slowly.",
+            "Match pictures.",
+            "Write one."
+          ],
+          "assessment": "Child reads three words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Paper boat race",
+          "objective": "Make and race boats.",
+          "materials": "Paper, tub",
+          "steps": [
+            "Fold with help.",
+            "Race by blowing.",
+            "Write the winner's name."
+          ],
+          "assessment": "Child makes a boat.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Float or Sink",
+      "homeConnection": "Test things at bath time with your child: float or sink?",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Magic e: i_e: kite, bike, time, ride",
+          "objective": "Read i_e words.",
+          "materials": "Word cards",
+          "steps": [
+            "Magic e makes i say its name.",
+            "kit to kite, pin to pine.",
+            "Read words."
+          ],
+          "assessment": "Child reads four i_e words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Adding practice",
+          "objective": "Add two-digit numbers.",
+          "materials": "Light worksheet",
+          "steps": [
+            "Solve sums.",
+            "Use bundles if needed.",
+            "Check."
+          ],
+          "assessment": "Child solves five.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Float or sink experiment",
+          "objective": "Predict, test and record.",
+          "materials": "Tub, objects, chart",
+          "steps": [
+            "Predict.",
+            "Test.",
+            "Record and talk about why."
+          ],
+          "assessment": "Child records five results.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Little Boat\"",
+          "objective": "Retell and discuss.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell.",
+            "Retell.",
+            "Ask: when were you brave?"
+          ],
+          "assessment": "Child shares.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Saw and Very",
+      "homeConnection": "Read 'I saw a ...' sentences with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: saw, very",
+          "objective": "Read saw and very.",
+          "materials": "Sight word cards",
+          "steps": [
+            "Read the words.",
+            "'I saw a very big ship.'",
+            "Make sentences."
+          ],
+          "assessment": "Child reads both words in a sentence.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Addition stories",
+          "objective": "Solve two-digit stories.",
+          "materials": "Story cards",
+          "steps": [
+            "'21 people on a boat, 15 more came.'",
+            "Solve.",
+            "Write."
+          ],
+          "assessment": "Child solves two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi sentence reading",
+          "objective": "Read a short sentence.",
+          "materials": "Sentence strips",
+          "steps": [
+            "Read: 'नाव पानी में है.'",
+            "Read: 'चिड़िया आकाश में उड़ी.' (with help)",
+            "Write one word."
+          ],
+          "assessment": "Child reads one sentence.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Paper plane test",
+          "objective": "Test which plane flies far.",
+          "materials": "Two plane designs",
+          "steps": [
+            "Fly both.",
+            "Measure with steps.",
+            "Record and compare."
+          ],
+          "assessment": "Child records results.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Land, Water, Air",
+      "homeConnection": "Ask your child where different vehicles go.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Writing: my journey",
+          "objective": "Write a short journey story.",
+          "materials": "Sentence starters",
+          "steps": [
+            "Talk about a trip.",
+            "Write: 'I saw a ... I went by ...'",
+            "Read aloud."
+          ],
+          "assessment": "Child writes two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Mixed sums",
+          "objective": "Add and subtract.",
+          "materials": "Quiz cards",
+          "steps": [
+            "Mixed sums to 20.",
+            "Two-digit addition.",
+            "Explain."
+          ],
+          "assessment": "Child solves four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Land, water, air",
+          "objective": "Sort and explain.",
+          "materials": "Pictures",
+          "steps": [
+            "Sort.",
+            "Why does a ship float?",
+            "Name one vehicle for each."
+          ],
+          "assessment": "Child sorts and explains.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Song: \"Row Your Boat\" round",
+          "objective": "Sing in a round.",
+          "materials": "None",
+          "steps": [
+            "Sing in groups.",
+            "Add a Hindi line.",
+            "Act."
+          ],
+          "assessment": "Child sings.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Water and Air Day (theme day)",
+      "homeConnection": "Weekend: float a paper boat at home with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics recap: magic e",
+          "objective": "Read a_e and i_e words.",
+          "materials": "Cards",
+          "steps": [
+            "Sort.",
+            "Read.",
+            "Write one of each."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number check: two-digit addition",
+          "objective": "Revise addition.",
+          "materials": "Cards",
+          "steps": [
+            "Solve.",
+            "Stories.",
+            "Explain."
+          ],
+          "assessment": "Child solves four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi reading recap",
+          "objective": "Read words and sentences.",
+          "materials": "Cards",
+          "steps": [
+            "Read words.",
+            "Read a sentence.",
+            "Write two."
+          ],
+          "assessment": "Child reads a sentence.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Show-and-tell: my favourite vehicle",
+          "objective": "Speak with confidence.",
+          "materials": "Pictures",
+          "steps": [
+            "Three sentences.",
+            "Friends ask.",
+            "Display."
+          ],
+          "assessment": "Child speaks three sentences.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

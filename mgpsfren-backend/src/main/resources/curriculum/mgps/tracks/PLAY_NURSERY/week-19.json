@@ -1,0 +1,350 @@
+{
+  "weekNo": 19,
+  "title": "Plants Around Us",
+  "learningOutcome": "Children name trees, plants and flowers around them, see that plants need water and sun, order numbers 1 to 10, tell light and dark green, and draw a corner line like L.",
+  "assessmentChecklist": [
+    "Names two trees and two flowers (CG-9)",
+    "Says plants need water and sun (CG-6)",
+    "Puts number cards 1 to 10 in order with help (CG-8)",
+    "Tells light green from dark green (CG-2)",
+    "Nursery: draws an L line (CG-10)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Plants Around Us",
+      "homeConnection": "Walk around your area with your child and name two trees.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Garden walk talk",
+          "objective": "Name trees, plants and flowers.",
+          "materials": "School garden or pictures: neem, mango tree, tulsi, rose, marigold",
+          "steps": [
+            "Walk in the garden.",
+            "Name each plant; touch leaves gently.",
+            "Ask: which one has flowers?"
+          ],
+          "assessment": "Child names two plants.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Numbers 1 to 10 in order",
+          "objective": "Order number cards.",
+          "materials": "Number cards 1 to 10, leaf cut-outs",
+          "steps": [
+            "Count 1 to 10 aloud.",
+            "Put cards in order on the floor.",
+            "Put the right number of leaves on each card."
+          ],
+          "assessment": "Child orders cards with help.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Leaf collection",
+          "objective": "Collect and feel leaves.",
+          "materials": "Basket, fallen leaves",
+          "steps": [
+            "Collect fallen leaves only.",
+            "Feel smooth and rough leaves.",
+            "Big leaf, small leaf."
+          ],
+          "assessment": "Child describes a leaf.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Ped Hamare Saathi\" / \"I'm a Little Tree\"",
+          "objective": "Recite tree rhymes.",
+          "materials": "None",
+          "steps": [
+            "Teach a short Hindi rhyme about trees.",
+            "Act a tree growing tall.",
+            "Sway in the wind."
+          ],
+          "assessment": "Child joins a rhyme.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Plants Need Water and Sun",
+      "homeConnection": "Let your child water a plant at home every day.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "What plants need",
+          "objective": "Know plants need water, sun and soil.",
+          "materials": "Two potted plants, one dry and one watered",
+          "steps": [
+            "Show both plants.",
+            "Which is happy? Why?",
+            "Children water the dry plant."
+          ],
+          "assessment": "Child says plants need water.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Light green and dark green",
+          "objective": "Tell light and dark shades.",
+          "materials": "Leaves of different greens, paint",
+          "steps": [
+            "Compare light and dark leaves.",
+            "Sort into two trays.",
+            "Mix white into green paint: lighter!"
+          ],
+          "assessment": "Child sorts light and dark.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Leaf printing",
+          "objective": "Print with leaves.",
+          "materials": "Leaves, green paint, paper",
+          "steps": [
+            "Paint the back of a leaf.",
+            "Press on paper.",
+            "Count the prints."
+          ],
+          "assessment": "Child prints and counts.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement: grow like a seed",
+          "objective": "Move from small to tall.",
+          "materials": "Music",
+          "steps": [
+            "Curl up small like a seed.",
+            "Grow slowly into a tall tree.",
+            "Sway, then rest."
+          ],
+          "assessment": "Child grows slowly.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Seeds Grow",
+      "homeConnection": "Soak a few moong seeds with your child and watch them sprout.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Seed sowing",
+          "objective": "Plant a seed.",
+          "materials": "Cups, soil, bean seeds, water",
+          "steps": [
+            "Fill a cup with soil.",
+            "Put a seed in and cover it.",
+            "Water a little; put it in the sun."
+          ],
+          "assessment": "Child sows a seed.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting seeds to 10",
+          "objective": "Count seeds to ten.",
+          "materials": "Big seeds, egg tray with numbers",
+          "steps": [
+            "Put seeds in each cup to match the number.",
+            "Count aloud.",
+            "Check with a friend."
+          ],
+          "assessment": "Child counts ten seeds.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: L line",
+          "objective": "Draw a standing line and a sleeping line.",
+          "materials": "Sand tray, crayons, sticks",
+          "steps": [
+            "Make L with two sticks.",
+            "Draw down, then across in the sand.",
+            "Nursery: draw L lines on chart paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws an L.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Little Seed\"",
+          "objective": "Listen and talk about waiting.",
+          "materials": "Picture cards",
+          "steps": [
+            "A seed waits for rain and sun, then grows.",
+            "Ask: what did the seed need?",
+            "Act it out."
+          ],
+          "assessment": "Child says what the seed needed.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Flowers and Colours",
+      "homeConnection": "Smell a flower with your child and name its colour.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Flower names and colours",
+          "objective": "Name flowers and colours.",
+          "materials": "Flowers or pictures: rose, marigold, sunflower, lotus",
+          "steps": [
+            "Show each flower; say name and colour.",
+            "Lotus is our national flower.",
+            "Flower guessing game."
+          ],
+          "assessment": "Child names two flowers.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Tall and short plants",
+          "objective": "Compare height.",
+          "materials": "Pictures of a tree, a bush, grass",
+          "steps": [
+            "Which is tall? Which is short?",
+            "Order three pictures.",
+            "Stand tall and crouch short."
+          ],
+          "assessment": "Child orders three.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Flower smell and feel",
+          "objective": "Use smell and touch.",
+          "materials": "Rose, marigold, jasmine",
+          "steps": [
+            "Smell each flower.",
+            "Feel petals: soft.",
+            "Which smell do you like?"
+          ],
+          "assessment": "Child describes a flower.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Music: flower song",
+          "objective": "Sing and move.",
+          "materials": "None",
+          "steps": [
+            "Sing a simple flower song.",
+            "Open hands like a flower.",
+            "Sing softly."
+          ],
+          "assessment": "Child sings and acts.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Plants Day (theme day)",
+      "homeConnection": "Weekend: plant something small at home with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: a plant at home",
+          "objective": "Speak about a plant.",
+          "materials": "Plant pictures or leaves",
+          "steps": [
+            "'We have a tulsi plant.'",
+            "Friends listen.",
+            "Display leaves."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Recap: 1 to 10, light and dark",
+          "objective": "Revise the week.",
+          "materials": "Leaves, number cards",
+          "steps": [
+            "Order cards.",
+            "Light or dark green quiz.",
+            "Count leaves."
+          ],
+          "assessment": "Teacher fills the weekly checklist.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Flower collage",
+          "objective": "Make a flower picture.",
+          "materials": "Paper petals, glue, crayons",
+          "steps": [
+            "Paste petals in a circle.",
+            "Draw a stem and leaves.",
+            "Name the colours."
+          ],
+          "assessment": "Child makes a flower.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Water the class plants",
+          "objective": "Care for plants together.",
+          "materials": "Watering can",
+          "steps": [
+            "Each child waters the seed cup.",
+            "Check for sprouts.",
+            "Say goodbye to the plants."
+          ],
+          "assessment": "Child waters gently.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

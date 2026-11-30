@@ -1,0 +1,350 @@
+{
+  "weekNo": 20,
+  "title": "Parts of a Plant",
+  "learningOutcome": "Children name roots, stem, leaves, flowers and fruits, watch their seed grow, compare long and short, match numbers to quantities 1 to 10, and draw a box shape.",
+  "assessmentChecklist": [
+    "Points to root, stem, leaf and flower (CG-6)",
+    "Matches numerals 1 to 10 to objects (CG-8)",
+    "Says which is long and which is short (CG-7)",
+    "Waters and watches a plant daily (CG-13)",
+    "Nursery: draws a square box (CG-10)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Roots and Stem",
+      "homeConnection": "Show your child the roots of a small weed or plant.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Parts of a plant talk",
+          "objective": "Name root, stem, leaf, flower.",
+          "materials": "A small uprooted plant, big plant picture",
+          "steps": [
+            "Show the real plant.",
+            "Point and name each part.",
+            "Children point on the picture."
+          ],
+          "assessment": "Child points to three parts.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Numbers and quantities 1 to 10",
+          "objective": "Match numerals to objects.",
+          "materials": "Number cards, flower cut-outs",
+          "steps": [
+            "Show a card; children put flowers.",
+            "Count to check.",
+            "Swap cards."
+          ],
+          "assessment": "Child matches five cards.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Our seeds: what has grown?",
+          "objective": "Observe growth.",
+          "materials": "Seed cups from last week",
+          "steps": [
+            "Look at the cups.",
+            "Who sees a sprout?",
+            "Talk: roots go down, stem goes up."
+          ],
+          "assessment": "Child spots a sprout.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Plant a Seed\"",
+          "objective": "Recite with actions.",
+          "materials": "None",
+          "steps": [
+            "Dig, plant, water, grow.",
+            "Children act each step.",
+            "Repeat."
+          ],
+          "assessment": "Child acts the rhyme.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Leaves",
+      "homeConnection": "Collect three different leaves with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Leaf shapes",
+          "objective": "Compare leaf shapes and sizes.",
+          "materials": "Leaves",
+          "steps": [
+            "Look at big, small, long and round leaves.",
+            "Sort by size.",
+            "Find two that look the same."
+          ],
+          "assessment": "Child sorts leaves by size.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Long and short",
+          "objective": "Compare length.",
+          "materials": "Sticks, leaves, ribbons",
+          "steps": [
+            "Compare two sticks: long and short.",
+            "Find a long leaf and a short leaf.",
+            "Line up long to short."
+          ],
+          "assessment": "Child says long or short.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Leaf animals",
+          "objective": "Make a picture with leaves.",
+          "materials": "Dry leaves, glue, paper",
+          "steps": [
+            "Paste leaves to make a fish or a bird.",
+            "Add eyes.",
+            "Name your animal."
+          ],
+          "assessment": "Child makes a leaf animal.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement: leaves in the wind",
+          "objective": "Move lightly.",
+          "materials": "Music, scarves",
+          "steps": [
+            "Float like a leaf.",
+            "Spin in the wind.",
+            "Fall down softly."
+          ],
+          "assessment": "Child moves lightly.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Flowers and Fruits",
+      "homeConnection": "Show your child a flower and a fruit on the same plant if you can.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "From flower to fruit",
+          "objective": "Know fruits come after flowers.",
+          "materials": "Pictures: mango flower, small mango, ripe mango",
+          "steps": [
+            "Show the pictures in order.",
+            "Flower, small fruit, big fruit.",
+            "Act: bud opens, fruit grows."
+          ],
+          "assessment": "Child orders two pictures.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting petals",
+          "objective": "Count petals to ten.",
+          "materials": "Flower cut-outs with petals",
+          "steps": [
+            "Count petals on each flower.",
+            "Which has more?",
+            "Match to number cards."
+          ],
+          "assessment": "Child counts petals.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: box shape",
+          "objective": "Draw a square box.",
+          "materials": "Sand tray, crayons",
+          "steps": [
+            "Draw down, across, up, across.",
+            "Make a box in the sand.",
+            "Nursery: draw boxes on chart paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws a closed box.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Giving Tree\" (simple version)",
+          "objective": "Talk about what trees give us.",
+          "materials": "Picture cards",
+          "steps": [
+            "A tree gives a child shade, fruit and wood.",
+            "Ask: what does a tree give us?",
+            "Say thank you to trees."
+          ],
+          "assessment": "Child names one thing a tree gives.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Plants Give Us",
+      "homeConnection": "Name the plant foods you eat at dinner with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Plants give us food",
+          "objective": "Know foods that come from plants.",
+          "materials": "Rice, dal, fruits, vegetables",
+          "steps": [
+            "Show each food.",
+            "It comes from a plant.",
+            "Match food to plant pictures."
+          ],
+          "assessment": "Child names one plant food.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Big and small seeds",
+          "objective": "Sort by size.",
+          "materials": "Mango seed, rajma, mustard",
+          "steps": [
+            "Compare seed sizes.",
+            "Sort big and small.",
+            "Count the big seeds."
+          ],
+          "assessment": "Child sorts seeds.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Pretend play: garden",
+          "objective": "Play gardener together.",
+          "materials": "Toy tools, pots, flowers",
+          "steps": [
+            "Dig, plant and water in play.",
+            "Share tools.",
+            "Tidy up."
+          ],
+          "assessment": "Child shares and tidies.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Music: garden band",
+          "objective": "Make rhythm with seed shakers.",
+          "materials": "Bottles with seeds",
+          "steps": [
+            "Shake loud and soft.",
+            "Play with a song.",
+            "March."
+          ],
+          "assessment": "Child keeps the beat.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Parts of a Plant Day (theme day)",
+      "homeConnection": "Weekend: let your child water plants and check for new leaves.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: my seed cup",
+          "objective": "Speak about growth.",
+          "materials": "Seed cups",
+          "steps": [
+            "'My plant has two leaves.'",
+            "Friends look.",
+            "Take cups home."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Recap: numbers 1 to 10, long and short",
+          "objective": "Revise the week.",
+          "materials": "Cards, sticks",
+          "steps": [
+            "Match numbers.",
+            "Long or short quiz.",
+            "Count."
+          ],
+          "assessment": "Teacher fills the weekly checklist.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Plant parts craft",
+          "objective": "Make a plant with parts.",
+          "materials": "Paper, wool roots, straw stem, leaf and flower cut-outs",
+          "steps": [
+            "Paste wool roots, straw stem, leaves and a flower.",
+            "Name each part.",
+            "Show a friend."
+          ],
+          "assessment": "Child names three parts.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Garden song and goodbye",
+          "objective": "Celebrate the week.",
+          "materials": "Music",
+          "steps": [
+            "Sing plant songs.",
+            "Grow like a plant.",
+            "Stickers."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}
