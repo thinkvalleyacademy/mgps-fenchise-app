@@ -1,0 +1,350 @@
+{
+  "weekNo": 31,
+  "title": "Our Country",
+  "learningOutcome": "Children use capital letters and full stops, read a passage about India, use money to 100 in a shop, write Hindi sentences about India, and name national symbols and Republic Day facts.",
+  "assessmentChecklist": [
+    "Begins sentences with a capital letter and ends with a full stop (CG-11)",
+    "Reads a short passage about India and answers (CG-11)",
+    "Adds money amounts within 100 using notes and coins (CG-8)",
+    "Writes three Hindi sentences about India (CG-10)",
+    "Names four national symbols (CG-6)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Our Flag",
+      "homeConnection": "Show your child the flag and talk about its colours.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Capital letters and full stops",
+          "objective": "Use capitals and full stops.",
+          "materials": "Sentence strips",
+          "steps": [
+            "Find capital letters at the start.",
+            "Find full stops.",
+            "Correct two sentences."
+          ],
+          "assessment": "Child corrects two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Notes and coins to 100",
+          "objective": "Recognise money.",
+          "materials": "Play money",
+          "steps": [
+            "10, 20, 50, 100 notes.",
+            "Make 50 in two ways.",
+            "Count notes."
+          ],
+          "assessment": "Child makes 50.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi: भारत words",
+          "objective": "Read words.",
+          "materials": "Cards: झंडा, भारत, मोर, बाघ",
+          "steps": [
+            "Read.",
+            "Match.",
+            "Write two."
+          ],
+          "assessment": "Child writes two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Flag craft with facts",
+          "objective": "Make a flag and write a fact.",
+          "materials": "Paper",
+          "steps": [
+            "Make.",
+            "Write one fact.",
+            "Present."
+          ],
+          "assessment": "Child writes a fact.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "National Symbols",
+      "homeConnection": "Look at pictures of national symbols with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: India passage",
+          "objective": "Read and answer.",
+          "materials": "Chart",
+          "steps": [
+            "Read a passage about India.",
+            "Answer.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads and answers.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Shop to 100",
+          "objective": "Add prices.",
+          "materials": "Price tags, money",
+          "steps": [
+            "Buy two items.",
+            "Add prices.",
+            "Pay."
+          ],
+          "assessment": "Child adds two prices.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "National symbols",
+          "objective": "Name symbols.",
+          "materials": "Pictures",
+          "steps": [
+            "Bird, animal, flower, fruit, tree.",
+            "Match.",
+            "Write two."
+          ],
+          "assessment": "Child names four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Brave Little Soldier\"",
+          "objective": "Retell and discuss.",
+          "materials": "Cards",
+          "steps": [
+            "Tell.",
+            "Retell.",
+            "Discuss."
+          ],
+          "assessment": "Child retells.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "People of India",
+      "homeConnection": "Talk with your child about people who speak other languages.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Writing: my country",
+          "objective": "Write three sentences.",
+          "materials": "Starters",
+          "steps": [
+            "Plan.",
+            "Write with capitals and full stops.",
+            "Read."
+          ],
+          "assessment": "Child writes three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Money practice",
+          "objective": "Solve money questions.",
+          "materials": "Light worksheet",
+          "steps": [
+            "Add.",
+            "Make amounts.",
+            "Check."
+          ],
+          "assessment": "Child completes five.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi writing: मेरा देश",
+          "objective": "Write three sentences.",
+          "materials": "Word bank",
+          "steps": [
+            "Model: 'मेरा देश भारत है.'",
+            "Write three.",
+            "Read."
+          ],
+          "assessment": "Child writes three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Peacock craft with label",
+          "objective": "Make and label.",
+          "materials": "Paint",
+          "steps": [
+            "Make.",
+            "Label.",
+            "Present."
+          ],
+          "assessment": "Child labels.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Republic Day",
+      "homeConnection": "Watch part of the parade with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: Republic Day facts",
+          "objective": "Read facts.",
+          "materials": "Fact cards",
+          "steps": [
+            "Read.",
+            "True or false.",
+            "Discuss."
+          ],
+          "assessment": "Child reads two facts.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Calendar: 26 January",
+          "objective": "Find dates.",
+          "materials": "Calendar",
+          "steps": [
+            "Find 26 January.",
+            "Count days to it.",
+            "Other national days."
+          ],
+          "assessment": "Child finds the date.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Many languages, one country",
+          "objective": "Know India has many languages.",
+          "materials": "Greeting cards",
+          "steps": [
+            "Greetings.",
+            "Map of states (simple).",
+            "Unity talk."
+          ],
+          "assessment": "Child says three greetings.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "March and patriotic song",
+          "objective": "March and sing.",
+          "materials": "Drum",
+          "steps": [
+            "March.",
+            "Sing.",
+            "Anthem."
+          ],
+          "assessment": "Child marches and stands still.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Our Country Day (theme day)",
+      "homeConnection": "Weekend: talk about one place in India your family has visited.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "January reading check",
+          "objective": "Revise reading and writing.",
+          "materials": "Cards",
+          "steps": [
+            "Phonics.",
+            "Passage.",
+            "Sentence writing."
+          ],
+          "assessment": "Teacher fills the January observation sheet.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "January number check",
+          "objective": "Revise maths.",
+          "materials": "Cards",
+          "steps": [
+            "Number names.",
+            "Graphs.",
+            "Money."
+          ],
+          "assessment": "Teacher records number skills.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi check",
+          "objective": "Revise Hindi writing.",
+          "materials": "Cards",
+          "steps": [
+            "Read.",
+            "Write three sentences.",
+            "Check."
+          ],
+          "assessment": "Teacher records skills.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Class parade",
+          "objective": "Celebrate.",
+          "materials": "Flags",
+          "steps": [
+            "Parade.",
+            "Sing.",
+            "Salute."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

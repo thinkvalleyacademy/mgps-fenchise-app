@@ -1,0 +1,350 @@
+{
+  "weekNo": 26,
+  "title": "Helpers Who Keep Us Safe",
+  "learningOutcome": "Children read oa words, use sight words many and about, understand multiplication as equal groups, read a short Hindi story, and write about a safety helper.",
+  "assessmentChecklist": [
+    "Reads oa words: boat, coat, road, soap (CG-11)",
+    "Reads many and about in a sentence (CG-11)",
+    "Makes equal groups and finds the total by repeated adding (CG-8)",
+    "Reads a five-sentence Hindi story with help (CG-10)",
+    "Writes two sentences about a safety helper (CG-11)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Police Officer",
+      "homeConnection": "Point out a police officer or guard to your child and talk about their work.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sound oa: boat, coat, road, soap",
+          "objective": "Read oa words.",
+          "materials": "Cards",
+          "steps": [
+            "oa says 'oh'.",
+            "Read words.",
+            "Read: 'The coat is on the road.'"
+          ],
+          "assessment": "Child reads four oa words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Equal groups",
+          "objective": "Make equal groups.",
+          "materials": "Counters, plates",
+          "steps": [
+            "3 plates with 2 each.",
+            "Count all: 2, 4, 6.",
+            "Say 3 groups of 2."
+          ],
+          "assessment": "Child makes and counts equal groups.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi story reading: सिपाही",
+          "objective": "Read a short story.",
+          "materials": "Story chart",
+          "steps": [
+            "Read: 'राम सिपाही है. वह सड़क पर है...' (five sentences)",
+            "Answer questions.",
+            "Read with a partner."
+          ],
+          "assessment": "Child reads with help.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Writing: a safety helper",
+          "objective": "Write two sentences.",
+          "materials": "Sentence starters",
+          "steps": [
+            "Talk about a helper.",
+            "Write: 'The police officer helps us. She ...'",
+            "Read aloud."
+          ],
+          "assessment": "Child writes two sentences.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Fire Fighters",
+      "homeConnection": "Talk with your child about fire safety at home.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: many, about",
+          "objective": "Read many and about.",
+          "materials": "Cards",
+          "steps": [
+            "Read.",
+            "'Many people talk about fire safety.'",
+            "Make sentences."
+          ],
+          "assessment": "Child reads both.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Repeated addition",
+          "objective": "Add equal groups.",
+          "materials": "Counters",
+          "steps": [
+            "4 + 4 + 4.",
+            "Say 3 fours.",
+            "Write."
+          ],
+          "assessment": "Child solves two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Fire safety and 101/112",
+          "objective": "Know fire safety and emergency numbers.",
+          "materials": "Pictures",
+          "steps": [
+            "Never play with fire.",
+            "Fire drill.",
+            "112 for emergencies."
+          ],
+          "assessment": "Child says two rules.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"Lost in the Mela\"",
+          "objective": "Retell and give the lesson.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell.",
+            "Retell.",
+            "Write the lesson."
+          ],
+          "assessment": "Child writes the lesson.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Many Helpers",
+      "homeConnection": "Read 'many' and 'about' sentences with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: helper paragraph",
+          "objective": "Read and answer.",
+          "materials": "Chart",
+          "steps": [
+            "Read a short paragraph about helpers.",
+            "Answer questions.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads and answers.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Skip counting for groups",
+          "objective": "Count in 2s, 5s, 10s.",
+          "materials": "Chart",
+          "steps": [
+            "Count shoes in 2s.",
+            "Fingers in 5s.",
+            "Light worksheet."
+          ],
+          "assessment": "Child skip counts.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi story: questions and answers",
+          "objective": "Answer in writing.",
+          "materials": "Story, question cards",
+          "steps": [
+            "Reread the story.",
+            "Answer two questions in one word.",
+            "Read answers aloud."
+          ],
+          "assessment": "Child writes two answers.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Fire engine model",
+          "objective": "Build with labels.",
+          "materials": "Boxes",
+          "steps": [
+            "Build.",
+            "Label parts.",
+            "Present."
+          ],
+          "assessment": "Child labels.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Helpers' Tools",
+      "homeConnection": "Ask your child to name tools helpers use.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Writing: helper riddles",
+          "objective": "Write a riddle.",
+          "materials": "Paper",
+          "steps": [
+            "Model: 'I have a whistle. I stop cars. Who am I?'",
+            "Write one riddle.",
+            "Share."
+          ],
+          "assessment": "Child writes a riddle.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Groups practice",
+          "objective": "Equal groups and repeated addition.",
+          "materials": "Light worksheet",
+          "steps": [
+            "Draw groups.",
+            "Write totals.",
+            "Check."
+          ],
+          "assessment": "Child completes five.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Helpers and tools",
+          "objective": "Match and explain.",
+          "materials": "Cards",
+          "steps": [
+            "Match.",
+            "Explain.",
+            "Act."
+          ],
+          "assessment": "Child explains two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: helper song",
+          "objective": "Recite and add verses.",
+          "materials": "None",
+          "steps": [
+            "Sing.",
+            "Add verses.",
+            "Act."
+          ],
+          "assessment": "Child adds a verse.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Safety Helpers Day (theme day)",
+      "homeConnection": "Weekend: write a thank-you note to a helper with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics recap: oa and long vowels",
+          "objective": "Read words.",
+          "materials": "Cards",
+          "steps": [
+            "Sort.",
+            "Read.",
+            "Write."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number check: groups",
+          "objective": "Revise.",
+          "materials": "Counters",
+          "steps": [
+            "Groups.",
+            "Repeated addition.",
+            "Skip counting."
+          ],
+          "assessment": "Child answers four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi story recap",
+          "objective": "Read a story.",
+          "materials": "Chart",
+          "steps": [
+            "Read.",
+            "Answer.",
+            "Write one line."
+          ],
+          "assessment": "Child reads.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Thank-you note",
+          "objective": "Write and give a note.",
+          "materials": "Paper",
+          "steps": [
+            "Write.",
+            "Decorate.",
+            "Give."
+          ],
+          "assessment": "Child writes the note.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

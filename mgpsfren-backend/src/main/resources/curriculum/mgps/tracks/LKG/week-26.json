@@ -1,0 +1,350 @@
+{
+  "weekNo": 26,
+  "title": "Helpers Who Keep Us Safe",
+  "learningOutcome": "Children read sh words, use sight words he and she, read words with the i matra (ि), add within 10, and name safety helpers and their work.",
+  "assessmentChecklist": [
+    "Reads sh words: ship, shop, fish (CG-11)",
+    "Reads he and she in a sentence (CG-11)",
+    "Reads ि words: दिन, मिल (CG-10)",
+    "Adds within 10 (CG-8)",
+    "Names three safety helpers and their work (CG-5)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Police Officer",
+      "homeConnection": "Point out a police officer or guard to your child and say what they do.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Conversation: helpers who keep us safe",
+          "objective": "Speak about helpers.",
+          "materials": "Helper pictures",
+          "steps": [
+            "Model: 'The police officer keeps us safe.'",
+            "Children make sentences.",
+            "Guess the helper game."
+          ],
+          "assessment": "Child speaks two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Adding to 10",
+          "objective": "Add two groups to make up to 10.",
+          "materials": "Ten-frames, counters",
+          "steps": [
+            "6 and 4 make 10.",
+            "Find pairs that make 10.",
+            "Write sums."
+          ],
+          "assessment": "Child finds two pairs that make 10.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "मात्रा ि — इ की मात्रा",
+          "objective": "Read words with ि.",
+          "materials": "Word cards",
+          "steps": [
+            "Show ि before the letter.",
+            "Read: कि, गि, मि.",
+            "Read: दिन, मिल."
+          ],
+          "assessment": "Child reads two ि words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Police cap craft",
+          "objective": "Make a cap.",
+          "materials": "Paper strip, badge, crayons",
+          "steps": [
+            "Make the cap.",
+            "Add a star badge.",
+            "Wear and salute."
+          ],
+          "assessment": "Child makes the cap.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Sound sh and Fire Fighters",
+      "homeConnection": "Find things with sh at home: shoe, shirt, dish.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Digraph sh: ship, shop, fish, dish",
+          "objective": "Read sh words.",
+          "materials": "Picture and word cards",
+          "steps": [
+            "Finger on lips: shhh.",
+            "Two letters, one sound.",
+            "Read sh words."
+          ],
+          "assessment": "Child reads two sh words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Addition stories to 10",
+          "objective": "Solve stories.",
+          "materials": "Story cards",
+          "steps": [
+            "'5 fire fighters and 3 more.'",
+            "Act and solve.",
+            "Write the sum."
+          ],
+          "assessment": "Child solves two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Fire safety",
+          "objective": "Know fire safety.",
+          "materials": "Pictures, bell",
+          "steps": [
+            "Never play with matches.",
+            "Fire drill: walk out calmly.",
+            "Know the fire fighter helps."
+          ],
+          "assessment": "Child says two rules.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"Lost in the Mela\"",
+          "objective": "Know what to do if lost.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell.",
+            "Retell.",
+            "Act asking a police officer for help."
+          ],
+          "assessment": "Child says what to do.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "He and She",
+      "homeConnection": "Read 'he' and 'she' sentences with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: he, she",
+          "objective": "Read he and she.",
+          "materials": "Sight word cards",
+          "steps": [
+            "Read the words.",
+            "'He is a cop. She is a vet.'",
+            "Point to pictures."
+          ],
+          "assessment": "Child reads both words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Adding practice",
+          "objective": "Add within 10.",
+          "materials": "Picture sum cards",
+          "steps": [
+            "Count and add.",
+            "Write answers.",
+            "Check with a friend."
+          ],
+          "assessment": "Child solves three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "ि words and pictures",
+          "objective": "Read and match ि words.",
+          "materials": "Word and picture cards",
+          "steps": [
+            "Read: किला (with help), दिल, सिर.",
+            "Match pictures.",
+            "Write one word."
+          ],
+          "assessment": "Child matches three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Fire engine model",
+          "objective": "Build a fire engine.",
+          "materials": "Box, caps, red paper",
+          "steps": [
+            "Build.",
+            "Add a ladder.",
+            "Name parts."
+          ],
+          "assessment": "Child builds and names.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Helpers' Tools",
+      "homeConnection": "Ask your child to name tools helpers use.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: sh and he/she sentences",
+          "objective": "Read sentences.",
+          "materials": "Sentence strips",
+          "steps": [
+            "Read: 'She has a fish.' 'He is in the shop.'",
+            "Match.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "More, less, equal",
+          "objective": "Compare groups.",
+          "materials": "Counters",
+          "steps": [
+            "Compare two groups.",
+            "Make them equal.",
+            "Say more, less, equal."
+          ],
+          "assessment": "Child makes equal groups.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Helpers and tools",
+          "objective": "Match helpers to tools.",
+          "materials": "Cards",
+          "steps": [
+            "Match.",
+            "Explain one tool.",
+            "Act."
+          ],
+          "assessment": "Child matches four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Policeman, Policeman\"",
+          "objective": "Recite in two languages.",
+          "materials": "None",
+          "steps": [
+            "Recite English.",
+            "Recite Hindi.",
+            "Act."
+          ],
+          "assessment": "Child recites.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Safety Helpers Day (theme day)",
+      "homeConnection": "Weekend: make a thank-you card for a helper with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics recap: sh",
+          "objective": "Read sh words.",
+          "materials": "Cards",
+          "steps": [
+            "Read.",
+            "Sort sh and s.",
+            "Write one."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number recap: adding to 10",
+          "objective": "Revise addition.",
+          "materials": "Counters",
+          "steps": [
+            "Pairs to 10.",
+            "Stories.",
+            "Write."
+          ],
+          "assessment": "Child solves four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "ि मात्रा recap",
+          "objective": "Read ि words.",
+          "materials": "Word cards",
+          "steps": [
+            "Read.",
+            "Write two.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Thank-you card",
+          "objective": "Thank a helper.",
+          "materials": "Card paper",
+          "steps": [
+            "Draw.",
+            "Write 'Thank you'.",
+            "Give it."
+          ],
+          "assessment": "Child gives the card.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

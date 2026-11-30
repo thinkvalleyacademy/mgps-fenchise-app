@@ -1,0 +1,350 @@
+{
+  "weekNo": 28,
+  "title": "Christmas and Sharing",
+  "learningOutcome": "Children talk about Christmas and giving, count stars to 10, play first-sound games, revise strokes, shapes and colours, and share with others.",
+  "assessmentChecklist": [
+    "Says one thing about Christmas (CG-12)",
+    "Counts ten stars (CG-8)",
+    "Picks a picture that starts with a given sound (CG-9)",
+    "Shares or gives to a friend (CG-4)",
+    "Names seven shapes including diamond (CG-8)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Christmas Is Coming",
+      "homeConnection": "Talk with your child about Christmas and giving gifts.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Christmas talk",
+          "objective": "Speak about Christmas.",
+          "materials": "Pictures: tree, star, Santa, cake",
+          "steps": [
+            "What do we see?",
+            "People decorate trees and share gifts.",
+            "Children say one thing."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting stars to 10",
+          "objective": "Count to ten.",
+          "materials": "Star cut-outs",
+          "steps": [
+            "Count stars on the tree.",
+            "Add one more: how many?",
+            "Show fingers."
+          ],
+          "assessment": "Child counts ten.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "First sound game: /s/ for star",
+          "objective": "Hear first sounds.",
+          "materials": "Picture cards",
+          "steps": [
+            "Star, sun, sock start with /s/.",
+            "Pick pictures with /s/.",
+            "Make the snake sound."
+          ],
+          "assessment": "Child picks an /s/ picture.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Song: \"Jingle Bells\"",
+          "objective": "Sing with bells.",
+          "materials": "Bells",
+          "steps": [
+            "Sing with bells.",
+            "Loud and soft.",
+            "March."
+          ],
+          "assessment": "Child sings.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Decorating",
+      "homeConnection": "Make a paper star with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Shapes on the tree",
+          "objective": "Name shapes.",
+          "materials": "Shape ornaments",
+          "steps": [
+            "Hang circles, stars, diamonds, hearts.",
+            "Name each.",
+            "Count each shape."
+          ],
+          "assessment": "Child names four shapes.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Patterns on the tree",
+          "objective": "Make a pattern.",
+          "materials": "Red and green ornaments",
+          "steps": [
+            "Red, green, red, green.",
+            "Continue.",
+            "Make your own."
+          ],
+          "assessment": "Child continues a pattern.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Tree decorating",
+          "objective": "Decorate the class tree.",
+          "materials": "Paper tree, stickers, cotton",
+          "steps": [
+            "Paste ornaments.",
+            "Add cotton snow.",
+            "Admire."
+          ],
+          "assessment": "Child decorates.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement: reindeer run",
+          "objective": "Gallop and stop.",
+          "materials": "Music",
+          "steps": [
+            "Gallop like reindeer.",
+            "Freeze when music stops.",
+            "Rest."
+          ],
+          "assessment": "Child freezes on the signal.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Giving and Sharing",
+      "homeConnection": "Let your child give an old toy or book to someone who needs it.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Kind Shoemaker\" (simple version)",
+          "objective": "Talk about giving.",
+          "materials": "Picture cards",
+          "steps": [
+            "A poor shoemaker shares his food; good things come back.",
+            "Ask: how did he share?",
+            "Talk: how can you share?"
+          ],
+          "assessment": "Child says one way to share.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Sharing equally",
+          "objective": "Share one by one.",
+          "materials": "Toy cookies, plates",
+          "steps": [
+            "Share cookies among two friends.",
+            "Count each.",
+            "Is it fair?"
+          ],
+          "assessment": "Child shares one by one.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: strokes recap",
+          "objective": "Revise x, loops, L and box.",
+          "materials": "Sand tray, crayons, chart",
+          "steps": [
+            "Air-draw each stroke.",
+            "Practise in the sand.",
+            "Nursery: draw on chart paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws three strokes.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Gift box craft",
+          "objective": "Make a gift box.",
+          "materials": "Small box, wrapping paper, ribbon",
+          "steps": [
+            "Wrap with help.",
+            "Add a ribbon.",
+            "Decide who gets it."
+          ],
+          "assessment": "Child wraps the box.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Colours and Shapes Review",
+      "homeConnection": "Play 'I spy a colour' with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Colour review",
+          "objective": "Name colours.",
+          "materials": "Colour cards and objects",
+          "steps": [
+            "Name nine colours.",
+            "Colour hunt.",
+            "Sort."
+          ],
+          "assessment": "Child names six colours.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Shape review",
+          "objective": "Name shapes.",
+          "materials": "Shape cards",
+          "steps": [
+            "Show each shape.",
+            "Find in class.",
+            "Sort."
+          ],
+          "assessment": "Child names five shapes.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Pretend play: cake shop",
+          "objective": "Buy and share in play.",
+          "materials": "Toy cakes, play money",
+          "steps": [
+            "Buy a cake.",
+            "Cut and share.",
+            "Say thank you."
+          ],
+          "assessment": "Child shares.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Music: Christmas songs",
+          "objective": "Sing together.",
+          "materials": "Bells",
+          "steps": [
+            "Sing two songs.",
+            "Dance.",
+            "Rest."
+          ],
+          "assessment": "Child sings.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Christmas Celebration (theme day)",
+      "homeConnection": "Winter break: keep your child warm and read a story every day.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: my gift box",
+          "objective": "Speak about giving.",
+          "materials": "Gift boxes",
+          "steps": [
+            "'This is for my nani.'",
+            "Friends clap.",
+            "Take home."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "December recap game",
+          "objective": "Revise numbers, shapes and colours.",
+          "materials": "Cards",
+          "steps": [
+            "Count to ten.",
+            "More or less.",
+            "Name shapes."
+          ],
+          "assessment": "Teacher fills the December observation sheet.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Class party and sharing",
+          "objective": "Share and greet.",
+          "materials": "Cake or fruit from home",
+          "steps": [
+            "Greet: 'Merry Christmas!'",
+            "Share food.",
+            "Clean up."
+          ],
+          "assessment": "Child shares and greets.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Goodbye till after the break",
+          "objective": "Say goodbye.",
+          "materials": "Stickers",
+          "steps": [
+            "Sing Jingle Bells.",
+            "Wave goodbye.",
+            "Stickers."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "weekNo": 27,
+  "title": "Helpers Who Keep Us Healthy",
+  "learningOutcome": "Children name the doctor, nurse, dentist and sweeper and how they help, understand 'zero' as none, hear the first sound of a word, and draw loops.",
+  "assessmentChecklist": [
+    "Names two health helpers (CG-5)",
+    "Shows zero as an empty plate (CG-8)",
+    "Says the first sound of their name (CG-9)",
+    "Says one healthy habit a doctor tells us (CG-1)",
+    "Nursery: draws a row of loops (CG-10)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Doctor and Nurse",
+      "homeConnection": "Talk with your child about the last visit to the doctor.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Helper talk: doctor and nurse",
+          "objective": "Know what doctors and nurses do.",
+          "materials": "Toy doctor kit, pictures",
+          "steps": [
+            "Doctors and nurses help us get well.",
+            "Show a stethoscope; listen to a heartbeat.",
+            "Talk: they are kind; no need to fear."
+          ],
+          "assessment": "Child names the doctor.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Zero: none",
+          "objective": "Understand zero.",
+          "materials": "Plates, counters",
+          "steps": [
+            "Take away all counters: none left, zero.",
+            "Show the 0 card.",
+            "Find the empty plate."
+          ],
+          "assessment": "Child shows zero.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "First sounds: my name",
+          "objective": "Hear the first sound of a word.",
+          "materials": "Name cards",
+          "steps": [
+            "Say each child's name; stretch the first sound: Mmm-Meena.",
+            "Who else starts with /m/?",
+            "Clap for each first sound."
+          ],
+          "assessment": "Child says the first sound of their name.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Rhyme: \"Miss Polly Had a Dolly\"",
+          "objective": "Recite and act.",
+          "materials": "Doll",
+          "steps": [
+            "Recite with actions.",
+            "Children act doctor and Polly.",
+            "Repeat."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Dentist",
+      "homeConnection": "Brush your child's teeth twice a day this week.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Healthy teeth",
+          "objective": "Know how to care for teeth.",
+          "materials": "Teeth model, toothbrush",
+          "steps": [
+            "Brush up and down, morning and night.",
+            "Fewer sweets.",
+            "Children practise on the model."
+          ],
+          "assessment": "Child shows brushing.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting teeth to 10",
+          "objective": "Count to ten.",
+          "materials": "Teeth picture",
+          "steps": [
+            "Count teeth on the picture.",
+            "Colour ten teeth.",
+            "Show fingers."
+          ],
+          "assessment": "Child counts ten.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Tooth craft",
+          "objective": "Make a happy tooth.",
+          "materials": "White paper tooth, crayons",
+          "steps": [
+            "Draw a happy face.",
+            "Paste a toothbrush cut-out.",
+            "Talk about brushing."
+          ],
+          "assessment": "Child makes the tooth.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement: doctor says",
+          "objective": "Follow body instructions.",
+          "materials": "None",
+          "steps": [
+            "Doctor says: touch your nose, open your mouth, breathe in.",
+            "Children follow.",
+            "Rest."
+          ],
+          "assessment": "Child follows instructions.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Keeping Clean",
+      "homeConnection": "Show your child how the sweeper keeps the road clean and use the dustbin together.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Helper talk: sweeper",
+          "objective": "Know the sweeper keeps places clean.",
+          "materials": "Picture, broom",
+          "steps": [
+            "Who cleans the roads and school?",
+            "We help by using the dustbin.",
+            "Say thank you to the sweeper."
+          ],
+          "assessment": "Child says how the sweeper helps.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Wet and dry waste",
+          "objective": "Sort waste.",
+          "materials": "Two bins, pictures of peels and paper",
+          "steps": [
+            "Peels go in green, paper and wrappers in blue.",
+            "Children sort.",
+            "Talk about keeping class clean."
+          ],
+          "assessment": "Child sorts two items.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: loops",
+          "objective": "Draw loops.",
+          "materials": "Sand tray, crayons, string",
+          "steps": [
+            "Make loops with string.",
+            "Draw a row of loops in the sand.",
+            "Nursery: draw loops on chart paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws loops.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Clean Street\"",
+          "objective": "Learn to keep places clean.",
+          "materials": "Picture cards",
+          "steps": [
+            "Children throw wrappers; the street gets dirty.",
+            "They clean it with the sweeper.",
+            "Ask: where should wrappers go?"
+          ],
+          "assessment": "Child says the dustbin.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "When I Feel Unwell",
+      "homeConnection": "Talk with your child about telling an adult when they feel unwell.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Telling when I am unwell",
+          "objective": "Say how I feel.",
+          "materials": "Feeling cards: tummy ache, headache",
+          "steps": [
+            "Show the cards.",
+            "Practise: 'Ma'am, my tummy hurts.'",
+            "Talk: tell a grown-up."
+          ],
+          "assessment": "Child uses the sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Big and small medicine bottles",
+          "objective": "Order by size.",
+          "materials": "Empty clean bottles",
+          "steps": [
+            "Order three bottles.",
+            "Biggest and smallest.",
+            "Talk: only adults give medicine."
+          ],
+          "assessment": "Child orders three.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Pretend play: clinic",
+          "objective": "Play doctor and patient.",
+          "materials": "Doctor kit, dolls",
+          "steps": [
+            "Children take turns.",
+            "Use kind words.",
+            "Tidy up."
+          ],
+          "assessment": "Child plays kindly.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Music: \"Healthy Habits\" song",
+          "objective": "Sing healthy habits.",
+          "materials": "None",
+          "steps": [
+            "Sing and act.",
+            "Add a verse.",
+            "Repeat."
+          ],
+          "assessment": "Child sings.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Health Helpers Day (theme day)",
+      "homeConnection": "Weekend: keep your child's nails short and clean.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: my healthy habit",
+          "objective": "Speak about a habit.",
+          "materials": "Habit cards",
+          "steps": [
+            "'I brush my teeth.'",
+            "Friends clap.",
+            "Display."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Recap: zero, first sounds",
+          "objective": "Revise the week.",
+          "materials": "Counters, picture cards",
+          "steps": [
+            "Zero game.",
+            "First sound game.",
+            "Count."
+          ],
+          "assessment": "Teacher fills the weekly checklist.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Doctor bag craft",
+          "objective": "Make a doctor bag.",
+          "materials": "Paper bag, cross sticker, crayons",
+          "steps": [
+            "Decorate.",
+            "Add paper tools.",
+            "Show a friend."
+          ],
+          "assessment": "Child makes the bag.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Clean-up time",
+          "objective": "Keep class clean.",
+          "materials": "Baskets, dustbin",
+          "steps": [
+            "Pick up paper.",
+            "Put in the right bin.",
+            "Stickers and goodbye."
+          ],
+          "assessment": "Child helps clean.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

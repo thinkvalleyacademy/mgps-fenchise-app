@@ -1,0 +1,350 @@
+{
+  "weekNo": 28,
+  "title": "Christmas and Sharing",
+  "learningOutcome": "Children read short sentences with sh, ch and sight words, read words with the u matra (ु), read a number chart to 100, make patterns, and talk about giving and sharing.",
+  "assessmentChecklist": [
+    "Reads three short sentences (CG-11)",
+    "Reads ु words: गुड़, कुश (CG-10)",
+    "Finds numbers on a hundred chart (CG-8)",
+    "Continues a pattern with two attributes (CG-7)",
+    "Shares or gives to someone (CG-4)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Christmas Is Coming",
+      "homeConnection": "Talk with your child about Christmas and giving.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Conversation: Christmas",
+          "objective": "Speak about Christmas.",
+          "materials": "Pictures",
+          "steps": [
+            "Model: 'We decorate a tree.'",
+            "Children share.",
+            "List."
+          ],
+          "assessment": "Child speaks two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Hundred chart",
+          "objective": "Find numbers to 100.",
+          "materials": "Hundred chart",
+          "steps": [
+            "Find 25, 50, 100.",
+            "Count on by ones.",
+            "Find a number between."
+          ],
+          "assessment": "Child finds three numbers.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "मात्रा ु — उ की मात्रा",
+          "objective": "Read ु words.",
+          "materials": "Word cards",
+          "steps": [
+            "Show ु under a letter.",
+            "Read: कु, गु.",
+            "Read: गुड़, कुश."
+          ],
+          "assessment": "Child reads two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Star craft",
+          "objective": "Make a star.",
+          "materials": "Paper, glitter",
+          "steps": [
+            "Cut with help.",
+            "Decorate.",
+            "Hang."
+          ],
+          "assessment": "Child makes a star.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Decorating",
+      "homeConnection": "Make a paper star with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: Christmas sentences",
+          "objective": "Read sentences.",
+          "materials": "Strips",
+          "steps": [
+            "Read: 'A star is on the top.' 'She has a gift.'",
+            "Match.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Patterns with colour and shape",
+          "objective": "Two-attribute patterns.",
+          "materials": "Coloured shapes",
+          "steps": [
+            "Red star, green circle...",
+            "Continue.",
+            "Make your own."
+          ],
+          "assessment": "Child continues a pattern.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Light and stars",
+          "objective": "Notice stars and lights.",
+          "materials": "Pictures, torch",
+          "steps": [
+            "Stars shine at night.",
+            "Make a starry sky with a torch through holes.",
+            "Talk."
+          ],
+          "assessment": "Child describes.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Kind Shoemaker\"",
+          "objective": "Talk about giving.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell.",
+            "Retell.",
+            "Ask: how can you give?"
+          ],
+          "assessment": "Child answers.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Giving and Sharing",
+      "homeConnection": "Let your child give an old toy or book to someone who needs it.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: word families review",
+          "objective": "Read mixed words.",
+          "materials": "Cards",
+          "steps": [
+            "Read word families.",
+            "Sort.",
+            "Make a word."
+          ],
+          "assessment": "Child reads eight words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Sharing equally",
+          "objective": "Share into groups.",
+          "materials": "Counters",
+          "steps": [
+            "Share 10 among 2, 5.",
+            "Count.",
+            "Fair?"
+          ],
+          "assessment": "Child shares equally.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "ु words and pictures",
+          "objective": "Read and match.",
+          "materials": "Cards",
+          "steps": [
+            "Read: मुकुट (with help), गुड़िया (with help).",
+            "Match.",
+            "Write one."
+          ],
+          "assessment": "Child matches two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Gift box craft",
+          "objective": "Make a gift.",
+          "materials": "Box, paper",
+          "steps": [
+            "Wrap.",
+            "Write a name.",
+            "Give."
+          ],
+          "assessment": "Child writes a name.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Review",
+      "homeConnection": "Play a reading game with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words review",
+          "objective": "Read sight words.",
+          "materials": "Cards",
+          "steps": [
+            "Read all sight words.",
+            "Make sentences.",
+            "Read one."
+          ],
+          "assessment": "Child reads ten.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Add and take away review",
+          "objective": "Revise.",
+          "materials": "Counters",
+          "steps": [
+            "Mixed stories.",
+            "Write.",
+            "Check."
+          ],
+          "assessment": "Child solves three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Same and different",
+          "objective": "Compare objects.",
+          "materials": "Pairs",
+          "steps": [
+            "Find same and different.",
+            "Explain.",
+            "Odd one out."
+          ],
+          "assessment": "Child explains a difference.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Song: \"Jingle Bells\"",
+          "objective": "Sing with bells.",
+          "materials": "Bells",
+          "steps": [
+            "Sing.",
+            "Loud and soft.",
+            "March."
+          ],
+          "assessment": "Child sings.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Christmas Celebration (theme day)",
+      "homeConnection": "Winter break: read one story with your child every day.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "December reading check",
+          "objective": "Revise reading.",
+          "materials": "Cards",
+          "steps": [
+            "sh, ch.",
+            "Sight words.",
+            "Sentence."
+          ],
+          "assessment": "Teacher fills the December observation sheet.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "December number check",
+          "objective": "Revise maths.",
+          "materials": "Cards",
+          "steps": [
+            "Add.",
+            "Take away.",
+            "Hundred chart."
+          ],
+          "assessment": "Teacher records number skills.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi check: ि ी ु",
+          "objective": "Revise matras.",
+          "materials": "Cards",
+          "steps": [
+            "Read.",
+            "Write.",
+            "Read a phrase."
+          ],
+          "assessment": "Teacher records skills.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Class party and sharing",
+          "objective": "Share and greet.",
+          "materials": "Food from home",
+          "steps": [
+            "Greet.",
+            "Share.",
+            "Clean up."
+          ],
+          "assessment": "Child shares.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

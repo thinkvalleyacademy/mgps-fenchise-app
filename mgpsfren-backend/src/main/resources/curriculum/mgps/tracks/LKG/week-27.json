@@ -1,0 +1,350 @@
+{
+  "weekNo": 27,
+  "title": "Helpers Who Keep Us Healthy",
+  "learningOutcome": "Children read ch words, use sight words it, in and and, read words with the ee matra (ी), take away within 10, name the days of the week, and name health helpers.",
+  "assessmentChecklist": [
+    "Reads ch words: chin, chip, chop (CG-11)",
+    "Reads it, in, and in a sentence (CG-11)",
+    "Reads ी words: दीदी, खीर (CG-10)",
+    "Takes away within 10 (CG-8)",
+    "Names the days of the week (CG-7)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Doctor and Nurse",
+      "homeConnection": "Talk with your child about the doctor's visit.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Conversation: at the clinic",
+          "objective": "Speak in a clinic role-play.",
+          "materials": "Doctor kit",
+          "steps": [
+            "Model: 'I have a cold, doctor.'",
+            "Role-play in pairs.",
+            "Swap."
+          ],
+          "assessment": "Child speaks two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Taking away within 10",
+          "objective": "Take away with objects.",
+          "materials": "Counters",
+          "steps": [
+            "10 take away 3.",
+            "Act.",
+            "Write."
+          ],
+          "assessment": "Child solves two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "मात्रा ी — ई की मात्रा",
+          "objective": "Read ी words.",
+          "materials": "Word cards",
+          "steps": [
+            "Show ी after a letter.",
+            "Read: की, दी, मी.",
+            "Read: दीदी, खीर."
+          ],
+          "assessment": "Child reads two ी words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Doctor bag craft",
+          "objective": "Make a doctor bag.",
+          "materials": "Paper bag, cut-outs",
+          "steps": [
+            "Decorate.",
+            "Add tools.",
+            "Name tools."
+          ],
+          "assessment": "Child names two tools.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Sound ch and Dentist",
+      "homeConnection": "Brush your child's teeth twice a day this week.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Digraph ch: chin, chip, chop, rich",
+          "objective": "Read ch words.",
+          "materials": "Cards",
+          "steps": [
+            "Train sound: ch-ch.",
+            "Read words.",
+            "Sort ch and sh."
+          ],
+          "assessment": "Child reads two ch words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Subtraction stories to 10",
+          "objective": "Solve stories.",
+          "materials": "Story cards",
+          "steps": [
+            "'9 sweets, 4 eaten.'",
+            "Act.",
+            "Write."
+          ],
+          "assessment": "Child solves two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Healthy teeth",
+          "objective": "Know tooth care.",
+          "materials": "Teeth model",
+          "steps": [
+            "Brush twice.",
+            "Less sugar.",
+            "Practise."
+          ],
+          "assessment": "Child shows brushing.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Clean Street\"",
+          "objective": "Talk about cleanliness helpers.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell.",
+            "Retell.",
+            "Ask: how can we help the sweeper?"
+          ],
+          "assessment": "Child answers.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "It, In and And",
+      "homeConnection": "Read short sentences with 'it', 'in' and 'and' with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: it, in, and",
+          "objective": "Read it, in, and.",
+          "materials": "Sight word cards",
+          "steps": [
+            "Read.",
+            "'It is in the bag.' 'A cat and a dog.'",
+            "Read sentences."
+          ],
+          "assessment": "Child reads three words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Days of the week",
+          "objective": "Name days in order.",
+          "materials": "Day cards",
+          "steps": [
+            "Sing the days song.",
+            "Order the cards.",
+            "What day is today?"
+          ],
+          "assessment": "Child says the days in order with help.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "ी words and pictures",
+          "objective": "Read and match ी words.",
+          "materials": "Word and picture cards",
+          "steps": [
+            "Read: मीना, नीला, पीला.",
+            "Match.",
+            "Write one."
+          ],
+          "assessment": "Child matches three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Wet and dry waste bins",
+          "objective": "Sort waste.",
+          "materials": "Two bins",
+          "steps": [
+            "Sort.",
+            "Talk about the sweeper.",
+            "Keep class clean."
+          ],
+          "assessment": "Child sorts three.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "When I Feel Unwell",
+      "homeConnection": "Talk with your child about telling an adult when they feel unwell.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: ch and sight word sentences",
+          "objective": "Read sentences.",
+          "materials": "Strips",
+          "steps": [
+            "Read: 'It is a chip.' 'The cat is in the shop.'",
+            "Match.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Add or take away?",
+          "objective": "Choose the operation.",
+          "materials": "Story cards",
+          "steps": [
+            "Listen.",
+            "Choose.",
+            "Solve."
+          ],
+          "assessment": "Child solves three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Body care and medicines",
+          "objective": "Know only adults give medicine.",
+          "materials": "Pictures",
+          "steps": [
+            "Tell a grown-up when unwell.",
+            "Never take medicine alone.",
+            "Rest and eat well."
+          ],
+          "assessment": "Child says one rule.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Song: \"Miss Polly Had a Dolly\"",
+          "objective": "Recite and act.",
+          "materials": "Doll",
+          "steps": [
+            "Recite.",
+            "Act.",
+            "Hindi version."
+          ],
+          "assessment": "Child recites.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Health Helpers Day (theme day)",
+      "homeConnection": "Weekend: keep your child's nails short and clean.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics recap: sh, ch",
+          "objective": "Read words.",
+          "materials": "Cards",
+          "steps": [
+            "Sort.",
+            "Read.",
+            "Write one."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number recap: take away within 10",
+          "objective": "Revise.",
+          "materials": "Counters",
+          "steps": [
+            "Stories.",
+            "Write.",
+            "Check."
+          ],
+          "assessment": "Child solves four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "ी मात्रा recap",
+          "objective": "Read ि and ी words.",
+          "materials": "Word cards",
+          "steps": [
+            "Read mixed.",
+            "Write two.",
+            "Read."
+          ],
+          "assessment": "Child reads five.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Pretend play: clinic",
+          "objective": "Play kindly.",
+          "materials": "Doctor kit",
+          "steps": [
+            "Take turns.",
+            "Kind words.",
+            "Tidy up."
+          ],
+          "assessment": "Child plays kindly.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}
