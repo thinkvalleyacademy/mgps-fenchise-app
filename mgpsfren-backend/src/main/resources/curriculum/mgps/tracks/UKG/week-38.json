@@ -1,0 +1,350 @@
+{
+  "weekNo": 38,
+  "title": "Annual Day and Goodbye",
+  "learningOutcome": "Children practise and perform on Annual Day, read their own writing to families, get ready for Class 1, and say goodbye to preschool with a celebration.",
+  "assessmentChecklist": [
+    "Performs with the group on stage (CG-12)",
+    "Reads their own writing aloud (CG-11)",
+    "Recites a Hindi poem with expression (CG-10)",
+    "Says what they are excited to learn in Class 1 (CG-13)",
+    "Writes a thank-you note (CG-11)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Practice Day",
+      "homeConnection": "Practise your child's Annual Day part with them at home.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Speech practice: my year",
+          "objective": "Write and practise a short speech.",
+          "materials": "Paper",
+          "steps": [
+            "Write three lines about the year.",
+            "Practise reading.",
+            "Speak clearly."
+          ],
+          "assessment": "Child reads the speech.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting beats and positions",
+          "objective": "Count in the dance.",
+          "materials": "Music",
+          "steps": [
+            "Count beats.",
+            "Positions.",
+            "Repeat."
+          ],
+          "assessment": "Child counts.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi poem practice",
+          "objective": "Practise with expression.",
+          "materials": "Poem",
+          "steps": [
+            "Read.",
+            "Recite.",
+            "Expression."
+          ],
+          "assessment": "Child recites.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Group song practice",
+          "objective": "Practise.",
+          "materials": "Music",
+          "steps": [
+            "Sing.",
+            "Actions.",
+            "Bow."
+          ],
+          "assessment": "Child sings.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Practice and Memories",
+      "homeConnection": "Look at the memory book with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Writing: thank-you note",
+          "objective": "Write a note.",
+          "materials": "Paper",
+          "steps": [
+            "Dear teacher...",
+            "Write.",
+            "Give."
+          ],
+          "assessment": "Child writes the note.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Then-and-now: my maths",
+          "objective": "Compare work.",
+          "materials": "April and March work",
+          "steps": [
+            "Compare.",
+            "What changed?",
+            "Talk."
+          ],
+          "assessment": "Child notices progress.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Positive learning habits · CG-13",
+          "topic": "Ready for Class 1",
+          "objective": "Talk about Class 1.",
+          "materials": "Pictures",
+          "steps": [
+            "New subjects, bigger school.",
+            "What excites you?",
+            "Feelings."
+          ],
+          "assessment": "Child names one thing.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Memory sharing",
+          "objective": "Talk about the year.",
+          "materials": "Memory book",
+          "steps": [
+            "Show.",
+            "Speak.",
+            "Listen."
+          ],
+          "assessment": "Child speaks.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Dress Rehearsal",
+      "homeConnection": "Make sure your child sleeps early before Annual Day.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Speech rehearsal",
+          "objective": "Rehearse.",
+          "materials": "Speech",
+          "steps": [
+            "Read on stage.",
+            "Clear voice.",
+            "Bow."
+          ],
+          "assessment": "Child reads.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Stage counting",
+          "objective": "Count positions.",
+          "materials": "Marks",
+          "steps": [
+            "Count steps.",
+            "Line up.",
+            "Wait."
+          ],
+          "assessment": "Child finds their mark.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi poem rehearsal",
+          "objective": "Recite on stage.",
+          "materials": "Poem",
+          "steps": [
+            "Recite.",
+            "Expression.",
+            "Bow."
+          ],
+          "assessment": "Child recites.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Calm breathing",
+          "objective": "Breathe calmly.",
+          "materials": "None",
+          "steps": [
+            "Flower and candle.",
+            "Five times.",
+            "Smile."
+          ],
+          "assessment": "Child breathes slowly.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Annual Day",
+      "homeConnection": "Come and cheer for your child at Annual Day.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Warm-up",
+          "objective": "Warm up voice and body.",
+          "materials": "None",
+          "steps": [
+            "Voice warm-up.",
+            "Stretch.",
+            "Smile."
+          ],
+          "assessment": "Child warms up.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Annual Day performance",
+          "objective": "Perform.",
+          "materials": "Stage",
+          "steps": [
+            "Perform.",
+            "Speech.",
+            "Bow."
+          ],
+          "assessment": "Child performs.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Meeting families",
+          "objective": "Greet families.",
+          "materials": "Memory book",
+          "steps": [
+            "Greet.",
+            "Show the book.",
+            "Thank."
+          ],
+          "assessment": "Child greets.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Talk about the day",
+          "objective": "Share feelings.",
+          "materials": "None",
+          "steps": [
+            "How did it feel?",
+            "Clap.",
+            "Rest."
+          ],
+          "assessment": "Child shares.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Goodbye Party (theme day)",
+      "homeConnection": "Summer break: read with your child daily and keep a fixed bedtime before Class 1.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Goodbye letters to friends",
+          "objective": "Write a short note.",
+          "materials": "Paper",
+          "steps": [
+            "Write to a friend.",
+            "Exchange.",
+            "Read."
+          ],
+          "assessment": "Child writes a note.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Year-end maths games",
+          "objective": "Play favourites.",
+          "materials": "Games",
+          "steps": [
+            "Play.",
+            "Cheer.",
+            "Tidy."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi goodbye poem",
+          "objective": "Recite.",
+          "materials": "Poem",
+          "steps": [
+            "Recite.",
+            "Act.",
+            "Clap."
+          ],
+          "assessment": "Child recites.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Graduation party",
+          "objective": "Celebrate and clean up.",
+          "materials": "Snacks, certificates",
+          "steps": [
+            "Receive certificates.",
+            "Share.",
+            "Clean up. Goodbye, preschool!"
+          ],
+          "assessment": "Child celebrates.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

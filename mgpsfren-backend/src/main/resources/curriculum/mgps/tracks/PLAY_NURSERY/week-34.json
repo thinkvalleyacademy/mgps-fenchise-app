@@ -1,0 +1,350 @@
+{
+  "weekNo": 34,
+  "title": "Revisit: Food, Animals and Plants",
+  "learningOutcome": "Children revisit August to October themes: fruits and vegetables, healthy food, animals and their homes, plants and seeds, and numbers 6 to 10, while the teacher observes progress.",
+  "assessmentChecklist": [
+    "Names four fruits or vegetables (CG-9)",
+    "Picks healthy food (CG-1)",
+    "Names four animals and their sounds (CG-6)",
+    "Names root, stem, leaf and flower (CG-6)",
+    "Counts and picks 6 to 10 objects (CG-8)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks. Reinforcement week: repeat favourite activities and note each child's progress on the checklist.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Food Again",
+      "homeConnection": "Let your child choose a fruit at the market.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Fruit and vegetable quiz",
+          "objective": "Name foods.",
+          "materials": "Real fruits and vegetables",
+          "steps": [
+            "Name each.",
+            "Colour of each.",
+            "Sweet or sour."
+          ],
+          "assessment": "Child names four.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting fruits 6 to 10",
+          "objective": "Count to ten.",
+          "materials": "Toy fruits",
+          "steps": [
+            "Count six, seven, eight.",
+            "Match numbers.",
+            "More or less."
+          ],
+          "assessment": "Child counts to ten.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Healthy plate",
+          "objective": "Pick healthy food.",
+          "materials": "Food cards, plates",
+          "steps": [
+            "Make a healthy plate.",
+            "Talk.",
+            "Share."
+          ],
+          "assessment": "Child picks three healthy foods.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Fruit rhymes",
+          "objective": "Recite.",
+          "materials": "None",
+          "steps": [
+            "Sing fruit rhymes.",
+            "Act.",
+            "Clap."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Animals Again",
+      "homeConnection": "Look at animal pictures with your child and make their sounds.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Animal sounds and homes",
+          "objective": "Name animals and homes.",
+          "materials": "Toy animals, home cards",
+          "steps": [
+            "Make sounds.",
+            "Match homes.",
+            "Pet, farm or wild?"
+          ],
+          "assessment": "Child names four and matches homes.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Big and small animals",
+          "objective": "Order by size.",
+          "materials": "Toy animals",
+          "steps": [
+            "Order three.",
+            "Biggest, smallest.",
+            "Count."
+          ],
+          "assessment": "Child orders three.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Animal mask",
+          "objective": "Make a mask.",
+          "materials": "Paper plate",
+          "steps": [
+            "Choose an animal.",
+            "Make the mask.",
+            "Act."
+          ],
+          "assessment": "Child makes and acts.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement: animal walk",
+          "objective": "Move like animals.",
+          "materials": "Music",
+          "steps": [
+            "Hop, crawl, gallop.",
+            "Freeze.",
+            "Rest."
+          ],
+          "assessment": "Child does three moves.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Plants Again",
+      "homeConnection": "Water a plant with your child every day.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Plant parts",
+          "objective": "Name plant parts.",
+          "materials": "Real plant",
+          "steps": [
+            "Point and name.",
+            "What do plants need?",
+            "Water the plants."
+          ],
+          "assessment": "Child names three parts.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting leaves 1 to 10",
+          "objective": "Count to ten.",
+          "materials": "Leaves",
+          "steps": [
+            "Count.",
+            "Match numbers.",
+            "Order."
+          ],
+          "assessment": "Child counts ten.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: curves and loops",
+          "objective": "Revise strokes.",
+          "materials": "Sand tray, crayons",
+          "steps": [
+            "Air-draw.",
+            "Practise.",
+            "Nursery: draw on chart paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws three strokes.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Little Seed\"",
+          "objective": "Retell.",
+          "materials": "Picture cards",
+          "steps": [
+            "Retell together.",
+            "Act.",
+            "Clap."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Sort and Match",
+      "homeConnection": "Play a sorting game at home with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Sort: food, animal, plant",
+          "objective": "Sort pictures.",
+          "materials": "Picture cards, three baskets",
+          "steps": [
+            "Sort.",
+            "Explain one.",
+            "Count each basket."
+          ],
+          "assessment": "Child sorts five.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Shapes recap: oval, heart, star",
+          "objective": "Name shapes.",
+          "materials": "Shapes",
+          "steps": [
+            "Name.",
+            "Find.",
+            "Sort."
+          ],
+          "assessment": "Child names three.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Pretend play: market",
+          "objective": "Buy and sell.",
+          "materials": "Toy food, money",
+          "steps": [
+            "Play.",
+            "Polite words.",
+            "Tidy."
+          ],
+          "assessment": "Child uses polite words.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Music: animal sounds band",
+          "objective": "Sounds on cue.",
+          "materials": "Cards",
+          "steps": [
+            "Point and sound.",
+            "Loud and soft.",
+            "Rest."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Revisit Day (theme day)",
+      "homeConnection": "Weekend: cook a simple healthy snack with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: my favourite animal or food",
+          "objective": "Speak.",
+          "materials": "None",
+          "steps": [
+            "One sentence.",
+            "Friends clap.",
+            "Display."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Observation games: numbers 6 to 10",
+          "objective": "Teacher observes.",
+          "materials": "Counters",
+          "steps": [
+            "Count.",
+            "Match.",
+            "More or less."
+          ],
+          "assessment": "Teacher records progress.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Memory book page: what I like",
+          "objective": "Draw for the memory book.",
+          "materials": "Paper",
+          "steps": [
+            "Draw favourite food and animal.",
+            "Teacher writes words.",
+            "Keep."
+          ],
+          "assessment": "Child draws.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Healthy snack sharing",
+          "objective": "Wash hands and share.",
+          "materials": "Fruit",
+          "steps": [
+            "Wash.",
+            "Share.",
+            "Clean up."
+          ],
+          "assessment": "Child shares.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

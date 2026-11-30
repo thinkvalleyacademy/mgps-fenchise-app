@@ -1,0 +1,350 @@
+{
+  "weekNo": 33,
+  "title": "Revisit: Me, Family and Home",
+  "learningOutcome": "Children revisit April to July: word families, early sight words and sentence reading, numbers to 100, addition within 20, Hindi vyanjan and matras, and writing about self and family.",
+  "assessmentChecklist": [
+    "Reads word family words and early sight words (CG-11)",
+    "Writes three sentences about self and family (CG-11)",
+    "Writes numbers to 100 and shows tens and ones (CG-8)",
+    "Reads words with all matras (CG-10)",
+    "Speaks for a minute about their family (CG-9)"
+  ],
+  "trackNote": "Reinforcement week: repeat favourite activities and note each child's progress on the checklist.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "All About Me Again",
+      "homeConnection": "Look at your child's April work together and talk about progress.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: word families review",
+          "objective": "Read words.",
+          "materials": "Cards",
+          "steps": [
+            "Sort families.",
+            "Read.",
+            "Make words."
+          ],
+          "assessment": "Child reads ten.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Numbers to 100",
+          "objective": "Write and place value.",
+          "materials": "Chart",
+          "steps": [
+            "Write numbers.",
+            "Tens and ones.",
+            "Compare."
+          ],
+          "assessment": "Child answers four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi: वर्णमाला revision",
+          "objective": "Read the chart.",
+          "materials": "Chart",
+          "steps": [
+            "Read.",
+            "Game.",
+            "Write five."
+          ],
+          "assessment": "Child reads the chart.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Writing: all about me",
+          "objective": "Write three sentences.",
+          "materials": "Paper",
+          "steps": [
+            "Plan.",
+            "Write.",
+            "Read."
+          ],
+          "assessment": "Child writes three.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Family Again",
+      "homeConnection": "Ask your child to write the names of family members.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words review",
+          "objective": "Read sight words.",
+          "materials": "Cards",
+          "steps": [
+            "Read.",
+            "Sentences.",
+            "Game."
+          ],
+          "assessment": "Child reads twenty.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Addition within 20",
+          "objective": "Revise.",
+          "materials": "Cards",
+          "steps": [
+            "Count on.",
+            "Doubles.",
+            "Stories."
+          ],
+          "assessment": "Child solves four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Family tree with labels",
+          "objective": "Make and label.",
+          "materials": "Chart",
+          "steps": [
+            "Draw.",
+            "Label relations.",
+            "Present."
+          ],
+          "assessment": "Child labels five.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story retelling",
+          "objective": "Retell.",
+          "materials": "Cards",
+          "steps": [
+            "Retell.",
+            "Act.",
+            "Moral."
+          ],
+          "assessment": "Child retells.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Home Again",
+      "homeConnection": "Let your child write a list of rooms at home.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading passage: my home",
+          "objective": "Read and answer.",
+          "materials": "Chart",
+          "steps": [
+            "Read.",
+            "Answer.",
+            "Discuss."
+          ],
+          "assessment": "Child reads and answers.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Subtraction within 20",
+          "objective": "Revise.",
+          "materials": "Cards",
+          "steps": [
+            "Count back.",
+            "Fact families.",
+            "Write."
+          ],
+          "assessment": "Child solves four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi matra words",
+          "objective": "Read and write.",
+          "materials": "Cards",
+          "steps": [
+            "Read.",
+            "Sort.",
+            "Write three."
+          ],
+          "assessment": "Child writes three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Home model",
+          "objective": "Build and label.",
+          "materials": "Boxes",
+          "steps": [
+            "Build.",
+            "Label.",
+            "Present."
+          ],
+          "assessment": "Child labels.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Good Habits Again",
+      "homeConnection": "Praise your child for one good habit each day.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Writing: my habits chart",
+          "objective": "Write habits.",
+          "materials": "Chart",
+          "steps": [
+            "Write three habits.",
+            "Days.",
+            "Stars."
+          ],
+          "assessment": "Child writes three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Mixed maths games",
+          "objective": "Revise.",
+          "materials": "Games",
+          "steps": [
+            "Games.",
+            "Explain.",
+            "Cheer."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Healthy habits",
+          "objective": "Revise habits.",
+          "materials": "Cards",
+          "steps": [
+            "Sort.",
+            "Explain.",
+            "Pledge."
+          ],
+          "assessment": "Child explains two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Speaking: one minute about my family",
+          "objective": "Speak for a minute.",
+          "materials": "None",
+          "steps": [
+            "Plan.",
+            "Speak.",
+            "Clap."
+          ],
+          "assessment": "Child speaks for a minute.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Revisit Day (theme day)",
+      "homeConnection": "Weekend: tell your child what you are proud of.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Observation: reading",
+          "objective": "Teacher observes.",
+          "materials": "Cards",
+          "steps": [
+            "Read.",
+            "Note.",
+            "Praise."
+          ],
+          "assessment": "Teacher records progress.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Observation: numbers",
+          "objective": "Teacher observes.",
+          "materials": "Cards",
+          "steps": [
+            "Ask.",
+            "Note.",
+            "Praise."
+          ],
+          "assessment": "Teacher records progress.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Observation: Hindi",
+          "objective": "Teacher observes.",
+          "materials": "Cards",
+          "steps": [
+            "Read.",
+            "Write.",
+            "Note."
+          ],
+          "assessment": "Teacher records progress.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Positive learning habits · CG-13",
+          "topic": "Show-and-tell: I can ...",
+          "objective": "Speak.",
+          "materials": "None",
+          "steps": [
+            "Sentence.",
+            "Clap.",
+            "Chart."
+          ],
+          "assessment": "Child says what they can do.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "weekNo": 32,
+  "title": "Water, Air and Sky",
+  "learningOutcome": "Children settle back after the short break, read words with blends st, sp, sn and tr, use sight words because and again, subtract two-digit numbers without borrowing, write a Hindi paragraph about water, and explain the water cycle, air and day and night.",
+  "assessmentChecklist": [
+    "Reads st, sp, sn and tr words (CG-11)",
+    "Reads because and again in a sentence (CG-11)",
+    "Subtracts two-digit numbers without borrowing (CG-8)",
+    "Writes three Hindi sentences about water (CG-10)",
+    "Explains day and night and the water cycle in simple words (CG-6)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Water Everywhere",
+      "homeConnection": "Let your child help water plants and close the tap tightly.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Blends st and sp: stop, step, spot, spin",
+          "objective": "Read blend words.",
+          "materials": "Cards",
+          "steps": [
+            "Two sounds together.",
+            "Read.",
+            "Sort."
+          ],
+          "assessment": "Child reads four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Two-digit subtraction",
+          "objective": "Subtract without borrowing.",
+          "materials": "Bundles",
+          "steps": [
+            "48 - 23: ones, then tens.",
+            "Build.",
+            "Write."
+          ],
+          "assessment": "Child solves two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi: पानी words",
+          "objective": "Read water words.",
+          "materials": "Cards: पानी, नदी, बादल, बारिश",
+          "steps": [
+            "Read.",
+            "Match.",
+            "Write two."
+          ],
+          "assessment": "Child writes two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Writing: uses of water",
+          "objective": "Write a list.",
+          "materials": "Paper",
+          "steps": [
+            "Brainstorm.",
+            "Write three uses.",
+            "Read."
+          ],
+          "assessment": "Child writes three.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Save Water",
+      "homeConnection": "Close the tap while brushing with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Blends sn and tr: snap, snow, trip, tree",
+          "objective": "Read words.",
+          "materials": "Cards",
+          "steps": [
+            "Read.",
+            "Sort.",
+            "Write one."
+          ],
+          "assessment": "Child reads four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Subtraction stories",
+          "objective": "Solve.",
+          "materials": "Story cards",
+          "steps": [
+            "'45 litres, 20 used.'",
+            "Solve.",
+            "Write."
+          ],
+          "assessment": "Child solves two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Water cycle",
+          "objective": "Know evaporation, clouds, rain.",
+          "materials": "Diagram, warm water, cling film, ice",
+          "steps": [
+            "Show water drops forming under cling film.",
+            "Draw the cycle.",
+            "Label."
+          ],
+          "assessment": "Child labels three steps.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Thirsty Crow\"",
+          "objective": "Retell and discuss.",
+          "materials": "Cards",
+          "steps": [
+            "Retell.",
+            "Discuss.",
+            "Write the lesson."
+          ],
+          "assessment": "Child writes the lesson.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Because",
+      "homeConnection": "Ask your child 'why' questions and help them answer with 'because'.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: because, again",
+          "objective": "Read and use.",
+          "materials": "Cards",
+          "steps": [
+            "Read.",
+            "'I drink water because I am thirsty.'",
+            "Make sentences."
+          ],
+          "assessment": "Child makes a because sentence.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Subtraction practice",
+          "objective": "Practise.",
+          "materials": "Light worksheet",
+          "steps": [
+            "Solve.",
+            "Check by adding.",
+            "Partner check."
+          ],
+          "assessment": "Child solves five.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi paragraph: पानी",
+          "objective": "Write three sentences.",
+          "materials": "Word bank",
+          "steps": [
+            "Model.",
+            "Write three.",
+            "Read."
+          ],
+          "assessment": "Child writes three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Pinwheel and air",
+          "objective": "Test air moving things.",
+          "materials": "Pinwheels, fan",
+          "steps": [
+            "Make.",
+            "Test near the fan.",
+            "Explain."
+          ],
+          "assessment": "Child explains.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Day and Night Sky",
+      "homeConnection": "Look at the moon and stars with your child tonight.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: sky paragraph",
+          "objective": "Read and answer.",
+          "materials": "Chart",
+          "steps": [
+            "Read.",
+            "Answer.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads and answers.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Add and subtract review",
+          "objective": "Mixed.",
+          "materials": "Cards",
+          "steps": [
+            "Mixed.",
+            "Explain.",
+            "Check."
+          ],
+          "assessment": "Child solves four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Day and night",
+          "objective": "Know the earth turns.",
+          "materials": "Torch, globe",
+          "steps": [
+            "Turn the globe.",
+            "Light side day.",
+            "Draw."
+          ],
+          "assessment": "Child explains.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Twinkle, Twinkle\" and a Hindi poem",
+          "objective": "Recite and write a line.",
+          "materials": "None",
+          "steps": [
+            "Recite.",
+            "Write a line.",
+            "Act."
+          ],
+          "assessment": "Child writes a line.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Water, Air and Sky Day (theme day)",
+      "homeConnection": "Weekend: look at the sky with your child in the day and at night.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics recap: blends",
+          "objective": "Read.",
+          "materials": "Cards",
+          "steps": [
+            "Sort.",
+            "Read.",
+            "Write."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number check: subtraction",
+          "objective": "Revise.",
+          "materials": "Cards",
+          "steps": [
+            "Solve.",
+            "Stories.",
+            "Check."
+          ],
+          "assessment": "Child solves four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi paragraph recap",
+          "objective": "Read and write.",
+          "materials": "Chart",
+          "steps": [
+            "Read.",
+            "Write.",
+            "Check."
+          ],
+          "assessment": "Child writes.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Night sky painting with labels",
+          "objective": "Paint and label.",
+          "materials": "Paper",
+          "steps": [
+            "Paint.",
+            "Label.",
+            "Present."
+          ],
+          "assessment": "Child labels.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

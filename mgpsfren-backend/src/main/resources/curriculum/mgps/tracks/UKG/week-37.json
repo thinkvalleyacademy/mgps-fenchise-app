@@ -1,0 +1,350 @@
+{
+  "weekNo": 37,
+  "title": "Progress Observation Week",
+  "learningOutcome": "Children play at stations while teachers observe and record year-end progress in reading, writing, Hindi, maths, discovery, art, movement and social skills; no tests.",
+  "assessmentChecklist": [
+    "Reads a short passage and answers (CG-11)",
+    "Writes three sentences (CG-11)",
+    "Reads and writes Hindi words and sentences (CG-10)",
+    "Solves two-digit sums, money and time questions (CG-8)",
+    "Works with others and takes turns (CG-4)"
+  ],
+  "trackNote": "Observation week: play stations each day; teachers fill the year-end NCERT learning-outcome checklist for every child, without tests.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Reading Stations",
+      "homeConnection": "Read a storybook with your child and ask questions.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading station",
+          "objective": "Read a passage.",
+          "materials": "Passage",
+          "steps": [
+            "Read.",
+            "Answer.",
+            "Note."
+          ],
+          "assessment": "Teacher records reading.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number station",
+          "objective": "Place value and sums.",
+          "materials": "Cards",
+          "steps": [
+            "Build.",
+            "Solve.",
+            "Note."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi reading station",
+          "objective": "Read words and a story.",
+          "materials": "Cards",
+          "steps": [
+            "Read.",
+            "Answer.",
+            "Note."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Speaking station",
+          "objective": "Speak for a minute.",
+          "materials": "Picture",
+          "steps": [
+            "Describe.",
+            "Answer.",
+            "Note."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Writing Stations",
+      "homeConnection": "Ask your child to write a note to you.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Writing station",
+          "objective": "Write sentences.",
+          "materials": "Paper",
+          "steps": [
+            "Write three sentences.",
+            "Note punctuation.",
+            "Praise."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Money and time station",
+          "objective": "Revise.",
+          "materials": "Money, clocks",
+          "steps": [
+            "Shop.",
+            "Times.",
+            "Note."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Discovery station",
+          "objective": "Explain a science idea.",
+          "materials": "Materials",
+          "steps": [
+            "Float or sink, plant needs or day and night.",
+            "Explain.",
+            "Note."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story retelling",
+          "objective": "Retell.",
+          "materials": "Cards",
+          "steps": [
+            "Retell.",
+            "Note.",
+            "Praise."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Hindi and Art Stations",
+      "homeConnection": "Ask your child to read a Hindi sentence to you.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics station",
+          "objective": "Blend and read.",
+          "materials": "Cards",
+          "steps": [
+            "Read mixed phonics.",
+            "Note.",
+            "Praise."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Measurement and data station",
+          "objective": "Revise.",
+          "materials": "Objects, graph",
+          "steps": [
+            "Measure.",
+            "Read graph.",
+            "Note."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi writing station",
+          "objective": "Write sentences.",
+          "materials": "Paper",
+          "steps": [
+            "Write three.",
+            "Note.",
+            "Praise."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Free drawing and caption",
+          "objective": "Draw and write.",
+          "materials": "Paper",
+          "steps": [
+            "Draw.",
+            "Write a caption.",
+            "Note."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Movement and Social Stations",
+      "homeConnection": "Play a ball game with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Listening station",
+          "objective": "Follow instructions.",
+          "materials": "Instructions",
+          "steps": [
+            "Three-step instructions.",
+            "Note.",
+            "Praise."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Problem-solving station",
+          "objective": "Solve a puzzle.",
+          "materials": "Puzzles",
+          "steps": [
+            "Solve.",
+            "Explain.",
+            "Note."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement station",
+          "objective": "Skip, balance, catch.",
+          "materials": "Ball, rope",
+          "steps": [
+            "Skip.",
+            "Balance.",
+            "Catch."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Group project",
+          "objective": "Cooperate.",
+          "materials": "Materials",
+          "steps": [
+            "Build together.",
+            "Share jobs.",
+            "Note."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Observation Wrap-up (theme day)",
+      "homeConnection": "Weekend: tell your child three things they have learnt this year.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Make-up observations: English",
+          "objective": "Finish checks.",
+          "materials": "Cards",
+          "steps": [
+            "Complete.",
+            "Note.",
+            "Praise."
+          ],
+          "assessment": "Teacher completes the year-end checklist.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Make-up observations: maths",
+          "objective": "Finish checks.",
+          "materials": "Materials",
+          "steps": [
+            "Complete.",
+            "Note.",
+            "Praise."
+          ],
+          "assessment": "Teacher completes the year-end checklist.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Make-up observations: Hindi",
+          "objective": "Finish checks.",
+          "materials": "Cards",
+          "steps": [
+            "Complete.",
+            "Note.",
+            "Praise."
+          ],
+          "assessment": "Teacher completes the year-end checklist.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Memory book: my year",
+          "objective": "Finish the book.",
+          "materials": "Pages",
+          "steps": [
+            "Assemble.",
+            "Write a title.",
+            "Cover."
+          ],
+          "assessment": "Child finishes the book.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

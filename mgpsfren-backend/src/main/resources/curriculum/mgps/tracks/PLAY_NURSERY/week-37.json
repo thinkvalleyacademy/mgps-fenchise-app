@@ -1,0 +1,350 @@
+{
+  "weekNo": 37,
+  "title": "Progress Observation Week",
+  "learningOutcome": "Children play at familiar stations for each domain while teachers observe and record year-end progress against the learning outcomes; no tests and no pressure.",
+  "assessmentChecklist": [
+    "Speaks in a full sentence (CG-9)",
+    "Counts and picks 1 to 10 objects (CG-8)",
+    "Names colours and shapes (CG-2)",
+    "Follows the class routine and takes turns (CG-4)",
+    "Nursery: draws basic strokes (CG-10)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks. Observation week: each day has play stations; teachers fill the year-end NCERT learning-outcome checklist for every child, without tests.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Language Stations",
+      "homeConnection": "Read a picture book with your child and ask questions.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Picture talk station",
+          "objective": "Describe a picture.",
+          "materials": "Big picture card",
+          "steps": [
+            "Child describes the picture.",
+            "Teacher asks two questions.",
+            "Teacher notes speaking."
+          ],
+          "assessment": "Teacher records speaking.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Story listening station",
+          "objective": "Listen and answer.",
+          "materials": "Picture book",
+          "steps": [
+            "Read a short story.",
+            "Ask: who, what, where?",
+            "Note answers."
+          ],
+          "assessment": "Teacher records listening.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Rhyme time",
+          "objective": "Recite a favourite rhyme.",
+          "materials": "None",
+          "steps": [
+            "Each child recites.",
+            "Group joins.",
+            "Clap."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "First sounds game",
+          "objective": "Hear first sounds.",
+          "materials": "Picture cards",
+          "steps": [
+            "Pick a picture with /m/.",
+            "Say a name's first sound.",
+            "Note."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Number Stations",
+      "homeConnection": "Count things at home with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting station",
+          "objective": "Count to ten.",
+          "materials": "Counters, number cards",
+          "steps": [
+            "Count out objects.",
+            "Match numbers.",
+            "Note."
+          ],
+          "assessment": "Teacher records counting.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "More and less station",
+          "objective": "Compare.",
+          "materials": "Counters",
+          "steps": [
+            "Which has more?",
+            "Make equal.",
+            "Note."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Shape and size station",
+          "objective": "Name shapes and order sizes.",
+          "materials": "Shapes, toys",
+          "steps": [
+            "Name shapes.",
+            "Order three.",
+            "Note."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Pattern station",
+          "objective": "Continue patterns.",
+          "materials": "Blocks",
+          "steps": [
+            "Continue AB.",
+            "Make own.",
+            "Note."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Discovery and Art Stations",
+      "homeConnection": "Let your child draw anything they like.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Colour station",
+          "objective": "Name and sort colours.",
+          "materials": "Objects",
+          "steps": [
+            "Sort.",
+            "Name.",
+            "Note."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Sorting station",
+          "objective": "Sort by a rule.",
+          "materials": "Picture cards",
+          "steps": [
+            "Sort animals, food, vehicles.",
+            "Explain.",
+            "Note."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Free drawing",
+          "objective": "Draw freely.",
+          "materials": "Paper, crayons",
+          "steps": [
+            "Draw anything.",
+            "Tell about it.",
+            "Teacher writes the child's words."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing station",
+          "objective": "Draw strokes.",
+          "materials": "Sand tray, crayons",
+          "steps": [
+            "Draw lines, curves, circles.",
+            "Note grip.",
+            "Playgroup: sand and finger only."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Movement and Social Stations",
+      "homeConnection": "Play a ball game with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement station",
+          "objective": "Run, hop, balance, throw.",
+          "materials": "Ball, hoops",
+          "steps": [
+            "Hop.",
+            "Balance.",
+            "Throw and catch."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Positive learning habits · CG-13",
+          "topic": "Self-help station",
+          "objective": "Wear shoes, open tiffin, wash hands.",
+          "materials": "Shoes, tiffin, soap",
+          "steps": [
+            "Try each.",
+            "Help when needed.",
+            "Note."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Turn-taking game",
+          "objective": "Take turns.",
+          "materials": "Board game or ball",
+          "steps": [
+            "Play.",
+            "Wait for a turn.",
+            "Note."
+          ],
+          "assessment": "Teacher records.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Group song",
+          "objective": "Sing together.",
+          "materials": "Music",
+          "steps": [
+            "Sing.",
+            "Dance.",
+            "Rest."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Observation Wrap-up (theme day)",
+      "homeConnection": "Weekend: tell your child three things they have learnt this year.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: my best work",
+          "objective": "Speak about work.",
+          "materials": "Child's work",
+          "steps": [
+            "Show.",
+            "One sentence.",
+            "Clap."
+          ],
+          "assessment": "Child speaks.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Make-up observations",
+          "objective": "Finish any missing checks.",
+          "materials": "Station materials",
+          "steps": [
+            "Teacher completes missing items.",
+            "Others play freely.",
+            "Note."
+          ],
+          "assessment": "Teacher completes the year-end checklist.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Memory book: my year",
+          "objective": "Finish the memory book.",
+          "materials": "Pages from the year",
+          "steps": [
+            "Put pages together.",
+            "Decorate the cover.",
+            "Name it."
+          ],
+          "assessment": "Child finishes the book.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Celebration",
+          "objective": "Celebrate effort.",
+          "materials": "Stickers",
+          "steps": [
+            "Everyone gets a star.",
+            "Sing.",
+            "Goodbye."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "weekNo": 32,
+  "title": "Water, Air and Sky",
+  "learningOutcome": "Children settle back after the short break, read sight words for, you and are, read words with ै and ौ, say the number before and after to 100, and talk about water, air, the sun, moon and stars.",
+  "assessmentChecklist": [
+    "Reads for, you, are in a sentence (CG-11)",
+    "Reads ै and ौ words (CG-10)",
+    "Says before and after numbers to 100 (CG-8)",
+    "Names two ways to save water (CG-5)",
+    "Tells why we have day and night in simple words (CG-6)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Water Everywhere",
+      "homeConnection": "Let your child help water plants and close the tap tightly.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Conversation: uses of water",
+          "objective": "Speak about water.",
+          "materials": "Pictures",
+          "steps": [
+            "Model: 'We drink water. Plants need water.'",
+            "Children make sentences.",
+            "List uses."
+          ],
+          "assessment": "Child speaks two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Before and after to 100",
+          "objective": "Find before and after.",
+          "materials": "Hundred chart",
+          "steps": [
+            "Find 47: before? after?",
+            "Partner game.",
+            "Write three."
+          ],
+          "assessment": "Child answers three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "मात्रा ै — ऐ की मात्रा",
+          "objective": "Read ै words.",
+          "materials": "Cards",
+          "steps": [
+            "Show ै.",
+            "Read: पै, मै.",
+            "Read: पैसा, बैल."
+          ],
+          "assessment": "Child reads two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Water drop poster",
+          "objective": "Make a save-water poster.",
+          "materials": "Paper",
+          "steps": [
+            "Draw a drop.",
+            "Copy 'Save water'.",
+            "Display."
+          ],
+          "assessment": "Child copies the words.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "For You",
+      "homeConnection": "Read 'for you' sentences with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: for, you",
+          "objective": "Read for and you.",
+          "materials": "Cards",
+          "steps": [
+            "Read.",
+            "'This is for you.'",
+            "Read sentences."
+          ],
+          "assessment": "Child reads both.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Between numbers",
+          "objective": "Find the number between.",
+          "materials": "Number cards",
+          "steps": [
+            "What is between 59 and 61?",
+            "Partner game.",
+            "Write."
+          ],
+          "assessment": "Child answers three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Saving water",
+          "objective": "Know ways to save water.",
+          "materials": "Pictures, bucket",
+          "steps": [
+            "Close taps, use a mug, fix leaks.",
+            "Make a class pledge.",
+            "Act."
+          ],
+          "assessment": "Child names two ways.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Thirsty Crow\"",
+          "objective": "Retell.",
+          "materials": "Pot, pebbles",
+          "steps": [
+            "Tell.",
+            "Retell.",
+            "Talk about water."
+          ],
+          "assessment": "Child retells.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Moving Air",
+      "homeConnection": "Fly a paper pinwheel with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight word: are",
+          "objective": "Read are.",
+          "materials": "Cards",
+          "steps": [
+            "Read.",
+            "'You are my friend.'",
+            "Read sentences."
+          ],
+          "assessment": "Child reads are.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Order numbers",
+          "objective": "Order four numbers.",
+          "materials": "Cards",
+          "steps": [
+            "Order 23, 32, 12, 45.",
+            "Smallest to biggest.",
+            "Check on the chart."
+          ],
+          "assessment": "Child orders four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "मात्रा ौ — औ की मात्रा",
+          "objective": "Read ौ words.",
+          "materials": "Cards",
+          "steps": [
+            "Show ौ.",
+            "Read: कौ, मौ.",
+            "Read: कौआ, मौसम (with help)."
+          ],
+          "assessment": "Child reads two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Pinwheel craft",
+          "objective": "Make a pinwheel.",
+          "materials": "Paper, pin, straw (teacher helps)",
+          "steps": [
+            "Colour.",
+            "Teacher pins.",
+            "Blow."
+          ],
+          "assessment": "Child spins it.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Day and Night Sky",
+      "homeConnection": "Look at the moon and stars with your child tonight.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: sky sentences",
+          "objective": "Read sentences.",
+          "materials": "Strips",
+          "steps": [
+            "Read: 'You can see the sun.' 'The stars are up.'",
+            "Match.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number review to 100",
+          "objective": "Count and write.",
+          "materials": "Chart",
+          "steps": [
+            "Count by tens.",
+            "Write 81 to 90.",
+            "Missing numbers."
+          ],
+          "assessment": "Child writes ten numbers.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Day and night",
+          "objective": "Know the sun gives day.",
+          "materials": "Torch, ball",
+          "steps": [
+            "Shine the torch on a ball and turn it.",
+            "Light side day, dark side night.",
+            "Talk."
+          ],
+          "assessment": "Child explains simply.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Twinkle, Twinkle\" / \"Chanda Mama\"",
+          "objective": "Recite in two languages.",
+          "materials": "None",
+          "steps": [
+            "Recite.",
+            "Act.",
+            "Repeat."
+          ],
+          "assessment": "Child recites.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Water, Air and Sky Day (theme day)",
+      "homeConnection": "Weekend: look at the sky with your child in the day and at night.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight word recap",
+          "objective": "Read all sight words.",
+          "materials": "Cards",
+          "steps": [
+            "Read.",
+            "Sentences.",
+            "Game."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number recap: before, after, between",
+          "objective": "Revise.",
+          "materials": "Chart",
+          "steps": [
+            "Game.",
+            "Write.",
+            "Check."
+          ],
+          "assessment": "Child answers four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "ै ौ recap",
+          "objective": "Read.",
+          "materials": "Cards",
+          "steps": [
+            "Read mixed.",
+            "Write two.",
+            "Read."
+          ],
+          "assessment": "Child reads four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Night sky painting",
+          "objective": "Paint.",
+          "materials": "Dark paper, chalk",
+          "steps": [
+            "Moon.",
+            "Stars.",
+            "Label."
+          ],
+          "assessment": "Child labels.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

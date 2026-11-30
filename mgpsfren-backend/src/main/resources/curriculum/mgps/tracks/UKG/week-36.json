@@ -1,0 +1,350 @@
+{
+  "weekNo": 36,
+  "title": "Colours of Holi",
+  "learningOutcome": "Children read and write colour and describing words, write about Holi in English and Hindi, mix colours, solve Holi shopping sums, and celebrate safely and kindly.",
+  "assessmentChecklist": [
+    "Writes three sentences about Holi (CG-11)",
+    "Writes three Hindi sentences about Holi (CG-10)",
+    "Solves Holi shopping sums within 100 (CG-8)",
+    "Explains how colours mix (CG-7)",
+    "Says two Holi safety rules (CG-1)"
+  ],
+  "trackNote": "Holi week: dry natural colours or flower petals only, and only with parents' consent.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Holi Is Coming",
+      "homeConnection": "Talk with your child about Holi and safe colours.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Colour and describing words",
+          "objective": "Read and use.",
+          "materials": "Cards",
+          "steps": [
+            "Read colour words.",
+            "Describing words: bright, wet, soft.",
+            "Use in sentences."
+          ],
+          "assessment": "Child uses two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Holi shopping",
+          "objective": "Add prices to 100.",
+          "materials": "Money, tags",
+          "steps": [
+            "Buy colours and sweets.",
+            "Add.",
+            "Pay."
+          ],
+          "assessment": "Child adds two prices.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi: रंग words",
+          "objective": "Read and write.",
+          "materials": "Cards",
+          "steps": [
+            "Read.",
+            "Match.",
+            "Write three."
+          ],
+          "assessment": "Child writes three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Holi card",
+          "objective": "Make a card with a message.",
+          "materials": "Card",
+          "steps": [
+            "Decorate.",
+            "Write a message.",
+            "Give."
+          ],
+          "assessment": "Child writes the message.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Mixing Colours",
+      "homeConnection": "Mix two paints with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Writing: how to mix colours",
+          "objective": "Write steps.",
+          "materials": "Paper",
+          "steps": [
+            "First, next, last.",
+            "Write three steps.",
+            "Read."
+          ],
+          "assessment": "Child writes three steps.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Patterns and money",
+          "objective": "Revise.",
+          "materials": "Cards",
+          "steps": [
+            "Patterns.",
+            "Money.",
+            "Explain."
+          ],
+          "assessment": "Child answers three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Colour mixing experiment",
+          "objective": "Mix and record.",
+          "materials": "Paint, chart",
+          "steps": [
+            "Predict.",
+            "Mix.",
+            "Record."
+          ],
+          "assessment": "Child records three mixes.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"Prahlad and Holika\"",
+          "objective": "Retell.",
+          "materials": "Cards",
+          "steps": [
+            "Retell.",
+            "Lesson.",
+            "Write."
+          ],
+          "assessment": "Child retells.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Natural Colours",
+      "homeConnection": "Show your child flowers and spices that give colour.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: Holi passage",
+          "objective": "Read and answer.",
+          "materials": "Passage",
+          "steps": [
+            "Read.",
+            "Answer.",
+            "Discuss."
+          ],
+          "assessment": "Child reads and answers.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Holi maths stories",
+          "objective": "Solve.",
+          "materials": "Story cards",
+          "steps": [
+            "Add and subtract.",
+            "Write.",
+            "Check."
+          ],
+          "assessment": "Child solves three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi paragraph: होली",
+          "objective": "Write three sentences.",
+          "materials": "Word bank",
+          "steps": [
+            "Model.",
+            "Write.",
+            "Read."
+          ],
+          "assessment": "Child writes three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Natural colours",
+          "objective": "Make natural colours.",
+          "materials": "Turmeric, beetroot, petals",
+          "steps": [
+            "Make colour water.",
+            "Paint.",
+            "Why are natural colours safe?"
+          ],
+          "assessment": "Child explains.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Safe and Kind Holi",
+      "homeConnection": "Play Holi gently with your child using dry natural colours.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Writing: Holi in English",
+          "objective": "Write three sentences.",
+          "materials": "Paper",
+          "steps": [
+            "Plan.",
+            "Write.",
+            "Read."
+          ],
+          "assessment": "Child writes three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Sharing equally",
+          "objective": "Share gujiya.",
+          "materials": "Toys",
+          "steps": [
+            "Share.",
+            "Write.",
+            "Check."
+          ],
+          "assessment": "Child shares.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Holi safety and kindness",
+          "objective": "Know rules.",
+          "materials": "Pictures",
+          "steps": [
+            "Eyes and mouth.",
+            "Ask first.",
+            "Save water."
+          ],
+          "assessment": "Child says two rules.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Holi dance",
+          "objective": "Dance.",
+          "materials": "Music",
+          "steps": [
+            "Dance.",
+            "Petals.",
+            "Rest."
+          ],
+          "assessment": "Child dances.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Holi Celebration (theme day)",
+      "homeConnection": "Weekend: celebrate Holi safely with natural colours.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Holi writing share",
+          "objective": "Read writing aloud.",
+          "materials": "Writing",
+          "steps": [
+            "Read.",
+            "Clap.",
+            "Display."
+          ],
+          "assessment": "Teacher fills the weekly checklist.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Holi maths quiz",
+          "objective": "Revise.",
+          "materials": "Cards",
+          "steps": [
+            "Quiz.",
+            "Explain.",
+            "Cheer."
+          ],
+          "assessment": "Child answers.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi Holi paragraph share",
+          "objective": "Read aloud.",
+          "materials": "Writing",
+          "steps": [
+            "Read.",
+            "Clap.",
+            "Display."
+          ],
+          "assessment": "Child reads.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Flower petal Holi",
+          "objective": "Celebrate kindly.",
+          "materials": "Petals",
+          "steps": [
+            "Ask.",
+            "Shower.",
+            "Clean up."
+          ],
+          "assessment": "Child asks and cleans.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

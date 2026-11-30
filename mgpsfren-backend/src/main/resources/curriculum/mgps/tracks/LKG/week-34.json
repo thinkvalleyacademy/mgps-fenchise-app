@@ -1,0 +1,350 @@
+{
+  "weekNo": 34,
+  "title": "Revisit: Food, Animals and Plants",
+  "learningOutcome": "Children revisit August to October: more word families, vyanjan, numbers to 50 with tens and ones, adding and taking away within 10, and food, animal and plant knowledge.",
+  "assessmentChecklist": [
+    "Reads -op, -ot, -un, -ug, -et, -en words (CG-11)",
+    "Reads the vyanjan chart (CG-10)",
+    "Shows numbers to 50 as tens and ones (CG-8)",
+    "Adds and takes away within 10 (CG-8)",
+    "Names animal homes and plant parts (CG-6)"
+  ],
+  "trackNote": "Reinforcement week: repeat favourite activities and note each child's progress on the checklist.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Food Again",
+      "homeConnection": "Let your child choose fruits at the market and count them.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Conversation: food I like",
+          "objective": "Speak about food.",
+          "materials": "Pictures",
+          "steps": [
+            "Three sentences.",
+            "Healthy or not?",
+            "Friends ask."
+          ],
+          "assessment": "Child speaks three sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Tens and ones to 50",
+          "objective": "Build numbers.",
+          "materials": "Bundles",
+          "steps": [
+            "Build.",
+            "Write.",
+            "Read."
+          ],
+          "assessment": "Child builds three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन revision",
+          "objective": "Read vyanjan.",
+          "materials": "Chart",
+          "steps": [
+            "Read.",
+            "Pointing game.",
+            "Write three."
+          ],
+          "assessment": "Child reads the chart.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Fruit printing",
+          "objective": "Print.",
+          "materials": "Fruits, paint",
+          "steps": [
+            "Print.",
+            "Name.",
+            "Count."
+          ],
+          "assessment": "Child names fruits.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Animals Again",
+      "homeConnection": "Look at animal pictures with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Word families: -op, -ot, -un, -ug",
+          "objective": "Read words.",
+          "materials": "Cards",
+          "steps": [
+            "Sort.",
+            "Read.",
+            "Make words."
+          ],
+          "assessment": "Child reads eight.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Add and take away within 10",
+          "objective": "Revise.",
+          "materials": "Counters",
+          "steps": [
+            "Stories.",
+            "Write.",
+            "Check."
+          ],
+          "assessment": "Child solves three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Animal homes and babies",
+          "objective": "Match.",
+          "materials": "Cards",
+          "steps": [
+            "Homes.",
+            "Babies.",
+            "Food."
+          ],
+          "assessment": "Child matches five.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Lion and the Mouse\"",
+          "objective": "Retell.",
+          "materials": "Cards",
+          "steps": [
+            "Retell.",
+            "Act.",
+            "Moral."
+          ],
+          "assessment": "Child retells.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Plants Again",
+      "homeConnection": "Water a plant with your child daily.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Word families: -et, -en",
+          "objective": "Read words.",
+          "materials": "Cards",
+          "steps": [
+            "Read.",
+            "Sentences.",
+            "Make words."
+          ],
+          "assessment": "Child reads four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Count by tens to 100",
+          "objective": "Count.",
+          "materials": "Chart",
+          "steps": [
+            "Count.",
+            "Find.",
+            "Write."
+          ],
+          "assessment": "Child counts by tens.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Two-letter Hindi words",
+          "objective": "Read words.",
+          "materials": "Cards",
+          "steps": [
+            "Read: जल, घर, बस.",
+            "Match.",
+            "Write two."
+          ],
+          "assessment": "Child reads four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Plant parts craft",
+          "objective": "Make and label.",
+          "materials": "Materials",
+          "steps": [
+            "Make.",
+            "Label.",
+            "Present."
+          ],
+          "assessment": "Child labels.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Sort and Match",
+      "homeConnection": "Play a sorting game at home with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: phrases and sentences",
+          "objective": "Read.",
+          "materials": "Strips",
+          "steps": [
+            "Read phrases.",
+            "Read sentences.",
+            "Match."
+          ],
+          "assessment": "Child reads three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Patterns and sorting",
+          "objective": "Sort and pattern.",
+          "materials": "Cards",
+          "steps": [
+            "Sort by rule.",
+            "Patterns.",
+            "Explain."
+          ],
+          "assessment": "Child explains a rule.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Plant needs",
+          "objective": "Revise plant needs.",
+          "materials": "Plant",
+          "steps": [
+            "Water, sun, air, soil.",
+            "Care.",
+            "Record."
+          ],
+          "assessment": "Child names four needs.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: animal and plant rhymes",
+          "objective": "Recite.",
+          "materials": "None",
+          "steps": [
+            "Choose.",
+            "Recite.",
+            "Act."
+          ],
+          "assessment": "Child recites.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Revisit Day (theme day)",
+      "homeConnection": "Weekend: cook a simple healthy snack with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Observation: word families",
+          "objective": "Teacher observes.",
+          "materials": "Cards",
+          "steps": [
+            "Read.",
+            "Note.",
+            "Praise."
+          ],
+          "assessment": "Teacher records progress.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Observation: numbers to 50",
+          "objective": "Teacher observes.",
+          "materials": "Bundles",
+          "steps": [
+            "Build.",
+            "Add.",
+            "Note."
+          ],
+          "assessment": "Teacher records progress.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Observation: vyanjan",
+          "objective": "Teacher observes.",
+          "materials": "Chart",
+          "steps": [
+            "Read.",
+            "Write.",
+            "Note."
+          ],
+          "assessment": "Teacher records progress.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Memory book page",
+          "objective": "Draw.",
+          "materials": "Paper",
+          "steps": [
+            "Favourite food and animal.",
+            "Label.",
+            "Keep."
+          ],
+          "assessment": "Child draws and labels.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}
