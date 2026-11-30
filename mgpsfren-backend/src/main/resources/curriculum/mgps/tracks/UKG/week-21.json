@@ -1,0 +1,350 @@
+{
+  "weekNo": 21,
+  "title": "Festival of Lights",
+  "learningOutcome": "Children write a Diwali card, read words with ो and ौ, solve Diwali shopping sums, make patterns, and celebrate Diwali safely.",
+  "assessmentChecklist": [
+    "Writes a two-line Diwali greeting (CG-11)",
+    "Reads words with ो and ौ (CG-10)",
+    "Solves money sums within 20 (CG-8)",
+    "Makes and continues a growing pattern (CG-7)",
+    "Says three Diwali safety rules (CG-1)"
+  ],
+  "trackNote": "Diwali week: no real flames or crackers in class; use LED or paper diyas.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Diwali Is Coming",
+      "homeConnection": "Clean one corner of your home with your child for Diwali.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: Diwali sentences",
+          "objective": "Read sentences.",
+          "materials": "Sentence strips",
+          "steps": [
+            "Read: 'We clean our home. We light diyas.'",
+            "Match pictures.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Diwali shopping",
+          "objective": "Add prices within 20.",
+          "materials": "Play money, price tags",
+          "steps": [
+            "Buy diyas and sweets.",
+            "Add two prices.",
+            "Pay with coins."
+          ],
+          "assessment": "Child adds two prices.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "मात्रा ो — ओ की मात्रा",
+          "objective": "Read words with ो.",
+          "materials": "Word cards",
+          "steps": [
+            "Show ो.",
+            "Read: को, सो, मो.",
+            "Read: मोर, घोड़ा, रोटी."
+          ],
+          "assessment": "Child reads two ो words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Diya decorating",
+          "objective": "Decorate a diya.",
+          "materials": "Clay diyas, paint",
+          "steps": [
+            "Paint.",
+            "Add patterns.",
+            "Take home."
+          ],
+          "assessment": "Child decorates.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Light and Shadow",
+      "homeConnection": "Make shadow shapes with a torch with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Writing: Diwali words",
+          "objective": "Write festival words.",
+          "materials": "Word cards",
+          "steps": [
+            "Read: light, sweet, home.",
+            "Copy three words.",
+            "Use one in a sentence."
+          ],
+          "assessment": "Child writes three words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Change from 20",
+          "objective": "Find change with help.",
+          "materials": "Play money",
+          "steps": [
+            "Pay 20 for a 15-rupee toy.",
+            "Count up to find change.",
+            "Try another."
+          ],
+          "assessment": "Child finds change with help.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Light and shadow",
+          "objective": "Know light makes shadows.",
+          "materials": "Torch, objects",
+          "steps": [
+            "Make shadows.",
+            "Move the torch: what happens?",
+            "Sources of light: sun, diya, bulb."
+          ],
+          "assessment": "Child explains a shadow.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"Ram Comes Home\"",
+          "objective": "Retell the Diwali story.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell.",
+            "Retell in order.",
+            "Ask: why do we light diyas?"
+          ],
+          "assessment": "Child retells.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Rangoli Patterns",
+      "homeConnection": "Make a small rangoli with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Writing: Diwali card",
+          "objective": "Write a greeting.",
+          "materials": "Card paper",
+          "steps": [
+            "Model: 'Dear Nani, Happy Diwali! Love, Riya.'",
+            "Copy and complete.",
+            "Decorate."
+          ],
+          "assessment": "Child writes the greeting.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Growing patterns",
+          "objective": "Make growing patterns.",
+          "materials": "Diyas, counters",
+          "steps": [
+            "1, 2, 3 diyas in rows.",
+            "What comes next?",
+            "Make your own."
+          ],
+          "assessment": "Child continues a growing pattern.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "मात्रा ौ — औ की मात्रा",
+          "objective": "Read words with ौ.",
+          "materials": "Word cards",
+          "steps": [
+            "Show ौ.",
+            "Compare ो and ौ.",
+            "Read: कौआ, औरत, नौका."
+          ],
+          "assessment": "Child reads two ौ words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Rangoli making",
+          "objective": "Make a symmetric rangoli.",
+          "materials": "Coloured rice, chalk",
+          "steps": [
+            "Make both sides match.",
+            "Use four colours.",
+            "Admire."
+          ],
+          "assessment": "Child makes a matching rangoli.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Safe and Happy Diwali",
+      "homeConnection": "Talk with your child about crackers and safety.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: safety paragraph",
+          "objective": "Read and answer.",
+          "materials": "Paragraph chart",
+          "steps": [
+            "Read a short safety paragraph.",
+            "Answer questions.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads and answers.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Sharing sweets equally",
+          "objective": "Share into equal groups.",
+          "materials": "Toy laddoos",
+          "steps": [
+            "Share 12 among 3, 4.",
+            "Write the number each.",
+            "Talk about fair."
+          ],
+          "assessment": "Child shares equally.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Diwali safety and clean air",
+          "objective": "Know safety and why we avoid smoke.",
+          "materials": "Pictures",
+          "steps": [
+            "Safety rules.",
+            "Smoke and noise hurt birds and old people.",
+            "Make a green Diwali pledge."
+          ],
+          "assessment": "Child says three rules.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Festival dance",
+          "objective": "Dance together.",
+          "materials": "Music",
+          "steps": [
+            "Steps.",
+            "Circle dance.",
+            "Rest."
+          ],
+          "assessment": "Child dances.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Diwali Celebration (theme day)",
+      "homeConnection": "Diwali break: celebrate safely and read one story with your child every day.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "October reading check",
+          "objective": "Revise October phonics and sight words.",
+          "materials": "Cards",
+          "steps": [
+            "Read er ir ur ou ow words.",
+            "Read when, where, who, why.",
+            "Read one paragraph."
+          ],
+          "assessment": "Teacher fills the October observation sheet.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "October number check",
+          "objective": "Revise place value, time and money.",
+          "materials": "Cards, clocks, money",
+          "steps": [
+            "Place value.",
+            "Time.",
+            "Money."
+          ],
+          "assessment": "Teacher records number skills.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi check: matras",
+          "objective": "Revise ा to ौ.",
+          "materials": "Word cards",
+          "steps": [
+            "Read words with each matra.",
+            "Read a sentence.",
+            "Write three words."
+          ],
+          "assessment": "Teacher records skills.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Class Diwali party",
+          "objective": "Share and greet.",
+          "materials": "Sweets, cards",
+          "steps": [
+            "Give cards.",
+            "Share sweets.",
+            "Clean up."
+          ],
+          "assessment": "Child greets and shares.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

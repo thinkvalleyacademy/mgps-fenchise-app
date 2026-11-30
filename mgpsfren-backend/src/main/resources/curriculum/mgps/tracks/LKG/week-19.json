@@ -1,0 +1,350 @@
+{
+  "weekNo": 19,
+  "title": "Plants Around Us",
+  "learningOutcome": "Children read -ig and -in word families, recognise य र ल, count 51 to 60, and name plants, what they need, and how seeds grow.",
+  "assessmentChecklist": [
+    "Reads -ig and -in words (CG-11)",
+    "Identifies य, र and ल (CG-10)",
+    "Counts and writes 51 to 60 (CG-8)",
+    "Says three things a plant needs (CG-6)",
+    "Sows a seed and records its growth (CG-13)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Plants Around Us",
+      "homeConnection": "Name two trees and two flowers near your home with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Conversation: plants I see",
+          "objective": "Speak about plants.",
+          "materials": "Garden walk or pictures",
+          "steps": [
+            "Walk in the garden.",
+            "Model: 'This is a neem tree. It is tall.'",
+            "Children make sentences."
+          ],
+          "assessment": "Child speaks two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Numbers 51 to 55",
+          "objective": "Count and write 51 to 55.",
+          "materials": "Bundles of ten, sticks",
+          "steps": [
+            "Five bundles and one stick: 51.",
+            "Build to 55.",
+            "Write 51 to 55."
+          ],
+          "assessment": "Child writes 51 to 55.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन य — य से यज्ञ",
+          "objective": "Recognise and write य.",
+          "materials": "य card",
+          "steps": [
+            "Say 'य से यज्ञ'.",
+            "Air-write य.",
+            "Find य among cards."
+          ],
+          "assessment": "Child identifies य.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Leaf printing",
+          "objective": "Print with leaves.",
+          "materials": "Leaves, paint, paper",
+          "steps": [
+            "Paint and press leaves.",
+            "Name the colours.",
+            "Count prints."
+          ],
+          "assessment": "Child prints and counts.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Word Family -ig and Plant Needs",
+      "homeConnection": "Read pig, big, dig, wig with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Word family -ig: big, dig, pig, wig, fig",
+          "objective": "Read -ig words.",
+          "materials": "Word family house chart",
+          "steps": [
+            "Read -ig.",
+            "Change the first letter.",
+            "Read five words."
+          ],
+          "assessment": "Child reads four -ig words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Numbers 56 to 60",
+          "objective": "Count and write 56 to 60.",
+          "materials": "Bundles, ten-frames",
+          "steps": [
+            "Build 56 to 60.",
+            "Six bundles: 60.",
+            "Write 56 to 60."
+          ],
+          "assessment": "Child writes 56 to 60.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "What plants need",
+          "objective": "Know plants need water, sun, air and soil.",
+          "materials": "Two plants: one in the dark, one in the sun",
+          "steps": [
+            "Compare the plants.",
+            "Talk about water and sun.",
+            "Water the class plants."
+          ],
+          "assessment": "Child names three needs.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Little Seed\"",
+          "objective": "Talk about patience.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell the story.",
+            "Retell in order.",
+            "Ask: what helped the seed?"
+          ],
+          "assessment": "Child retells in order.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Word Family -in",
+      "homeConnection": "Read pin, tin, bin, win with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Word family -in: pin, tin, bin, fin, win",
+          "objective": "Read -in words.",
+          "materials": "Word family house chart",
+          "steps": [
+            "Read -in.",
+            "Change the first letter.",
+            "Read five words."
+          ],
+          "assessment": "Child reads four -in words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Count to 60 by tens",
+          "objective": "Count by tens.",
+          "materials": "Bundles, chart",
+          "steps": [
+            "Count 10, 20 ... 60.",
+            "Count on from 54 to 60.",
+            "Missing number."
+          ],
+          "assessment": "Child counts by tens to 60.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन र — र से रथ",
+          "objective": "Recognise and write र.",
+          "materials": "र card",
+          "steps": [
+            "Say 'र से रथ'.",
+            "Air-write र.",
+            "Sort pictures."
+          ],
+          "assessment": "Child identifies र.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Flower collage",
+          "objective": "Make a flower.",
+          "materials": "Paper petals, glue",
+          "steps": [
+            "Paste petals.",
+            "Draw stem and leaves.",
+            "Count petals."
+          ],
+          "assessment": "Child makes and counts.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Seeds Grow",
+      "homeConnection": "Soak moong seeds with your child and watch them sprout.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading phrases: a big pig, a tin bin",
+          "objective": "Read short phrases.",
+          "materials": "Phrase cards",
+          "steps": [
+            "Read phrases.",
+            "Match to pictures.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads two phrases.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Add within 9 with pictures",
+          "objective": "Add with pictures and signs.",
+          "materials": "Picture sum cards",
+          "steps": [
+            "Count and add.",
+            "Read the sum.",
+            "Write the answer."
+          ],
+          "assessment": "Child solves three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Sowing seeds",
+          "objective": "Sow and observe.",
+          "materials": "Cups, soil, seeds, growth chart",
+          "steps": [
+            "Sow a seed.",
+            "Water a little.",
+            "Draw it on the chart each day."
+          ],
+          "assessment": "Child sows and records.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Ped Hamare Saathi\" / \"I'm a Little Tree\"",
+          "objective": "Recite in two languages.",
+          "materials": "None",
+          "steps": [
+            "Recite Hindi.",
+            "Recite English.",
+            "Act."
+          ],
+          "assessment": "Child recites one.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Plants Day (theme day)",
+      "homeConnection": "Weekend: plant something small at home with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Word family recap: -ig, -in",
+          "objective": "Read word family words.",
+          "materials": "Word cards",
+          "steps": [
+            "Sort -ig and -in.",
+            "Read aloud.",
+            "Make a word."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number recap: 51 to 60",
+          "objective": "Write and order 51 to 60.",
+          "materials": "Cards, slate",
+          "steps": [
+            "Order cards.",
+            "Write.",
+            "Before and after."
+          ],
+          "assessment": "Child writes 51 to 60.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन ल — ल से लट्टू",
+          "objective": "Recognise ल; read य र ल.",
+          "materials": "ल card, top",
+          "steps": [
+            "Say 'ल से लट्टू'.",
+            "Read य र ल.",
+            "Write ल."
+          ],
+          "assessment": "Child reads three letters.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Water the class plants",
+          "objective": "Care for plants.",
+          "materials": "Watering can",
+          "steps": [
+            "Water the seed cups.",
+            "Check growth.",
+            "Record."
+          ],
+          "assessment": "Child waters and records.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "weekNo": 24,
+  "title": "Road Safety",
+  "learningOutcome": "Children read sight words to, my, go, we in sentences, read more ा words, know left and right, and follow road safety rules.",
+  "assessmentChecklist": [
+    "Reads to, my, go, we in a sentence (CG-11)",
+    "Reads ा words in a short phrase (CG-10)",
+    "Shows left and right hands (CG-7)",
+    "Says three road safety rules (CG-1)",
+    "Names the traffic police as a helper (CG-5)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Walking Safely",
+      "homeConnection": "Hold your child's hand on the road and talk about the footpath.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Conversation: road safety",
+          "objective": "Speak about safety.",
+          "materials": "Pictures",
+          "steps": [
+            "Model: 'I walk on the footpath.'",
+            "Children make sentences.",
+            "Rule chart."
+          ],
+          "assessment": "Child says one rule.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Left and right",
+          "objective": "Know left and right.",
+          "materials": "Stickers, music",
+          "steps": [
+            "Sticker on the right hand.",
+            "Raise right, raise left.",
+            "Left-right dance."
+          ],
+          "assessment": "Child shows left and right.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "ा words: नाना, दादा, मामा",
+          "objective": "Read family words with ा.",
+          "materials": "Word cards",
+          "steps": [
+            "Read words.",
+            "Match to pictures.",
+            "Write one word."
+          ],
+          "assessment": "Child reads three words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Zebra crossing craft",
+          "objective": "Make a crossing.",
+          "materials": "Black paper, white strips",
+          "steps": [
+            "Paste stripes.",
+            "Add a person.",
+            "Explain crossing."
+          ],
+          "assessment": "Child makes and explains.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Sight Words to and go",
+      "homeConnection": "Read 'go to' sentences with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: to, go",
+          "objective": "Read to and go.",
+          "materials": "Sight word cards",
+          "steps": [
+            "Read the words.",
+            "'I go to school.'",
+            "Read sentences."
+          ],
+          "assessment": "Child reads both words in a sentence.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Look left and right: counting cars",
+          "objective": "Count on both sides.",
+          "materials": "Toy cars",
+          "steps": [
+            "Cars on the left and right.",
+            "Count each side.",
+            "Add them."
+          ],
+          "assessment": "Child counts and adds.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Road signs",
+          "objective": "Know simple road signs.",
+          "materials": "Sign cards: stop, zebra crossing, school ahead",
+          "steps": [
+            "Show each sign.",
+            "Say what it means.",
+            "Match signs to places."
+          ],
+          "assessment": "Child names two signs.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"Chintu Learns to Cross\"",
+          "objective": "Learn safe crossing.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell.",
+            "Retell.",
+            "Act."
+          ],
+          "assessment": "Child says the rule.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Sight Words my and we",
+      "homeConnection": "Read 'my' and 'we' sentences with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: my, we",
+          "objective": "Read my and we.",
+          "materials": "Sight word cards",
+          "steps": [
+            "Read the words.",
+            "'We go to my van.'",
+            "Read sentences."
+          ],
+          "assessment": "Child reads both words in a sentence.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number recap: 1 to 100 by tens",
+          "objective": "Count by tens and write.",
+          "materials": "Hundred chart",
+          "steps": [
+            "Count by tens.",
+            "Write 71 to 80.",
+            "Find numbers."
+          ],
+          "assessment": "Child counts by tens.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "ा phrase reading",
+          "objective": "Read short phrases.",
+          "materials": "Phrase cards: लाल आम, बड़ा बाल",
+          "steps": [
+            "Read with help.",
+            "Match pictures.",
+            "Write one word."
+          ],
+          "assessment": "Child reads one phrase.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Safety badge",
+          "objective": "Make a badge.",
+          "materials": "Card, stickers",
+          "steps": [
+            "Decorate.",
+            "Write 'Safe'.",
+            "Wear."
+          ],
+          "assessment": "Child makes a badge.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Safety Helpers",
+      "homeConnection": "Point out a traffic police officer to your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: safety sentences",
+          "objective": "Read sentences.",
+          "materials": "Sentence strips",
+          "steps": [
+            "Read: 'We go to the van.' 'I sit in my seat.'",
+            "Match.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Add and take away review",
+          "objective": "Revise operations.",
+          "materials": "Counters",
+          "steps": [
+            "Mixed stories.",
+            "Solve.",
+            "Write."
+          ],
+          "assessment": "Child solves three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Traffic police and helpers",
+          "objective": "Know road helpers.",
+          "materials": "Pictures, whistle",
+          "steps": [
+            "Who helps on the road?",
+            "Role-play traffic police.",
+            "Say thank you."
+          ],
+          "assessment": "Child names a helper.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Song: safety song",
+          "objective": "Sing safety rules.",
+          "materials": "None",
+          "steps": [
+            "Sing.",
+            "Act.",
+            "Make a verse."
+          ],
+          "assessment": "Child sings.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Road Safety Day (theme day)",
+      "homeConnection": "Weekend: practise stop, look and listen with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight word recap",
+          "objective": "Read sight words.",
+          "materials": "Cards",
+          "steps": [
+            "Read I, a, the, is, to, my, go, we.",
+            "Make sentences.",
+            "Read one."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Left and right game",
+          "objective": "Revise left and right.",
+          "materials": "Music",
+          "steps": [
+            "Simon says left and right.",
+            "Turn left, turn right.",
+            "Count turns."
+          ],
+          "assessment": "Child follows.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "ा मात्रा recap",
+          "objective": "Read ा words.",
+          "materials": "Word cards",
+          "steps": [
+            "Read.",
+            "Write two.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads five words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Safety walk",
+          "objective": "Walk safely in school.",
+          "materials": "Rope",
+          "steps": [
+            "Walk in a line.",
+            "Stop at corners.",
+            "Look left and right."
+          ],
+          "assessment": "Child walks safely.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

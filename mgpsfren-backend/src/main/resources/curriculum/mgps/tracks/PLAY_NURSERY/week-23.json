@@ -1,0 +1,350 @@
+{
+  "weekNo": 23,
+  "title": "Water and Air Transport",
+  "learningOutcome": "Children name boats, ships, aeroplanes and helicopters, test floating and sinking, use 'up in the sky' and 'on the water', count to 10, and draw waves.",
+  "assessmentChecklist": [
+    "Names two water and two air vehicles (CG-9)",
+    "Says if an object floats or sinks (CG-7)",
+    "Sorts vehicles by land, water and air (CG-7)",
+    "Counts and picks 1 to 10 objects (CG-8)",
+    "Nursery: draws wavy lines (CG-10)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "On the Water",
+      "homeConnection": "Float a paper boat in a bucket with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Water vehicles",
+          "objective": "Name water vehicles.",
+          "materials": "Pictures: boat, ship, ferry, canoe",
+          "steps": [
+            "Show each picture.",
+            "Where do they go? On water.",
+            "Row like a boat."
+          ],
+          "assessment": "Child names two water vehicles.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Float or sink",
+          "objective": "Test floating and sinking.",
+          "materials": "Tub of water, cork, stone, leaf, key, sponge",
+          "steps": [
+            "Guess: float or sink?",
+            "Drop each one in.",
+            "Sort into two trays."
+          ],
+          "assessment": "Child sorts three objects.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Paper boat",
+          "objective": "Make and float a boat.",
+          "materials": "Pre-folded paper boats, crayons",
+          "steps": [
+            "Colour the boat.",
+            "Float it in the tub.",
+            "Blow it across."
+          ],
+          "assessment": "Child floats the boat.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Rhyme: \"Row, Row, Row Your Boat\"",
+          "objective": "Sing in pairs.",
+          "materials": "None",
+          "steps": [
+            "Sit in pairs; hold hands and row.",
+            "Sing slow and fast.",
+            "Sing in a round."
+          ],
+          "assessment": "Child sings and rows.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "In the Sky",
+      "homeConnection": "Look for aeroplanes or birds in the sky with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Air vehicles",
+          "objective": "Name air vehicles.",
+          "materials": "Pictures: aeroplane, helicopter, hot-air balloon, rocket",
+          "steps": [
+            "Show each picture.",
+            "Where do they go? In the sky.",
+            "Fly like a plane."
+          ],
+          "assessment": "Child names two air vehicles.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Up and down",
+          "objective": "Use up and down.",
+          "materials": "Paper plane, balloon",
+          "steps": [
+            "Throw a paper plane up; it comes down.",
+            "Balloon up and down.",
+            "Point up and down."
+          ],
+          "assessment": "Child follows up and down.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: waves",
+          "objective": "Draw wavy lines.",
+          "materials": "Sand tray, crayons",
+          "steps": [
+            "Draw waves for the sea.",
+            "Draw a boat on top.",
+            "Nursery: draw waves on chart paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws waves.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement: aeroplane",
+          "objective": "Balance with arms out.",
+          "materials": "Music",
+          "steps": [
+            "Fly with arms out.",
+            "Land on one foot.",
+            "Rest."
+          ],
+          "assessment": "Child balances briefly.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Land, Water, Air",
+      "homeConnection": "Ask your child: does a bus go on land, water or in the sky?",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Land, water, air sorting",
+          "objective": "Sort vehicles.",
+          "materials": "Pictures, three mats: road, sea, sky",
+          "steps": [
+            "Put each vehicle on the right mat.",
+            "Talk about one tricky vehicle.",
+            "Count each mat."
+          ],
+          "assessment": "Child sorts four vehicles.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting boats to 10",
+          "objective": "Count to ten.",
+          "materials": "Toy boats",
+          "steps": [
+            "Float and count boats.",
+            "Take some out; count again.",
+            "Show fingers."
+          ],
+          "assessment": "Child counts to ten.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Blow and move",
+          "objective": "Feel air moving things.",
+          "materials": "Feathers, paper balls, straws",
+          "steps": [
+            "Blow a feather.",
+            "Blow a paper ball with a straw.",
+            "Which moves more?"
+          ],
+          "assessment": "Child blows and moves an object.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Little Boat\"",
+          "objective": "Listen and talk about being brave.",
+          "materials": "Picture cards",
+          "steps": [
+            "A little boat crosses a big river and is brave.",
+            "Ask: how did the boat feel?",
+            "Act it."
+          ],
+          "assessment": "Child says how the boat felt.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Trains",
+      "homeConnection": "Read a story about trains with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Train talk",
+          "objective": "Talk about trains.",
+          "materials": "Toy train, picture",
+          "steps": [
+            "Engine, coaches, track.",
+            "Chhuk chhuk sound.",
+            "Who has been on a train?"
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Train counting",
+          "objective": "Count coaches.",
+          "materials": "Box coaches with numbers 1 to 10",
+          "steps": [
+            "Line up coaches in order.",
+            "Count.",
+            "Find the missing coach."
+          ],
+          "assessment": "Child orders coaches with help.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Box train craft",
+          "objective": "Make a group train.",
+          "materials": "Shoe boxes, paint, bottle caps",
+          "steps": [
+            "Paint a box.",
+            "Add cap wheels.",
+            "Join boxes into a train."
+          ],
+          "assessment": "Child makes a coach.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement: train game",
+          "objective": "Move as a group.",
+          "materials": "Music",
+          "steps": [
+            "Hold shoulders and chug around.",
+            "Stop at stations.",
+            "Rest."
+          ],
+          "assessment": "Child moves with the group.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Water and Air Day (theme day)",
+      "homeConnection": "Weekend: float a paper boat at home with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: my favourite vehicle",
+          "objective": "Speak about a vehicle.",
+          "materials": "Pictures or toys",
+          "steps": [
+            "'I like aeroplanes. They fly.'",
+            "Friends act it.",
+            "Display."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Recap: float and sink, land water air",
+          "objective": "Revise the week.",
+          "materials": "Tub, pictures",
+          "steps": [
+            "Float or sink quiz.",
+            "Sort vehicles.",
+            "Count."
+          ],
+          "assessment": "Teacher fills the weekly checklist.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Paper plane fly",
+          "objective": "Fly a plane.",
+          "materials": "Pre-folded planes, crayons",
+          "steps": [
+            "Colour your plane.",
+            "Fly it.",
+            "Whose went far?"
+          ],
+          "assessment": "Child flies a plane.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Goodbye song",
+          "objective": "Celebrate the week.",
+          "materials": "Music",
+          "steps": [
+            "Sing vehicle songs.",
+            "Wave goodbye.",
+            "Stickers."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

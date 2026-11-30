@@ -1,0 +1,350 @@
+{
+  "weekNo": 22,
+  "title": "Road Transport",
+  "learningOutcome": "Children settle back after the Diwali break, name road vehicles and their sounds, know the traffic light colours, count wheels, and trace a triangle.",
+  "assessmentChecklist": [
+    "Names four road vehicles (CG-9)",
+    "Says what red and green lights mean (CG-1)",
+    "Counts wheels up to 10 (CG-8)",
+    "Sorts vehicles by number of wheels (CG-7)",
+    "Nursery: traces a triangle (CG-10)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Welcome Back: On the Road",
+      "homeConnection": "Talk with your child about how they come to school.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Welcome circle: my Diwali",
+          "objective": "Speak about the holidays.",
+          "materials": "None",
+          "steps": [
+            "Hello song.",
+            "Each child says one thing about Diwali.",
+            "Teacher models full sentences."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Vehicle names and sounds",
+          "objective": "Name road vehicles.",
+          "materials": "Toy vehicles: car, bus, auto, truck, bicycle, scooter",
+          "steps": [
+            "Show each vehicle.",
+            "Make its sound: beep, vroom, tring.",
+            "Guess from the sound."
+          ],
+          "assessment": "Child names four vehicles.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Positive learning habits · CG-13",
+          "topic": "Routine refresh",
+          "objective": "Remember the class routine.",
+          "materials": "Routine chart",
+          "steps": [
+            "Bag, bottle, hand wash, mat.",
+            "Practise.",
+            "Praise."
+          ],
+          "assessment": "Child follows the routine.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Rhyme: \"The Wheels on the Bus\"",
+          "objective": "Recite with actions.",
+          "materials": "None",
+          "steps": [
+            "Sing with actions.",
+            "Children choose verses.",
+            "Add a Hindi verse."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Wheels",
+      "homeConnection": "Count the wheels on vehicles outside with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "How many wheels?",
+          "objective": "Count wheels.",
+          "materials": "Vehicle pictures",
+          "steps": [
+            "Count wheels on a bicycle, auto, car.",
+            "Who has the most?",
+            "Show fingers."
+          ],
+          "assessment": "Child counts wheels.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Sort by wheels",
+          "objective": "Sort vehicles by wheels.",
+          "materials": "Toy vehicles, number mats 2, 3, 4",
+          "steps": [
+            "Put each vehicle on the right mat.",
+            "Count to check.",
+            "Talk about a truck with many wheels."
+          ],
+          "assessment": "Child sorts four vehicles.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Wheel printing",
+          "objective": "Print with toy car wheels.",
+          "materials": "Toy cars, paint, paper",
+          "steps": [
+            "Roll cars in paint.",
+            "Drive on paper.",
+            "Look at the tracks."
+          ],
+          "assessment": "Child makes tracks.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement: drive your car",
+          "objective": "Move and stop on signals.",
+          "materials": "Paper steering wheels",
+          "steps": [
+            "Drive around the room.",
+            "Stop, go, slow.",
+            "Park."
+          ],
+          "assessment": "Child stops on the signal.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Traffic Lights",
+      "homeConnection": "Point out traffic lights with your child and say what each colour means.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Traffic light colours",
+          "objective": "Know red, yellow and green.",
+          "materials": "Traffic light picture",
+          "steps": [
+            "Red: stop. Yellow: wait. Green: go.",
+            "Children repeat with actions.",
+            "Quiz with cards."
+          ],
+          "assessment": "Child says what red and green mean.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting vehicles to 10",
+          "objective": "Count to ten.",
+          "materials": "Toy vehicles, parking mat with numbers",
+          "steps": [
+            "Park vehicles in numbered spots.",
+            "Count all.",
+            "How many cars? How many buses?"
+          ],
+          "assessment": "Child counts to ten.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: triangle",
+          "objective": "Trace a triangle.",
+          "materials": "Sand tray, crayons, dotted triangles",
+          "steps": [
+            "Make a triangle with three sticks.",
+            "Draw a slide down, across, up.",
+            "Nursery: trace dotted triangles. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child traces a triangle.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"Bunty's Bus Ride\"",
+          "objective": "Listen and talk about the bus.",
+          "materials": "Picture cards",
+          "steps": [
+            "Bunty waits at the stop, climbs in, sits down.",
+            "Ask: what did Bunty do first?",
+            "Act the bus ride."
+          ],
+          "assessment": "Child tells one step.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Big and Small Vehicles",
+      "homeConnection": "Look at a big and a small vehicle with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Big and small vehicles",
+          "objective": "Compare size.",
+          "materials": "Toy truck, toy car, toy bicycle",
+          "steps": [
+            "Which is biggest?",
+            "Order three.",
+            "Find a smaller one."
+          ],
+          "assessment": "Child orders three.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Fast and slow vehicles",
+          "objective": "Compare speed.",
+          "materials": "Pictures: car, bullock cart, bicycle, train",
+          "steps": [
+            "Which is fast? Which is slow?",
+            "Sort pictures.",
+            "Act fast and slow."
+          ],
+          "assessment": "Child sorts two and two.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Pretend play: bus ride",
+          "objective": "Play driver and passengers.",
+          "materials": "Chairs in rows, tickets",
+          "steps": [
+            "Make a bus with chairs.",
+            "Buy tickets and sit.",
+            "Say thank you to the driver."
+          ],
+          "assessment": "Child plays a role.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Music: vehicle sounds band",
+          "objective": "Make sounds on cue.",
+          "materials": "Picture cards",
+          "steps": [
+            "Teacher points; children make sounds.",
+            "Loud and soft.",
+            "Fast and slow."
+          ],
+          "assessment": "Child makes sounds on cue.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Road Transport Day (theme day)",
+      "homeConnection": "Weekend: go for a short walk and spot vehicles with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: my toy vehicle",
+          "objective": "Speak about a vehicle.",
+          "materials": "Toy vehicles from home",
+          "steps": [
+            "'This is my car. It has four wheels.'",
+            "Friends count wheels.",
+            "Park toys."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Recap: wheels, traffic lights",
+          "objective": "Revise the week.",
+          "materials": "Vehicles, light cards",
+          "steps": [
+            "Count wheels.",
+            "Traffic light game.",
+            "Sort vehicles."
+          ],
+          "assessment": "Teacher fills the weekly checklist.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Paper-plate traffic light",
+          "objective": "Make a traffic light.",
+          "materials": "Black paper strip, red, yellow, green circles",
+          "steps": [
+            "Paste circles in order.",
+            "Say what each means.",
+            "Use in a game."
+          ],
+          "assessment": "Child pastes in order.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Red light, green light game",
+          "objective": "Stop and go.",
+          "materials": "Light cards",
+          "steps": [
+            "Play the game.",
+            "Add hops.",
+            "Stickers and goodbye."
+          ],
+          "assessment": "Child follows signals.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

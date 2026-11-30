@@ -1,0 +1,350 @@
+{
+  "weekNo": 24,
+  "title": "Road Safety",
+  "learningOutcome": "Children learn simple road safety rules, walk holding an adult's hand, use the zebra crossing in play, use 'front' and 'back', and trace dotted lines.",
+  "assessmentChecklist": [
+    "Says two road safety rules (CG-1)",
+    "Holds hands and walks in a line (CG-4)",
+    "Uses 'front' and 'back' correctly (CG-7)",
+    "Counts and picks 1 to 10 objects (CG-8)",
+    "Nursery: traces a dotted line (CG-10)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Walking Safely",
+      "homeConnection": "Hold your child's hand on the road and talk about walking on the side.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Road safety rules",
+          "objective": "Know simple road rules.",
+          "materials": "Pictures: footpath, zebra crossing, holding hands",
+          "steps": [
+            "Walk on the footpath.",
+            "Hold a grown-up's hand.",
+            "Cross at the zebra crossing."
+          ],
+          "assessment": "Child says two rules.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Front and back",
+          "objective": "Use front and back.",
+          "materials": "Toy car, chairs",
+          "steps": [
+            "Who is in front? Who is at the back?",
+            "Line up; say who is in front.",
+            "Put a toy in front of or behind the box."
+          ],
+          "assessment": "Child follows front and back.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Walking in a line",
+          "objective": "Walk together safely.",
+          "materials": "Rope",
+          "steps": [
+            "Hold the rope and walk in a line.",
+            "Stop together.",
+            "Talk about waiting."
+          ],
+          "assessment": "Child walks in the line.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Rhyme: \"Stop, Look and Listen\"",
+          "objective": "Recite safety words.",
+          "materials": "None",
+          "steps": [
+            "Stop! Look left, look right! Listen!",
+            "Children act.",
+            "Repeat."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Zebra Crossing",
+      "homeConnection": "Show your child a zebra crossing and how to cross with an adult.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Zebra crossing play",
+          "objective": "Cross safely in play.",
+          "materials": "Floor zebra crossing with tape, traffic light cards",
+          "steps": [
+            "Wait at the edge.",
+            "Green light: hold hands and cross.",
+            "Red light: stop."
+          ],
+          "assessment": "Child waits and crosses in play.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Black and white stripes",
+          "objective": "Make a stripe pattern.",
+          "materials": "Black and white paper strips",
+          "steps": [
+            "Make a zebra crossing pattern.",
+            "Black, white, black, white.",
+            "Count stripes."
+          ],
+          "assessment": "Child makes the pattern.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Zebra crossing craft",
+          "objective": "Paste stripes.",
+          "materials": "Black paper, white strips",
+          "steps": [
+            "Paste white strips on black paper.",
+            "Add a stick person.",
+            "Talk about crossing."
+          ],
+          "assessment": "Child pastes stripes.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement: traffic game",
+          "objective": "Play cars and walkers.",
+          "materials": "Light cards",
+          "steps": [
+            "Some are cars, some walk.",
+            "Follow the lights.",
+            "Swap."
+          ],
+          "assessment": "Child follows signals.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Safety Helpers",
+      "homeConnection": "Point out a traffic police officer to your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Traffic police",
+          "objective": "Know the traffic police helps us.",
+          "materials": "Picture, whistle",
+          "steps": [
+            "Who helps on the road?",
+            "Blow the whistle; children stop.",
+            "Say thank you to helpers."
+          ],
+          "assessment": "Child names the helper.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting cars to 10",
+          "objective": "Count to ten.",
+          "materials": "Toy cars",
+          "steps": [
+            "Count cars at a stop.",
+            "Take some away.",
+            "Count again."
+          ],
+          "assessment": "Child counts to ten.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: dotted lines",
+          "objective": "Trace dotted lines.",
+          "materials": "Dotted line sheets, sand tray",
+          "steps": [
+            "Trace a road with a finger.",
+            "Trace dotted lines in the sand.",
+            "Nursery: trace dotted lines on paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child traces a dotted line.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"Chintu Learns to Cross\"",
+          "objective": "Learn safe crossing.",
+          "materials": "Picture cards",
+          "steps": [
+            "Chintu runs onto the road; papa stops him.",
+            "They cross at the zebra.",
+            "Ask: what should Chintu do?"
+          ],
+          "assessment": "Child says one rule.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Seat Belts and Helmets",
+      "homeConnection": "Buckle your child's seat belt or helmet every time.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Belts and helmets",
+          "objective": "Know belts and helmets keep us safe.",
+          "materials": "Toy helmet, belt",
+          "steps": [
+            "Show a helmet and a belt.",
+            "Practise buckling.",
+            "Say: 'Safety first!'"
+          ],
+          "assessment": "Child says why we wear a helmet.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Big and small helmets",
+          "objective": "Compare size.",
+          "materials": "Hats, helmets of different sizes",
+          "steps": [
+            "Which fits you?",
+            "Order by size.",
+            "Count."
+          ],
+          "assessment": "Child orders three.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Pretend play: safe car ride",
+          "objective": "Play a safe car ride.",
+          "materials": "Chairs, belts",
+          "steps": [
+            "Sit and buckle up.",
+            "Driver stops at red.",
+            "Get out on the footpath side."
+          ],
+          "assessment": "Child buckles up in play.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Music: safety song",
+          "objective": "Sing a safety song.",
+          "materials": "None",
+          "steps": [
+            "Sing a simple safety song.",
+            "Act each line.",
+            "Sing in groups."
+          ],
+          "assessment": "Child sings.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Road Safety Day (theme day)",
+      "homeConnection": "Weekend: walk with your child and practise stop, look and listen.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: one safety rule",
+          "objective": "Speak about safety.",
+          "materials": "Safety cards",
+          "steps": [
+            "'I hold mummy's hand on the road.'",
+            "Friends clap.",
+            "Display cards."
+          ],
+          "assessment": "Child says one rule.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Recap: front and back, 1 to 10",
+          "objective": "Revise the week.",
+          "materials": "Toys",
+          "steps": [
+            "Front or back game.",
+            "Count toys.",
+            "Safety quiz."
+          ],
+          "assessment": "Teacher fills the weekly checklist.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Safety badge",
+          "objective": "Make a badge.",
+          "materials": "Card circle, stickers",
+          "steps": [
+            "Decorate a badge.",
+            "Teacher writes 'Safety Star'.",
+            "Wear it."
+          ],
+          "assessment": "Child makes a badge.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Safety walk",
+          "objective": "Walk safely in school.",
+          "materials": "Rope",
+          "steps": [
+            "Walk in a line around the school.",
+            "Stop at corners.",
+            "Stickers and goodbye."
+          ],
+          "assessment": "Child walks safely.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "weekNo": 24,
+  "title": "Road Safety",
+  "learningOutcome": "Children read magic e words with o_e and u_e, use sight words could and would, read a short Hindi paragraph, know left and right and give directions, and follow road safety rules.",
+  "assessmentChecklist": [
+    "Reads o_e and u_e words: home, rope, cube, tube (CG-11)",
+    "Reads could and would in a sentence (CG-11)",
+    "Gives simple directions using left, right, front and behind (CG-7)",
+    "Reads a short Hindi paragraph with help (CG-10)",
+    "Says three road safety rules and names road signs (CG-1)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Walking Safely",
+      "homeConnection": "Hold your child's hand on the road and talk about the footpath.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Magic e: o_e: home, rope, nose, bone",
+          "objective": "Read o_e words.",
+          "materials": "Word cards",
+          "steps": [
+            "Magic e makes o say its name.",
+            "hop to hope.",
+            "Read words."
+          ],
+          "assessment": "Child reads four o_e words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Left, right, front, behind",
+          "objective": "Use position words.",
+          "materials": "Floor grid, toys",
+          "steps": [
+            "Move a toy left and right.",
+            "Who is in front, behind?",
+            "Give a friend directions."
+          ],
+          "assessment": "Child gives a direction.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi paragraph reading",
+          "objective": "Read three sentences.",
+          "materials": "Paragraph chart",
+          "steps": [
+            "Read: 'राम घर जा. सड़क पर देख. हरी बत्ती पर चल.'",
+            "Answer questions.",
+            "Read with a partner."
+          ],
+          "assessment": "Child reads with help.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Zebra crossing craft",
+          "objective": "Make a crossing and write a rule.",
+          "materials": "Paper",
+          "steps": [
+            "Paste stripes.",
+            "Write a rule.",
+            "Present."
+          ],
+          "assessment": "Child writes a rule.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Magic e: u_e",
+      "homeConnection": "Read home and cube with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Magic e: u_e: cube, tube, mule, cute",
+          "objective": "Read u_e words.",
+          "materials": "Word cards",
+          "steps": [
+            "Magic e makes u say its name.",
+            "cub to cube, tub to tube.",
+            "Read words."
+          ],
+          "assessment": "Child reads four u_e words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Map and directions",
+          "objective": "Follow a simple map.",
+          "materials": "Simple school map",
+          "steps": [
+            "Find the office, the gate.",
+            "Turn left, turn right.",
+            "Draw a path."
+          ],
+          "assessment": "Child follows a map path.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Road signs",
+          "objective": "Know road signs.",
+          "materials": "Sign cards",
+          "steps": [
+            "Stop, school ahead, no horn, zebra crossing.",
+            "Match signs to meanings.",
+            "Make a sign."
+          ],
+          "assessment": "Child names three signs.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"Chintu Learns to Cross\"",
+          "objective": "Retell and give the rule.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell.",
+            "Retell.",
+            "Write the rule."
+          ],
+          "assessment": "Child writes the rule.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Could and Would",
+      "homeConnection": "Read 'could' and 'would' sentences with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: could, would",
+          "objective": "Read could and would.",
+          "materials": "Sight word cards",
+          "steps": [
+            "Read the words.",
+            "'Could you help me? I would like to go home.'",
+            "Make sentences."
+          ],
+          "assessment": "Child reads both words in a sentence.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Calendar: months and dates",
+          "objective": "Read a calendar.",
+          "materials": "Calendar",
+          "steps": [
+            "Find today's date.",
+            "Find birthdays.",
+            "Count days to an event."
+          ],
+          "assessment": "Child finds a date.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi sentence writing",
+          "objective": "Write a short sentence.",
+          "materials": "Word cards",
+          "steps": [
+            "Build a sentence from word cards.",
+            "Copy it.",
+            "Read aloud."
+          ],
+          "assessment": "Child writes one sentence.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Safety poster",
+          "objective": "Make a road safety poster.",
+          "materials": "Chart, crayons",
+          "steps": [
+            "Draw a scene.",
+            "Write a rule.",
+            "Present."
+          ],
+          "assessment": "Child writes a rule.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Safety Helpers",
+      "homeConnection": "Point out a traffic police officer to your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Writing: road safety rules",
+          "objective": "Write rules.",
+          "materials": "Paper",
+          "steps": [
+            "List rules together.",
+            "Write two rules.",
+            "Read aloud."
+          ],
+          "assessment": "Child writes two rules.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Two-digit subtraction (no borrowing)",
+          "objective": "Subtract tens and ones.",
+          "materials": "Bundles",
+          "steps": [
+            "38 - 15: ones, then tens.",
+            "Build and take away.",
+            "Write."
+          ],
+          "assessment": "Child solves two sums.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Road helpers and emergency",
+          "objective": "Know helpers and 112.",
+          "materials": "Pictures",
+          "steps": [
+            "Traffic police, ambulance, fire.",
+            "When to call 112.",
+            "Role-play."
+          ],
+          "assessment": "Child names helpers and 112.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Song: safety song",
+          "objective": "Sing and write a verse.",
+          "materials": "None",
+          "steps": [
+            "Sing.",
+            "Write a new verse.",
+            "Perform."
+          ],
+          "assessment": "Child adds a verse.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Road Safety Day (theme day)",
+      "homeConnection": "Weekend: practise stop, look and listen with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics recap: magic e",
+          "objective": "Read magic e words.",
+          "materials": "Cards",
+          "steps": [
+            "Sort a_e, i_e, o_e, u_e.",
+            "Read.",
+            "Write."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number check: directions and calendar",
+          "objective": "Revise.",
+          "materials": "Grid, calendar",
+          "steps": [
+            "Directions.",
+            "Dates.",
+            "Subtraction."
+          ],
+          "assessment": "Child answers four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi paragraph recap",
+          "objective": "Read a paragraph.",
+          "materials": "Chart",
+          "steps": [
+            "Read.",
+            "Answer.",
+            "Write a word."
+          ],
+          "assessment": "Child reads with help.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Safety walk",
+          "objective": "Walk safely.",
+          "materials": "None",
+          "steps": [
+            "Walk in a line.",
+            "Stop and look.",
+            "Follow signs."
+          ],
+          "assessment": "Child walks safely.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

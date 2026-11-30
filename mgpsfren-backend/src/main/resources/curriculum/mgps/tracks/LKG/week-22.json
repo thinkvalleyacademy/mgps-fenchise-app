@@ -1,0 +1,350 @@
+{
+  "weekNo": 22,
+  "title": "Road Transport",
+  "learningOutcome": "Children settle back after the Diwali break, read -un and -ug word families, revise the vyanjan chart, recognise 3D shapes (cube, sphere, cylinder, cone), and name road vehicles.",
+  "assessmentChecklist": [
+    "Reads -un and -ug words (CG-11)",
+    "Reads vyanjan in mixed order (CG-10)",
+    "Names cube, sphere, cylinder and cone (CG-8)",
+    "Names five road vehicles (CG-9)",
+    "Says what traffic light colours mean (CG-1)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Welcome Back: On the Road",
+      "homeConnection": "Talk with your child about how they come to school.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Conversation: my Diwali and my way to school",
+          "objective": "Speak about the break and travel.",
+          "materials": "None",
+          "steps": [
+            "Share one Diwali memory.",
+            "Model: 'I come to school by van.'",
+            "Children make sentences."
+          ],
+          "assessment": "Child speaks two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "3D shapes: cube and sphere",
+          "objective": "Recognise cube and sphere.",
+          "materials": "Dice, ball, box",
+          "steps": [
+            "Show a ball: sphere, it rolls.",
+            "Show a dice: cube, it has flat faces.",
+            "Find them in class."
+          ],
+          "assessment": "Child names cube and sphere.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Vyanjan revision: mixed order",
+          "objective": "Read vyanjan in mixed order.",
+          "materials": "Letter cards",
+          "steps": [
+            "Flash letters.",
+            "Group game.",
+            "Write three."
+          ],
+          "assessment": "Child reads ten letters.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Vehicle drawing",
+          "objective": "Draw a vehicle.",
+          "materials": "Paper, crayons",
+          "steps": [
+            "Draw your school van or a bus.",
+            "Label with help.",
+            "Share."
+          ],
+          "assessment": "Child draws and names.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Word Family -un and Wheels",
+      "homeConnection": "Read sun, run, fun, bun with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Word family -un: sun, run, fun, bun",
+          "objective": "Read -un words.",
+          "materials": "Word family chart",
+          "steps": [
+            "Read -un.",
+            "Change the first letter.",
+            "Act run."
+          ],
+          "assessment": "Child reads four -un words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "3D shapes: cylinder and cone",
+          "objective": "Recognise cylinder and cone.",
+          "materials": "Tin, cap, ice-cream cone",
+          "steps": [
+            "Show a tin: cylinder.",
+            "Show a cone.",
+            "Which roll? Which stack?"
+          ],
+          "assessment": "Child names cylinder and cone.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Wheels and vehicles",
+          "objective": "Sort vehicles by wheels.",
+          "materials": "Pictures",
+          "steps": [
+            "Count wheels.",
+            "Sort 2, 3, 4 and more.",
+            "Talk about why wheels are round."
+          ],
+          "assessment": "Child sorts four vehicles.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"Bunty's Bus Ride\"",
+          "objective": "Retell a story.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell.",
+            "Retell in order.",
+            "Act."
+          ],
+          "assessment": "Child retells.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Word Family -ug",
+      "homeConnection": "Read bug, mug, rug, hug with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Word family -ug: bug, mug, rug, hug",
+          "objective": "Read -ug words.",
+          "materials": "Word family chart",
+          "steps": [
+            "Read -ug.",
+            "Change the first letter.",
+            "Give a hug!"
+          ],
+          "assessment": "Child reads four -ug words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "3D shape hunt",
+          "objective": "Find 3D shapes.",
+          "materials": "Classroom objects",
+          "steps": [
+            "Find cubes, spheres, cylinders, cones.",
+            "Sort them.",
+            "Name each group."
+          ],
+          "assessment": "Child sorts objects.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Vyanjan words: two-letter words",
+          "objective": "Read two-letter Hindi words.",
+          "materials": "Word cards: जल, घर, कप, बस",
+          "steps": [
+            "Read letters, then join.",
+            "Read words.",
+            "Match to pictures."
+          ],
+          "assessment": "Child reads two words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Traffic light craft",
+          "objective": "Make a traffic light.",
+          "materials": "Paper, circles",
+          "steps": [
+            "Paste in order.",
+            "Say meanings.",
+            "Use in a game."
+          ],
+          "assessment": "Child pastes in order.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Traffic Lights",
+      "homeConnection": "Point out traffic lights with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading phrases: a fun run, a red bug",
+          "objective": "Read short phrases.",
+          "materials": "Phrase cards",
+          "steps": [
+            "Read phrases.",
+            "Match pictures.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads two phrases.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Taking away within 9",
+          "objective": "Take away with objects.",
+          "materials": "Toy cars",
+          "steps": [
+            "8 cars, 3 drive away.",
+            "How many left?",
+            "Write the answer."
+          ],
+          "assessment": "Child solves three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Traffic light rules",
+          "objective": "Know signal meanings.",
+          "materials": "Signal cards",
+          "steps": [
+            "Red stop, yellow wait, green go.",
+            "Walk signals for people.",
+            "Play the signal game."
+          ],
+          "assessment": "Child says the meanings.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"The Wheels on the Bus\"",
+          "objective": "Recite in two languages.",
+          "materials": "None",
+          "steps": [
+            "Sing English verses.",
+            "Add Hindi verses.",
+            "Act."
+          ],
+          "assessment": "Child sings.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Road Transport Day (theme day)",
+      "homeConnection": "Weekend: spot vehicles with your child and name them.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Word family recap: -un, -ug",
+          "objective": "Read word family words.",
+          "materials": "Word cards",
+          "steps": [
+            "Sort -un and -ug.",
+            "Read aloud.",
+            "Make a word."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number recap: 3D shapes and taking away",
+          "objective": "Revise the week.",
+          "materials": "Shapes, counters",
+          "steps": [
+            "Name 3D shapes.",
+            "Take-away stories.",
+            "Write answers."
+          ],
+          "assessment": "Child answers four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi two-letter words",
+          "objective": "Read and write two-letter words.",
+          "materials": "Word cards",
+          "steps": [
+            "Read words.",
+            "Write two words.",
+            "Read to a partner."
+          ],
+          "assessment": "Child writes two words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Red light, green light game",
+          "objective": "Stop and go.",
+          "materials": "Signal cards",
+          "steps": [
+            "Play.",
+            "Add skips.",
+            "Cool down."
+          ],
+          "assessment": "Child follows signals.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

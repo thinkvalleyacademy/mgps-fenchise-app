@@ -1,0 +1,350 @@
+{
+  "weekNo": 25,
+  "title": "Transport Review",
+  "learningOutcome": "Children revise vehicles, road safety and the numbers, colours, shapes and strokes learned so far, and make a group transport project.",
+  "assessmentChecklist": [
+    "Names vehicles for land, water and air (CG-9)",
+    "Says three road safety rules (CG-1)",
+    "Counts and picks 1 to 10 objects (CG-8)",
+    "Names nine colours and seven shapes (CG-2)",
+    "Nursery: draws L, box and triangle lines (CG-10)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Vehicle Review",
+      "homeConnection": "Play 'I spy a vehicle' with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Vehicle quiz",
+          "objective": "Name vehicles.",
+          "materials": "Picture cards",
+          "steps": [
+            "Show a card; children name it.",
+            "Land, water or air?",
+            "Make its sound."
+          ],
+          "assessment": "Child names five vehicles.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number review 1 to 10",
+          "objective": "Count, match and order.",
+          "materials": "Cards, counters",
+          "steps": [
+            "Order cards.",
+            "Match counters.",
+            "Missing number."
+          ],
+          "assessment": "Child orders cards.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Sound match",
+          "objective": "Match vehicle sounds.",
+          "materials": "Recordings, cards",
+          "steps": [
+            "Play a sound.",
+            "Hold up the card.",
+            "Make the sound."
+          ],
+          "assessment": "Child matches three sounds.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Rhyme review",
+          "objective": "Sing transport rhymes.",
+          "materials": "None",
+          "steps": [
+            "Wheels on the bus, row your boat.",
+            "Children pick a rhyme.",
+            "Sing together."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Colours and Shapes Review",
+      "homeConnection": "Find colours and shapes on vehicles with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Colour vehicles",
+          "objective": "Name colours.",
+          "materials": "Coloured toy vehicles",
+          "steps": [
+            "Name each vehicle's colour.",
+            "Sort by colour.",
+            "Count each group."
+          ],
+          "assessment": "Child names five colours.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Shape vehicles",
+          "objective": "Find shapes in vehicles.",
+          "materials": "Shape cut-outs, vehicle pictures",
+          "steps": [
+            "Circles for wheels, rectangles for windows.",
+            "Make a vehicle with shapes.",
+            "Name the shapes."
+          ],
+          "assessment": "Child names four shapes.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Shape vehicle collage",
+          "objective": "Make a vehicle from shapes.",
+          "materials": "Paper shapes, glue",
+          "steps": [
+            "Make a bus or train.",
+            "Name the shapes used.",
+            "Show a friend."
+          ],
+          "assessment": "Child names shapes used.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement: shape hop",
+          "objective": "Hop to shapes.",
+          "materials": "Shape mats",
+          "steps": [
+            "Hop to the shape called.",
+            "Name it.",
+            "Rest."
+          ],
+          "assessment": "Child hops to the right shape.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Strokes Review",
+      "homeConnection": "Let your child draw roads and wheels with crayons.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing review",
+          "objective": "Revise L, box, triangle, waves and dotted lines.",
+          "materials": "Sand tray, crayons, chart",
+          "steps": [
+            "Air-draw each stroke with a story.",
+            "Practise in the sand.",
+            "Nursery: draw on chart paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws three strokes.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Big and small, front and back review",
+          "objective": "Revise position and size words.",
+          "materials": "Toys",
+          "steps": [
+            "Big or small?",
+            "Front or back?",
+            "Up or down?"
+          ],
+          "assessment": "Child answers three.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Road map play",
+          "objective": "Play on a floor road map together.",
+          "materials": "Floor map, toy vehicles",
+          "steps": [
+            "Drive on roads.",
+            "Stop at signals.",
+            "Share vehicles."
+          ],
+          "assessment": "Child shares and follows rules.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story review: favourite story",
+          "objective": "Retell a favourite story.",
+          "materials": "Picture cards",
+          "steps": [
+            "Children choose a story.",
+            "Retell together.",
+            "Act it."
+          ],
+          "assessment": "Child joins the retelling.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Group Transport Project",
+      "homeConnection": "Ask your child what they made at school today.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Transport town plan",
+          "objective": "Talk about what to build.",
+          "materials": "Chart paper",
+          "steps": [
+            "What do we need: roads, signals, boats, planes?",
+            "Each child chooses a job.",
+            "Draw a simple plan."
+          ],
+          "assessment": "Child chooses a job.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting for the project",
+          "objective": "Count materials.",
+          "materials": "Boxes, caps",
+          "steps": [
+            "Count ten caps for wheels.",
+            "Count boxes.",
+            "Share materials."
+          ],
+          "assessment": "Child counts materials.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Build transport town",
+          "objective": "Build together.",
+          "materials": "Boxes, paper, paint, toy vehicles",
+          "steps": [
+            "Make roads, a river and a sky.",
+            "Add vehicles.",
+            "Name each part."
+          ],
+          "assessment": "Child adds a part.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Music: transport parade",
+          "objective": "March with vehicles.",
+          "materials": "Music",
+          "steps": [
+            "Parade with toy vehicles.",
+            "Make sounds.",
+            "Rest."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Transport Review Day (theme day)",
+      "homeConnection": "Weekend: talk with your child about what they learnt this month.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: transport town",
+          "objective": "Speak about the project.",
+          "materials": "Transport town",
+          "steps": [
+            "Each child shows their part.",
+            "Says one sentence.",
+            "Friends clap."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "November recap game",
+          "objective": "Revise numbers, colours and shapes.",
+          "materials": "Cards, shapes",
+          "steps": [
+            "Count to ten.",
+            "Name colours and shapes.",
+            "Praise every try."
+          ],
+          "assessment": "Teacher fills the November observation sheet.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Safety pledge",
+          "objective": "Say safety rules together.",
+          "materials": "Safety cards",
+          "steps": [
+            "Say three rules.",
+            "Act them.",
+            "Put a sticker on the pledge."
+          ],
+          "assessment": "Child says one rule.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Celebration and goodbye",
+          "objective": "Celebrate the month.",
+          "materials": "Music, stickers",
+          "steps": [
+            "Sing November songs.",
+            "Dance.",
+            "Stickers."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}
