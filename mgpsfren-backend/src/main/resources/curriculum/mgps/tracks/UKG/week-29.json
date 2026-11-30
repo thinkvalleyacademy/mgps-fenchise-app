@@ -1,0 +1,350 @@
+{
+  "weekNo": 29,
+  "title": "Winter",
+  "learningOutcome": "Children settle back after the winter break, read ea words, make plurals with s and es, read number names to 20, write Hindi sentences about winter, and describe winter weather and clothes.",
+  "assessmentChecklist": [
+    "Reads ea words: tea, seat, leaf, eat (CG-11)",
+    "Adds s or es to make plurals (CG-11)",
+    "Reads and writes number names to 20 (CG-8)",
+    "Writes two Hindi sentences about winter (CG-10)",
+    "Explains why we wear warm clothes (CG-6)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Welcome Back: Cold Days",
+      "homeConnection": "Talk with your child about the holidays.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sound ea: tea, seat, leaf, eat",
+          "objective": "Read ea words.",
+          "materials": "Cards",
+          "steps": [
+            "ea says 'ee'.",
+            "Read.",
+            "Read: 'Eat a leaf? No!'"
+          ],
+          "assessment": "Child reads four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number names one to ten",
+          "objective": "Read and write.",
+          "materials": "Cards",
+          "steps": [
+            "Match names to numbers.",
+            "Write three.",
+            "Spell aloud."
+          ],
+          "assessment": "Child writes three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi: जाड़ा words",
+          "objective": "Read winter words.",
+          "materials": "Cards: ठंड, स्वेटर, टोपी, धूप",
+          "steps": [
+            "Read.",
+            "Match pictures.",
+            "Write two."
+          ],
+          "assessment": "Child writes two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Writing: my holidays",
+          "objective": "Write two sentences.",
+          "materials": "Starters",
+          "steps": [
+            "Talk.",
+            "Write.",
+            "Read."
+          ],
+          "assessment": "Child writes two.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Plurals",
+      "homeConnection": "Count things at home and say one cap, two caps.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Plurals with s: cap-caps, coat-coats",
+          "objective": "Add s.",
+          "materials": "Picture cards",
+          "steps": [
+            "One cap, two caps.",
+            "Add s.",
+            "Write three."
+          ],
+          "assessment": "Child writes three plurals.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number names eleven to twenty",
+          "objective": "Read and write.",
+          "materials": "Cards",
+          "steps": [
+            "Match.",
+            "Write three.",
+            "Read."
+          ],
+          "assessment": "Child writes three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Warm clothes and why",
+          "objective": "Know how clothes keep us warm.",
+          "materials": "Wool and cotton cloth, two jars of warm water",
+          "steps": [
+            "Wrap one jar in wool.",
+            "Feel after some time.",
+            "Which stayed warm?"
+          ],
+          "assessment": "Child explains.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Mitten\"",
+          "objective": "Retell and sequence.",
+          "materials": "Cards",
+          "steps": [
+            "Tell.",
+            "Order.",
+            "Retell."
+          ],
+          "assessment": "Child sequences.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Plurals with es",
+      "homeConnection": "Read words like box-boxes with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Plurals with es: box-boxes, dish-dishes",
+          "objective": "Add es.",
+          "materials": "Cards",
+          "steps": [
+            "Words ending in x, sh, ch add es.",
+            "Read.",
+            "Write two."
+          ],
+          "assessment": "Child writes two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number names practice",
+          "objective": "Write names.",
+          "materials": "Light worksheet",
+          "steps": [
+            "Match.",
+            "Write.",
+            "Check."
+          ],
+          "assessment": "Child completes six.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi sentence writing: winter",
+          "objective": "Write two sentences.",
+          "materials": "Word bank",
+          "steps": [
+            "Model: 'ठंड है. मैं स्वेटर पहनता हूँ.'",
+            "Write two.",
+            "Read."
+          ],
+          "assessment": "Child writes two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Snowflake symmetry",
+          "objective": "Make a snowflake.",
+          "materials": "Paper, scissors",
+          "steps": [
+            "Fold and cut with help.",
+            "Open.",
+            "Talk about matching sides."
+          ],
+          "assessment": "Child makes a snowflake.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Fog and Sun",
+      "homeConnection": "Notice fog with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: winter paragraph",
+          "objective": "Read and answer.",
+          "materials": "Chart",
+          "steps": [
+            "Read a winter paragraph with ea words.",
+            "Answer.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads and answers.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Data: warm clothes tally",
+          "objective": "Make a tally.",
+          "materials": "Chart",
+          "steps": [
+            "Count caps, sweaters, scarves in class.",
+            "Tally.",
+            "Which is most?"
+          ],
+          "assessment": "Child reads the tally.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Fog, mist and dew",
+          "objective": "Notice winter weather.",
+          "materials": "Mirror, cold glass",
+          "steps": [
+            "Breathe on a mirror.",
+            "Water drops on a cold glass.",
+            "Talk about fog."
+          ],
+          "assessment": "Child explains.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Thandi Aayi\"",
+          "objective": "Recite and write a line.",
+          "materials": "Chart",
+          "steps": [
+            "Recite.",
+            "Write a line.",
+            "Act."
+          ],
+          "assessment": "Child writes a line.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Winter Day (theme day)",
+      "homeConnection": "Weekend: sit in the sun with your child and talk about winter.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics recap: ea, plurals",
+          "objective": "Revise.",
+          "materials": "Cards",
+          "steps": [
+            "Read.",
+            "Plurals.",
+            "Write."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number check: number names",
+          "objective": "Revise.",
+          "materials": "Cards",
+          "steps": [
+            "Read.",
+            "Write.",
+            "Match."
+          ],
+          "assessment": "Child writes five.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Hindi writing recap",
+          "objective": "Write sentences.",
+          "materials": "Word bank",
+          "steps": [
+            "Write two.",
+            "Read.",
+            "Check."
+          ],
+          "assessment": "Child writes two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Warm-up exercise",
+          "objective": "Keep warm.",
+          "materials": "Music",
+          "steps": [
+            "Exercise.",
+            "Run on the spot.",
+            "Rest."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

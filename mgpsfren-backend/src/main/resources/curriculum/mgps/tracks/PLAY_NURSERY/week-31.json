@@ -1,0 +1,350 @@
+{
+  "weekNo": 31,
+  "title": "Our Country",
+  "learningOutcome": "Children talk about India, the flag and Republic Day, name national symbols, make tricolour patterns, revise January ideas, and sing and march together.",
+  "assessmentChecklist": [
+    "Names the colours of the flag (CG-9)",
+    "Names two national symbols (CG-6)",
+    "Continues an orange-white-green pattern (CG-7)",
+    "Counts and picks 1 to 10 objects (CG-8)",
+    "Stands still for the national anthem (CG-4)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Our Flag",
+      "homeConnection": "Show your child the flag and name its colours.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Our flag",
+          "objective": "Name the flag and colours.",
+          "materials": "Indian flag",
+          "steps": [
+            "Saffron, white, green and the blue wheel.",
+            "Children point and name.",
+            "Say 'Jai Hind!'"
+          ],
+          "assessment": "Child names two colours.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Tricolour pattern",
+          "objective": "Make a pattern.",
+          "materials": "Orange, white, green blocks",
+          "steps": [
+            "Make orange, white, green.",
+            "Continue.",
+            "Count each colour."
+          ],
+          "assessment": "Child continues the pattern.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Flag hand print",
+          "objective": "Make a flag.",
+          "materials": "Paint, paper",
+          "steps": [
+            "Orange hands, white middle, green hands.",
+            "Draw the blue wheel.",
+            "Display."
+          ],
+          "assessment": "Child makes the flag.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "National anthem: stand still",
+          "objective": "Show respect.",
+          "materials": "Anthem recording",
+          "steps": [
+            "Stand straight and still.",
+            "Listen.",
+            "Talk about respect."
+          ],
+          "assessment": "Child stands still.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "National Symbols",
+      "homeConnection": "Look at pictures of a peacock, tiger and lotus with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "National symbols",
+          "objective": "Name national bird, animal and flower.",
+          "materials": "Pictures: peacock, tiger, lotus, mango",
+          "steps": [
+            "Peacock is our national bird.",
+            "Tiger is our national animal; lotus our flower.",
+            "Match the names."
+          ],
+          "assessment": "Child names two symbols.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting peacock feathers",
+          "objective": "Count to ten.",
+          "materials": "Feather cut-outs",
+          "steps": [
+            "Count feathers.",
+            "Add to the peacock.",
+            "Show fingers."
+          ],
+          "assessment": "Child counts ten.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Peacock craft",
+          "objective": "Make a peacock.",
+          "materials": "Hand print paint, paper",
+          "steps": [
+            "Print hands in blue and green.",
+            "Add a body.",
+            "Name the bird."
+          ],
+          "assessment": "Child makes the peacock.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement: peacock dance",
+          "objective": "Dance like a peacock.",
+          "materials": "Music",
+          "steps": [
+            "Spread arms like feathers.",
+            "Turn slowly.",
+            "Rest."
+          ],
+          "assessment": "Child dances.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "People of India",
+      "homeConnection": "Talk with your child about people who speak other languages.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Many languages, one country",
+          "objective": "Hear greetings in different languages.",
+          "materials": "None",
+          "steps": [
+            "Namaste, Vanakkam, Sat Sri Akal, Khamma Ghani.",
+            "Children try each.",
+            "We are all Indians."
+          ],
+          "assessment": "Child says two greetings.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Same and different clothes",
+          "objective": "Notice different dresses.",
+          "materials": "Pictures of dresses from different states",
+          "steps": [
+            "Look at pictures.",
+            "What is same? What is different?",
+            "Talk: all are Indian."
+          ],
+          "assessment": "Child says one difference.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: January strokes recap",
+          "objective": "Revise rain lines and snowflake lines.",
+          "materials": "Sand tray, crayons",
+          "steps": [
+            "Air-draw.",
+            "Practise.",
+            "Nursery: draw on chart paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws both.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Brave Little Soldier\"",
+          "objective": "Talk about being brave and helpful.",
+          "materials": "Picture cards",
+          "steps": [
+            "A soldier helps people in a flood.",
+            "Ask: how did he help?",
+            "Salute the soldiers."
+          ],
+          "assessment": "Child says how he helped.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Republic Day",
+      "homeConnection": "Watch part of the Republic Day parade with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Republic Day talk",
+          "objective": "Know we celebrate Republic Day.",
+          "materials": "Parade pictures",
+          "steps": [
+            "We celebrate with a parade.",
+            "What do you see?",
+            "Children share."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Physical · CG-3",
+          "topic": "March in a line",
+          "objective": "March with the group.",
+          "materials": "Drum",
+          "steps": [
+            "March to the drum.",
+            "Left, right.",
+            "Stop together."
+          ],
+          "assessment": "Child marches in step.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Pretend play: parade",
+          "objective": "Play parade roles.",
+          "materials": "Caps, flags",
+          "steps": [
+            "Children are soldiers, band, dancers.",
+            "Take turns.",
+            "Clap."
+          ],
+          "assessment": "Child plays a role.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Patriotic song",
+          "objective": "Sing together.",
+          "materials": "Music",
+          "steps": [
+            "Sing a simple song.",
+            "Wave flags.",
+            "Rest."
+          ],
+          "assessment": "Child sings.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Our Country Day (theme day)",
+      "homeConnection": "Weekend: talk about one place in India your family has visited.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: my flag",
+          "objective": "Speak about the flag.",
+          "materials": "Flags made this week",
+          "steps": [
+            "'My flag has three colours.'",
+            "Friends clap.",
+            "Display."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "January recap game",
+          "objective": "Revise numbers, seasons and patterns.",
+          "materials": "Cards",
+          "steps": [
+            "Count.",
+            "Seasons.",
+            "Patterns."
+          ],
+          "assessment": "Teacher fills the January observation sheet.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Class parade",
+          "objective": "Celebrate together.",
+          "materials": "Flags, music",
+          "steps": [
+            "Parade around school.",
+            "Sing.",
+            "Salute."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Celebration and goodbye",
+          "objective": "Celebrate the month.",
+          "materials": "Stickers",
+          "steps": [
+            "Sing January songs.",
+            "Dance.",
+            "Stickers."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

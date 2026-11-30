@@ -1,0 +1,350 @@
+{
+  "weekNo": 27,
+  "title": "Helpers Who Keep Us Healthy",
+  "learningOutcome": "Children read igh words, use sight words people and water, share equally (division as sharing), read and use Hindi opposite words, and describe health helpers.",
+  "assessmentChecklist": [
+    "Reads igh words: light, night, right, high (CG-11)",
+    "Reads people and water in a sentence (CG-11)",
+    "Shares objects equally and says how many each (CG-8)",
+    "Says four Hindi opposite pairs (CG-10)",
+    "Names three health helpers and one healthy habit each teaches (CG-1)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Doctor and Nurse",
+      "homeConnection": "Talk with your child about the doctor's visit.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sound igh: light, night, right, high",
+          "objective": "Read igh words.",
+          "materials": "Cards",
+          "steps": [
+            "igh says 'eye'.",
+            "Read words.",
+            "Read: 'The light is high.'"
+          ],
+          "assessment": "Child reads four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Equal sharing",
+          "objective": "Share equally.",
+          "materials": "Counters",
+          "steps": [
+            "12 among 3.",
+            "Deal one by one.",
+            "How many each?"
+          ],
+          "assessment": "Child shares and answers.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "विलोम शब्द: बड़ा-छोटा, दिन-रात",
+          "objective": "Learn opposite words.",
+          "materials": "Picture pairs",
+          "steps": [
+            "Show pairs.",
+            "Say opposites.",
+            "Match cards."
+          ],
+          "assessment": "Child says two pairs.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Writing: at the doctor",
+          "objective": "Write two sentences.",
+          "materials": "Starters",
+          "steps": [
+            "Talk.",
+            "Write.",
+            "Read."
+          ],
+          "assessment": "Child writes two.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Dentist",
+      "homeConnection": "Brush your child's teeth twice a day this week.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: people, water",
+          "objective": "Read people and water.",
+          "materials": "Cards",
+          "steps": [
+            "Read.",
+            "'People need water.'",
+            "Make sentences."
+          ],
+          "assessment": "Child reads both.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Sharing stories",
+          "objective": "Solve sharing stories.",
+          "materials": "Story cards",
+          "steps": [
+            "'10 sweets for 2 friends.'",
+            "Act.",
+            "Write."
+          ],
+          "assessment": "Child solves two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Teeth and healthy food",
+          "objective": "Know tooth care.",
+          "materials": "Teeth model",
+          "steps": [
+            "Milk and baby teeth.",
+            "Brush twice.",
+            "Healthy snacks."
+          ],
+          "assessment": "Child explains care.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Clean Street\"",
+          "objective": "Retell and discuss.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell.",
+            "Retell.",
+            "Make a clean-class plan."
+          ],
+          "assessment": "Child gives one idea.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Clean Water",
+      "homeConnection": "Talk with your child about drinking clean water.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: health paragraph",
+          "objective": "Read and answer.",
+          "materials": "Chart",
+          "steps": [
+            "Read: 'People need clean water. At night we sleep...'",
+            "Answer.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads and answers.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Sharing practice",
+          "objective": "Share equally.",
+          "materials": "Light worksheet",
+          "steps": [
+            "Draw shares.",
+            "Write how many each.",
+            "Check."
+          ],
+          "assessment": "Child completes four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "विलोम शब्द: ऊपर-नीचे, गरम-ठंडा",
+          "objective": "More opposites.",
+          "materials": "Cards",
+          "steps": [
+            "Act opposites.",
+            "Match.",
+            "Write one pair."
+          ],
+          "assessment": "Child writes a pair.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Clean water",
+          "objective": "Know how to keep water clean.",
+          "materials": "Clear and muddy water jars, cloth filter",
+          "steps": [
+            "Compare jars.",
+            "Filter muddy water through cloth.",
+            "Talk: boil or filter drinking water."
+          ],
+          "assessment": "Child explains.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "When I Feel Unwell",
+      "homeConnection": "Talk with your child about telling an adult when unwell.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Writing: how to stay healthy",
+          "objective": "Write a list.",
+          "materials": "Paper",
+          "steps": [
+            "Brainstorm.",
+            "Write three tips.",
+            "Read."
+          ],
+          "assessment": "Child writes three tips.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Groups and sharing review",
+          "objective": "Revise.",
+          "materials": "Counters",
+          "steps": [
+            "Groups.",
+            "Sharing.",
+            "Stories."
+          ],
+          "assessment": "Child solves three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Germs and hand washing",
+          "objective": "Know germs spread.",
+          "materials": "Glitter, soap",
+          "steps": [
+            "Glitter test.",
+            "Wash steps.",
+            "When to wash."
+          ],
+          "assessment": "Child names three times.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Song: healthy habits",
+          "objective": "Sing and write a verse.",
+          "materials": "None",
+          "steps": [
+            "Sing.",
+            "Write a verse.",
+            "Perform."
+          ],
+          "assessment": "Child adds a verse.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Health Helpers Day (theme day)",
+      "homeConnection": "Weekend: keep your child's nails short and clean.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics recap: igh, oa",
+          "objective": "Read words.",
+          "materials": "Cards",
+          "steps": [
+            "Sort.",
+            "Read.",
+            "Write."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number check: sharing",
+          "objective": "Revise.",
+          "materials": "Counters",
+          "steps": [
+            "Share.",
+            "Groups.",
+            "Stories."
+          ],
+          "assessment": "Child answers four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "विलोम शब्द recap",
+          "objective": "Revise opposites.",
+          "materials": "Cards",
+          "steps": [
+            "Match.",
+            "Write two pairs.",
+            "Use in a sentence."
+          ],
+          "assessment": "Child writes two pairs.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Pretend play: clinic",
+          "objective": "Play kindly.",
+          "materials": "Kit",
+          "steps": [
+            "Roles.",
+            "Kind words.",
+            "Tidy."
+          ],
+          "assessment": "Child plays kindly.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

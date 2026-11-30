@@ -1,0 +1,350 @@
+{
+  "weekNo": 29,
+  "title": "Winter",
+  "learningOutcome": "Children settle back after the winter break, talk about cold weather, warm clothes and winter foods, compare hot and cold, count back from 10, and play first-sound games.",
+  "assessmentChecklist": [
+    "Names three warm clothes (CG-9)",
+    "Says hot or cold (CG-2)",
+    "Counts back from 10 to 1 with help (CG-8)",
+    "Says the first sound of three words (CG-9)",
+    "Wears and folds a sweater with little help (CG-13)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Welcome Back: Cold Days",
+      "homeConnection": "Talk with your child about the holidays and the cold weather.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Welcome circle: my holidays",
+          "objective": "Speak about the break.",
+          "materials": "None",
+          "steps": [
+            "Hello song.",
+            "Each child says one thing.",
+            "Teacher models sentences."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Positive learning habits · CG-13",
+          "topic": "Routine refresh",
+          "objective": "Remember the routine.",
+          "materials": "Routine chart",
+          "steps": [
+            "Bag, bottle, sweater on the hook.",
+            "Practise.",
+            "Praise."
+          ],
+          "assessment": "Child follows the routine.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Hot and cold",
+          "objective": "Feel and name hot and cold.",
+          "materials": "Warm bottle (not hot), ice cube",
+          "steps": [
+            "Touch each carefully.",
+            "Say warm or cold.",
+            "Winter is cold."
+          ],
+          "assessment": "Child says hot or cold.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Rhyme: \"Winter Is Here\" / \"Thandi Aayi\"",
+          "objective": "Recite and shiver.",
+          "materials": "None",
+          "steps": [
+            "Recite with shivering actions.",
+            "Rub hands to warm up.",
+            "Repeat."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Warm Clothes",
+      "homeConnection": "Let your child choose and put on their sweater.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Warm clothes names",
+          "objective": "Name winter clothes.",
+          "materials": "Sweater, cap, socks, gloves, scarf, shawl",
+          "steps": [
+            "Show each item.",
+            "Name in Hindi and English.",
+            "Dress a doll."
+          ],
+          "assessment": "Child names three clothes.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Pairs: socks and gloves",
+          "objective": "Match pairs.",
+          "materials": "Socks, gloves",
+          "steps": [
+            "Find matching pairs.",
+            "Count pairs.",
+            "Why do we need two?"
+          ],
+          "assessment": "Child matches pairs.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Mitten printing",
+          "objective": "Decorate a mitten.",
+          "materials": "Mitten outline, paint, cotton buds",
+          "steps": [
+            "Dot patterns.",
+            "Two mittens the same.",
+            "Name colours."
+          ],
+          "assessment": "Child makes matching mittens.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Positive learning habits · CG-13",
+          "topic": "Self-help: wear and fold a sweater",
+          "objective": "Put on and fold a sweater.",
+          "materials": "Children's sweaters",
+          "steps": [
+            "Show the steps.",
+            "Children try.",
+            "Fold and keep."
+          ],
+          "assessment": "Child wears and folds with little help.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Winter Foods",
+      "homeConnection": "Give your child a winter food: peanuts, gajar halwa, til laddoo.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Winter foods",
+          "objective": "Know warm winter foods.",
+          "materials": "Pictures: soup, peanuts, til laddoo, oranges",
+          "steps": [
+            "Show each food.",
+            "Warm food keeps us warm.",
+            "Taste a little (after allergy check)."
+          ],
+          "assessment": "Child names one winter food.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Countdown 10 to 1",
+          "objective": "Count back.",
+          "materials": "Number line, rocket picture",
+          "steps": [
+            "Count 10 to 1 like a rocket.",
+            "Blast off!",
+            "Count back with fingers."
+          ],
+          "assessment": "Child counts back with help.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "First sounds: /m/ /p/",
+          "objective": "Hear first sounds.",
+          "materials": "Picture cards",
+          "steps": [
+            "Mango, moon, mat; pen, pot, pig.",
+            "Sort by first sound.",
+            "Make the sounds."
+          ],
+          "assessment": "Child sorts two pictures.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Mitten\"",
+          "objective": "Listen and count animals.",
+          "materials": "Picture cards, a mitten",
+          "steps": [
+            "Animals squeeze into a lost mitten.",
+            "Count them.",
+            "Act it."
+          ],
+          "assessment": "Child counts the animals.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Fog and Sun",
+      "homeConnection": "Notice fog or mist in the morning with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Winter weather talk",
+          "objective": "Notice fog, cold wind and sun.",
+          "materials": "Pictures",
+          "steps": [
+            "Fog, cold wind, warm sun.",
+            "Sitting in the sun feels nice.",
+            "Breathe out on a cold mirror: mist."
+          ],
+          "assessment": "Child names one winter sign.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Long and short scarves",
+          "objective": "Compare length.",
+          "materials": "Scarves",
+          "steps": [
+            "Which is longer?",
+            "Order three.",
+            "Measure with hands."
+          ],
+          "assessment": "Child orders three.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: snowflake lines",
+          "objective": "Draw lines crossing in the middle.",
+          "materials": "Sand tray, crayons",
+          "steps": [
+            "Draw a standing, a sleeping and two slanting lines through the middle.",
+            "Make a snowflake.",
+            "Nursery: draw on chart paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws a snowflake.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement: warm-up exercise",
+          "objective": "Move to get warm.",
+          "materials": "Music",
+          "steps": [
+            "Jumping jacks, running on the spot.",
+            "Feel warm.",
+            "Rest."
+          ],
+          "assessment": "Child joins the exercise.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Winter Day (theme day)",
+      "homeConnection": "Weekend: sit in the sun with your child and talk about winter.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: my warm clothes",
+          "objective": "Speak about clothes.",
+          "materials": "Own sweater or cap",
+          "steps": [
+            "'This is my red cap.'",
+            "Friends clap.",
+            "Display."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Recap: hot and cold, countdown",
+          "objective": "Revise the week.",
+          "materials": "Cards",
+          "steps": [
+            "Hot or cold quiz.",
+            "Countdown.",
+            "Pairs."
+          ],
+          "assessment": "Teacher fills the weekly checklist.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Cotton snowman",
+          "objective": "Make a snowman.",
+          "materials": "Snowman outline, cotton, cut-outs",
+          "steps": [
+            "Paste cotton.",
+            "Add cap and scarf.",
+            "Name the clothes."
+          ],
+          "assessment": "Child makes the snowman.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Winter song and goodbye",
+          "objective": "Celebrate the week.",
+          "materials": "Music",
+          "steps": [
+            "Sing winter rhymes.",
+            "Dance.",
+            "Stickers."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

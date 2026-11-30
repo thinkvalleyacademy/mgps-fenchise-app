@@ -1,0 +1,350 @@
+{
+  "weekNo": 26,
+  "title": "Helpers Who Keep Us Safe",
+  "learningOutcome": "Children name the police officer, fire fighter and guard and what they do, compare more and less, play rhyming word games, recognise a diamond shape, and draw a cross line like x.",
+  "assessmentChecklist": [
+    "Names two safety helpers and their work (CG-5)",
+    "Says which group has more (CG-8)",
+    "Picks the diamond from three shapes (CG-8)",
+    "Says a word that rhymes with cat or hen (CG-9)",
+    "Nursery: draws an x line (CG-10)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Police Officer",
+      "homeConnection": "Point out a police officer or guard to your child and say what they do.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Helper talk: police officer",
+          "objective": "Know what the police officer does.",
+          "materials": "Picture, toy cap, whistle",
+          "steps": [
+            "Who is this? What does she do?",
+            "Police keep us safe and help when we are lost.",
+            "Children wear the cap and blow the whistle."
+          ],
+          "assessment": "Child says one thing the police do.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "More and less",
+          "objective": "Compare two groups.",
+          "materials": "Two plates, counters",
+          "steps": [
+            "Put 6 on one plate and 3 on the other.",
+            "Which has more? Which has less?",
+            "Children make more and less."
+          ],
+          "assessment": "Child picks the group with more.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyming words: cat, hat, bat",
+          "objective": "Hear rhyming words.",
+          "materials": "Picture cards",
+          "steps": [
+            "Say cat, hat, bat slowly.",
+            "They sound the same at the end.",
+            "Find a picture that rhymes with cat."
+          ],
+          "assessment": "Child picks a rhyming picture.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Rhyme: \"Policeman, Policeman\"",
+          "objective": "Recite with actions.",
+          "materials": "None",
+          "steps": [
+            "Teach a short action rhyme.",
+            "Children salute and march.",
+            "Repeat."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Fire Fighter",
+      "homeConnection": "Talk with your child about fire safety at home.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Helper talk: fire fighter",
+          "objective": "Know what the fire fighter does.",
+          "materials": "Picture, toy fire engine",
+          "steps": [
+            "Fire fighters put out fires.",
+            "Their truck is red with a siren.",
+            "Make the siren sound."
+          ],
+          "assessment": "Child names the fire fighter.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Diamond shape",
+          "objective": "Recognise a diamond.",
+          "materials": "Diamond cut-outs, kite picture",
+          "steps": [
+            "Show a kite: diamond shape.",
+            "Find diamonds among shapes.",
+            "Trace in the air."
+          ],
+          "assessment": "Child picks the diamond.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Fire engine craft",
+          "objective": "Make a fire engine.",
+          "materials": "Red paper rectangle, black circles, glue",
+          "steps": [
+            "Paste the body and wheels.",
+            "Add a ladder strip.",
+            "Make the siren sound."
+          ],
+          "assessment": "Child makes the engine.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Movement: fire drill",
+          "objective": "Practise a calm fire drill.",
+          "materials": "Bell",
+          "steps": [
+            "Bell rings: stop, line up, walk out.",
+            "No running, no pushing.",
+            "Gather at the safe spot."
+          ],
+          "assessment": "Child walks out calmly.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Guards and Watchmen",
+      "homeConnection": "Greet the guard at your building with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Helpers at school",
+          "objective": "Name helpers at school.",
+          "materials": "Photos of the school guard, didi, driver",
+          "steps": [
+            "Who helps us at school?",
+            "Visit and say thank you.",
+            "Draw a thank-you picture."
+          ],
+          "assessment": "Child names a school helper.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting helpers 1 to 10",
+          "objective": "Count to ten.",
+          "materials": "Helper picture cards",
+          "steps": [
+            "Count cards.",
+            "Match to numbers.",
+            "More or less?"
+          ],
+          "assessment": "Child counts to ten.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: x line",
+          "objective": "Draw two slanting lines that cross.",
+          "materials": "Sand tray, sticks, crayons",
+          "steps": [
+            "Make x with two sticks.",
+            "Draw one slide, then the other.",
+            "Nursery: draw x on chart paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws an x.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"Lost in the Mela\"",
+          "objective": "Know what to do if lost.",
+          "materials": "Picture cards",
+          "steps": [
+            "Pinky is lost; she stays still and tells a police officer her name.",
+            "Ask: what should Pinky do?",
+            "Act it."
+          ],
+          "assessment": "Child says what to do.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Helpers' Tools",
+      "homeConnection": "Ask your child to name tools helpers use.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Match helper and tool",
+          "objective": "Match helpers to tools.",
+          "materials": "Cards: police-whistle, fire fighter-hose, doctor-stethoscope",
+          "steps": [
+            "Show helpers and tools.",
+            "Match.",
+            "Act using the tool."
+          ],
+          "assessment": "Child matches three.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Same and different",
+          "objective": "Find same and different.",
+          "materials": "Pairs of cards",
+          "steps": [
+            "Find two that are the same.",
+            "Find the one that is different.",
+            "Play a matching game."
+          ],
+          "assessment": "Child finds the odd one out.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Pretend play: helper corner",
+          "objective": "Play helper roles.",
+          "materials": "Caps, toy tools",
+          "steps": [
+            "Children choose a helper.",
+            "Help others in play.",
+            "Tidy up."
+          ],
+          "assessment": "Child plays a helper role.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Music: siren sounds",
+          "objective": "Make loud and soft sounds.",
+          "materials": "None",
+          "steps": [
+            "Make a siren: loud, soft, high, low.",
+            "Follow the teacher's hand.",
+            "Rest."
+          ],
+          "assessment": "Child follows loud and soft.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Safety Helpers Day (theme day)",
+      "homeConnection": "Weekend: make a thank-you card for a helper with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: a helper I know",
+          "objective": "Speak about a helper.",
+          "materials": "None",
+          "steps": [
+            "'The guard opens the gate.'",
+            "Friends listen.",
+            "Display drawings."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Recap: more and less, diamond",
+          "objective": "Revise the week.",
+          "materials": "Counters, shapes",
+          "steps": [
+            "More or less game.",
+            "Find diamonds.",
+            "Count."
+          ],
+          "assessment": "Teacher fills the weekly checklist.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Thank-you card for a helper",
+          "objective": "Make a card.",
+          "materials": "Card paper, crayons",
+          "steps": [
+            "Draw the helper.",
+            "Teacher writes 'Thank you'.",
+            "Give it to the guard or didi."
+          ],
+          "assessment": "Child gives the card.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Helper parade and goodbye",
+          "objective": "Celebrate the week.",
+          "materials": "Caps, music",
+          "steps": [
+            "Parade as helpers.",
+            "Wave goodbye.",
+            "Stickers."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

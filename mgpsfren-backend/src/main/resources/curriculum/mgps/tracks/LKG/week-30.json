@@ -1,0 +1,350 @@
+{
+  "weekNo": 30,
+  "title": "Seasons",
+  "learningOutcome": "Children read short sentences with sight words look and here, read words with the e matra (े), name times of the day and days of the week, and describe summer, rainy and winter seasons.",
+  "assessmentChecklist": [
+    "Reads look and here in a sentence (CG-11)",
+    "Reads a four-sentence passage with help (CG-11)",
+    "Reads े words: सेब, केला (CG-10)",
+    "Orders morning, afternoon, evening and night (CG-7)",
+    "Names three seasons and their clothes (CG-6)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Summer",
+      "homeConnection": "Talk with your child about hot summer days.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Conversation: seasons",
+          "objective": "Speak about seasons.",
+          "materials": "Pictures",
+          "steps": [
+            "Model: 'In summer it is hot.'",
+            "Children make sentences.",
+            "Season guessing."
+          ],
+          "assessment": "Child speaks two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Times of the day",
+          "objective": "Order times.",
+          "materials": "Cards",
+          "steps": [
+            "Morning, afternoon, evening, night.",
+            "Order.",
+            "What do you do at each?"
+          ],
+          "assessment": "Child orders four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "मात्रा े — ए की मात्रा",
+          "objective": "Read े words.",
+          "materials": "Cards",
+          "steps": [
+            "Show े.",
+            "Read: के, से.",
+            "Read: सेब, केला."
+          ],
+          "assessment": "Child reads two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Sun craft",
+          "objective": "Make a sun.",
+          "materials": "Paper plate, yellow paint",
+          "steps": [
+            "Paint.",
+            "Add rays.",
+            "Count rays."
+          ],
+          "assessment": "Child makes and counts.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Rainy Season",
+      "homeConnection": "Talk about rain and umbrellas with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: look, here",
+          "objective": "Read look and here.",
+          "materials": "Cards",
+          "steps": [
+            "Read.",
+            "'Look here! It is wet.'",
+            "Read sentences."
+          ],
+          "assessment": "Child reads both.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Days of the week review",
+          "objective": "Days in order.",
+          "materials": "Cards, calendar",
+          "steps": [
+            "Sing.",
+            "Order.",
+            "Yesterday, today, tomorrow."
+          ],
+          "assessment": "Child says today and tomorrow.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Rain and plants",
+          "objective": "Know rain helps plants.",
+          "materials": "Pictures, plant",
+          "steps": [
+            "Rain fills ponds and helps plants.",
+            "Water a plant.",
+            "Talk."
+          ],
+          "assessment": "Child explains.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"Bunny's Seasons\"",
+          "objective": "Retell.",
+          "materials": "Picture cards",
+          "steps": [
+            "Tell.",
+            "Retell.",
+            "Name seasons."
+          ],
+          "assessment": "Child names seasons.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Look Here",
+      "homeConnection": "Read 'look here' sentences with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading passage: Look at the rain",
+          "objective": "Read four sentences.",
+          "materials": "Chart",
+          "steps": [
+            "Read: 'Look! It is wet. I can see a big red cap. Run in!'",
+            "Answer.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads with help.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number recap: hundred chart",
+          "objective": "Find and count.",
+          "materials": "Chart",
+          "steps": [
+            "Find numbers.",
+            "Count by tens.",
+            "Missing numbers."
+          ],
+          "assessment": "Child finds three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "े words and pictures",
+          "objective": "Read and match.",
+          "materials": "Cards",
+          "steps": [
+            "Read: रेल, मेला, बेर.",
+            "Match.",
+            "Write one."
+          ],
+          "assessment": "Child matches two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Umbrella craft",
+          "objective": "Make an umbrella.",
+          "materials": "Paper, straw",
+          "steps": [
+            "Make.",
+            "Decorate.",
+            "Label 'rain'."
+          ],
+          "assessment": "Child makes and labels.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Weather Today",
+      "homeConnection": "Look at the sky with your child each morning.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: season sentences",
+          "objective": "Read sentences.",
+          "materials": "Strips",
+          "steps": [
+            "Read sentences about seasons.",
+            "Match.",
+            "Read to a partner."
+          ],
+          "assessment": "Child reads two.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Add and take away within 10",
+          "objective": "Revise.",
+          "materials": "Counters",
+          "steps": [
+            "Stories.",
+            "Write.",
+            "Check."
+          ],
+          "assessment": "Child solves three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Weather chart",
+          "objective": "Record weather.",
+          "materials": "Chart",
+          "steps": [
+            "Look outside.",
+            "Put the symbol.",
+            "Count sunny days."
+          ],
+          "assessment": "Child records.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Rain, Rain, Go Away\"",
+          "objective": "Recite in two languages.",
+          "materials": "None",
+          "steps": [
+            "Recite.",
+            "Act.",
+            "Repeat."
+          ],
+          "assessment": "Child recites.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Seasons Day (theme day)",
+      "homeConnection": "Weekend: talk about your child's favourite season.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words and reading recap",
+          "objective": "Revise.",
+          "materials": "Cards",
+          "steps": [
+            "Sight words.",
+            "Passage.",
+            "Sentences."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Time recap",
+          "objective": "Revise times of day and days.",
+          "materials": "Cards",
+          "steps": [
+            "Order.",
+            "Days.",
+            "Today."
+          ],
+          "assessment": "Child answers three.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "े मात्रा recap",
+          "objective": "Read.",
+          "materials": "Cards",
+          "steps": [
+            "Read.",
+            "Write two.",
+            "Read."
+          ],
+          "assessment": "Child reads four.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Seasons wheel",
+          "objective": "Make a wheel.",
+          "materials": "Paper plate",
+          "steps": [
+            "Draw three seasons.",
+            "Label.",
+            "Present."
+          ],
+          "assessment": "Child labels.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

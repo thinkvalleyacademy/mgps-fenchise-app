@@ -1,0 +1,350 @@
+{
+  "weekNo": 30,
+  "title": "Seasons",
+  "learningOutcome": "Children name summer, rainy and winter seasons and what we wear and do in each, tell first, next and last, play rhyming and first-sound games, and count to 10.",
+  "assessmentChecklist": [
+    "Names three seasons (CG-6)",
+    "Matches clothes to a season (CG-7)",
+    "Puts three pictures in order: first, next, last (CG-7)",
+    "Says a rhyming pair (CG-9)",
+    "Counts and picks 1 to 10 objects (CG-8)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Summer",
+      "homeConnection": "Talk with your child about hot summer days.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Seasons talk: summer",
+          "objective": "Know summer is hot.",
+          "materials": "Pictures: sun, fan, ice-cream, cotton clothes",
+          "steps": [
+            "What do we see in summer?",
+            "Hot sun, fan, cool drinks.",
+            "What do we wear?"
+          ],
+          "assessment": "Child says one summer thing.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting suns to 10",
+          "objective": "Count to ten.",
+          "materials": "Sun cut-outs",
+          "steps": [
+            "Count.",
+            "Match to cards.",
+            "Show fingers."
+          ],
+          "assessment": "Child counts ten.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyming pairs: sun, fun, bun",
+          "objective": "Hear rhymes.",
+          "materials": "Picture cards",
+          "steps": [
+            "Say rhyming words.",
+            "Find pairs.",
+            "Make a silly rhyme."
+          ],
+          "assessment": "Child says a rhyming pair.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Rhyme: \"Mr Sun\"",
+          "objective": "Recite.",
+          "materials": "None",
+          "steps": [
+            "Sing 'Oh Mr Sun, Sun, Mr Golden Sun'.",
+            "Act.",
+            "Repeat."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Rainy Season",
+      "homeConnection": "Talk with your child about rain and umbrellas.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Seasons talk: rainy",
+          "objective": "Know the rainy season.",
+          "materials": "Pictures: clouds, umbrella, raincoat, puddles",
+          "steps": [
+            "What do we use in rain?",
+            "Rain helps plants grow.",
+            "Make rain sounds with fingers."
+          ],
+          "assessment": "Child names one rainy thing.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "First, next, last",
+          "objective": "Order three pictures.",
+          "materials": "Cards: clouds, rain, rainbow",
+          "steps": [
+            "Order the cards.",
+            "Say first, next, last.",
+            "Try another set."
+          ],
+          "assessment": "Child orders three.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Umbrella craft",
+          "objective": "Make an umbrella.",
+          "materials": "Paper semicircle, straw, crayons",
+          "steps": [
+            "Colour stripes.",
+            "Paste the straw handle.",
+            "Add raindrops."
+          ],
+          "assessment": "Child makes the umbrella.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Rain, Rain, Go Away\"",
+          "objective": "Recite in two languages.",
+          "materials": "None",
+          "steps": [
+            "Recite English.",
+            "Recite 'Barish aayi chham chham'.",
+            "Act."
+          ],
+          "assessment": "Child joins.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Winter Again",
+      "homeConnection": "Ask your child what we wear in winter.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Season clothes sort",
+          "objective": "Match clothes to seasons.",
+          "materials": "Clothes cards, three season mats",
+          "steps": [
+            "Sort clothes.",
+            "Raincoat to rainy, sweater to winter.",
+            "Talk about one."
+          ],
+          "assessment": "Child sorts three.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Big and small raindrops",
+          "objective": "Compare size.",
+          "materials": "Raindrop cut-outs",
+          "steps": [
+            "Order three raindrops.",
+            "Count.",
+            "Biggest and smallest."
+          ],
+          "assessment": "Child orders three.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: rain lines",
+          "objective": "Draw short standing lines.",
+          "materials": "Sand tray, crayons, cloud picture",
+          "steps": [
+            "Draw rain from the cloud.",
+            "Short lines, many.",
+            "Nursery: draw on chart paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws rain lines.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"Bunny's Seasons\"",
+          "objective": "Listen and name seasons.",
+          "materials": "Picture cards",
+          "steps": [
+            "Bunny feels hot, wet, then cold.",
+            "Ask: which season is it?",
+            "Act."
+          ],
+          "assessment": "Child names two seasons.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Weather Today",
+      "homeConnection": "Look at the sky with your child each morning and say the weather.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Weather chart",
+          "objective": "Record the weather.",
+          "materials": "Weather chart, symbols",
+          "steps": [
+            "Look outside.",
+            "Put the symbol: sunny, cloudy, rainy.",
+            "Count sunny days."
+          ],
+          "assessment": "Child picks the right symbol.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Same and different seasons",
+          "objective": "Find the odd one out.",
+          "materials": "Picture cards",
+          "steps": [
+            "Find the picture that does not belong.",
+            "Explain.",
+            "Try more."
+          ],
+          "assessment": "Child finds the odd one.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Pretend play: dress for the weather",
+          "objective": "Dress dolls for seasons.",
+          "materials": "Dolls, clothes",
+          "steps": [
+            "Teacher calls a season.",
+            "Dress the doll.",
+            "Share clothes."
+          ],
+          "assessment": "Child dresses the doll correctly.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Music: weather sounds",
+          "objective": "Make sounds.",
+          "materials": "None",
+          "steps": [
+            "Rain: tap fingers. Wind: whoosh. Thunder: stamp.",
+            "Make a weather story.",
+            "Rest."
+          ],
+          "assessment": "Child makes sounds on cue.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Seasons Day (theme day)",
+      "homeConnection": "Weekend: talk about your child's favourite season.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: my favourite season",
+          "objective": "Speak about a season.",
+          "materials": "Drawings",
+          "steps": [
+            "'I like winter. I wear a cap.'",
+            "Friends listen.",
+            "Display."
+          ],
+          "assessment": "Child says one sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Recap: seasons, first-next-last",
+          "objective": "Revise the week.",
+          "materials": "Cards",
+          "steps": [
+            "Season sort.",
+            "Order cards.",
+            "Count."
+          ],
+          "assessment": "Teacher fills the weekly checklist.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Seasons wheel craft",
+          "objective": "Make a season picture.",
+          "materials": "Paper plate in three parts, crayons",
+          "steps": [
+            "Draw sun, rain, snow.",
+            "Colour.",
+            "Name each."
+          ],
+          "assessment": "Child names three seasons.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Season dance and goodbye",
+          "objective": "Move for each season.",
+          "materials": "Music",
+          "steps": [
+            "Hot: fan yourself. Rain: splash. Cold: shiver.",
+            "Dance.",
+            "Stickers."
+          ],
+          "assessment": "Child moves for each season.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}
