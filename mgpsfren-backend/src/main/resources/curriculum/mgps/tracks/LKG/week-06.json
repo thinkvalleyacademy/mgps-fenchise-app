@@ -1,0 +1,350 @@
+{
+  "weekNo": 6,
+  "title": "Family Love",
+  "learningOutcome": "Children know /h/ and /r/, read hen, hat, red, rat, complete all swar with अं and अः, write 9 and 10, recognise a rectangle, and show care for family.",
+  "assessmentChecklist": [
+    "Gives the sound for h and r (CG-11)",
+    "Reads four CVC words with h or r (CG-11)",
+    "Reads all swar अ to अः (CG-10)",
+    "Writes 1 to 10 (CG-8)",
+    "Says one way they show love at home (CG-4)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Sound /h/",
+      "homeConnection": "Find two /h/ things at home: hat, hand.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics /h/",
+          "objective": "Hear and say /h/.",
+          "materials": "Pictures: hat, hen, house, horse",
+          "steps": [
+            "Action: pant like a tired dog, h-h-h.",
+            "Name /h/ pictures.",
+            "Read: hat, hen, hit."
+          ],
+          "assessment": "Child reads two /h/ words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number 9: write and count",
+          "objective": "Write 9 and show nine.",
+          "materials": "Slate, chalk, counters",
+          "steps": [
+            "Count nine jumps.",
+            "Write 9: a circle and a standing line.",
+            "Show nine counters."
+          ],
+          "assessment": "Child writes 9.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "स्वर अं — अं से अंगूर",
+          "objective": "Recognise अं.",
+          "materials": "अं card, grapes",
+          "steps": [
+            "Say 'अं से अंगूर'; taste a grape.",
+            "See the dot on top.",
+            "Find अं among cards."
+          ],
+          "assessment": "Child identifies अं.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Heart card for family",
+          "objective": "Make a card to show love.",
+          "materials": "Card paper, red paper, glue",
+          "steps": [
+            "Cut or tear a heart and paste it.",
+            "Teacher writes 'I love you'.",
+            "Children decorate."
+          ],
+          "assessment": "Child completes the card.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Sound /r/ and Showing Care",
+      "homeConnection": "Ask your child how they can help when someone is sick.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics /r/",
+          "objective": "Hear and say /r/.",
+          "materials": "Pictures: rat, red, rabbit, rose",
+          "steps": [
+            "Action: roar like a tiger, r-r-r.",
+            "Name /r/ pictures.",
+            "Read: rat, red, run."
+          ],
+          "assessment": "Child reads two /r/ words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number 10 and counting to 10",
+          "objective": "Write 10 and count 10 objects.",
+          "materials": "Slate, ten-frame, counters",
+          "steps": [
+            "Fill a ten-frame with counters.",
+            "Write 10: 1 and 0.",
+            "Count ten fingers."
+          ],
+          "assessment": "Child writes 10 and fills a ten-frame.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Caring for family when sick",
+          "objective": "Show empathy.",
+          "materials": "Doctor kit toy",
+          "steps": [
+            "Role play: grandma is sick. What can you do?",
+            "Get water, sit with her, be quiet.",
+            "Talk about how it feels to be cared for."
+          ],
+          "assessment": "Child suggests a caring action.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Song: \"Ma Ki Mamta\" or family love song",
+          "objective": "Sing a family song.",
+          "materials": "None",
+          "steps": [
+            "Teach a short family song.",
+            "Sing with actions.",
+            "Perform in groups."
+          ],
+          "assessment": "Child joins the song.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Rectangle and Swar Complete",
+      "homeConnection": "Say all swar with your child at bedtime.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading: h and r words in a phrase",
+          "objective": "Read phrases.",
+          "materials": "Phrase cards: 'a red hat', 'a hen in a pen'",
+          "steps": [
+            "Teacher reads first.",
+            "Children read in pairs.",
+            "Draw one phrase."
+          ],
+          "assessment": "Child reads one phrase.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Rectangle shape",
+          "objective": "Recognise a rectangle and compare with a square.",
+          "materials": "Rectangle and square cut-outs",
+          "steps": [
+            "Measure sides with sticks: equal or not?",
+            "Find rectangles in class.",
+            "Sort squares and rectangles."
+          ],
+          "assessment": "Child sorts squares and rectangles.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "स्वर अः and swar song",
+          "objective": "Recognise अः and read all swar.",
+          "materials": "Swar chart",
+          "steps": [
+            "Show अः with two dots.",
+            "Sing the full swar song.",
+            "Point and read अ to अः."
+          ],
+          "assessment": "Child reads all swar.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Rectangle robot collage",
+          "objective": "Make a picture with rectangles.",
+          "materials": "Paper rectangles, glue",
+          "steps": [
+            "Make a robot with rectangles.",
+            "Add circles for eyes.",
+            "Count the rectangles used."
+          ],
+          "assessment": "Child counts rectangles.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Family Celebrations",
+      "homeConnection": "Talk about a family festival you celebrate.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Conversation: how we celebrate",
+          "objective": "Talk about a family celebration.",
+          "materials": "Festival pictures",
+          "steps": [
+            "What festival does your family celebrate?",
+            "What do you eat? What do you wear?",
+            "Two children share."
+          ],
+          "assessment": "Child speaks about a celebration.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Numbers 1 to 10 in order and backward",
+          "objective": "Count forward and backward to 10.",
+          "materials": "Number line",
+          "steps": [
+            "Count 1 to 10 forward.",
+            "Count 10 to 1 like a rocket launch.",
+            "Fill missing numbers."
+          ],
+          "assessment": "Child counts back from 10.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Family celebrations around India",
+          "objective": "Know that families celebrate differently.",
+          "materials": "Pictures of Eid, Diwali, Christmas, Baisakhi",
+          "steps": [
+            "Show pictures; name the festival.",
+            "What is the same? Lights, sweets, family.",
+            "Children share their festivals."
+          ],
+          "assessment": "Child names two festivals.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"Grandma's Birthday Surprise\"",
+          "objective": "Listen and predict.",
+          "materials": "Picture cards",
+          "steps": [
+            "Children plan a surprise for Grandma.",
+            "Predict what happens.",
+            "Talk: how do we make family happy?"
+          ],
+          "assessment": "Child predicts an ending.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Family Love Day (theme day)",
+      "homeConnection": "Summer break: read together daily; practise counting to 10 and the swar song.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "May sound and word check",
+          "objective": "Revise ten sounds and words.",
+          "materials": "Sound cards, word cards",
+          "steps": [
+            "Each child reads sounds and two words to the teacher.",
+            "Others play sound bingo.",
+            "Praise effort."
+          ],
+          "assessment": "Teacher records the May observation.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "May number check",
+          "objective": "Revise 1 to 10 and shapes.",
+          "materials": "Counters, shapes",
+          "steps": [
+            "Write 1 to 10.",
+            "Count out objects.",
+            "Name four shapes."
+          ],
+          "assessment": "Teacher records the May observation.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Swar check",
+          "objective": "Read all swar.",
+          "materials": "Swar cards",
+          "steps": [
+            "Read cards in mixed order.",
+            "Match to pictures.",
+            "Sing the song."
+          ],
+          "assessment": "Teacher records swar known.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Summer safety and goodbye",
+          "objective": "Know summer safety.",
+          "materials": "Pictures",
+          "steps": [
+            "Drink water, wear a cap, avoid noon sun.",
+            "Never swim alone.",
+            "Goodbye till July."
+          ],
+          "assessment": "Child says two summer rules.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}

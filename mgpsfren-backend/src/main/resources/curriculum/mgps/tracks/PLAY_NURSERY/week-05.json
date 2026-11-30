@@ -1,0 +1,350 @@
+{
+  "weekNo": 5,
+  "title": "My Family",
+  "learningOutcome": "Children name family members, recognise orange, understand 'four', recognise a rectangle, and draw a standing-and-sleeping line cross.",
+  "assessmentChecklist": [
+    "Names three family members (CG-9)",
+    "Picks orange from three colours (CG-2)",
+    "Picks four objects for 'four' (CG-8)",
+    "Picks the rectangle from three shapes (CG-8)",
+    "Talks about one thing they do with family (CG-4)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Who Is in My Family?",
+      "homeConnection": "Send a family photo if not sent already; talk about who is in it.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Family photo talk",
+          "objective": "Name family members.",
+          "materials": "Family photos from home, a family picture chart",
+          "steps": [
+            "Show the chart: mummy, papa, didi, bhaiya, dadi, dada, nani, nana.",
+            "Each child points to people in their photo and names them.",
+            "Ask: who lives in your home?"
+          ],
+          "assessment": "Child names three family members.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number 4",
+          "objective": "Understand 'four' as a quantity.",
+          "materials": "Blocks, number 4 card",
+          "steps": [
+            "Count four claps, four jumps.",
+            "Children pick four blocks.",
+            "Show the 4 card; trace it in the air."
+          ],
+          "assessment": "Child picks exactly four blocks.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Family finger puppets",
+          "objective": "Make simple puppets for family members.",
+          "materials": "Paper strips, crayons, tape",
+          "steps": [
+            "Draw faces on paper strips.",
+            "Tape them into rings for fingers.",
+            "Name each finger puppet."
+          ],
+          "assessment": "Child makes two puppets and names them.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Finger Family\"",
+          "objective": "Recite with finger actions.",
+          "materials": "Finger puppets",
+          "steps": [
+            "Sing 'Daddy finger, daddy finger, where are you?'",
+            "Children wiggle the right finger.",
+            "Add a verse for dadi and nani."
+          ],
+          "assessment": "Child joins the rhyme with actions.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Orange Day",
+      "homeConnection": "Find something orange at home: a carrot, an orange, a cloth.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Family picture book reading",
+          "objective": "Listen to a picture story and answer.",
+          "materials": "Picture book about a family day out",
+          "steps": [
+            "Read slowly, showing pictures.",
+            "Ask: who went? Where did they go?",
+            "Children tell where they go with family."
+          ],
+          "assessment": "Child answers one question.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Orange: find and sort",
+          "objective": "Recognise the colour orange.",
+          "materials": "Oranges, carrots, orange blocks, mixed blocks",
+          "steps": [
+            "Show orange things; say 'orange'.",
+            "Sort into orange and not-orange.",
+            "Peel and smell an orange."
+          ],
+          "assessment": "Child picks orange from three colours.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Orange peel art",
+          "objective": "Use natural material in art.",
+          "materials": "Dried orange peel pieces, glue, chart with a sun outline",
+          "steps": [
+            "Tear peel into small pieces.",
+            "Paste inside the outline.",
+            "Talk about the smell and feel."
+          ],
+          "assessment": "Child pastes peel pieces inside the outline.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Little Orange Seed\" (family helps)",
+          "objective": "Talk about helping at home.",
+          "materials": "Picture cards",
+          "steps": [
+            "A child plants a seed with her grandmother; the family waters it.",
+            "Ask: how do you help at home?",
+            "Act out watering a plant."
+          ],
+          "assessment": "Child says one way they help at home.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Rectangle and Cross Lines",
+      "homeConnection": "Count four spoons with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: plus (cross) line",
+          "objective": "Draw a standing line and a sleeping line that cross.",
+          "materials": "Sand tray, sticks, crayons",
+          "steps": [
+            "Make a plus with two sticks.",
+            "Draw it in the sand tray: down first, then across.",
+            "Nursery: draw plus signs on chart paper. Playgroup: make plus shapes with sticks."
+          ],
+          "assessment": "Nursery child draws a plus.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Rectangle shape",
+          "objective": "Recognise a rectangle.",
+          "materials": "Rectangle cut-outs, books, door picture",
+          "steps": [
+            "Show a rectangle: two long sides, two short sides.",
+            "Find rectangles: door, book, board.",
+            "Compare with a square."
+          ],
+          "assessment": "Child picks the rectangle.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Pretend play: family kitchen",
+          "objective": "Play family roles and share tasks.",
+          "materials": "Toy kitchen set, dolls",
+          "steps": [
+            "Children choose roles: mummy, papa, child, dadi.",
+            "Cook, serve and clean up in play.",
+            "Talk: who does what at home?"
+          ],
+          "assessment": "Child plays a role and helps tidy up.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Music: family band",
+          "objective": "Make rhythm together.",
+          "materials": "Shakers, spoons, plates",
+          "steps": [
+            "Each 'family member' gets an instrument.",
+            "Play loud, soft, fast, slow together.",
+            "March as a family band."
+          ],
+          "assessment": "Child keeps the beat with the group.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "My Grandparents",
+      "homeConnection": "Ask grandparents to tell your child a story or song from their childhood.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Grandparents' day talk",
+          "objective": "Speak about grandparents.",
+          "materials": "Photos of grandparents (optional)",
+          "steps": [
+            "Ask: what do you call your grandparents?",
+            "What do they do with you?",
+            "Teach a short thank-you sentence for them."
+          ],
+          "assessment": "Child says one sentence about a grandparent.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Big and small: family sizes",
+          "objective": "Compare tall and short, big and small.",
+          "materials": "Pictures of family members of different heights",
+          "steps": [
+            "Arrange family pictures from tallest to shortest.",
+            "Who is the smallest? Who is the biggest?",
+            "Children line up by height with help."
+          ],
+          "assessment": "Child picks tallest and shortest.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Old and new objects",
+          "objective": "Notice old and new things.",
+          "materials": "Old coin, old photo, new phone picture",
+          "steps": [
+            "Show old and new objects.",
+            "Ask: which is old? Which is new?",
+            "Talk about how grandparents lived."
+          ],
+          "assessment": "Child tells old from new.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Traditional game: Lal Pari, Neeli Pari",
+          "objective": "Play a traditional circle game.",
+          "materials": "Open space",
+          "steps": [
+            "Teach the simple circle game.",
+            "Play in a group.",
+            "Talk: our grandparents played this too."
+          ],
+          "assessment": "Child joins the game.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Family Day (theme day)",
+      "homeConnection": "Weekend: do one small job with your family, like folding clothes.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Show-and-tell: my family photo",
+          "objective": "Speak about family in front of the group.",
+          "materials": "Family photos",
+          "steps": [
+            "Each child shows the photo: 'This is my papa.'",
+            "Friends ask one question.",
+            "Pin photos on the family tree board."
+          ],
+          "assessment": "Child names two people in the photo.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Recap: four, orange, rectangle",
+          "objective": "Revise the week's concepts.",
+          "materials": "Orange rectangles and other shapes",
+          "steps": [
+            "Pick four orange rectangles.",
+            "Sort shapes by colour.",
+            "Count aloud together."
+          ],
+          "assessment": "Teacher fills the weekly checklist.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Family tree craft",
+          "objective": "Make a simple family tree.",
+          "materials": "Tree outline, small circles, crayons, glue",
+          "steps": [
+            "Draw faces of family members on circles.",
+            "Paste them on the tree.",
+            "Name each person."
+          ],
+          "assessment": "Child pastes and names three faces.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Family dance and goodbye",
+          "objective": "Celebrate the week.",
+          "materials": "Music",
+          "steps": [
+            "Dance to a family song.",
+            "Hug a friend.",
+            "Stickers and goodbye."
+          ],
+          "assessment": "Child joins the dance.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

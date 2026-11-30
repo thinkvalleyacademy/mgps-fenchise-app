@@ -1,0 +1,350 @@
+{
+  "weekNo": 8,
+  "title": "Rooms and Things at Home",
+  "learningOutcome": "Children name rooms and common things at home, recognise purple, count 1 to 5, use 'on' and 'under', and draw wavy lines.",
+  "assessmentChecklist": [
+    "Names three rooms at home (CG-9)",
+    "Picks purple from three colours (CG-2)",
+    "Counts and picks 1 to 5 objects (CG-8)",
+    "Uses 'on' and 'under' correctly (CG-7)",
+    "Matches a thing to its room (CG-7)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Rooms in My Home",
+      "homeConnection": "Walk through your home and name each room with your child.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rooms talk",
+          "objective": "Name rooms in a home.",
+          "materials": "Picture cards: kitchen, bedroom, bathroom, living room",
+          "steps": [
+            "Show each card; say the name.",
+            "Ask: what do we do here?",
+            "Children act: cooking, sleeping, bathing."
+          ],
+          "assessment": "Child names three rooms.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "On and under",
+          "objective": "Understand 'on' and 'under'.",
+          "materials": "A small table, soft toys",
+          "steps": [
+            "Put the teddy on the table, then under it.",
+            "Children follow instructions.",
+            "Children crawl under and stand on a mat."
+          ],
+          "assessment": "Child follows 'on' and 'under' instructions.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Which room? sorting",
+          "objective": "Match things to rooms.",
+          "materials": "Picture cards: pan, bed, soap, sofa; room charts",
+          "steps": [
+            "Show a pan: which room?",
+            "Children place cards on the right room chart.",
+            "Talk about one mix-up."
+          ],
+          "assessment": "Child matches three things to rooms.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Rhyme: \"Teddy Bear, Teddy Bear\"",
+          "objective": "Recite with big actions.",
+          "materials": "None",
+          "steps": [
+            "Teddy bear, teddy bear, turn around, touch the ground.",
+            "Go upstairs, say your prayers, switch off the light.",
+            "Repeat slowly, then fast."
+          ],
+          "assessment": "Child does all actions.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Purple Day",
+      "homeConnection": "Find something purple at home: brinjal, a grape, a cloth.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Purple talk",
+          "objective": "Use the word 'purple'.",
+          "materials": "Brinjal, grapes, purple cloth",
+          "steps": [
+            "Show purple things and say 'purple'.",
+            "Mix red and blue paint to make purple.",
+            "Children say 'This is purple.'"
+          ],
+          "assessment": "Child names purple.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Purple and pink sort",
+          "objective": "Tell purple from pink.",
+          "materials": "Purple and pink objects",
+          "steps": [
+            "Two baskets: purple and pink.",
+            "Children sort one at a time.",
+            "Count each basket."
+          ],
+          "assessment": "Child picks purple from three colours.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Grape bunch dabbing",
+          "objective": "Make a picture with finger dots.",
+          "materials": "Purple paint, paper with a stem outline",
+          "steps": [
+            "Dab purple dots to make grapes.",
+            "Add a green leaf.",
+            "Count the grapes up to five."
+          ],
+          "assessment": "Child dabs a bunch of grapes.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Very Busy Kitchen\" (what is in the kitchen)",
+          "objective": "Listen and name kitchen things.",
+          "materials": "Toy kitchen items, picture cards",
+          "steps": [
+            "Tell a short story of a family making rotis.",
+            "Show each item as it comes: tawa, belan, bowl.",
+            "Ask: what helps at home in your kitchen?"
+          ],
+          "assessment": "Child names two kitchen things.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Wavy Lines and Water",
+      "homeConnection": "Let your child pour water from one cup to another at bath time.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: wavy line",
+          "objective": "Draw a wavy line.",
+          "materials": "Sand tray, ribbon, crayons",
+          "steps": [
+            "Wave a ribbon like water.",
+            "Draw waves in the sand: up and over, up and over.",
+            "Nursery: draw wavy lines on chart paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws a wavy line.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting 1 to 5 with things at home",
+          "objective": "Count real objects to five.",
+          "materials": "Spoons, cups, plates",
+          "steps": [
+            "Set the table for five dolls.",
+            "Count plates, cups and spoons.",
+            "Ask: is there one for each?"
+          ],
+          "assessment": "Child counts five items.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Water play: pour and fill",
+          "objective": "Feel and pour water.",
+          "materials": "Tubs, cups, jugs, aprons",
+          "steps": [
+            "Pour water from a jug into cups.",
+            "Talk: full, empty.",
+            "Wipe up spills together."
+          ],
+          "assessment": "Child pours without spilling much.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-3",
+          "topic": "Movement: waves and ripples",
+          "objective": "Move like water.",
+          "materials": "Parachute or big cloth",
+          "steps": [
+            "Hold the cloth edges and make small waves, then big waves.",
+            "Put a ball on top and keep it rolling.",
+            "Lie down and rest."
+          ],
+          "assessment": "Child moves the cloth with the group.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Things We Use",
+      "homeConnection": "Ask your child to bring you five things from one room.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Feely bag: things at home",
+          "objective": "Guess objects by touch.",
+          "materials": "Cloth bag, spoon, comb, brush, cup",
+          "steps": [
+            "Put one hand in the bag.",
+            "Feel and guess.",
+            "Take it out and name it."
+          ],
+          "assessment": "Child guesses two objects.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Big and small things at home",
+          "objective": "Compare sizes.",
+          "materials": "Big and small spoons, cups, pillows",
+          "steps": [
+            "Show a big and a small spoon.",
+            "Which is big? Which is small?",
+            "Children find big and small pairs."
+          ],
+          "assessment": "Child picks big and small.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Pretend play: my home corner",
+          "objective": "Play home roles and share jobs.",
+          "materials": "Toy kitchen, dolls, bed",
+          "steps": [
+            "Children choose a room to play in.",
+            "Cook, sleep, clean in play.",
+            "Tidy the corner at the end."
+          ],
+          "assessment": "Child plays a role and tidies up.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Song: \"Ding Dong Bell\" and home sounds",
+          "objective": "Listen to and copy sounds.",
+          "materials": "Bell, pressure-cooker whistle recording, doorbell",
+          "steps": [
+            "Play home sounds; children guess.",
+            "Sing 'Ding Dong Bell'.",
+            "Make home sounds together."
+          ],
+          "assessment": "Child names two home sounds.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Rooms Day (theme day)",
+      "homeConnection": "Weekend: let your child help arrange shoes in pairs.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rooms quiz with pictures",
+          "objective": "Name rooms and things.",
+          "materials": "Room and object cards",
+          "steps": [
+            "Show a thing; children name the room.",
+            "Children ask a friend.",
+            "Clap for every answer."
+          ],
+          "assessment": "Child names two rooms.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Recap: 1 to 5, purple, on and under",
+          "objective": "Revise the week.",
+          "materials": "Purple blocks, a table",
+          "steps": [
+            "Put three purple blocks on the table and two under it.",
+            "Count all of them.",
+            "Find purple in class."
+          ],
+          "assessment": "Teacher fills the weekly checklist.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "My room collage",
+          "objective": "Make a room picture.",
+          "materials": "Magazine cut-outs of furniture, glue, paper",
+          "steps": [
+            "Choose a bed, a lamp, a table.",
+            "Paste them on paper.",
+            "Tell what is in your room."
+          ],
+          "assessment": "Child pastes three things and names them.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Goodbye dance",
+          "objective": "Celebrate the week.",
+          "materials": "Music",
+          "steps": [
+            "Dance to a favourite song.",
+            "Wave goodbye.",
+            "Stickers for everyone."
+          ],
+          "assessment": "Child joins the dance.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

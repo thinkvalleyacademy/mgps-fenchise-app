@@ -1,0 +1,350 @@
+{
+  "weekNo": 9,
+  "title": "Good Habits",
+  "learningOutcome": "Children practise washing hands, brushing teeth, eating and sharing politely, use 'please', 'thank you' and 'sorry', count to 5, recognise brown, and draw round-and-round circles.",
+  "assessmentChecklist": [
+    "Washes hands in the right steps (CG-1)",
+    "Uses please, thank you and sorry (CG-4)",
+    "Picks brown from three colours (CG-2)",
+    "Counts 1 to 5 and shows fingers (CG-8)",
+    "Waits for a turn in a game (CG-4)"
+  ],
+  "trackNote": "Playgroup: about 20-minute blocks, play-based; skip crayon strokes (use finger, sand and big body movements). Nursery: full 25-minute blocks.",
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Clean Hands",
+      "homeConnection": "Wash hands with your child before every meal this week.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Hand-washing steps",
+          "objective": "Wash hands in the right order.",
+          "materials": "Soap, water, towel, steps chart",
+          "steps": [
+            "Show the steps: wet, soap, rub palms, backs, fingers, rinse, dry.",
+            "Sing a short song while rubbing.",
+            "Each child washes hands with help."
+          ],
+          "assessment": "Child washes hands in order.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Counting 1 to 5: soap bubbles",
+          "objective": "Count to five in play.",
+          "materials": "Bubble wand",
+          "steps": [
+            "Blow bubbles.",
+            "Children pop and count up to five.",
+            "Show fingers for each count."
+          ],
+          "assessment": "Child counts to five.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "Germs glitter play",
+          "objective": "See how dirt spreads and washes off.",
+          "materials": "Glitter, water, soap",
+          "steps": [
+            "Put a little glitter on hands; shake a friend's hand.",
+            "Try to rinse with water only.",
+            "Now wash with soap; see the difference."
+          ],
+          "assessment": "Child says soap cleans hands.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Rhyme: \"This Is the Way We Wash Our Hands\"",
+          "objective": "Sing healthy habits.",
+          "materials": "None",
+          "steps": [
+            "Sing verses: wash our hands, brush our teeth, comb our hair.",
+            "Children act each verse.",
+            "End with clean hands up!"
+          ],
+          "assessment": "Child sings and acts.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Magic Words",
+      "homeConnection": "Praise your child each time they say please, thank you or sorry.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Magic words: please, thank you, sorry",
+          "objective": "Use polite words.",
+          "materials": "Picture cards of children sharing and helping",
+          "steps": [
+            "Show cards; which magic word fits?",
+            "Practise: 'Please give me', 'Thank you', 'Sorry'.",
+            "Role-play in pairs."
+          ],
+          "assessment": "Child uses one magic word.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Taking turns: ball game",
+          "objective": "Wait for a turn.",
+          "materials": "A ball",
+          "steps": [
+            "Sit in a circle and roll the ball.",
+            "Say the name of the person you roll to.",
+            "Wait with hands on knees."
+          ],
+          "assessment": "Child waits for a turn.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Physical · CG-2",
+          "topic": "Brown day: what is brown?",
+          "objective": "Recognise brown.",
+          "materials": "Bread, a chapati, a potato, brown blocks",
+          "steps": [
+            "Show brown things and say 'brown'.",
+            "Sort brown and not brown.",
+            "Find brown in the class."
+          ],
+          "assessment": "Child picks brown from three colours.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Story: \"The Magic Words\"",
+          "objective": "Understand why polite words matter.",
+          "materials": "Picture cards",
+          "steps": [
+            "A child forgets to say please and nobody helps; then she says please.",
+            "Ask: what changed?",
+            "Children act the story."
+          ],
+          "assessment": "Child says the magic word from the story.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Healthy Teeth and Food",
+      "homeConnection": "Brush your child's teeth twice a day and let them try one new vegetable.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Brushing teeth",
+          "objective": "Brush teeth the right way.",
+          "materials": "Big model of teeth, toothbrush",
+          "steps": [
+            "Show brushing up-down and round, inside and out.",
+            "Children pretend brush with a finger.",
+            "Talk: brush morning and night."
+          ],
+          "assessment": "Child shows brushing actions.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Healthy and junk food",
+          "objective": "Tell healthy food from junk food.",
+          "materials": "Picture cards: fruits, vegetables, chips, sweets",
+          "steps": [
+            "Show each card.",
+            "Sort into happy plate and sad plate.",
+            "Children name their favourite fruit."
+          ],
+          "assessment": "Child picks two healthy foods.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "Pre-writing: round and round circles",
+          "objective": "Draw circles in one motion.",
+          "materials": "Sand tray, crayons, chart",
+          "steps": [
+            "Stir a pretend pot round and round.",
+            "Draw circles in the sand.",
+            "Nursery: draw circles on chart paper. Playgroup: sand and finger only."
+          ],
+          "assessment": "Nursery child draws a closed circle.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Brown play-dough rotis",
+          "objective": "Roll and flatten dough.",
+          "materials": "Brown play-dough, rolling pins",
+          "steps": [
+            "Make balls; flatten into rotis.",
+            "Count the rotis up to five.",
+            "Serve to a friend: 'Please eat.'"
+          ],
+          "assessment": "Child rolls a roti and counts.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Sharing and Caring",
+      "homeConnection": "Let your child share a snack with a family member.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Sharing talk",
+          "objective": "Know why we share.",
+          "materials": "Toys, picture cards",
+          "steps": [
+            "Show two children with one toy: what can they do?",
+            "Talk about taking turns and sharing.",
+            "Practise: 'Can I have a turn, please?'"
+          ],
+          "assessment": "Child uses the sharing sentence.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "One for you, one for me",
+          "objective": "Share objects equally one by one.",
+          "materials": "Counters, two plates",
+          "steps": [
+            "Give one to the friend, one to me, until all are gone.",
+            "Count each plate.",
+            "Ask: is it fair?"
+          ],
+          "assessment": "Child shares objects one by one.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Socio-emotional · CG-5",
+          "topic": "Tidy-up race",
+          "objective": "Put things back after play.",
+          "materials": "Toys, baskets",
+          "steps": [
+            "Set a short song timer.",
+            "Everyone tidies before the song ends.",
+            "Clap for a clean class."
+          ],
+          "assessment": "Child puts away toys.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Music: magic words song",
+          "objective": "Sing polite words.",
+          "materials": "None",
+          "steps": [
+            "Sing a simple song: 'Please and thank you, sorry too.'",
+            "Children clap the rhythm.",
+            "Sing softly, then loudly."
+          ],
+          "assessment": "Child sings the song.",
+          "durationMinutes": 25
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "Good Habits Day (theme day)",
+      "homeConnection": "Weekend: make a 'good habits' star chart at home.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Good habits show-and-tell",
+          "objective": "Speak about a good habit.",
+          "materials": "Habit picture cards",
+          "steps": [
+            "Each child picks a card and says what the habit is.",
+            "Act it out.",
+            "Friends clap."
+          ],
+          "assessment": "Child names one good habit.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Recap: brown, 1 to 5, circles",
+          "objective": "Revise the week.",
+          "materials": "Brown counters, number cards",
+          "steps": [
+            "Count brown counters to five.",
+            "Draw a circle in the air.",
+            "Find brown things."
+          ],
+          "assessment": "Teacher fills the weekly checklist.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery and art corner",
+          "learningDomain": "Positive learning habits · CG-13",
+          "topic": "Good habits star chart",
+          "objective": "Make a chart to take home.",
+          "materials": "Chart strips, star stickers, crayons",
+          "steps": [
+            "Teacher draws pictures: brush, wash hands, tidy up.",
+            "Children colour the pictures.",
+            "Take home to add stars each day."
+          ],
+          "assessment": "Child colours the chart.",
+          "durationMinutes": 25
+        },
+        {
+          "periodNo": 4,
+          "subject": "Story, music and movement",
+          "learningDomain": "Physical · CG-1",
+          "topic": "Healthy snack party",
+          "objective": "Eat together with good manners.",
+          "materials": "Fruit pieces from home",
+          "steps": [
+            "Wash hands first.",
+            "Share fruit pieces and say thank you.",
+            "Clean up together."
+          ],
+          "assessment": "Child washes hands and shares.",
+          "durationMinutes": 25
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "weekNo": 7,
+  "title": "My Home",
+  "learningOutcome": "Children settle back after the break, read -ed and -en words, use sight words here and there, subtract within 10 with objects, write त, थ and द, and describe kinds of houses.",
+  "assessmentChecklist": [
+    "Reads -ed and -en words (CG-11)",
+    "Reads here and there in a sentence (CG-11)",
+    "Subtracts within 10 using objects (CG-8)",
+    "Writes त, थ and द (CG-10)",
+    "Names four kinds of houses and their material (CG-6)"
+  ],
+  "trackNote": null,
+  "days": [
+    {
+      "day": "MONDAY",
+      "title": "Welcome Back: My Home",
+      "homeConnection": "Ask your child to read one short sentence to you every day.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Word family -ed: bed, red, fed, led",
+          "objective": "Read and build -ed words.",
+          "materials": "Word family house chart, letter cards",
+          "steps": [
+            "Revise -at, -op, -un families from earlier.",
+            "Build -ed words by changing the first letter.",
+            "Read: 'The bed is red.'"
+          ],
+          "assessment": "Child reads four -ed words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Take away with objects",
+          "objective": "Understand subtraction as taking away.",
+          "materials": "Counters, small toys",
+          "steps": [
+            "Show 6 toys; take away 2. How many left?",
+            "Children act with counters.",
+            "Say: '6 take away 2 is 4.'"
+          ],
+          "assessment": "Child solves three take-away sums with objects.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन त — त से तरबूज",
+          "objective": "Recognise and write त.",
+          "materials": "त card, watermelon picture",
+          "steps": [
+            "Say 'त से तरबूज'.",
+            "Show strokes.",
+            "Write a row of त."
+          ],
+          "assessment": "Child writes त.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "Draw and label my home",
+          "objective": "Draw a home and label parts.",
+          "materials": "Paper, crayons, label strips",
+          "steps": [
+            "Draw your home.",
+            "Copy labels: door, window, roof.",
+            "Share with a friend."
+          ],
+          "assessment": "Child labels three parts.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "TUESDAY",
+      "title": "Kinds of Houses",
+      "homeConnection": "Talk with your child about different houses you have seen.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Word family -en: hen, ten, pen, men",
+          "objective": "Read and build -en words.",
+          "materials": "Letter cards, pictures",
+          "steps": [
+            "Build -en words.",
+            "Read: 'Ten hens in a pen.'",
+            "Match words to pictures."
+          ],
+          "assessment": "Child reads four -en words.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Subtraction stories",
+          "objective": "Solve take-away stories.",
+          "materials": "Story cards, counters",
+          "steps": [
+            "'5 birds sat on a wall; 2 flew away.'",
+            "Act with counters.",
+            "Write the number left."
+          ],
+          "assessment": "Child solves two stories.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Socio-emotional · CG-6",
+          "topic": "Houses around the world",
+          "objective": "Know houses suit weather and place.",
+          "materials": "Pictures: hut, flat, igloo, houseboat, tent, stilt house",
+          "steps": [
+            "Show each house.",
+            "Ask: why is the stilt house high? Why is the igloo made of ice?",
+            "Match houses to weather cards."
+          ],
+          "assessment": "Child explains one house.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Story: \"The Three Little Pigs\" retelling",
+          "objective": "Retell a story in order.",
+          "materials": "Picture cards",
+          "steps": [
+            "Teacher tells the story.",
+            "Children put picture cards in order.",
+            "Retell in groups."
+          ],
+          "assessment": "Child retells in order.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "WEDNESDAY",
+      "title": "Here and There",
+      "homeConnection": "Play 'here and there' with toys at home.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Sight words: here, there",
+          "objective": "Read here and there.",
+          "materials": "Sight word cards, toys",
+          "steps": [
+            "Show the words; read together.",
+            "'The ball is here. The cat is there.'",
+            "Children point and read."
+          ],
+          "assessment": "Child reads both words in a sentence.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Subtraction with the minus sign",
+          "objective": "Write a subtraction number sentence.",
+          "materials": "Counters, slate",
+          "steps": [
+            "Show 7 - 3 = 4 with counters.",
+            "Introduce the minus sign.",
+            "Children write two sums."
+          ],
+          "assessment": "Child writes a subtraction sentence.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन थ — थ से थाली",
+          "objective": "Recognise and write थ.",
+          "materials": "थ card, plate",
+          "steps": [
+            "Say 'थ से थाली'.",
+            "Compare त and थ.",
+            "Write थ."
+          ],
+          "assessment": "Child writes थ.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Aesthetic and cultural · CG-12",
+          "topic": "House model with boxes",
+          "objective": "Build a house model.",
+          "materials": "Small boxes, paper, glue",
+          "steps": [
+            "Make walls and roof.",
+            "Cut doors and windows with help.",
+            "Present the model."
+          ],
+          "assessment": "Child completes a model.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "THURSDAY",
+      "title": "Parts and Materials of a House",
+      "homeConnection": "Ask your child what your home is made of.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Reading sentences: home",
+          "objective": "Read short sentences.",
+          "materials": "Sentence strips",
+          "steps": [
+            "Read: 'The hen is in the pen.' 'The bed is here.'",
+            "Match sentences to pictures.",
+            "Children read to a partner."
+          ],
+          "assessment": "Child reads two sentences.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Subtraction practice",
+          "objective": "Subtract within 10.",
+          "materials": "Light worksheet, counters",
+          "steps": [
+            "Solve picture sums: cross out and count.",
+            "Use counters if needed.",
+            "Check with a partner."
+          ],
+          "assessment": "Child solves five sums.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Discovery corner",
+          "learningDomain": "Cognitive · CG-7",
+          "topic": "What is a house made of?",
+          "objective": "Know building materials.",
+          "materials": "Brick, wood, stone, cement, mud samples or pictures",
+          "steps": [
+            "Show each material.",
+            "Ask: which is strong? Which is used for doors?",
+            "Sort pictures by material."
+          ],
+          "assessment": "Child names three materials.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Language and literacy · CG-9",
+          "topic": "Rhyme: \"Ghar\" (Hindi poem)",
+          "objective": "Recite a Hindi poem.",
+          "materials": "Poem chart",
+          "steps": [
+            "Read the short poem.",
+            "Children recite line by line.",
+            "Act the poem."
+          ],
+          "assessment": "Child recites two lines.",
+          "durationMinutes": 35
+        }
+      ]
+    },
+    {
+      "day": "FRIDAY",
+      "title": "My Home (theme day)",
+      "homeConnection": "Weekend: let your child write a list of the rooms in your home.",
+      "periods": [
+        {
+          "periodNo": 1,
+          "subject": "Language play (English)",
+          "learningDomain": "Language and literacy · CG-11",
+          "topic": "Phonics recap: word families",
+          "objective": "Read word families learned.",
+          "materials": "Word cards",
+          "steps": [
+            "Sort words by family.",
+            "Read -ed, -en words.",
+            "Make a new word."
+          ],
+          "assessment": "Teacher records words read.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 2,
+          "subject": "Number and thinking play",
+          "learningDomain": "Cognitive · CG-8",
+          "topic": "Number check: add and subtract",
+          "objective": "Revise addition and subtraction to 10.",
+          "materials": "Counters, quiz cards",
+          "steps": [
+            "Mixed sums: add or take away?",
+            "Use counters.",
+            "Write the answers."
+          ],
+          "assessment": "Child solves four sums.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 3,
+          "subject": "Language play (Hindi)",
+          "learningDomain": "Language and literacy · CG-10",
+          "topic": "व्यंजन द — द से दवात",
+          "objective": "Recognise and write द.",
+          "materials": "द card, ink pot",
+          "steps": [
+            "Say 'द से दवात'.",
+            "Read त थ द.",
+            "Write द."
+          ],
+          "assessment": "Child writes द.",
+          "durationMinutes": 35
+        },
+        {
+          "periodNo": 4,
+          "subject": "Art, story and movement",
+          "learningDomain": "Socio-emotional · CG-4",
+          "topic": "Show-and-tell: my home",
+          "objective": "Speak about home with confidence.",
+          "materials": "Drawing or model",
+          "steps": [
+            "Each child speaks three sentences.",
+            "Friends ask one question.",
+            "Display work."
+          ],
+          "assessment": "Child speaks three sentences.",
+          "durationMinutes": 35
+        }
+      ]
+    }
+  ]
+}
