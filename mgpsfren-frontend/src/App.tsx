@@ -10,6 +10,8 @@ import AuditLogModule from './components/AuditLogModule';
 import UserLinksModal from './components/UserLinksModal';
 import ParentPortalModule from './components/ParentPortalModule';
 import ReportsModule from './components/ReportsModule';
+import FranchiseDashboard from './components/FranchiseDashboard';
+import TeacherTodayDashboard from './components/TeacherTodayDashboard';
 import { ClassScheduleModule } from './components/ClassScheduleModule';
 import { CurriculumModule } from './components/CurriculumModule';
 import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, deleteSchool, registerUser, fetchUsers, updateUser, updateUserStatus, deleteUser, setAuthToken, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl } from './api';
@@ -113,9 +115,6 @@ const moduleDefinitions: Record<string, { description: string }> = {
   Attendance: {
     description: 'Track attendance and review daily attendance reports.'
   },
-  'Academic Structure': {
-    description: 'Create and manage your academic hierarchy and curriculum.'
-  },
   Examination: {
     description: 'Exams, marks, progress reports and report cards.'
   },
@@ -130,13 +129,6 @@ const moduleDefinitions: Record<string, { description: string }> = {
   }
 };
 
-function formatCurrency(value: number) {
-  return new Intl.NumberFormat('en-IN', {
-    style: 'currency',
-    currency: 'INR',
-    maximumFractionDigits: 0
-  }).format(value);
-}
 
 export default function App() {
   const isSetupRoute = window.location.pathname === '/setup/superadmin';
@@ -269,8 +261,8 @@ export default function App() {
     const moduleMap: Record<string, string[]> = {
       SUPER_ADMIN: ['Dashboard', 'School Management', 'User Management', 'Subscription Management', 'Enquiries', 'Audit Logs', 'Reports'],
       SCHOOL_ADMIN: ['Dashboard', 'Academic Session', 'Class Management', 'Section Management', 'Subject Management', 'User Management', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Curriculum', 'Attendance', 'Examination', 'Communication', 'Reports'],
-      STAFF: ['Dashboard', 'Timetable', 'Curriculum', 'Academic Structure', 'Attendance', 'Communication'],
-      TEACHER: ['Dashboard', 'Curriculum', 'Timetable', 'Attendance', 'Examination', 'Academic Structure', 'Communication'],
+      STAFF: ['Dashboard', 'Timetable', 'Curriculum', 'Attendance', 'Communication'],
+      TEACHER: ['Dashboard', 'Curriculum', 'Timetable', 'Attendance', 'Examination', 'Communication'],
       STUDENT: ['My Child', 'Communication'],
       PARENT: ['My Child', 'Curriculum', 'Communication'],
       ACCOUNTANT: ['Dashboard', 'Timetable', 'Fees', 'Reports']
@@ -279,27 +271,6 @@ export default function App() {
     return moduleMap[role] ?? ['Dashboard'];
   }
 
-  const dashboardMetrics = useMemo(() => {
-    const totalSchools = schools.length;
-    const activeSchools = schools.filter((school) => school.status === 'ACTIVE').length;
-    const suspendedSchools = schools.filter((school) => school.status === 'SUSPENDED').length;
-    const inactiveSchools = schools.filter((school) => school.status === 'INACTIVE').length;
-    const totalStudents = schools.reduce((sum, school) => sum + (school.subscriptionPlan?.maxStudents ?? 0), 0);
-    const totalStaff = schools.reduce((sum, school) => sum + (school.subscriptionPlan?.maxStaff ?? 0), 0);
-    const estimatedRevenue = totalSchools * 12500;
-
-    return {
-      totalSchools,
-      activeSchools,
-      suspendedSchools,
-      inactiveSchools,
-      totalStudents,
-      totalStaff,
-      estimatedRevenue
-    };
-  }, [schools]);
-
-  const topSchools = useMemo(() => schools.slice(0, 3), [schools]);
 
   const selectedSchool = useMemo(() => {
     if (!selectedSchoolId) return null;
@@ -719,6 +690,9 @@ export default function App() {
         );
 
       case 'Dashboard':
+        if (authProfile?.role === 'TEACHER' && schoolId) {
+          return <TeacherTodayDashboard schoolId={schoolId} onOpen={setSelectedModule} />;
+        }
         if (authProfile?.schoolId) {
           return (
             <section className="module-panel">
@@ -733,75 +707,7 @@ export default function App() {
             </section>
           );
         }
-
-        return (
-          <section className="module-panel">
-            <div className="module-header">
-              <div>
-                <p className="section-label">Dashboard</p>
-                <h2>Franchise summary and operational highlights</h2>
-              </div>
-              <span className="badge">Overview</span>
-            </div>
-
-            <div className="module-card-grid">
-              <article className="module-card">
-                <h4>Total schools</h4>
-                <p>{dashboardMetrics.totalSchools} registered schools across the franchise.</p>
-              </article>
-              <article className="module-card">
-                <h4>Active schools</h4>
-                <p>{dashboardMetrics.activeSchools} schools currently operating.</p>
-              </article>
-              <article className="module-card">
-                <h4>Attendance coverage</h4>
-                <p>{dashboardMetrics.inactiveSchools} inactive / {dashboardMetrics.suspendedSchools} suspended records.</p>
-              </article>
-              <article className="module-card">
-                <h4>Estimated revenue</h4>
-                <p>{formatCurrency(dashboardMetrics.estimatedRevenue)}</p>
-              </article>
-            </div>
-
-            <div className="module-card-grid" style={{ marginTop: '18px' }}>
-              <article className="module-card">
-                <h4>Students capacity</h4>
-                <p>{dashboardMetrics.totalStudents.toLocaleString('en-IN')} seats across current subscriptions.</p>
-              </article>
-              <article className="module-card">
-                <h4>Staff coverage</h4>
-                <p>{dashboardMetrics.totalStaff.toLocaleString('en-IN')} staff capacity configured.</p>
-              </article>
-            </div>
-
-            <div className="module-header" style={{ marginTop: '30px' }}>
-              <div>
-                <p className="section-label">Top schools</p>
-                <h2>Recently loaded school records</h2>
-              </div>
-            </div>
-
-            {topSchools.length === 0 ? (
-              <div className="empty-state">
-                <strong>No school records yet</strong>
-                <p>School data will appear here after your first successful fetch from the backend.</p>
-              </div>
-            ) : (
-              <div className="module-card-grid">
-                {topSchools.map((school) => (
-                  <article key={school.schoolId} className="module-card">
-                    <h4>{school.name}</h4>
-                    <p>{school.adminEmail}</p>
-                    <div className="registry-meta">
-                      <span>{school.status}</span>
-                      <span>{school.subscriptionPlan?.planName ?? 'No plan'}</span>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
-          </section>
-        );
+        return <FranchiseDashboard schools={schools} onOpenReports={() => setSelectedModule('Reports')} />;
 
       case 'User Management':
         return renderUserManagementPanel();
@@ -903,36 +809,8 @@ export default function App() {
         return <ExamModule schoolId={schoolId!} schoolName={tenantOverview?.school.schoolName} />;
 
       case 'Communication':
-        return <CommunicationModule schoolId={schoolId!} canPost={['SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER'].includes(authProfile?.role ?? '')} />;
+        return <CommunicationModule schoolId={schoolId!} canPost={['SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER'].includes(authProfile?.role ?? '')} canRunAlerts={['SCHOOL_ADMIN', 'PRINCIPAL'].includes(authProfile?.role ?? '')} />;
 
-      case 'Academic Structure':
-        return (
-          <section className="module-panel">
-            <div className="module-header">
-              <div>
-                <p className="section-label">{selectedModule}</p>
-                <h2>{moduleDefinitions[selectedModule]?.description ?? 'Module details'}</h2>
-              </div>
-              <span className="badge">{selectedModule}</span>
-            </div>
-
-            <div className="module-card-grid">
-              <article className="module-card">
-                <h4>Overview</h4>
-                <p>Build and manage the main features for the {selectedModule.toLowerCase()} workflow.</p>
-              </article>
-              <article className="module-card">
-                <h4>Next action</h4>
-                <p>Use this space to add quick create actions and list views for this module.</p>
-              </article>
-              <span className="badge">{selectedModule}</span>
-            </div>
-            <div className="empty-state">
-              <strong>Module interface is under construction.</strong>
-              <p>The selected module will be expanded here as part of ongoing UI development.</p>
-            </div>
-          </section>
-        );
     }
   }
 

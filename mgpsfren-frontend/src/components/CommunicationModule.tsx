@@ -6,6 +6,7 @@ import {
   fetchMyNotifications,
   markNotificationRead,
   postAnnouncement,
+  runParentAlerts,
   type Announcement,
   type InboxNotification
 } from '../api';
@@ -25,7 +26,26 @@ function formatDate(iso?: string | null): string {
   return d.toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 }
 
-export default function CommunicationModule({ schoolId, canPost }: { schoolId: string; canPost: boolean }) {
+export default function CommunicationModule({ schoolId, canPost, canRunAlerts = false }: { schoolId: string; canPost: boolean; canRunAlerts?: boolean }) {
+  const [alertSummary, setAlertSummary] = useState<string | null>(null);
+  const [runningAlerts, setRunningAlerts] = useState(false);
+
+  async function sendParentNotices() {
+    setRunningAlerts(true);
+    setAlertSummary(null);
+    try {
+      const r = await runParentAlerts(schoolId);
+      const sent = r.absenceNotices + r.feeDueSoonNotices + r.feeReminderNotices;
+      setAlertSummary(
+        (sent === 0 ? 'No new notices to send.' : `Sent ${r.absenceNotices} absence, ${r.feeDueSoonNotices} fee-due and ${r.feeReminderNotices} fees-pending notices.`)
+        + (r.childrenWithoutLinkedParent > 0 ? ` ${r.childrenWithoutLinkedParent} child(ren) have no parent login linked, so their parents were not notified.` : '')
+      );
+    } catch (err) {
+      setAlertSummary(err instanceof Error ? err.message : 'Could not send notices');
+    } finally {
+      setRunningAlerts(false);
+    }
+  }
   const [tab, setTab] = useState<'board' | 'inbox'>('board');
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [inbox, setInbox] = useState<InboxNotification[]>([]);
@@ -98,10 +118,20 @@ export default function CommunicationModule({ schoolId, canPost }: { schoolId: s
           <p className="section-label">Communication</p>
           <h2>Announcements and inbox</h2>
         </div>
-        {canPost && tab === 'board' && (
-          <button className="primary small" onClick={() => setShowForm((v) => !v)}>{showForm ? 'Cancel' : 'New announcement'}</button>
-        )}
+        <div style={{ display: 'flex', gap: 8 }}>
+          {canRunAlerts && (
+            <button className="secondary small" disabled={runningAlerts} onClick={sendParentNotices}
+              title="Absence and fee notices go out automatically at 11:00 every day. Use this to send today's now.">
+              {runningAlerts ? 'Sending…' : "Send today's parent notices"}
+            </button>
+          )}
+          {canPost && tab === 'board' && (
+            <button className="primary small" onClick={() => setShowForm((v) => !v)}>{showForm ? 'Cancel' : 'New announcement'}</button>
+          )}
+        </div>
       </div>
+
+      {alertSummary && <p className="muted" style={{ marginBottom: 12 }}>{alertSummary}</p>}
 
       <div className="actions" style={{ marginBottom: 16 }}>
         <button className={tab === 'board' ? 'primary small' : 'secondary'} onClick={() => setTab('board')}>Notice board</button>
