@@ -716,3 +716,10 @@ export async function fetchAttendanceReport(schoolId: string, from: string, to: 
 export async function fetchFranchiseReport(): Promise<FranchiseReport> {
   return request('/reports/franchise');
 }
+
+// Automatic parent notices
+export type AlertRunResult = { absenceNotices: number; feeDueSoonNotices: number; feeReminderNotices: number; childrenWithoutLinkedParent: number };
+
+export async function runParentAlerts(schoolId: string): Promise<AlertRunResult> {
+  return request(`/alerts/run?schoolId=${schoolId}`, { method: 'POST' });
+}

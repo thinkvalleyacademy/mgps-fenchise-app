@@ -65,9 +65,9 @@ class TenantMigrationPostgresTest {
                  "where table_schema = 'public' and table_name in " +
                  "('students', 'staff_members', 'fee_structures', 'exam_schedules', 'announcements', 'notifications', " +
                  "'exam_progress_reports', 'exam_skill_ratings', 'teacher_class_assignments', 'parent_student_links', " +
-                 "'curriculum_weeks', 'curriculum_class_weeks', 'curriculum_day_plans', 'curriculum_periods')")) {
+                 "'curriculum_weeks', 'curriculum_class_weeks', 'curriculum_day_plans', 'curriculum_periods', 'parent_alert_log')")) {
             assertThat(tables.next()).isTrue();
-            assertThat(tables.getInt(1)).isEqualTo(14);
+            assertThat(tables.getInt(1)).isEqualTo(15);
         }
     }
 }

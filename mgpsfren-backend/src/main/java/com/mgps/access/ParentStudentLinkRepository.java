@@ -8,5 +8,6 @@ import java.util.UUID;
 public interface ParentStudentLinkRepository extends JpaRepository<ParentStudentLink, UUID> {
     List<ParentStudentLink> findByParentUserId(UUID parentUserId);
     List<ParentStudentLink> findByStudentId(UUID studentId);
+    List<ParentStudentLink> findByStudentIdIn(java.util.Collection<UUID> studentIds);
     void deleteByParentUserId(UUID parentUserId);
 }
