@@ -60,14 +60,17 @@ def call(method, path, body=None, token=None, host=HOST, ok=(200, 201)):
     return payload
 
 
-def login(email, password):
-    data = call("POST", "/auth/login", {"email": email, "password": password})
+def login(email, password, school_code=None):
+    body = {"email": email, "password": password}
+    if school_code:
+        body["schoolCode"] = school_code
+    data = call("POST", "/auth/login", body)
     return data["accessToken"], data.get("profile") or {}
 
 
-def try_login(email, password):
+def try_login(email, password, school_code=None):
     try:
-        return login(email, password)
+        return login(email, password, school_code)
     except RuntimeError:
         return None, None
 
@@ -101,10 +104,15 @@ def main():
     super_token, _ = login(SUPER_EMAIL, PW["super"])
     print("super admin login OK")
 
-    existing_token, _ = try_login(ADMIN_EMAIL, PW["admin"])
-    if existing_token:
-        print("Demo school already seeded (demo admin can log in) — nothing to do.")
-        return
+    schools = call("GET", "/schools", token=super_token)
+    schools = schools.get("content", schools) if isinstance(schools, dict) else schools
+    existing = next((x for x in schools or [] if x.get("name") == SCHOOL_NAME), None)
+    if existing:
+        code = existing.get("databaseName")
+        if try_login(TEACHER_EMAIL, PW["teacher"], code)[0]:   # created last -> seeding finished
+            print(f"Demo school already seeded — nothing to do. SCHOOL_CODE={code}")
+            return
+        raise RuntimeError(f"Demo school exists but is incomplete; run ./seed_demo.sh --remove first")
 
     # ---- school -------------------------------------------------------------
     plans = call("GET", "/subscription-plans", token=super_token) or []
@@ -118,7 +126,8 @@ def main():
     school_id = school["schoolId"]
     print(f"school created: {school['name']} db={school['databaseName']}")
 
-    admin, profile = login(ADMIN_EMAIL, PW["admin"])
+    school_code = school["databaseName"]
+    admin, profile = login(ADMIN_EMAIL, PW["admin"], school_code)
     sid = profile.get("schoolId") or school_id
 
     # ---- academic structure -----------------------------------------------
@@ -328,6 +337,10 @@ def main():
         call("POST", "/enquiries", {"fullName": name, "email": f"{name.split()[0].lower()}@example.com",
              "mobileNumber": "9415000000", "studentClass": cls_, "query": q}, host=PUBLIC_HOST)
     print("enquiries: 3")
+    # verify the two extra logins actually work
+    login(TEACHER_EMAIL, PW["teacher"], school_code)
+    login(PARENT_EMAIL, PW["parent"], school_code)
+    print(f"SCHOOL_CODE={school_code}")
     print("DONE")
 
 

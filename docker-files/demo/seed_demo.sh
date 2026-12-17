@@ -24,7 +24,7 @@ delete from school_domains where school_id in (select id from schools where name
 delete from schools where name = 'Mother''s Goose Demo School';
 delete from enquiries where email in ('meena@example.com','arvind@example.com','shalini@example.com');
 SQL
-  [[ -n "$db" ]] && docker exec mgps-postgres dropdb -U postgres --if-exists "$db"
+  [[ -n "$db" ]] && docker exec mgps-postgres dropdb -U postgres --if-exists --force "$db"
   echo "Demo data removed (restart the backend to drop its cached tenant datasource)."
   exit 0
 fi
@@ -45,13 +45,16 @@ on conflict (email) do update set password_hash = excluded.password_hash, status
 SQL
 echo "demo super admin ready: $SUPER_EMAIL"
 
-python3 seed_demo.py
+python3 seed_demo.py | tee /tmp/seed_demo.$$.log
+code=$(grep -o 'SCHOOL_CODE=.*' /tmp/seed_demo.$$.log | tail -1 | cut -d= -f2); rm -f /tmp/seed_demo.$$.log
 
 out="$HOME/mgpsv2/demo-credentials.txt"
 umask 077
 cat > "$out" <<EOF
 MGPS demo logins — https://mgpsfren.thinkvalleysoftwares.in
 (created $(date -Is); demo data only — remove with docker-files/demo/seed_demo.sh --remove)
+
+School code (needed for admin/teacher/parent, not for super admin): $code
 
 Super admin   $SUPER_EMAIL   $DEMO_PASSWORD_SUPER
 School admin  demo.admin@example.com        $DEMO_PASSWORD_ADMIN
