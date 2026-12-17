@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import styles from './Gallery.module.css';
-import HomeNav from '../public_page/HomePage/homeNav/HomeNavChildFriendly';
-import MyFooter from '../public_page/HomePage/footerComponent/MyFooterChildFriendly';
+import SiteHeader from '../../website/SiteHeader';
+import SiteFooter from '../../website/SiteFooter';
+import AutoOpenModal from '../public_page/quick-register-popup/quick-registration-popup';
+import '../../website/site.css';
 import { getAllGalleryItems, getCategoryCounts } from '../../data/galleryImages';
 
 const Gallery = () => {
@@ -17,63 +19,32 @@ const Gallery = () => {
     : galleryItems.filter(item => item.type === activeTab);
 
   return (
-    <>
-      <HomeNav isOtherOptions={false} />
+    <div className="mg-site">
+      <SiteHeader />
       
       <div className={styles.galleryPage}>
-        {/* Hero Section */}
-        <div className={styles.galleryHero}>
-          <h1 className={styles.heroTitle}>
-            <span>Our</span> Gallery 📸
-          </h1>
-          <p className={styles.heroSubtitle}>
-            Capturing precious moments of joy, learning, and growth! ✨
-          </p>
-        </div>
-
-        {/* Stats Cards */}
-        <div className={styles.statsContainer}>
-          <div className={styles.statCard}>
-            <div className={styles.statIcon}>📷</div>
-            <div className={styles.statNumber}>{counts.photos}</div>
-            <div className={styles.statLabel}>Photos</div>
-          </div>
-          <div className={styles.statCard}>
-            <div className={styles.statIcon}>🎥</div>
-            <div className={styles.statNumber}>{counts.videos}</div>
-            <div className={styles.statLabel}>Videos</div>
-          </div>
-          <div className={styles.statCard}>
-            <div className={styles.statIcon}>🌟</div>
-            <div className={styles.statNumber}>{counts.total}</div>
-            <div className={styles.statLabel}>Total Memories</div>
-          </div>
-        </div>
-
-        {/* Filter Tabs */}
-        <div className={styles.filterTabs}>
-          <button 
-            className={`${styles.filterBtn} ${activeTab === 'all' ? styles.active : ''}`}
-            onClick={() => setActiveTab('all')}
-          >
-            🌈 All
-          </button>
-          <button 
-            className={`${styles.filterBtn} ${activeTab === 'photo' ? styles.active : ''}`}
-            onClick={() => setActiveTab('photo')}
-          >
-            📷 Photos
-          </button>
-          <button 
-            className={`${styles.filterBtn} ${activeTab === 'video' ? styles.active : ''}`}
-            onClick={() => setActiveTab('video')}
-          >
-            🎥 Videos
-          </button>
+        <div className={`mg-container ${styles.galleryHead}`}>
+          <span className="mg-eyebrow">Gallery</span>
+          <h1>Moments from Mother&apos;s Goose</h1>
+          <p>Festivals, special days and everyday smiles from our classrooms.</p>
+          {counts.videos > 0 && (
+            <div className={styles.filterTabs}>
+              {[['all', 'All'], ['photo', `Photos (${counts.photos})`], ['video', `Videos (${counts.videos})`]].map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  className={`${styles.filterBtn} ${activeTab === key ? styles.active : ''}`}
+                  onClick={() => setActiveTab(key)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Gallery Grid */}
-        <div className={styles.galleryGrid}>
+        <div className={`mg-container ${styles.galleryGrid}`}>
 	          {filteredItems.map((item) => (
 	            <div 
 	              key={item.id} 
@@ -90,7 +61,7 @@ const Gallery = () => {
                   />
                   <div className={styles.imageOverlay}>
                     <span className={styles.imageAlt}>{item.alt}</span>
-                    <span className={styles.zoomIcon}>🔍</span>
+                    <span className={styles.zoomIcon} aria-hidden="true">⤢</span>
                   </div>
                 </>
               ) : (
@@ -143,8 +114,9 @@ const Gallery = () => {
         )}
       </div>
 
-      <MyFooter />
-    </>
+      <SiteFooter />
+      <AutoOpenModal autoOpen={false} />
+    </div>
   );
 };
 

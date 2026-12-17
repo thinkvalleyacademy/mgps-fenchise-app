@@ -24,7 +24,8 @@ public class Enquiry {
     @Column(name = "full_name", nullable = false, length = 255)
     private String fullName;
 
-    @Column(nullable = false, length = 255)
+    /** Optional: many parents only leave a phone number. */
+    @Column(length = 255)
     private String email;
 
     @Column(name = "mobile_number", nullable = false, length = 20)

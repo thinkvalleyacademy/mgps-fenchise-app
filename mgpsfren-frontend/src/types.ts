@@ -138,7 +138,8 @@ export interface TenantSchoolOverview {
 export interface Enquiry {
   id: string;
   fullName: string;
-  email: string;
+  /** Optional — parents may leave only a phone number. */
+  email?: string | null;
   mobileNumber: string;
   studentClass: string;
   query: string;

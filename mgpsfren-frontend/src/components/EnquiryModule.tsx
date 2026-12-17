@@ -146,7 +146,7 @@ export default function EnquiryModule() {
                   <td><strong>{e.fullName}</strong></td>
                   <td>
                     <a href={`tel:${e.mobileNumber}`}>{e.mobileNumber}</a>
-                    <div className="hint"><a href={`mailto:${e.email}`}>{e.email}</a></div>
+                    {e.email && <div className="hint"><a href={`mailto:${e.email}`}>{e.email}</a></div>}
                   </td>
                   <td>{e.studentClass || '-'}</td>
                   <td className="enquiry-query" title={e.query}>{e.query || <span className="hint">—</span>}</td>
@@ -169,7 +169,7 @@ export default function EnquiryModule() {
                 <p className="section-label">Enquiry · {formatWhen(selected.createdAt)}</p>
                 <h2>{selected.fullName}</h2>
                 <p className="hint">
-                  <a href={`tel:${selected.mobileNumber}`}>{selected.mobileNumber}</a> · <a href={`mailto:${selected.email}`}>{selected.email}</a> · {selected.studentClass || 'Class not given'}
+                  <a href={`tel:${selected.mobileNumber}`}>{selected.mobileNumber}</a>{selected.email && <> · <a href={`mailto:${selected.email}`}>{selected.email}</a></>} · {selected.studentClass || 'Class not given'}
                 </p>
               </div>
               <button type="button" className="secondary small" onClick={() => setSelected(null)}>Close</button>

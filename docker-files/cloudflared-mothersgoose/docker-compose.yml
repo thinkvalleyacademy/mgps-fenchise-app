@@ -1,0 +1,40 @@
+# Cloudflare tunnel connector for mothersgoose.in.
+#
+# mothersgoose.in lives in a different Cloudflare account from the tunnel that
+# serves *.thinkvalleysoftwares.in, and a tunnel can only serve hostnames in its
+# own account. So this domain has its own remotely-managed tunnel ("mothersgoose"),
+# whose connector runs here, in mgps01's rootless Docker, next to Traefik.
+#
+#   Cloudflare (mothersgoose.in account) -> this connector -> mgps-traefik:80 (mgps-edge network)
+#
+# Public hostnames are configured in the dashboard (Zero Trust -> Networks ->
+# Tunnels -> mothersgoose -> Public hostnames):
+#   mothersgoose.in      HTTP  mgps-traefik:80
+#   www.mothersgoose.in  HTTP  mgps-traefik:80
+#
+# The tunnel token is read from ~/mgpsv2/mothersgoose-tunnel.env (chmod 600),
+# one line:  TUNNEL_TOKEN=<token>   — never commit it.
+#
+#   docker compose -f docker-files/cloudflared-mothersgoose/docker-compose.yml up -d
+name: mgps-mothersgoose-tunnel
+
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:${CLOUDFLARED_VERSION:-latest}
+    container_name: mgps-mothersgoose-tunnel
+    restart: unless-stopped
+    command: ["tunnel", "--no-autoupdate", "--metrics", "0.0.0.0:20241", "run"]
+    env_file:
+      - ${HOME}/mgpsv2/mothersgoose-tunnel.env
+    healthcheck:
+      test: ["CMD", "cloudflared", "tunnel", "--metrics", "localhost:20241", "ready"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      - edge
+
+networks:
+  edge:
+    name: mgps-edge
+    external: true

@@ -3,41 +3,22 @@
 // Only add images that actually exist in the folders
 
 export const galleryImages = {
-  activities: [
-    { src: '/GalleryImages/activities/wc_img1.jpeg', alt: 'Activity Session 1' },
-    { src: '/GalleryImages/activities/wc_img2.jpeg', alt: 'Activity Session 2' },
-    { src: '/GalleryImages/activities/wc_img3.jpeg', alt: 'Activity Session 3' },
-    { src: '/GalleryImages/activities/wc_img4.jpeg', alt: 'Activity Session 4' },
-    { src: '/GalleryImages/activities/wc_img5.jpeg', alt: 'Activity Session 5' },
-  ],
-  
-  classroom: [
-    // Add classroom images here when available
-  ],
-  
-  playground: [
-    // Add playground images here when available
-  ],
-  
+  // Each photo once, with a caption parents will recognise.
+  // (activities/ holds copies of these same files; wc_img5 is a copy of wc_img3.)
   events: [
-    { src: '/GalleryImages/events/wc_img1.jpeg', alt: 'Event 1' },
-    { src: '/GalleryImages/events/wc_img2.jpeg', alt: 'Event 2' },
-    { src: '/GalleryImages/events/wc_img3.jpeg', alt: 'Event 3' },
-    { src: '/GalleryImages/events/wc_img4.jpeg', alt: 'Event 4' },
-    { src: '/GalleryImages/events/wc_img5.jpeg', alt: 'Event 5' },
+    { src: '/GalleryImages/events/wc_img1.jpeg', alt: "Teachers' Day celebration" },
+    { src: '/GalleryImages/events/wc_img2.jpeg', alt: 'Janmashtami — little Krishnas and Radhas' },
+    { src: '/GalleryImages/events/wc_img4.jpeg', alt: 'Christmas celebration' },
+    { src: '/GalleryImages/events/wc_img3.jpeg', alt: 'Our teaching team' },
   ],
-  
-  achievements: [
-    // Add achievement images here when available
+  activities: [
+    // Add activity photos here, e.g. { src: '/GalleryImages/activities/art-day.jpeg', alt: 'Art day' },
   ],
-  
-  festivals: [
-    // Add festival images here when available
-  ],
-  
-  trips: [
-    // Add trip images here when available
-  ],
+  classroom: [],
+  playground: [],
+  achievements: [],
+  festivals: [],
+  trips: [],
 };
 
 // Video Configuration

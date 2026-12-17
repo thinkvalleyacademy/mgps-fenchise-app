@@ -18,7 +18,6 @@ public class EnquiryRequestDTO {
     @Size(max = 255)
     private String fullName;
     
-    @NotBlank(message = "Email is required")
     @Email(message = "Invalid email format")
     @Size(max = 255)
     private String email;

@@ -25,8 +25,8 @@ public class EnquiryService {
         Enquiry enquiry = Enquiry.builder()
                 .id(UUID.randomUUID())
                 .fullName(request.getFullName())
-                .email(request.getEmail())
-                .mobileNumber(request.getMobileNumber())
+                .email(blankToNull(request.getEmail()))
+                .mobileNumber(request.getMobileNumber().trim())
                 .studentClass(request.getStudentClass())
                 .query(request.getQuery())
                 .build();
@@ -85,5 +85,9 @@ public class EnquiryService {
         dto.setNotes(enquiry.getNotes());
         dto.setUpdatedAt(enquiry.getUpdatedAt());
         return dto;
+    }
+
+    private static String blankToNull(String value) {
+        return value == null || value.isBlank() ? null : value.trim();
     }
 }
