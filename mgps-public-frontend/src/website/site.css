@@ -40,9 +40,14 @@
 .mg-site a { color: inherit; }
 .mg-site img { max-width: 100%; display: block; }
 
+/* Neutralise legacy global rules still bundled by older pages
+   (footerComponent/style.css paints every <section>; App.css pads <main>). */
+.mg-site section { background: none; }
+.mg-site main { padding: 0; }
+
 .mg-container { width: min(1180px, 100% - 40px); margin-inline: auto; }
 .mg-section { padding: 88px 0; }
-.mg-section--tint { background: #fff; }
+.mg-site .mg-section--tint { background: #fff; }
 
 .mg-eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
