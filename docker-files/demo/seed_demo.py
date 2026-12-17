@@ -109,7 +109,7 @@ def main():
     existing = next((x for x in schools or [] if x.get("name") == SCHOOL_NAME), None)
     if existing:
         code = existing.get("databaseName")
-        if try_login(TEACHER_EMAIL, PW["teacher"], code)[0]:   # created last -> seeding finished
+        if try_login(TEACHER_EMAIL, PW["teacher"])[0]:   # created last -> seeding finished
             print(f"Demo school already seeded — nothing to do. SCHOOL_CODE={code}")
             return
         raise RuntimeError(f"Demo school exists but is incomplete; run ./seed_demo.sh --remove first")
@@ -127,7 +127,12 @@ def main():
     print(f"school created: {school['name']} db={school['databaseName']}")
 
     school_code = school["databaseName"]
-    admin, profile = login(ADMIN_EMAIL, PW["admin"], school_code)
+    # Registering a school doesn't create its admin; the super admin does that
+    # (saved to master + the school's tenant database).
+    call("POST", "/users", {"schoolId": school_id, "firstName": "Anita", "lastName": "Verma",
+         "email": ADMIN_EMAIL, "phone": "9876500001", "password": PW["admin"], "role": "SCHOOL_ADMIN"},
+         token=super_token)
+    admin, profile = login(ADMIN_EMAIL, PW["admin"])
     sid = profile.get("schoolId") or school_id
 
     # ---- academic structure -----------------------------------------------
@@ -338,8 +343,8 @@ def main():
              "mobileNumber": "9415000000", "studentClass": cls_, "query": q}, host=PUBLIC_HOST)
     print("enquiries: 3")
     # verify the two extra logins actually work
-    login(TEACHER_EMAIL, PW["teacher"], school_code)
-    login(PARENT_EMAIL, PW["parent"], school_code)
+    login(TEACHER_EMAIL, PW["teacher"])
+    login(PARENT_EMAIL, PW["parent"])
     print(f"SCHOOL_CODE={school_code}")
     print("DONE")
 

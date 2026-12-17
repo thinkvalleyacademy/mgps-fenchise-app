@@ -54,7 +54,7 @@ cat > "$out" <<EOF
 MGPS demo logins — https://mgpsfren.thinkvalleysoftwares.in
 (created $(date -Is); demo data only — remove with docker-files/demo/seed_demo.sh --remove)
 
-School code (needed for admin/teacher/parent, not for super admin): $code
+School code (optional on the login screen): $code
 
 Super admin   $SUPER_EMAIL   $DEMO_PASSWORD_SUPER
 School admin  demo.admin@example.com        $DEMO_PASSWORD_ADMIN
