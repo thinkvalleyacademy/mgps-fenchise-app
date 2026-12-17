@@ -1,87 +1,201 @@
-import React, { useEffect, useState } from 'react';
-import { fetchEnquiries } from '../api';
-import { Enquiry } from '../types';
+import { useEffect, useMemo, useState } from 'react';
+import { deleteEnquiry, fetchEnquiries, updateEnquiry } from '../api';
+import type { Enquiry, EnquiryStatus } from '../types';
 
-const EnquiryModule: React.FC = () => {
+const STATUSES: { value: EnquiryStatus; label: string; pill: string }[] = [
+  { value: 'NEW', label: 'New', pill: 'pending' },
+  { value: 'CONTACTED', label: 'Contacted', pill: 'inactive' },
+  { value: 'VISIT_SCHEDULED', label: 'Visit scheduled', pill: 'inactive' },
+  { value: 'ADMITTED', label: 'Admitted', pill: 'active' },
+  { value: 'CLOSED', label: 'Closed', pill: 'locked' }
+];
+const labelOf = (s?: string) => STATUSES.find((x) => x.value === s)?.label ?? 'New';
+const pillOf = (s?: string) => STATUSES.find((x) => x.value === s)?.pill ?? 'pending';
+
+function formatWhen(value: string) {
+  const d = new Date(value);
+  return d.toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: 'numeric' });
+}
+
+/** Admission enquiries from mothersgoose.in, with simple follow-up tracking. */
+export default function EnquiryModule() {
   const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [search, setSearch] = useState('');
+  const [statusFilter, setStatusFilter] = useState<string>('OPEN');
+  const [classFilter, setClassFilter] = useState('');
+  const [selected, setSelected] = useState<Enquiry | null>(null);
+  const [notes, setNotes] = useState('');
+  const [saving, setSaving] = useState(false);
 
-  useEffect(() => {
-    loadEnquiries();
-  }, []);
-
-  const loadEnquiries = async () => {
+  async function load() {
+    setLoading(true);
     try {
-      setLoading(true);
-      const data = await fetchEnquiries();
-      setEnquiries(data);
+      setEnquiries(await fetchEnquiries());
       setError(null);
     } catch (err: any) {
       setError(err.message || 'Failed to load enquiries');
     } finally {
       setLoading(false);
     }
-  };
+  }
 
-  if (loading) return <div className="p-4">Loading enquiries...</div>;
-  if (error) return <div className="p-4 text-red-500">Error: {error}</div>;
+  useEffect(() => { load(); }, []);
+
+  const classes = useMemo(() => Array.from(new Set(enquiries.map((e) => e.studentClass).filter(Boolean))).sort(), [enquiries]);
+
+  const counts = useMemo(() => {
+    const c: Record<string, number> = {};
+    enquiries.forEach((e) => { const k = e.status ?? 'NEW'; c[k] = (c[k] ?? 0) + 1; });
+    return c;
+  }, [enquiries]);
+
+  const visible = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return enquiries.filter((e) => {
+      const status = e.status ?? 'NEW';
+      if (statusFilter === 'OPEN' && (status === 'ADMITTED' || status === 'CLOSED')) return false;
+      if (statusFilter !== 'OPEN' && statusFilter && status !== statusFilter) return false;
+      if (classFilter && e.studentClass !== classFilter) return false;
+      if (!q) return true;
+      return [e.fullName, e.email, e.mobileNumber, e.query].some((v) => (v ?? '').toLowerCase().includes(q));
+    });
+  }, [enquiries, search, statusFilter, classFilter]);
+
+  function open(e: Enquiry) {
+    setSelected(e);
+    setNotes(e.notes ?? '');
+  }
+
+  async function save(patch: { status?: string; notes?: string }) {
+    if (!selected) return;
+    setSaving(true);
+    try {
+      const updated = await updateEnquiry(selected.id, patch);
+      setEnquiries((list) => list.map((e) => (e.id === updated.id ? updated : e)));
+      setSelected(updated);
+    } catch (err: any) {
+      setError(err.message || 'Could not update the enquiry');
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function remove(e: Enquiry) {
+    if (!window.confirm(`Delete the enquiry from ${e.fullName}? Use this only for spam or test entries.`)) return;
+    try {
+      await deleteEnquiry(e.id);
+      setEnquiries((list) => list.filter((x) => x.id !== e.id));
+      if (selected?.id === e.id) setSelected(null);
+    } catch (err: any) {
+      setError(err.message || 'Could not delete the enquiry');
+    }
+  }
 
   return (
-    <div className="p-4">
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-bold">Public Enquiries</h2>
-        <button 
-          onClick={loadEnquiries}
-          className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
-        >
-          Refresh
-        </button>
+    <section className="module-panel">
+      <div className="module-header">
+        <div>
+          <p className="section-label">Enquiries</p>
+          <h2>Admission enquiries from the website</h2>
+        </div>
+        <button type="button" className="secondary small" onClick={load} disabled={loading}>{loading ? 'Refreshing…' : 'Refresh'}</button>
       </div>
 
-      <div className="bg-white shadow rounded-lg overflow-hidden">
-        <table className="min-w-full divide-y divide-gray-200">
-          <thead className="bg-gray-50">
-            <tr>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Contact</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Class</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Query</th>
-            </tr>
-          </thead>
-          <tbody className="bg-white divide-y divide-gray-200">
-            {enquiries.length === 0 ? (
-              <tr>
-                <td colSpan={5} className="px-6 py-4 text-center text-gray-500">No enquiries found</td>
-              </tr>
-            ) : (
-              enquiries.map((enquiry) => (
-                <tr key={enquiry.id}>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    {new Date(enquiry.createdAt).toLocaleDateString()}
+      <div className="stats-grid attendance-stats" style={{ marginBottom: 20 }}>
+        <div className="stat"><span>New</span><strong className="stat-value">{counts.NEW ?? 0}</strong></div>
+        <div className="stat"><span>In follow-up</span><strong className="stat-value">{(counts.CONTACTED ?? 0) + (counts.VISIT_SCHEDULED ?? 0)}</strong></div>
+        <div className="stat"><span>Admitted</span><strong className="stat-value">{counts.ADMITTED ?? 0}</strong></div>
+        <div className="stat"><span>Total</span><strong className="stat-value">{enquiries.length}</strong></div>
+      </div>
+
+      <div className="form-grid enquiry-filters" style={{ marginBottom: 16 }}>
+        <label>Search
+          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Name, phone, email or question" />
+        </label>
+        <label>Status
+          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+            <option value="OPEN">Open (new + follow-up)</option>
+            {STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
+            <option value="">All</option>
+          </select>
+        </label>
+        <label>Class
+          <select value={classFilter} onChange={(e) => setClassFilter(e.target.value)}>
+            <option value="">All classes</option>
+            {classes.map((c) => <option key={c} value={c}>{c}</option>)}
+          </select>
+        </label>
+      </div>
+
+      {error && <p className="error-text">{error}</p>}
+
+      {loading && enquiries.length === 0 ? <p className="hint">Loading enquiries…</p> : visible.length === 0 ? (
+        <div className="empty-state"><strong>No enquiries match.</strong><p>Try “All” in the status filter.</p></div>
+      ) : (
+        <div className="table-wrap">
+          <table className="module-table enquiry-table">
+            <thead>
+              <tr><th>Received</th><th>Parent</th><th>Contact</th><th>Class</th><th>Question</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody>
+              {visible.map((e) => (
+                <tr key={e.id} className={selected?.id === e.id ? 'row-selected' : ''}>
+                  <td className="nowrap">{formatWhen(e.createdAt)}</td>
+                  <td><strong>{e.fullName}</strong></td>
+                  <td>
+                    <a href={`tel:${e.mobileNumber}`}>{e.mobileNumber}</a>
+                    <div className="hint"><a href={`mailto:${e.email}`}>{e.email}</a></div>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                    {enquiry.fullName}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    <div>{enquiry.email}</div>
-                    <div>{enquiry.mobileNumber}</div>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    {enquiry.studentClass}
-                  </td>
-                  <td className="px-6 py-4 text-sm text-gray-500 max-w-xs truncate" title={enquiry.query}>
-                    {enquiry.query}
+                  <td>{e.studentClass || '-'}</td>
+                  <td className="enquiry-query" title={e.query}>{e.query || <span className="hint">—</span>}</td>
+                  <td><span className={`status-pill ${pillOf(e.status)}`}>{labelOf(e.status)}</span></td>
+                  <td className="nowrap">
+                    <button type="button" className="secondary small" onClick={() => open(e)}>Follow up</button>
                   </td>
                 </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  );
-};
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
 
-export default EnquiryModule;
+      {selected && (
+        <div className="links-overlay" role="dialog" aria-modal="true" aria-label={`Enquiry from ${selected.fullName}`}>
+          <div className="card links-dialog">
+            <div className="module-header">
+              <div>
+                <p className="section-label">Enquiry · {formatWhen(selected.createdAt)}</p>
+                <h2>{selected.fullName}</h2>
+                <p className="hint">
+                  <a href={`tel:${selected.mobileNumber}`}>{selected.mobileNumber}</a> · <a href={`mailto:${selected.email}`}>{selected.email}</a> · {selected.studentClass || 'Class not given'}
+                </p>
+              </div>
+              <button type="button" className="secondary small" onClick={() => setSelected(null)}>Close</button>
+            </div>
+            <p className="enquiry-question">{selected.query || 'No question was written.'}</p>
+            <p className="section-label" style={{ marginTop: 16 }}>Status</p>
+            <div className="cur-tabs" role="radiogroup" aria-label="Enquiry status">
+              {STATUSES.map((s) => (
+                <button key={s.value} type="button" role="radio" aria-checked={(selected.status ?? 'NEW') === s.value} disabled={saving}
+                  className={`cur-tab ${(selected.status ?? 'NEW') === s.value ? 'active' : ''}`} onClick={() => save({ status: s.value })}>
+                  {s.label}
+                </button>
+              ))}
+            </div>
+            <label style={{ display: 'grid', gap: 6, marginTop: 16 }}>Notes
+              <textarea rows={4} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="e.g. Called on 18 Dec, visiting Saturday 10 am" />
+            </label>
+            <div className="actions" style={{ marginTop: 12, justifyContent: 'space-between' }}>
+              <button type="button" className="primary" disabled={saving || notes === (selected.notes ?? '')} onClick={() => save({ notes })}>
+                {saving ? 'Saving…' : 'Save notes'}
+              </button>
+              <button type="button" className="secondary small error-text" onClick={() => remove(selected)}>Delete (spam / test)</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

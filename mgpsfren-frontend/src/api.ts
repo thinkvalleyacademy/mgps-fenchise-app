@@ -785,9 +785,17 @@ export function buildSchoolPreview(name: string) {
 }
 
 export async function fetchEnquiries(): Promise<Enquiry[]> {
-  const response = await request<{ content?: Enquiry[] } | Enquiry[]>('/enquiries');
+  const response = await request<{ content?: Enquiry[] } | Enquiry[]>('/enquiries?size=1000');
   if (Array.isArray(response)) return response;
   return response.content ?? [];
+}
+
+export async function updateEnquiry(id: string, payload: { status?: string; notes?: string }): Promise<Enquiry> {
+  return request(`/enquiries/${id}`, { method: 'PATCH', body: JSON.stringify(payload) });
+}
+
+export async function deleteEnquiry(id: string): Promise<void> {
+  return request(`/enquiries/${id}`, { method: 'DELETE' });
 }
 
 // Reports

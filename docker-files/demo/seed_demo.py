@@ -180,6 +180,84 @@ def seed_extras(admin, sid, year_id, year_start, classes):
     print(f"timetables uploaded: {uploaded}")
 
 
+SKILLS = ["Language and communication", "Early numeracy", "Fine motor skills", "Gross motor skills",
+          "Social and emotional", "Creativity and expression", "General awareness"]
+RATINGS = ["Excellent", "Good", "Good", "Developing", "Excellent", "Needs support"]
+REMARKS = ["A cheerful learner who participates eagerly in class.",
+           "Shows steady progress; encourage reading picture books at home.",
+           "Very creative and curious. Needs a little help sharing with friends.",
+           "Confident speaker. Practise writing numbers 1-20 at home.",
+           "Works neatly and listens well. Keep up the good work!"]
+
+# name, type, start, end, max marks, pass marks, subjects, finished (marks + results) or upcoming
+EXAM_PLAN = [
+    ("Unit Test 1", "UNIT_TEST", dt.date(2026, 7, 20), dt.date(2026, 7, 23), 25, 9, 3, True),
+    ("Term 1 Assessment", "TERM", dt.date(2026, 9, 14), dt.date(2026, 9, 18), 50, 17, 4, True),
+    ("Unit Test 2", "UNIT_TEST", dt.date(2026, 11, 16), dt.date(2026, 11, 19), 25, 9, 3, True),
+    ("Term 2 Assessment", "TERM", dt.date(2027, 1, 18), dt.date(2027, 1, 22), 50, 17, 4, False),
+]
+
+
+def seed_exams(admin, sid, year_id, classes):
+    """Demo exams for every class: three finished exams with marks (and progress
+    reports for the term exam) plus one upcoming exam with its date sheet only.
+    Safe to re-run: an exam a class already has (same name) is left alone, apart
+    from filling in marks/progress reports it is missing."""
+    existing = call("GET", f"/exams?schoolId={sid}&academicYearId={year_id}", token=admin) or []
+    have = {(e.get("classId"), e.get("name")): e for e in existing}
+    created = marked = reports = 0
+    for c in classes:
+        cid = c["classId"]
+        subjects = call("GET", f"/academic/subjects?classId={cid}", token=admin) or []
+        students = call("GET", f"/students/class?schoolId={sid}&classId={cid}", token=admin) or []
+        rng = random.Random(f"{cid}")  # same marks on every run for a class
+        ability = {oid(st, "studentId"): rng.uniform(0.55, 0.98) for st in students}
+        for name, etype, start, end, max_m, pass_m, n_sub, finished in EXAM_PLAN:
+            exam = have.get((cid, name))
+            if not exam:
+                exam = call("POST", "/exams", {"schoolId": sid, "academicYearId": year_id, "classId": cid,
+                            "name": name, "examType": etype, "startDate": d(start), "endDate": d(end)}, token=admin)
+                created += 1
+            eid = oid(exam, "examId")
+            scheds = call("GET", f"/exams/{eid}/schedules", token=admin) or []
+            if not scheds:
+                for k, sub in enumerate(subjects[:n_sub]):
+                    scheds.append(call("POST", "/exams/schedules", {"examId": eid, "subjectId": oid(sub, "subjectId"),
+                                  "examDate": d(start + dt.timedelta(days=k)), "startTime": "09:30:00",
+                                  "endTime": "10:30:00", "roomNumber": f"Room {k + 1}", "maxMarks": max_m,
+                                  "passingMarks": pass_m}, token=admin))
+            if not finished:
+                continue
+            for sc in scheds:
+                sc_id = oid(sc, "scheduleId", "examScheduleId")
+                if call("GET", f"/exams/schedules/{sc_id}/marks", token=admin):
+                    continue
+                entries = []
+                for st in students:
+                    sid_ = oid(st, "studentId")
+                    absent = rng.random() < 0.04
+                    score = 0 if absent else max(pass_m - 2, min(max_m, round(max_m * ability[sid_] + rng.uniform(-3, 3))))
+                    entries.append({"studentId": sid_, "marksObtained": score, "absent": absent,
+                                    "remarks": "Absent (unwell)" if absent else ""})
+                if entries:
+                    call("POST", "/exams/marks", {"examScheduleId": sc_id, "entries": entries}, token=admin)
+                    marked += 1
+            if etype == "TERM":
+                done = {r.get("studentId") for r in call("GET", f"/exams/{eid}/progress-reports", token=admin) or []}
+                for st in students:
+                    sid_ = oid(st, "studentId")
+                    if sid_ in done:
+                        continue
+                    call("PUT", f"/exams/{eid}/progress-reports/{sid_}", {
+                        "overallRemarks": rng.choice(REMARKS),
+                        "ratings": [{"skillArea": sk, "rating": rng.choice(RATINGS), "comment": ""} for sk in SKILLS]},
+                        token=admin)
+                    reports += 1
+            if exam.get("status") != "COMPLETED":
+                call("PATCH", f"/exams/{eid}/status", {"status": "COMPLETED"}, token=admin)
+    print(f"exams: {created} created, {marked} papers marked, {reports} progress reports")
+
+
 def extras_for_existing(admin, sid):
     years = call("GET", f"/academic/years?schoolId={sid}", token=admin) or []
     year = years[0]
@@ -187,6 +265,7 @@ def extras_for_existing(admin, sid):
     classes = [{"classId": oid(c, "classId"), "name": c["name"]}
                for c in call("GET", f"/academic/classes?schoolId={sid}", token=admin) or []]
     seed_extras(admin, sid, year_id, dt.date.fromisoformat(year["startDate"]), classes)
+    seed_exams(admin, sid, year_id, classes)
     if not try_login(TEACHER2_EMAIL, PW["teacher"])[0]:
         t2 = call("POST", "/users", {"schoolId": sid, "firstName": "Pooja", "lastName": "Singh",
                   "email": TEACHER2_EMAIL, "phone": "9876510002", "password": PW["teacher"],
@@ -459,8 +538,9 @@ def main():
         call("POST", "/enquiries", {"fullName": name, "email": f"{name.split()[0].lower()}@example.com",
              "mobileNumber": "9415000000", "studentClass": cls_, "query": q}, host=PUBLIC_HOST)
     print("enquiries: 3")
-    seed_extras(admin, sid, year_id, dt.date(2026, 4, 1),
-                [{"classId": oid(c["cls"], "classId"), "name": c["cls"]["name"]} for c in classes])
+    class_refs = [{"classId": oid(c["cls"], "classId"), "name": c["cls"]["name"]} for c in classes]
+    seed_extras(admin, sid, year_id, dt.date(2026, 4, 1), class_refs)
+    seed_exams(admin, sid, year_id, class_refs)
     # verify the two extra logins actually work
     login(TEACHER_EMAIL, PW["teacher"])
     login(PARENT_EMAIL, PW["parent"])

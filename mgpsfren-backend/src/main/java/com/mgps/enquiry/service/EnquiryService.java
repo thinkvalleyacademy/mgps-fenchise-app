@@ -35,13 +35,44 @@ public class EnquiryService {
         return mapToDTO(savedEnquiry);
     }
 
+    public static final java.util.Set<String> STATUSES =
+        java.util.Set.of("NEW", "CONTACTED", "VISIT_SCHEDULED", "ADMITTED", "CLOSED");
+
     @Transactional(readOnly = true)
     public Page<EnquiryDTO> getAllEnquiries(Pageable pageable) {
-        return enquiryRepository.findAll(pageable).map(this::mapToDTO);
+        Pageable newestFirst = org.springframework.data.domain.PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(),
+            org.springframework.data.domain.Sort.by(org.springframework.data.domain.Sort.Direction.DESC, "createdAt"));
+        return enquiryRepository.findAll(newestFirst).map(this::mapToDTO);
+    }
+
+    /** Update the follow-up status and/or notes. Null fields are left unchanged. */
+    @Transactional
+    public EnquiryDTO updateFollowUp(UUID id, String status, String notes) {
+        Enquiry enquiry = enquiryRepository.findById(id)
+            .orElseThrow(() -> new com.mgps.common.exception.ResourceNotFoundException("Enquiry not found"));
+        if (status != null) {
+            String normalized = status.trim().toUpperCase();
+            if (!STATUSES.contains(normalized)) {
+                throw new IllegalArgumentException("Unknown enquiry status: " + status);
+            }
+            enquiry.setStatus(normalized);
+        }
+        if (notes != null) {
+            enquiry.setNotes(notes.isBlank() ? null : notes.trim());
+        }
+        return mapToDTO(enquiryRepository.save(enquiry));
+    }
+
+    @Transactional
+    public void delete(UUID id) {
+        if (!enquiryRepository.existsById(id)) {
+            throw new com.mgps.common.exception.ResourceNotFoundException("Enquiry not found");
+        }
+        enquiryRepository.deleteById(id);
     }
 
     private EnquiryDTO mapToDTO(Enquiry enquiry) {
-        return EnquiryDTO.builder()
+        EnquiryDTO dto = EnquiryDTO.builder()
                 .id(enquiry.getId())
                 .fullName(enquiry.getFullName())
                 .email(enquiry.getEmail())
@@ -50,5 +81,9 @@ public class EnquiryService {
                 .query(enquiry.getQuery())
                 .createdAt(enquiry.getCreatedAt())
                 .build();
+        dto.setStatus(enquiry.getStatus() != null ? enquiry.getStatus() : "NEW");
+        dto.setNotes(enquiry.getNotes());
+        dto.setUpdatedAt(enquiry.getUpdatedAt());
+        return dto;
     }
 }

@@ -12,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import java.util.UUID;
 
 /**
  * Controller for managing enquiries.
@@ -53,5 +54,21 @@ public class EnquiryController {
         Page<EnquiryDTO> enquiries = enquiryService.getAllEnquiries(pageable);
         
         return ResponseEntity.ok(ApiResponse.success(enquiries, "Enquiries retrieved successfully"));
+    }
+
+    /** Follow-up: {"status": "CONTACTED", "notes": "..."} */
+    @PatchMapping("/{id}")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
+    public ResponseEntity<ApiResponse<EnquiryDTO>> updateFollowUp(@PathVariable UUID id,
+                                                                  @RequestBody java.util.Map<String, String> body) {
+        EnquiryDTO updated = enquiryService.updateFollowUp(id, body.get("status"), body.get("notes"));
+        return ResponseEntity.ok(ApiResponse.success(updated, "Enquiry updated"));
+    }
+
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
+    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable UUID id) {
+        enquiryService.delete(id);
+        return ResponseEntity.ok(ApiResponse.success(null, "Enquiry deleted"));
     }
 }

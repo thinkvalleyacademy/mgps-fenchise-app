@@ -143,4 +143,9 @@ export interface Enquiry {
   studentClass: string;
   query: string;
   createdAt: string;
+  status?: EnquiryStatus;
+  notes?: string | null;
+  updatedAt?: string;
 }
+
+export type EnquiryStatus = 'NEW' | 'CONTACTED' | 'VISIT_SCHEDULED' | 'ADMITTED' | 'CLOSED';

@@ -10,6 +10,7 @@ import com.mgps.fee.service.FeeService;
 import com.mgps.report.ReportDtos.*;
 import com.mgps.school.entity.School;
 import com.mgps.school.repository.SchoolRepository;
+import com.mgps.school.service.DatabaseProvisioningService;
 import com.mgps.student.entity.AttendanceStatus;
 import com.mgps.student.entity.Student;
 import com.mgps.student.entity.StudentAttendance;
@@ -55,11 +56,13 @@ public class ReportService {
     private final SchoolRepository schoolRepository;
     private final TenantExecutionService tenantExecution;
     private final TenantGuard tenantGuard;
+    private final DatabaseProvisioningService databaseProvisioning;
 
     public ReportService(FeeService feeService, StudentRepository studentRepository,
                          StudentAttendanceRepository attendanceRepository, AcademicClassRepository classRepository,
                          AcademicYearRepository academicYearRepository, SchoolRepository schoolRepository,
-                         TenantExecutionService tenantExecution, TenantGuard tenantGuard) {
+                         TenantExecutionService tenantExecution, TenantGuard tenantGuard,
+                         DatabaseProvisioningService databaseProvisioning) {
         this.feeService = feeService;
         this.studentRepository = studentRepository;
         this.attendanceRepository = attendanceRepository;
@@ -68,6 +71,7 @@ public class ReportService {
         this.schoolRepository = schoolRepository;
         this.tenantExecution = tenantExecution;
         this.tenantGuard = tenantGuard;
+        this.databaseProvisioning = databaseProvisioning;
     }
 
     // ------------------------------------------------------------------ fees
@@ -216,6 +220,13 @@ public class ReportService {
         for (School school : schools) {
             String plan = school.getSubscriptionPlan() != null ? school.getSubscriptionPlan().getPlanName() : null;
             String status = school.getStatus() != null ? school.getStatus().name() : null;
+            // A school whose database was never created (or was dropped) would make every
+            // connection attempt wait for the pool timeout (~30s each). Check first.
+            if (school.getDatabaseName() == null || !tenantExecution.inMaster(() -> databaseProvisioning.databaseExists(school.getDatabaseName()))) {
+                rows.add(new FranchiseSchoolRow(school.getId(), school.getName(), school.getCity(), status, plan,
+                    0, BigDecimal.ZERO, BigDecimal.ZERO, null, "School database not found"));
+                continue;
+            }
             try {
                 rows.add(tenantExecution.inTenant(school, () -> {
                     int active = studentRepository.findBySchoolIdAndStatusIn(school.getId(), CURRENT).size();
