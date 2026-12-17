@@ -255,7 +255,8 @@ public class SchoolService {
         tenantSchoolDataService.synchronizeSnapshot(snapshotSchool);
         log.info("School updated successfully: {}", schoolId);
         
-        return mapToDTO(updated);
+        // No surrounding transaction here, so reload with plan + domains to avoid lazy-loading errors.
+        return mapToDTO(schoolRepository.findByIdWithPlanAndDomains(schoolId).orElse(updated));
     }
     
     /**
@@ -274,7 +275,7 @@ public class SchoolService {
         
         log.info("School status changed: {} -> {}", schoolId, newStatus);
         
-        return mapToDTO(updated);
+        return mapToDTO(schoolRepository.findByIdWithPlanAndDomains(schoolId).orElse(updated));
     }
     
     /**
