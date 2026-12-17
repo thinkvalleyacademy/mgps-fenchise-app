@@ -13,6 +13,22 @@ import ReportsModule from './components/ReportsModule';
 import FranchiseDashboard from './components/FranchiseDashboard';
 import TeacherTodayDashboard from './components/TeacherTodayDashboard';
 import { ClassScheduleModule } from './components/ClassScheduleModule';
+import TimetableUploadsModule from './components/TimetableUploadsModule';
+
+// The period-by-period timetable builder is kept for later; schools upload a timetable file for now.
+const ADVANCED_TIMETABLE = import.meta.env.VITE_ENABLE_ADVANCED_TIMETABLE === 'true';
+const ASSIGNABLE_ROLES = ['SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER', 'ACCOUNTANT', 'STAFF', 'PARENT', 'STUDENT'];
+
+function rolesOf(profile: { role?: string; roles?: string[] } | null | undefined): string[] {
+  if (!profile) return [];
+  const all = new Set<string>(profile.roles ?? []);
+  if (profile.role) all.add(profile.role);
+  return Array.from(all);
+}
+
+function formatRole(role: string): string {
+  return role.split('_').map((w) => w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
+}
 import { CurriculumModule } from './components/CurriculumModule';
 import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, deleteSchool, registerUser, fetchUsers, updateUser, updateUserStatus, deleteUser, setAuthToken, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl } from './api';
 import type {
@@ -159,7 +175,8 @@ export default function App() {
     lastName: '',
     email: '',
     password: '',
-    role: 'SCHOOL_ADMIN'
+    role: 'SCHOOL_ADMIN',
+    additionalRoles: [] as string[]
   });
 
   const [schools, setSchools] = useState<SchoolSummary[]>([]);
@@ -235,7 +252,7 @@ export default function App() {
 
   useEffect(() => {
     if (authProfile) {
-      const modules = getModulesForRole(authProfile.role);
+      const modules = getModulesForRoles(rolesOf(authProfile));
       setAvailableModules(modules);
       setSelectedModule((current) => (modules.includes(current) ? current : modules[0]));
       if (window.location.pathname !== '/dashboard') {
@@ -258,18 +275,23 @@ export default function App() {
     }
   }, [authProfile?.schoolId]);
 
-  function getModulesForRole(role: string) {
+  function getModulesForRoles(roles: string[]) {
+    const schoolAdmin = ['Dashboard', 'Academic Session', 'Class Management', 'Section Management', 'Subject Management', 'User Management', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Curriculum', 'Attendance', 'Examination', 'Communication', 'Reports'];
     const moduleMap: Record<string, string[]> = {
       SUPER_ADMIN: ['Dashboard', 'School Management', 'User Management', 'Subscription Management', 'Enquiries', 'Audit Logs', 'Reports'],
-      SCHOOL_ADMIN: ['Dashboard', 'Academic Session', 'Class Management', 'Section Management', 'Subject Management', 'User Management', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Curriculum', 'Attendance', 'Examination', 'Communication', 'Reports'],
-      STAFF: ['Dashboard', 'Timetable', 'Curriculum', 'Attendance', 'Communication'],
-      TEACHER: ['Dashboard', 'Curriculum', 'Timetable', 'Attendance', 'Examination', 'Communication'],
-      STUDENT: ['My Child', 'Communication'],
-      PARENT: ['My Child', 'Curriculum', 'Communication'],
-      ACCOUNTANT: ['Dashboard', 'Timetable', 'Fees', 'Reports']
+      SCHOOL_ADMIN: schoolAdmin,
+      PRINCIPAL: schoolAdmin,
+      TEACHER: ['Dashboard', 'Timetable', 'Curriculum', 'Attendance', 'Examination', 'Communication'],
+      ACCOUNTANT: ['Dashboard', 'Fees', 'Reports'],
+      STAFF: ['Dashboard', 'Timetable', 'Communication'],
+      PARENT: ['My Child', 'Timetable', 'Curriculum', 'Communication'],
+      STUDENT: ['My Child', 'Timetable', 'Communication']
     };
-
-    return moduleMap[role] ?? ['Dashboard'];
+    // Union across every role the user holds, in a stable order.
+    const order = [...moduleMap.SUPER_ADMIN, ...schoolAdmin, 'My Child'];
+    const granted = new Set(roles.flatMap((role) => moduleMap[role] ?? []));
+    const modules = order.filter((m, i) => granted.has(m) && order.indexOf(m) === i);
+    return modules.length > 0 ? modules : ['Dashboard'];
   }
 
 
@@ -350,17 +372,29 @@ export default function App() {
                   </label>
                   <label>
                     Role
-                    <select value={userForm.role} onChange={e => setUserForm({ ...userForm, role: e.target.value })}>
-                      <option value="SCHOOL_ADMIN">SCHOOL_ADMIN</option>
-                      <option value="PRINCIPAL">PRINCIPAL</option>
-                      <option value="STAFF">STAFF</option>
-                      <option value="TEACHER">TEACHER</option>
-                      <option value="STUDENT">STUDENT</option>
-                      <option value="PARENT">PARENT</option>
-                      <option value="ACCOUNTANT">ACCOUNTANT</option>
+                    <select value={userForm.role} onChange={e => setUserForm({ ...userForm, role: e.target.value, additionalRoles: userForm.additionalRoles.filter(r => r !== e.target.value) })}>
+                      {ASSIGNABLE_ROLES.map(r => <option key={r} value={r}>{formatRole(r)}</option>)}
                     </select>
                   </label>
                 </div>
+                <fieldset className="role-picker">
+                  <legend>Additional roles <span className="hint">(optional, e.g. a principal who also teaches)</span></legend>
+                  {ASSIGNABLE_ROLES.filter(r => r !== userForm.role).map(r => (
+                    <label key={r} className="role-option">
+                      <input
+                        type="checkbox"
+                        checked={userForm.additionalRoles.includes(r)}
+                        onChange={e => setUserForm({
+                          ...userForm,
+                          additionalRoles: e.target.checked
+                            ? [...userForm.additionalRoles, r]
+                            : userForm.additionalRoles.filter(x => x !== r)
+                        })}
+                      />
+                      {formatRole(r)}
+                    </label>
+                  ))}
+                </fieldset>
                 {error && <p className="error">{error}</p>}
                 <div className="actions" style={{ marginTop: 16 }}>
                   <button type="submit" className="primary" disabled={isSubmitting}>
@@ -394,12 +428,12 @@ export default function App() {
                         <tr key={user.userId}>
                           <td>{user.firstName} {user.lastName}</td>
                           <td>{user.email}</td>
-                          <td><span className="badge">{user.role}</span></td>
+                          <td>{rolesOf(user).map(r => <span key={r} className="badge" style={{ marginRight: 4 }}>{formatRole(r)}</span>)}</td>
                           <td><span className={`status-pill ${user.status.toLowerCase()}`}>{user.status}</span></td>
                           <td>
                             <button className="secondary small" type="button" onClick={() => handleEditUser(user)}>Edit</button>
-                            {user.role === 'TEACHER' && <button className="secondary small" type="button" onClick={() => setLinkUser(user)}>Classes</button>}
-                            {user.role === 'PARENT' && <button className="secondary small" type="button" onClick={() => setLinkUser(user)}>Children</button>}
+                            {rolesOf(user).includes('TEACHER') && <button className="secondary small" type="button" onClick={() => setLinkUser({ ...user, role: 'TEACHER' })}>Classes</button>}
+                            {rolesOf(user).includes('PARENT') && <button className="secondary small" type="button" onClick={() => setLinkUser({ ...user, role: 'PARENT' })}>Children</button>}
                             {user.status !== 'ACTIVE' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'ACTIVE')}>Activate</button>}
                             {user.status === 'ACTIVE' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'INACTIVE')}>Suspend</button>}
                             {user.status !== 'LOCKED' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'LOCKED')}>Lock</button>}
@@ -428,6 +462,7 @@ export default function App() {
   function renderModuleContent() {
     // School Admin Specific Data Fetching (Simplified)
     const schoolId = authProfile?.schoolId;
+    const myRoles = rolesOf(authProfile);
 
     switch (selectedModule) {
       case 'Academic Session':
@@ -445,9 +480,13 @@ export default function App() {
       case 'Fees':
         return <FeeManagementModule schoolId={schoolId!} />;
       case 'Timetable':
-        return <ClassScheduleModule schoolId={schoolId!} />;
+        if (ADVANCED_TIMETABLE) {
+          return <ClassScheduleModule schoolId={schoolId!} />;
+        }
+        return <TimetableUploadsModule schoolId={schoolId!} canManage={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL'].includes(r))} />;
       case 'Curriculum':
-        return <CurriculumModule schoolId={schoolId!} role={authProfile?.role ?? ''} />;
+        // Multi-role users get the most capable curriculum view they are entitled to.
+        return <CurriculumModule schoolId={schoolId!} role={['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER'].find(r => myRoles.includes(r)) ?? authProfile?.role ?? ''} />;
       case 'School Management':
         return (
           <section className="module-panel">
@@ -691,7 +730,7 @@ export default function App() {
         );
 
       case 'Dashboard':
-        if (authProfile?.role === 'TEACHER' && schoolId) {
+        if (myRoles.includes('TEACHER') && !myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL'].includes(r)) && schoolId) {
           return <TeacherTodayDashboard schoolId={schoolId} onOpen={setSelectedModule} />;
         }
         if (authProfile?.schoolId) {
@@ -801,7 +840,7 @@ export default function App() {
         return <EnquiryModule />;
 
       case 'Attendance':
-        return <AttendanceModule schoolId={schoolId!} />;
+        return <AttendanceModule schoolId={schoolId!} canMark={myRoles.includes('TEACHER')} />;
 
       case 'My Child':
         return <ParentPortalModule />;
@@ -810,7 +849,7 @@ export default function App() {
         return <ExamModule schoolId={schoolId!} schoolName={tenantOverview?.school.schoolName} />;
 
       case 'Communication':
-        return <CommunicationModule schoolId={schoolId!} canPost={['SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER'].includes(authProfile?.role ?? '')} canRunAlerts={['SCHOOL_ADMIN', 'PRINCIPAL'].includes(authProfile?.role ?? '')} />;
+        return <CommunicationModule schoolId={schoolId!} canPost={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER'].includes(r))} canRunAlerts={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL'].includes(r))} />;
 
     }
   }
@@ -977,7 +1016,8 @@ export default function App() {
           firstName: userForm.firstName,
           lastName: userForm.lastName,
           email: userForm.email,
-          role: userForm.role
+          role: userForm.role,
+          additionalRoles: userForm.additionalRoles
         });
       } else {
         await registerUser({ ...userForm, schoolId: targetSchoolId });
@@ -1025,14 +1065,15 @@ export default function App() {
       lastName: user.lastName || '',
       email: user.email || '',
       password: '',
-      role: user.role || 'SCHOOL_ADMIN'
+      role: user.role || 'SCHOOL_ADMIN',
+      additionalRoles: user.additionalRoles ?? []
     });
     setShowUserForm(true);
   }
 
   function resetUserForm() {
     setEditingUserId(null);
-    setUserForm({ firstName: '', lastName: '', email: '', password: '', role: 'SCHOOL_ADMIN' });
+    setUserForm({ firstName: '', lastName: '', email: '', password: '', role: 'SCHOOL_ADMIN', additionalRoles: [] });
   }
 
   function handleInitiateEditSchool(schoolId: string) {
@@ -1224,7 +1265,7 @@ export default function App() {
 
           <div className="topbar-status">
             <span className="dot" />
-            <span>{`Your role: ${authProfile.role}`}</span>
+            <span>{`Your role${rolesOf(authProfile).length > 1 ? 's' : ''}: ${rolesOf(authProfile).map(formatRole).join(', ')}`}</span>
           </div>
 
           <div className="topbar-actions">
@@ -1275,7 +1316,7 @@ export default function App() {
             <div className="module-meta card">
               <div>
                 <p className="section-label">User</p>
-                <strong>{authProfile.role}</strong>
+                <strong>{rolesOf(authProfile).map(formatRole).join(', ')}</strong>
               </div>
               <div>
                 <p className="section-label">Available modules</p>

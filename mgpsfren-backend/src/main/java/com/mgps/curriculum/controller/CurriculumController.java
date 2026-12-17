@@ -52,7 +52,7 @@ public class CurriculumController {
     }
 
     @GetMapping("/weeks/{weekId}")
-    @PreAuthorize("hasAuthority('CURRICULUM_VIEW') and !hasRole('PARENT')")
+    @PreAuthorize("hasAuthority('CURRICULUM_VIEW') and (!hasRole('PARENT') or hasAnyRole('TEACHER', 'SCHOOL_ADMIN', 'PRINCIPAL', 'SUPER_ADMIN'))")
     public ResponseEntity<ApiResponse<WeekDetail>> week(@PathVariable UUID weekId,
                                                         @RequestParam(required = false) UUID classId) {
         return ResponseEntity.ok(ApiResponse.success(service.getWeek(weekId, classId), "Week retrieved"));
@@ -66,7 +66,7 @@ public class CurriculumController {
     }
 
     @GetMapping("/day")
-    @PreAuthorize("hasAuthority('CURRICULUM_VIEW') and !hasRole('PARENT')")
+    @PreAuthorize("hasAuthority('CURRICULUM_VIEW') and (!hasRole('PARENT') or hasAnyRole('TEACHER', 'SCHOOL_ADMIN', 'PRINCIPAL', 'SUPER_ADMIN'))")
     public ResponseEntity<ApiResponse<DayDetail>> day(@RequestParam UUID schoolId,
                                                       @RequestParam UUID classId,
                                                       @RequestParam(required = false)

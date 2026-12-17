@@ -1,0 +1,188 @@
+import { useEffect, useMemo, useState } from 'react';
+import {
+  deleteTimetableDocument,
+  fetchTimetableDocuments,
+  fetchVisibleClasses,
+  resolveLogoUrl,
+  uploadTimetableDocument,
+  type TimetableDocument
+} from '../api';
+
+const MAX_BYTES = 10 * 1024 * 1024;
+const ACCEPT = 'image/png,image/jpeg,image/webp,application/pdf';
+
+function readAsDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(new Error('Could not read the file'));
+    reader.readAsDataURL(file);
+  });
+}
+
+/**
+ * Simple timetable: the school uploads a picture or PDF of the timetable per class
+ * (or one for the whole school); teachers, parents and students just view it.
+ */
+export default function TimetableUploadsModule({ schoolId, canManage }: { schoolId: string; canManage: boolean }) {
+  const [classes, setClasses] = useState<any[]>([]);
+  const [docs, setDocs] = useState<TimetableDocument[]>([]);
+  const [filterClassId, setFilterClassId] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
+
+  const [title, setTitle] = useState('');
+  const [classId, setClassId] = useState('');
+  const [file, setFile] = useState<File | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [fileInputKey, setFileInputKey] = useState(0);
+
+  const classNames = useMemo(() => {
+    const map: Record<string, string> = {};
+    classes.forEach((c) => { map[c.classId] = c.name; });
+    return map;
+  }, [classes]);
+
+  function load() {
+    setLoading(true);
+    setError(null);
+    fetchTimetableDocuments(schoolId, filterClassId || undefined)
+      .then(setDocs)
+      .catch((err) => setError(err.message || 'Could not load timetables'))
+      .finally(() => setLoading(false));
+  }
+
+  useEffect(() => {
+    fetchVisibleClasses(schoolId).then(setClasses).catch(() => setClasses([]));
+  }, [schoolId]);
+
+  useEffect(load, [schoolId, filterClassId]);
+
+  async function handleUpload(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    setMessage(null);
+    if (!file) { setError('Choose an image or PDF of the timetable.'); return; }
+    if (file.size > MAX_BYTES) { setError('File is larger than 10 MB.'); return; }
+    setUploading(true);
+    try {
+      const dataUrl = await readAsDataUrl(file);
+      const fallbackTitle = classId ? `${classNames[classId] ?? 'Class'} timetable` : 'School timetable';
+      await uploadTimetableDocument({
+        schoolId,
+        classId: classId || null,
+        title: title.trim() || fallbackTitle,
+        fileName: file.name,
+        dataUrl
+      });
+      setTitle('');
+      setFile(null);
+      setFileInputKey((k) => k + 1);
+      setMessage('Timetable uploaded.');
+      load();
+    } catch (err: any) {
+      setError(err.message || 'Upload failed');
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  async function handleDelete(id: string) {
+    if (!window.confirm('Remove this timetable?')) return;
+    try {
+      await deleteTimetableDocument(id);
+      load();
+    } catch (err: any) {
+      setError(err.message || 'Could not delete');
+    }
+  }
+
+  return (
+    <section className="module-panel">
+      <div className="module-header">
+        <div>
+          <p className="section-label">Timetable</p>
+          <h2>{canManage ? 'Upload class timetables' : 'Class timetable'}</h2>
+        </div>
+        <span className="badge">{docs.length} file{docs.length === 1 ? '' : 's'}</span>
+      </div>
+
+      {canManage && (
+        <form onSubmit={handleUpload} className="card-form-wrap" style={{ marginBottom: 24 }}>
+          <div className="form-grid">
+            <label>Class
+              <select value={classId} onChange={(e) => setClassId(e.target.value)}>
+                <option value="">Whole school</option>
+                {classes.map((c) => <option key={c.classId} value={c.classId}>{c.name}</option>)}
+              </select>
+            </label>
+            <label>Title
+              <input value={title} placeholder="e.g. LKG timetable 2026-27" onChange={(e) => setTitle(e.target.value)} />
+            </label>
+            <label>File (image or PDF, max 10 MB)
+              <input key={fileInputKey} type="file" accept={ACCEPT} onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+            </label>
+          </div>
+          <div className="actions" style={{ marginTop: 12 }}>
+            <button type="submit" className="primary" disabled={uploading}>{uploading ? 'Uploading…' : 'Upload timetable'}</button>
+          </div>
+        </form>
+      )}
+
+      <div className="form-grid" style={{ marginBottom: 16 }}>
+        <label>Show
+          <select value={filterClassId} onChange={(e) => setFilterClassId(e.target.value)}>
+            <option value="">All my timetables</option>
+            {classes.map((c) => <option key={c.classId} value={c.classId}>{c.name}</option>)}
+          </select>
+        </label>
+      </div>
+
+      {error && <p className="error-text">{error}</p>}
+      {message && <p className="hint">{message}</p>}
+
+      {loading ? (
+        <p className="hint">Loading timetables…</p>
+      ) : docs.length === 0 ? (
+        <div className="empty-state">
+          <strong>No timetable uploaded yet.</strong>
+          <p>{canManage ? 'Upload a photo or PDF of the timetable above.' : 'Your school has not shared a timetable yet.'}</p>
+        </div>
+      ) : (
+        <div className="timetable-docs">
+          {docs.map((doc) => {
+            const url = resolveLogoUrl(doc.fileUrl);
+            const isImage = (doc.contentType ?? '').startsWith('image/');
+            return (
+              <article key={doc.id} className="card timetable-doc">
+                <div className="timetable-doc-head">
+                  <div>
+                    <strong>{doc.title}</strong>
+                    <div className="hint">
+                      {doc.classId ? classNames[doc.classId] ?? 'Class' : 'Whole school'}
+                      {doc.createdAt ? ` · ${new Date(doc.createdAt).toLocaleDateString()}` : ''}
+                    </div>
+                  </div>
+                  <div className="actions">
+                    <a className="secondary small button-link" href={url} target="_blank" rel="noreferrer">Open</a>
+                    {canManage && (
+                      <button type="button" className="secondary small error-text" onClick={() => handleDelete(doc.id)}>Delete</button>
+                    )}
+                  </div>
+                </div>
+                {isImage ? (
+                  <a href={url} target="_blank" rel="noreferrer">
+                    <img src={url} alt={doc.title} className="timetable-doc-image" />
+                  </a>
+                ) : (
+                  <iframe title={doc.title} src={url} className="timetable-doc-pdf" />
+                )}
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}

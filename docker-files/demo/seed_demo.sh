@@ -58,7 +58,8 @@ School code (optional on the login screen): $code
 
 Super admin   $SUPER_EMAIL   $DEMO_PASSWORD_SUPER
 School admin  demo.admin@example.com        $DEMO_PASSWORD_ADMIN
-Teacher       demo.teacher@example.com      $DEMO_PASSWORD_TEACHER
+Teacher       demo.teacher@example.com      $DEMO_PASSWORD_TEACHER   (LKG + UKG)
+Teacher 2     demo.teacher2@example.com     $DEMO_PASSWORD_TEACHER   (Playgroup + Nursery)
 Parent        demo.parent@example.com       $DEMO_PASSWORD_PARENT
 EOF
 echo "credentials saved to $out"

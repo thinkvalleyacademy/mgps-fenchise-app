@@ -64,6 +64,9 @@ export interface AuthProfile {
   email: string;
   phone?: string;
   role: string;
+  /** Primary role plus any additional roles. */
+  roles?: string[];
+  additionalRoles?: string[];
   status: string;
   lastLoginAt?: string;
   createdAt?: string;

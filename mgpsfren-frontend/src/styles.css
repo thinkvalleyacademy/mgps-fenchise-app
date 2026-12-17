@@ -1032,3 +1032,17 @@ textarea:focus {
 .links-row.selected {
   border-color: var(--accent);
 }
+
+/* Uploaded timetables */
+.timetable-docs { display: grid; gap: 20px; }
+.timetable-doc { padding: 16px; }
+.timetable-doc-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.timetable-doc-image { width: 100%; max-height: 720px; object-fit: contain; border-radius: 12px; background: #fff; }
+.timetable-doc-pdf { width: 100%; height: 720px; border: 0; border-radius: 12px; background: #fff; }
+.button-link { display: inline-flex; align-items: center; text-decoration: none; }
+
+/* Additional-role checkboxes in the user form */
+.role-picker { margin-top: 16px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.role-picker legend { padding: 0 6px; font-size: 0.9rem; }
+.role-option { display: inline-flex; align-items: center; gap: 6px; flex-direction: row; }
+.role-option input { width: auto; }

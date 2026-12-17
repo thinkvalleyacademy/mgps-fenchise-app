@@ -80,7 +80,8 @@ class Phase1To46IntegrationTest {
         assertThat(rolePermissionService.getPermissionsForRole(UserRole.SUPER_ADMIN))
             .contains(UserPermission.STUDENT_MANAGE, UserPermission.STAFF_MANAGE);
         assertThat(rolePermissionService.getPermissionsForRole(UserRole.TEACHER))
-            .contains(UserPermission.STUDENT_MANAGE, UserPermission.STAFF_MANAGE);
+            .contains(UserPermission.STUDENT_VIEW, UserPermission.ATTENDANCE_MARK)
+            .doesNotContain(UserPermission.STUDENT_MANAGE, UserPermission.STAFF_MANAGE);
     }
 
     @Test
