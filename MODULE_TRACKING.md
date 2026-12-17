@@ -7,6 +7,30 @@
 
 ---
 
+## Current status (17 Dec 2026)
+
+Deployed on the dev server behind Traefik + Cloudflare Tunnel (see `docs/deployment.md`).
+Every module below has a working screen in the SMS frontend; older entries further down
+this file predate that and are kept for history.
+
+| Area | Status |
+|---|---|
+| School onboarding, subscription plans (create + edit), per-school theme colour | 🟢 |
+| Users: multi-role, role-based sidebar, teacher↔class and parent↔child links | 🟢 |
+| Academic: years, classes, sections, subjects, houses, departments | 🟢 (streams: API only, not needed for pre-primary) |
+| Students: admission, profile, promote, transfer + printable TC, private documents, attendance totals | 🟢 |
+| Student attendance: teachers mark their classes, admins view | 🟢 |
+| Staff: directory, daily attendance register, leave requests with approve/reject | 🟢 |
+| Timetable: uploaded PDF/image per class (advanced period builder behind `VITE_ENABLE_ADVANCED_TIMETABLE`) | 🟢 |
+| Curriculum (built-in MGPS library), examinations + report cards, fees + receipts, communication, reports | 🟢 |
+| Parent portal (children, attendance, fees, progress) | 🟢 |
+| Sessions: survive reload (per tab), silent token refresh, server-side logout | 🟢 |
+| Online fee payment gateway | ⬜ needs a payment provider account (Razorpay/PayU) |
+| Staff self-service (teacher applies own leave) | ⬜ admin records leave on their behalf today |
+| Transport, library, hostel, inventory (Phase 3) | ⬜ not started — not needed for pre-primary MVP |
+
+---
+
 ## PHASE 1 - MVP (High Priority)
 
 ### Core Infrastructure
