@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { jsPDF } from 'jspdf';
+import { printAccentRgb } from '../theme';
 import { bulkCollectFees, fetchFeeSettings } from '../api';
 
 interface BulkFeeCollectionModalProps {
@@ -37,11 +38,18 @@ function drawReceiptHeader(doc: jsPDF, schoolName: string, logoUrl?: string) {
             console.warn('Unable to draw school logo on receipt', err);
         }
     }
+    const accent = printAccentRgb();
     doc.setFontSize(20);
+    doc.setTextColor(...accent);
     doc.text(schoolName || 'MGPS Franchise School', 105, 20, { align: 'center' });
+    doc.setTextColor(0, 0, 0);
     doc.setFontSize(12);
     doc.text('Fee Receipt', 105, 30, { align: 'center' });
+    doc.setDrawColor(...accent);
+    doc.setLineWidth(0.8);
     doc.line(20, 38, 190, 38);
+    doc.setLineWidth(0.2);
+    doc.setDrawColor(0, 0, 0);
 }
 
 function previewAmountForFee(fee: any, collectionType: CollectionType) {

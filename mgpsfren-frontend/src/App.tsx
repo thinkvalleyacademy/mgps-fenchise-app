@@ -15,6 +15,9 @@ import TeacherTodayDashboard from './components/TeacherTodayDashboard';
 import { ClassScheduleModule } from './components/ClassScheduleModule';
 import TimetableUploadsModule from './components/TimetableUploadsModule';
 import SchoolThemeCard from './components/SchoolThemeCard';
+import StudentProfilePanel from './components/StudentProfilePanel';
+import HousesDepartmentsModule from './components/HousesDepartmentsModule';
+import { StaffAttendanceRegister, StaffLeavePanel } from './components/StaffAttendanceLeave';
 import { applySchoolTheme } from './theme';
 
 // The period-by-period timetable builder is kept for later; schools upload a timetable file for now.
@@ -32,7 +35,7 @@ function formatRole(role: string): string {
   return role.split('_').map((w) => w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
 }
 import { CurriculumModule } from './components/CurriculumModule';
-import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, deleteSchool, registerUser, fetchUsers, updateUser, updateUserStatus, deleteUser, setAuthToken, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl } from './api';
+import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, deleteSchool, registerUser, fetchUsers, updateUser, updateUserStatus, deleteUser, saveSession, restoreSession, logoutSession, onSessionChange, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl, updateSubscriptionPlan } from './api';
 import type {
   AuthProfile,
   SchoolRegistrationPayload,
@@ -101,6 +104,9 @@ const moduleDefinitions: Record<string, { description: string }> = {
   'Subject Management': {
     description: 'Define and assign subjects to classes.'
   },
+  'Houses & Departments': {
+    description: 'Student houses for activities and staff departments.'
+  },
   'School Management': {
     description: 'View, filter, and manage franchise school records.'
   },
@@ -156,13 +162,15 @@ export default function App() {
   const [setupError, setSetupError] = useState<string | null>(null);
   const [setupSuccess, setSetupSuccess] = useState<string | null>(null);
   const [isSetupSubmitting, setIsSetupSubmitting] = useState(false);
-  const [authProfile, setAuthProfile] = useState<AuthProfile | null>(null);
-  const [accessToken, setAccessToken] = useState<string | null>(null);
+  // A session saved in this tab survives a page reload (see api.ts saveSession).
+  const [restoredSession] = useState(() => restoreSession());
+  const [authProfile, setAuthProfile] = useState<AuthProfile | null>(restoredSession?.profile ?? null);
+  const [accessToken, setAccessToken] = useState<string | null>(restoredSession?.accessToken ?? null);
   const [loginForm, setLoginForm] = useState({ schoolCode: '', email: '', password: '' });
   const [loginError, setLoginError] = useState<string | null>(null);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [availableModules, setAvailableModules] = useState<string[]>([]);
-  const [selectedModule, setSelectedModule] = useState<string>('Dashboard');
+  const [selectedModule, setSelectedModule] = useState<string>(() => sessionStorage.getItem('mgps-module') ?? 'Dashboard');
   const [linkUser, setLinkUser] = useState<any | null>(null);
   const [schoolView, setSchoolView] = useState<'list' | 'create' | 'edit' | 'view'>('list');
   const [selectedSchoolId, setSelectedSchoolId] = useState<string | null>(null);
@@ -185,6 +193,7 @@ export default function App() {
   const [plans, setPlans] = useState<SubscriptionPlan[]>([]);
   const [plansError, setPlansError] = useState<string | null>(null);
   const [showPlanForm, setShowPlanForm] = useState(false);
+  const [editingPlanId, setEditingPlanId] = useState<string | null>(null);
   const [planForm, setPlanForm] = useState<SubscriptionPlanDraft>({
     planName: '',
     description: '',
@@ -264,6 +273,23 @@ export default function App() {
   }, [authProfile]);
 
   useEffect(() => {
+    sessionStorage.setItem('mgps-module', selectedModule);
+  }, [selectedModule]);
+
+  useEffect(() => {
+    // Silent token refresh updates the profile/token; a failed refresh logs out.
+    onSessionChange((session) => {
+      if (session) {
+        setAccessToken(session.accessToken);
+        setAuthProfile(session.profile);
+      } else {
+        resetToLogin();
+      }
+    });
+    return () => onSessionChange(null);
+  }, []);
+
+  useEffect(() => {
     // Colour the portal with the user's own school theme (never the theme of a school a
     // super admin happens to be inspecting). Cached so the next visit doesn't flash.
     const own = authProfile?.schoolId && tenantOverview?.school.schoolId === authProfile.schoolId;
@@ -292,7 +318,7 @@ export default function App() {
   }, [authProfile?.schoolId]);
 
   function getModulesForRoles(roles: string[]) {
-    const schoolAdmin = ['Dashboard', 'Academic Session', 'Class Management', 'Section Management', 'Subject Management', 'User Management', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Curriculum', 'Attendance', 'Examination', 'Communication', 'Reports'];
+    const schoolAdmin = ['Dashboard', 'Academic Session', 'Class Management', 'Section Management', 'Subject Management', 'Houses & Departments', 'User Management', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Curriculum', 'Attendance', 'Examination', 'Communication', 'Reports'];
     const moduleMap: Record<string, string[]> = {
       SUPER_ADMIN: ['Dashboard', 'School Management', 'User Management', 'Subscription Management', 'Enquiries', 'Audit Logs', 'Reports'],
       SCHOOL_ADMIN: schoolAdmin,
@@ -490,9 +516,11 @@ export default function App() {
       case 'Subject Management':
         return <SubjectManagementModule schoolId={schoolId!} />;
       case 'Student Management':
-        return <StudentManagementModule schoolId={schoolId!} />;
+        return <StudentManagementModule schoolId={schoolId!} school={tenantOverview?.school} />;
       case 'Staff Management':
-        return <StaffManagementModule schoolId={schoolId!} />;
+        return <StaffWorkspace schoolId={schoolId!} approverName={`${authProfile?.firstName ?? ''} ${authProfile?.lastName ?? ''}`.trim()} />;
+      case 'Houses & Departments':
+        return <HousesDepartmentsModule schoolId={schoolId!} />;
       case 'Fees':
         return <FeeManagementModule schoolId={schoolId!} />;
       case 'Timetable':
@@ -786,7 +814,11 @@ export default function App() {
                 <h2>Plan assignment and billing</h2>
               </div>
               <div style={{ display: 'flex', gap: 8 }}>
-                <button type="button" className="primary small" onClick={() => setShowPlanForm((current) => !current)}>{showPlanForm ? 'Hide form' : 'Create Plan'}</button>
+                <button type="button" className="primary small" onClick={() => {
+                  setEditingPlanId(null);
+                  setPlanForm({ planName: '', description: '', maxStudents: 500, maxStaff: 50, maxUsers: 100, monthlyPrice: '4999', isActive: true });
+                  setShowPlanForm((current) => !current || editingPlanId !== null);
+                }}>{showPlanForm && !editingPlanId ? 'Hide form' : 'Create Plan'}</button>
                 <span className="badge">Subscriptions</span>
               </div>
             </div>
@@ -820,8 +852,8 @@ export default function App() {
                   <textarea value={planForm.description ?? ''} onChange={(e) => setPlanForm((cur) => ({ ...cur, description: e.target.value }))} rows={3} placeholder="Describe the plan" />
                 </label>
                 <div style={{ display: 'flex', gap: 8 }}>
-                  <button type="submit" className="primary small" disabled={isSubmitting}>{isSubmitting ? 'Saving...' : 'Save plan'}</button>
-                  <button type="button" className="secondary small" onClick={() => setShowPlanForm(false)}>Cancel</button>
+                  <button type="submit" className="primary small" disabled={isSubmitting}>{isSubmitting ? 'Saving...' : editingPlanId ? 'Update plan' : 'Save plan'}</button>
+                  <button type="button" className="secondary small" onClick={() => { setShowPlanForm(false); setEditingPlanId(null); }}>Cancel</button>
                 </div>
               </form>
             )}
@@ -846,7 +878,20 @@ export default function App() {
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <strong style={{ fontSize: '1.4rem', color: 'var(--gold)' }}>{plan.monthlyPrice}</strong>
-                    <button className="secondary small">Edit</button>
+                    <button className="secondary small" type="button" onClick={() => {
+                      setEditingPlanId(plan.planId);
+                      setPlanForm({
+                        planName: plan.planName,
+                        description: plan.description ?? '',
+                        maxStudents: plan.maxStudents,
+                        maxStaff: plan.maxStaff,
+                        maxUsers: (plan as any).maxUsers,
+                        monthlyPrice: plan.monthlyPrice != null ? String(plan.monthlyPrice) : '',
+                        isActive: (plan as any).isActive ?? true
+                      });
+                      setShowPlanForm(true);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}>Edit</button>
                   </div>
                 </article>
               ))}
@@ -889,9 +934,9 @@ export default function App() {
 
     try {
       const response = await login(loginForm);
+      saveSession(response);
       setAuthProfile(response.profile);
       setAccessToken(response.accessToken);
-      setAuthToken(response.accessToken);
     } catch (err) {
       setLoginError(err instanceof Error ? err.message : 'Unable to login');
     } finally {
@@ -899,14 +944,20 @@ export default function App() {
     }
   }
 
-  function logout() {
+  function resetToLogin() {
     applySchoolTheme(null);
     localStorage.removeItem('mgps-theme');
+    sessionStorage.removeItem('mgps-module');
+    setSelectedModule('Dashboard');
     setAuthProfile(null);
     setAccessToken(null);
-    setAuthToken(null);
     setLoginForm({ schoolCode: '', email: '', password: '' });
     window.history.replaceState({}, '', '/login');
+  }
+
+  function logout() {
+    void logoutSession(); // revokes the tokens on the server
+    resetToLogin();
   }
 
   function updateSetupField<K extends keyof SuperAdminSetupPayload>(key: K, value: SuperAdminSetupPayload[K]) {
@@ -976,6 +1027,14 @@ export default function App() {
     setIsSubmitting(true);
     setError(null);
     try {
+      if (editingPlanId) {
+        await updateSubscriptionPlan(editingPlanId, planForm);
+        setEditingPlanId(null);
+        setShowPlanForm(false);
+        const refreshedPlans = await fetchSubscriptionPlans();
+        setPlans(refreshedPlans.map((plan) => ({ ...plan, planId: (plan as any).id || plan.planId })));
+        return;
+      }
       const createdPlan = await createSubscriptionPlan(planForm);
       const normalizedPlan = {
         ...createdPlan,
@@ -1119,9 +1178,9 @@ export default function App() {
       setSetupStatus({ hasSuperAdmin: true });
       
       // Auto-login
+      saveSession(response);
       setAuthProfile(response.profile);
       setAccessToken(response.accessToken);
-      setAuthToken(response.accessToken);
     } catch (err) {
       setSetupError(err instanceof Error ? err.message : 'Unable to create super admin');
     } finally {
@@ -1339,32 +1398,10 @@ export default function App() {
               <span className="badge">{selectedModule}</span>
             </div>
 
-            <div className="module-meta card">
-              <div>
-                <p className="section-label">User</p>
-                <strong>{rolesOf(authProfile).map(formatRole).join(', ')}</strong>
-              </div>
-              <div>
-                <p className="section-label">Available modules</p>
-                <strong>{availableModules.length}</strong>
-              </div>
-              <div>
-                <p className="section-label">School</p>
-                <strong>{authProfile.schoolId ? (tenantOverview?.school.schoolName ?? 'Loading...') : 'Master'}</strong>
-              </div>
-            </div>
-
             {renderModuleContent()}
           </section>
         </main>
 
-        <footer className="footer card">
-          <div>
-            <p className="section-label">MGPS UI</p>
-            <strong>Continue building module screens one page at a time.</strong>
-          </div>
-          <span className="hint">Phase 1 screens are now scaffolded in the dashboard navigation.</span>
-        </footer>
       </div>
     </AuthContext.Provider>
   );
@@ -1420,7 +1457,8 @@ function TenantDashboardCards({ dashboard }: { dashboard?: TenantSchoolOverview[
   );
 }
 
-function StudentManagementModule({ schoolId }: { schoolId: string }) {
+function StudentManagementModule({ schoolId, school }: { schoolId: string; school?: TenantSchoolOverview['school'] | null }) {
+  const [profileStudent, setProfileStudent] = useState<any | null>(null);
   const [students, setStudents] = useState<any[]>([]);
   const [classes, setClasses] = useState<any[]>([]);
   const [sections, setSections] = useState<any[]>([]);
@@ -1626,8 +1664,9 @@ function StudentManagementModule({ schoolId }: { schoolId: string }) {
                   <td>{s.firstName} {s.lastName}</td>
                   <td>{s.className || 'Unassigned'}{s.sectionName ? ` - ${s.sectionName}` : ''}</td>
                   <td>{s.email}</td>
-                  <td><span className="status-pill active">{s.status || 'ACTIVE'}</span></td>
+                  <td><span className={`status-pill ${['TRANSFERRED', 'DROPPED_OUT', 'GRADUATED'].includes(s.status) ? 'inactive' : 'active'}`}>{(s.status || 'ACTIVE').replace('_', ' ')}</span></td>
                   <td>
+                    <button className="secondary small" type="button" onClick={() => setProfileStudent(s)} style={{ marginRight: 8 }}>Profile</button>
                     <button className="secondary small" type="button" onClick={() => handleEditStudent(s)}>Edit</button>
                     <button className="secondary small error-text" type="button" onClick={() => handleDeleteStudent(s.studentId)} style={{ marginLeft: 8 }}>Delete</button>
                   </td>
@@ -1637,7 +1676,46 @@ function StudentManagementModule({ schoolId }: { schoolId: string }) {
           </tbody>
         </table>
       </div>
+      {profileStudent && (
+        <StudentProfilePanel
+          schoolId={schoolId}
+          student={profileStudent}
+          school={school}
+          onClose={() => setProfileStudent(null)}
+          onChanged={() => fetchStudents(schoolId).then((list) => {
+            setStudents(list);
+            const fresh = list.find((x: any) => x.studentId === profileStudent.studentId);
+            if (fresh) setProfileStudent(fresh);
+          })}
+        />
+      )}
     </section>
+  );
+}
+
+function StaffWorkspace({ schoolId, approverName }: { schoolId: string; approverName: string }) {
+  const [tab, setTab] = useState<'directory' | 'attendance' | 'leave'>('directory');
+  return (
+    <>
+      <div className="cur-tabs" role="tablist" style={{ marginBottom: 16 }}>
+        {([['directory', 'Directory'], ['attendance', 'Staff attendance'], ['leave', 'Leave requests']] as const).map(([id, label]) => (
+          <button key={id} type="button" role="tab" aria-selected={tab === id} className={`cur-tab ${tab === id ? 'active' : ''}`} onClick={() => setTab(id)}>{label}</button>
+        ))}
+      </div>
+      {tab === 'directory' && <StaffManagementModule schoolId={schoolId} />}
+      {tab === 'attendance' && (
+        <section className="module-panel">
+          <div className="module-header"><div><p className="section-label">Staff</p><h2>Daily staff attendance</h2></div></div>
+          <StaffAttendanceRegister schoolId={schoolId} />
+        </section>
+      )}
+      {tab === 'leave' && (
+        <section className="module-panel">
+          <div className="module-header"><div><p className="section-label">Staff</p><h2>Leave requests</h2></div></div>
+          <StaffLeavePanel schoolId={schoolId} approverName={approverName || 'School admin'} />
+        </section>
+      )}
+    </>
   );
 }
 

@@ -10,4 +10,5 @@ import java.util.UUID;
 public interface StaffLeaveRepository extends JpaRepository<StaffLeaveApplication, UUID> {
     List<StaffLeaveApplication> findByStaffIdOrderByCreatedAtDesc(UUID staffId);
     List<StaffLeaveApplication> findBySchoolIdAndStatus(UUID schoolId, StaffLeaveStatus status);
+    List<StaffLeaveApplication> findBySchoolIdOrderByCreatedAtDesc(UUID schoolId);
 }

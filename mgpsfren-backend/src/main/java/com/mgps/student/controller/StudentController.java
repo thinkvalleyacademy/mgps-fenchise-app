@@ -17,10 +17,20 @@ import java.util.UUID;
 @RequestMapping("/students")
 public class StudentController {
 
+    private static final java.util.Set<String> DOCUMENT_MIME = java.util.Set.of(
+        "image/png", "image/jpeg", "image/webp", "application/pdf");
+
     private final StudentService studentService;
+    private final com.mgps.storage.FileStorageService fileStorageService;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public StudentController(StudentService studentService, com.mgps.storage.FileStorageService fileStorageService) {
+        this.studentService = studentService;
+        this.fileStorageService = fileStorageService;
+    }
 
     public StudentController(StudentService studentService) {
-        this.studentService = studentService;
+        this(studentService, null);
     }
 
     @PostMapping("/admission")
@@ -121,6 +131,18 @@ public class StudentController {
     @PreAuthorize("hasAuthority('STUDENT_MANAGE')")
     public ResponseEntity<ApiResponse<?>> uploadDocument(@PathVariable UUID studentId,
                                                          @RequestBody StudentDocumentUploadRequest request) {
+        if (com.mgps.storage.FileStorageService.isDataUrl(request.getFileUrl())) {
+            // Uploaded from the app: keep the file in a private folder, served only via downloadDocument.
+            String data = request.getFileUrl();
+            int comma = data.indexOf(',');
+            String mime = comma > 5 ? data.substring(5, comma).split(";")[0].toLowerCase() : "";
+            if (!DOCUMENT_MIME.contains(mime)) {
+                throw new com.mgps.common.exception.BusinessLogicException("Only PDF, PNG, JPG or WEBP documents are allowed");
+            }
+            UUID schoolId = studentService.getStudent(studentId).getSchoolId();
+            request.setFileUrl(fileStorageService.storeDataUrl(schoolId,
+                com.mgps.storage.FileStorageService.PRIVATE_STUDENT_DOCUMENTS, data));
+        }
         return ResponseEntity.status(HttpStatus.CREATED)
             .body(ApiResponse.success(studentService.uploadDocument(studentId, request), "Student document uploaded successfully"));
     }
@@ -129,6 +151,25 @@ public class StudentController {
     @PreAuthorize("hasAuthority('STUDENT_MANAGE')")
     public ResponseEntity<ApiResponse<?>> listDocuments(@PathVariable UUID studentId) {
         return ResponseEntity.ok(ApiResponse.success(studentService.getDocuments(studentId), "Student documents retrieved successfully"));
+    }
+
+    @GetMapping("/{studentId}/documents/{documentId}/file")
+    @PreAuthorize("hasAuthority('STUDENT_MANAGE')")
+    public ResponseEntity<org.springframework.core.io.Resource> downloadDocument(@PathVariable UUID studentId,
+                                                                               @PathVariable UUID documentId) {
+        StudentDocumentResponse doc = studentService.getDocuments(studentId).stream()
+            .filter(d -> documentId.equals(d.getDocumentId()))
+            .findFirst()
+            .orElseThrow(() -> new com.mgps.common.exception.ResourceNotFoundException("Document not found"));
+        if (!com.mgps.storage.FileStorageService.isStoredReference(doc.getFileUrl())) {
+            throw new com.mgps.common.exception.ResourceNotFoundException("Document has no stored file");
+        }
+        String name = doc.getFileName() != null ? doc.getFileName().replaceAll("[^A-Za-z0-9._-]", "_") : "document";
+        return ResponseEntity.ok()
+            .contentType(org.springframework.http.MediaType.parseMediaType(fileStorageService.contentTypeOfReference(doc.getFileUrl())))
+            .header(org.springframework.http.HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + name + "\"")
+            .header(org.springframework.http.HttpHeaders.CACHE_CONTROL, "private, no-store")
+            .body(fileStorageService.openReference(doc.getFileUrl()));
     }
 
     @GetMapping("/{studentId}/transfer-certificate")

@@ -60,6 +60,22 @@ public class StaffController {
         return ResponseEntity.ok(ApiResponse.success(staff, "Staff retrieved successfully"));
     }
 
+    @GetMapping("/attendance/register")
+    @PreAuthorize("hasAuthority('STAFF_MANAGE')")
+    public ResponseEntity<ApiResponse<?>> attendanceRegister(@RequestParam UUID schoolId,
+                                                             @RequestParam(required = false)
+                                                             @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE)
+                                                             java.time.LocalDate date) {
+        return ResponseEntity.ok(ApiResponse.success(staffService.getAttendanceRegister(schoolId, date), "Staff register retrieved"));
+    }
+
+    @GetMapping("/leave")
+    @PreAuthorize("hasAuthority('STAFF_MANAGE')")
+    public ResponseEntity<ApiResponse<?>> schoolLeaves(@RequestParam UUID schoolId,
+                                                       @RequestParam(required = false) com.mgps.staff.entity.StaffLeaveStatus status) {
+        return ResponseEntity.ok(ApiResponse.success(staffService.getSchoolLeaves(schoolId, status), "Leave applications retrieved"));
+    }
+
     @GetMapping("/department")
     @PreAuthorize("hasAuthority('STAFF_MANAGE')")
     public ResponseEntity<ApiResponse<?>> listByDepartment(@RequestParam UUID schoolId,

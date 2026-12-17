@@ -32,6 +32,94 @@ export function setAuthToken(token: string | null) {
   myAccessCache = null;
 }
 
+// ---- Session persistence ----------------------------------------------------
+// The session lives in sessionStorage: it survives a page reload but is cleared
+// when the tab is closed. On a 401 the access token is refreshed once with the
+// refresh token; if that fails the app is told the session expired.
+
+const SESSION_KEY = 'mgps-session';
+type StoredSession = { accessToken: string; refreshToken: string; profile: AuthProfile };
+let refreshToken: string | null = null;
+let refreshInFlight: Promise<boolean> | null = null;
+let onSessionChanged: ((session: StoredSession | null) => void) | null = null;
+
+export function saveSession(response: { accessToken: string; refreshToken?: string; profile: AuthProfile }) {
+  authToken = response.accessToken;
+  refreshToken = response.refreshToken ?? null;
+  myAccessCache = null;
+  try {
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+      accessToken: response.accessToken, refreshToken: refreshToken ?? '', profile: response.profile
+    }));
+  } catch { /* storage disabled: session stays in memory only */ }
+}
+
+export function restoreSession(): StoredSession | null {
+  try {
+    const raw = sessionStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    const session = JSON.parse(raw) as StoredSession;
+    if (!session.accessToken || !session.profile) return null;
+    authToken = session.accessToken;
+    refreshToken = session.refreshToken || null;
+    return session;
+  } catch {
+    return null;
+  }
+}
+
+export function clearSession() {
+  authToken = null;
+  refreshToken = null;
+  myAccessCache = null;
+  try { sessionStorage.removeItem(SESSION_KEY); } catch { /* ignore */ }
+}
+
+/** App registers this to update its state after a silent refresh, or log out (null) when it fails. */
+export function onSessionChange(listener: ((session: StoredSession | null) => void) | null) {
+  onSessionChanged = listener;
+}
+
+/** Revokes both tokens on the server (best effort) and clears the local session. */
+export async function logoutSession(): Promise<void> {
+  const access = authToken;
+  const refresh = refreshToken;
+  clearSession();
+  if (!access && !refresh) return;
+  try {
+    await fetch(`${apiBaseUrl}/auth/logout`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ accessToken: access, refreshToken: refresh })
+    });
+  } catch { /* offline: tokens simply expire */ }
+}
+
+async function tryRefresh(): Promise<boolean> {
+  if (!refreshToken) return false;
+  if (!refreshInFlight) {
+    refreshInFlight = (async () => {
+      try {
+        const res = await fetch(`${apiBaseUrl}/auth/refresh`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ refreshToken })
+        });
+        if (!res.ok) return false;
+        const data = unwrapResponse<AuthResponse>(await res.json());
+        saveSession(data);
+        onSessionChanged?.({ accessToken: data.accessToken, refreshToken: data.refreshToken, profile: data.profile });
+        return true;
+      } catch {
+        return false;
+      } finally {
+        setTimeout(() => { refreshInFlight = null; }, 0);
+      }
+    })();
+  }
+  return refreshInFlight;
+}
+
 type ApiResponse<T> = {
   success?: boolean;
   message?: string;
@@ -56,10 +144,22 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
     headers['Authorization'] = `Bearer ${authToken}`;
   }
 
-  const response = await fetch(`${apiBaseUrl}${path}`, {
+  let response = await fetch(`${apiBaseUrl}${path}`, {
     ...init,
     headers
   });
+
+  if (response.status === 401 && authToken && !path.startsWith('/auth/')) {
+    if (await tryRefresh()) {
+      headers['Authorization'] = `Bearer ${authToken}`;
+      response = await fetch(`${apiBaseUrl}${path}`, { ...init, headers });
+    }
+    if (response.status === 401) {
+      clearSession();
+      onSessionChanged?.(null);
+      throw new Error('Your session has expired. Please log in again.');
+    }
+  }
 
   if (!response.ok) {
     const text = await response.text();
@@ -166,7 +266,7 @@ export async function registerUser(payload: any): Promise<AuthProfile> {
 }
 
 export async function fetchUsers(schoolId?: string): Promise<AuthProfile[]> {
-  const path = schoolId ? `/users?schoolId=${schoolId}` : '/users';
+  const path = schoolId ? `/users?schoolId=${schoolId}&size=1000` : '/users?size=1000';
   const response = await request<{ content?: AuthProfile[] } | AuthProfile[]>(path);
   if (Array.isArray(response)) return response;
   return response.content ?? [];
@@ -241,7 +341,7 @@ export async function admitStudent(payload: any): Promise<any> {
 }
 
 export async function fetchStudents(schoolId: string): Promise<any[]> {
-  const response = await request<{ content?: any[] } | any[]>(`/students?schoolId=${schoolId}`);
+  const response = await request<{ content?: any[] } | any[]>(`/students?schoolId=${schoolId}&size=1000`);
   if (Array.isArray(response)) return response;
   return response.content ?? [];
 }
@@ -543,7 +643,7 @@ export async function onboardStaff(payload: any): Promise<any> {
 }
 
 export async function fetchStaff(schoolId: string): Promise<any[]> {
-  const response = await request<{ content?: any[] } | any[]>(`/staff?schoolId=${schoolId}`);
+  const response = await request<{ content?: any[] } | any[]>(`/staff?schoolId=${schoolId}&size=1000`);
   if (Array.isArray(response)) return response;
   return response.content ?? [];
 }
@@ -761,4 +861,110 @@ export async function uploadTimetableDocument(payload: {
 
 export async function deleteTimetableDocument(id: string): Promise<void> {
   return request(`/timetable/documents/${id}`, { method: 'DELETE' });
+}
+
+
+// ---- Staff attendance & leave ----------------------------------------------
+
+export type StaffAttendanceStatus = 'PRESENT' | 'ABSENT' | 'HALF_DAY' | 'ON_LEAVE';
+export type StaffRegisterRow = { staffId: string; name: string; employeeCode?: string; designation?: string; status: StaffAttendanceStatus | null; remarks?: string | null };
+export type StaffLeave = { leaveId: string; staffId: string; leaveType: string; startDate: string; endDate: string; reason?: string; status: 'PENDING' | 'APPROVED' | 'REJECTED'; approvedBy?: string; remarks?: string; createdAt?: string };
+export type SchoolLeaveRow = { leave: StaffLeave; staffName: string; designation?: string };
+
+export async function fetchStaffRegister(schoolId: string, date: string): Promise<StaffRegisterRow[]> {
+  return request(`/staff/attendance/register?schoolId=${schoolId}&date=${date}`);
+}
+
+export async function markStaffAttendance(staffId: string, payload: { attendanceDate: string; status: StaffAttendanceStatus; remarks?: string }): Promise<unknown> {
+  return request(`/staff/${staffId}/attendance`, { method: 'POST', body: JSON.stringify(payload) });
+}
+
+export async function fetchSchoolLeaves(schoolId: string, status?: string): Promise<SchoolLeaveRow[]> {
+  return request(`/staff/leave?schoolId=${schoolId}${status ? `&status=${status}` : ''}`);
+}
+
+export async function applyStaffLeave(staffId: string, payload: { schoolId: string; leaveType: string; startDate: string; endDate: string; reason: string }): Promise<StaffLeave> {
+  return request(`/staff/${staffId}/leave`, { method: 'POST', body: JSON.stringify(payload) });
+}
+
+export async function decideStaffLeave(leaveId: string, decision: 'approve' | 'reject', payload: { approvedBy: string; remarks?: string }): Promise<StaffLeave> {
+  return request(`/staff/leave/${leaveId}/${decision}`, { method: 'PATCH', body: JSON.stringify(payload) });
+}
+
+export async function assignStaffDepartment(staffId: string, departmentId: string | null): Promise<unknown> {
+  return request(`/staff/${staffId}/department`, { method: 'PATCH', body: JSON.stringify({ departmentId }) });
+}
+
+// ---- Student lifecycle -------------------------------------------------------
+
+export type StudentAttendanceTotals = { studentId: string; totalDays: number; presentDays: number; absentDays: number; leaveDays: number; attendancePercentage: number };
+export type StudentDocument = { documentId: string; documentType: string; documentNumber?: string; fileName?: string; fileUrl?: string; remarks?: string; uploadedAt?: string };
+export type TransferCertificate = {
+  certificateNumber: string; studentId: string; studentName: string; admissionNumber?: string; classId?: string; sectionId?: string;
+  issueDate?: string; transferDate?: string; status?: string; parentName?: string; dateOfBirth?: string;
+};
+
+export async function fetchStudentAttendanceTotals(studentId: string): Promise<StudentAttendanceTotals> {
+  return request(`/students/${studentId}/attendance/summary`);
+}
+
+export async function promoteStudent(studentId: string, payload: { academicYearId: string; classId: string; sectionId?: string | null }): Promise<unknown> {
+  return request(`/students/${studentId}/promote`, { method: 'PATCH', body: JSON.stringify(payload) });
+}
+
+export async function transferStudent(studentId: string, payload: { status: string; transferDate: string }): Promise<unknown> {
+  return request(`/students/${studentId}/transfer`, { method: 'PATCH', body: JSON.stringify(payload) });
+}
+
+export async function fetchTransferCertificate(studentId: string): Promise<TransferCertificate> {
+  return request(`/students/${studentId}/transfer-certificate`);
+}
+
+export async function fetchStudentDocuments(studentId: string): Promise<StudentDocument[]> {
+  return request(`/students/${studentId}/documents`);
+}
+
+export async function uploadStudentDocument(studentId: string, payload: { documentType: string; documentNumber?: string; fileName: string; fileUrl: string; remarks?: string }): Promise<StudentDocument> {
+  return request(`/students/${studentId}/documents`, { method: 'POST', body: JSON.stringify(payload) });
+}
+
+/** Student documents are private: fetched with the login token and opened as a blob URL. */
+export async function openStudentDocument(studentId: string, documentId: string): Promise<void> {
+  const win = window.open('', '_blank');
+  const res = await fetch(`${apiBaseUrl}/students/${studentId}/documents/${documentId}/file`, {
+    headers: authToken ? { Authorization: `Bearer ${authToken}` } : {}
+  });
+  if (!res.ok) {
+    win?.close();
+    throw new Error('Could not open the document');
+  }
+  const url = URL.createObjectURL(await res.blob());
+  if (win) win.location.href = url; else window.location.href = url;
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
+// ---- Departments & houses ----------------------------------------------------
+
+export type SimpleItem = { id: string; name: string; code?: string; isActive?: boolean };
+
+export async function fetchDepartments(schoolId: string): Promise<SimpleItem[]> {
+  return request(`/academic/departments?schoolId=${schoolId}`);
+}
+
+export async function createDepartment(payload: { schoolId: string; name: string; code?: string; headName?: string }): Promise<SimpleItem> {
+  return request('/academic/departments', { method: 'POST', body: JSON.stringify(payload) });
+}
+
+export async function fetchHouses(schoolId: string): Promise<SimpleItem[]> {
+  return request(`/academic/houses?schoolId=${schoolId}`);
+}
+
+export async function createHouse(payload: { schoolId: string; name: string; color?: string; motto?: string }): Promise<SimpleItem> {
+  return request('/academic/houses', { method: 'POST', body: JSON.stringify(payload) });
+}
+
+// ---- Subscription plans ------------------------------------------------------
+
+export async function updateSubscriptionPlan(planId: string, payload: SubscriptionPlanDraft): Promise<SubscriptionPlan> {
+  return request(`/subscription-plans/${planId}`, { method: 'PUT', body: JSON.stringify(payload) });
 }

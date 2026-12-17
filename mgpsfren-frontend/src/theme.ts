@@ -89,3 +89,20 @@ export function applySchoolTheme(color: string | null | undefined) {
   root.setProperty('--accent-strong-rgb', strong.join(', '));
   root.setProperty('--on-accent', onAccent);
 }
+
+/**
+ * The current school's colour as an RGB triple suitable for printing on white
+ * paper (darkened so text stays legible). Falls back to the MGPS teal.
+ */
+export function printAccentRgb(): [number, number, number] {
+  let color: string | null = null;
+  try { color = localStorage.getItem('mgps-theme'); } catch { /* ignore */ }
+  const base = isHexColor(color) ? (color.startsWith('#') ? color : `#${color}`) : '#1F6F5C';
+  const [h, s, l] = rgbToHsl(...hexToRgb(base));
+  return hslToRgb(h, Math.min(s, 0.75), Math.min(Math.max(l, 0.22), 0.4));
+}
+
+/** Header style for jsPDF/autotable tables in the school colour. */
+export function printTableHeadStyles() {
+  return { fillColor: printAccentRgb(), textColor: [255, 255, 255] as [number, number, number] };
+}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { jsPDF } from 'jspdf';
+import { printAccentRgb } from '../theme';
 import { fetchFeeCategories, createFeeCategory, fetchFeeStructures, createFeeStructure, fetchStudents, fetchStudentFees, fetchAcademicYears, applyFeeDiscount, fetchSchoolFeeReport, fetchClassFeeReport, fetchStudentFeeReport, fetchClasses, assignFeeToStudent, fetchRecentPayments, fetchFeeSettings, updateFeeSettings } from '../api';
 import BulkFeeCollectionModal from './BulkFeeCollectionModal';
 
@@ -35,11 +36,18 @@ function drawReceiptHeader(doc: jsPDF, payment: any) {
     }
   }
 
+  const accent = printAccentRgb();
   doc.setFontSize(18);
+  doc.setTextColor(...accent);
   doc.text(schoolName, 105, 20, { align: 'center' });
+  doc.setTextColor(0, 0, 0);
   doc.setFontSize(12);
   doc.text('Fee Receipt', 105, 30, { align: 'center' });
+  doc.setDrawColor(...accent);
+  doc.setLineWidth(0.8);
   doc.line(20, 38, 190, 38);
+  doc.setLineWidth(0.2);
+  doc.setDrawColor(0, 0, 0);
 }
 
 export default function FeeManagementModule({ schoolId }: FeeManagementModuleProps) {
