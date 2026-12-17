@@ -97,6 +97,13 @@ public class DatabaseProvisioningService {
         jdbcTemplate.execute(createDbSql);
     }
     
+    /** True when the tenant database exists on the server (checked via pg_database, no connection attempt). */
+    public boolean databaseExists(String databaseName) {
+        Integer count = jdbcTemplate.queryForObject(
+            "SELECT count(*) FROM pg_database WHERE datname = ?", Integer.class, databaseName);
+        return count != null && count > 0;
+    }
+
     /**
      * Drop tenant database (use with caution!)
      */

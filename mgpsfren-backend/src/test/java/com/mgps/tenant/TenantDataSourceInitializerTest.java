@@ -38,6 +38,7 @@ class TenantDataSourceInitializerTest {
             .databaseName("existing_school")
             .build();
         when(schoolRepository.findAllWithSubscriptionPlan()).thenReturn(List.of(school));
+        when(databaseProvisioningService.databaseExists("existing_school")).thenReturn(true);
 
         TenantDataSourceInitializer initializer = new TenantDataSourceInitializer(
             schoolRepository, databaseProvisioningService, routingDataSource, tenantSchoolDataService);
@@ -47,5 +48,22 @@ class TenantDataSourceInitializerTest {
         verify(databaseProvisioningService).migrateTenantSchema("existing_school");
         verify(databaseProvisioningService).registerDataSource(routingDataSource, school);
         verify(tenantSchoolDataService).synchronizeSnapshot(school);
+    }
+
+    @Test
+    void shouldSkipSchoolsWhoseDatabaseIsMissing() {
+        School orphan = School.builder()
+            .id(UUID.randomUUID())
+            .name("Orphan School")
+            .databaseName("missing_db")
+            .build();
+        when(schoolRepository.findAllWithSubscriptionPlan()).thenReturn(List.of(orphan));
+        when(databaseProvisioningService.databaseExists("missing_db")).thenReturn(false);
+
+        new TenantDataSourceInitializer(schoolRepository, databaseProvisioningService, routingDataSource,
+            tenantSchoolDataService).run(null);
+
+        org.mockito.Mockito.verify(databaseProvisioningService, org.mockito.Mockito.never()).migrateTenantSchema("missing_db");
+        org.mockito.Mockito.verifyNoInteractions(tenantSchoolDataService);
     }
 }

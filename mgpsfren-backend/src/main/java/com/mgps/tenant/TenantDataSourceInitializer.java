@@ -34,6 +34,13 @@ public class TenantDataSourceInitializer implements ApplicationRunner {
         TenantContext.clear();
         schoolRepository.findAllWithSubscriptionPlan().forEach(school -> {
             try {
+                // A school row whose database was never created (or was dropped) would otherwise
+                // block startup for the full connection timeout and delay every later school.
+                if (!databaseProvisioningService.databaseExists(school.getDatabaseName())) {
+                    log.warn("Skipping school {} ({}): tenant database {} does not exist",
+                        school.getName(), school.getId(), school.getDatabaseName());
+                    return;
+                }
                 databaseProvisioningService.migrateTenantSchema(school.getDatabaseName());
                 databaseProvisioningService.registerDataSource(routingDataSource, school);
                 tenantSchoolDataService.synchronizeSnapshot(school);
