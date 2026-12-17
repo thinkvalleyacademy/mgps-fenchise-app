@@ -63,6 +63,16 @@ SQL
   shift
 fi
 
+
+gen() { openssl rand -base64 12 | tr -dc 'A-Za-z0-9' | head -c 10; }
+export DEMO_PASSWORD_SUPER="${DEMO_PASSWORD_SUPER:-Demo-$(gen)}"
+export DEMO_PASSWORD_ADMIN="${DEMO_PASSWORD_ADMIN:-Demo-$(gen)}"
+export DEMO_PASSWORD_TEACHER="${DEMO_PASSWORD_TEACHER:-Demo-$(gen)}"
+export DEMO_PASSWORD_PARENT="${DEMO_PASSWORD_PARENT:-Demo-$(gen)}"
+
+# bcrypt ($2y$ -> $2a$, which Spring's BCryptPasswordEncoder reads natively)
+hash=$(docker run --rm httpd:2.4-alpine htpasswd -nbBC 10 x "$DEMO_PASSWORD_SUPER" | cut -d: -f2 | sed 's/^\$2y\$/$2a$/')
+
 $PG <<SQL
 insert into app_users (id, created_at, updated_at, email, first_name, last_name, password_hash, role, status)
 values (gen_random_uuid(), now(), now(), '$SUPER_EMAIL', 'Demo', 'Super Admin', '$hash', 'SUPER_ADMIN', 'ACTIVE')
