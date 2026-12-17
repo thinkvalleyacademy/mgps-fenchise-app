@@ -247,7 +247,7 @@ def main():
     # ---- fee payments -----------------------------------------------------
     paid = 0
     for i, (st, _) in enumerate(students):
-        fees = call("GET", f"/fees/student/{st['id']}", token=admin) or []
+        fees = call("GET", f"/fees/student/{oid(st, 'studentId')}", token=admin) or []
         for f in fees:
             cat_name = f.get("feeCategoryName", "")
             due_now = float(f.get("totalDueTillDate") or f.get("outstandingBalance") or f.get("amountDue") or 0)
