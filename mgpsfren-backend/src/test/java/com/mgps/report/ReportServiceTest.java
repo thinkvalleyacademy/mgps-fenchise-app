@@ -10,6 +10,7 @@ import com.mgps.fee.service.FeeService;
 import com.mgps.report.ReportDtos.*;
 import com.mgps.school.entity.School;
 import com.mgps.school.repository.SchoolRepository;
+import com.mgps.school.service.DatabaseProvisioningService;
 import com.mgps.student.entity.*;
 import com.mgps.student.repository.StudentAttendanceRepository;
 import com.mgps.student.repository.StudentRepository;
@@ -48,6 +49,7 @@ class ReportServiceTest {
     @Mock private SchoolRepository schoolRepository;
     @Mock private TenantExecutionService tenantExecution;
     @Mock private TenantGuard tenantGuard;
+    @Mock private DatabaseProvisioningService databaseProvisioning;
 
     @InjectMocks
     private ReportService reportService;
@@ -154,10 +156,12 @@ class ReportServiceTest {
     @Test
     @SuppressWarnings("unchecked")
     void franchiseReportKeepsGoingWhenOneSchoolFails() {
-        School good = School.builder().id(schoolId).name("Alpha").city("Pune").build();
-        School broken = School.builder().id(UUID.randomUUID()).name("Beta").build();
+        School good = School.builder().id(schoolId).name("Alpha").city("Pune").databaseName("db_alpha").build();
+        School broken = School.builder().id(UUID.randomUUID()).name("Beta").databaseName("db_beta").build();
+        School orphan = School.builder().id(UUID.randomUUID()).name("Gamma").databaseName("db_gone").build();
         when(tenantExecution.inMaster(any(Supplier.class))).thenAnswer(inv -> ((Supplier<?>) inv.getArgument(0)).get());
-        when(schoolRepository.findAllWithSubscriptionPlan()).thenReturn(List.of(broken, good));
+        when(schoolRepository.findAllWithSubscriptionPlan()).thenReturn(List.of(broken, good, orphan));
+        when(databaseProvisioning.databaseExists(anyString())).thenAnswer(inv -> !"db_gone".equals(inv.getArgument(0)));
         when(tenantExecution.inTenant(eq(good), any(Supplier.class))).thenAnswer(inv -> ((Supplier<?>) inv.getArgument(1)).get());
         when(tenantExecution.inTenant(eq(broken), any(Supplier.class))).thenThrow(new IllegalStateException("db down"));
         when(studentRepository.findBySchoolIdAndStatusIn(eq(schoolId), anyCollection())).thenReturn(List.of(asha));
@@ -169,7 +173,10 @@ class ReportServiceTest {
 
         FranchiseReport report = reportService.franchiseReport();
 
-        assertThat(report.rows()).extracting(FranchiseSchoolRow::schoolName).containsExactly("Alpha", "Beta");
+        assertThat(report.rows()).extracting(FranchiseSchoolRow::schoolName).containsExactly("Alpha", "Beta", "Gamma");
+        // A school with no database is reported without ever trying to connect to it.
+        assertThat(report.rows().get(2).error()).isEqualTo("School database not found");
+        verify(tenantExecution, never()).inTenant(eq(orphan), any(Supplier.class));
         assertThat(report.rows().get(0).feeOutstanding()).isEqualByComparingTo("2000");
         assertThat(report.rows().get(0).attendancePercent30d()).isEqualTo(100.0);
         assertThat(report.rows().get(1).error()).isNotNull();
