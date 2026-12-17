@@ -1,5 +1,6 @@
 package com.mgps.user.service;
 
+import com.mgps.common.exception.BusinessLogicException;
 import com.mgps.common.exception.DuplicateResourceException;
 import com.mgps.common.exception.ResourceNotFoundException;
 import com.mgps.common.util.PiiMasking;
@@ -100,6 +101,10 @@ public class UserService {
         log.info("registerUser request | schoolId={} email={} role={} passwordLength={}",
             request.getSchoolId(), PiiMasking.maskEmail(request.getEmail()), request.getRole(),
             request.getPassword() == null ? 0 : request.getPassword().length());
+        if (request.getAdditionalRoles() != null && request.getAdditionalRoles().contains(UserRole.SUPER_ADMIN)) {
+            throw new BusinessLogicException("SUPER_ADMIN cannot be an additional role");
+        }
+        assertCallerMayAssign(request.getSchoolId(), request.getRole(), request.getAdditionalRoles());
         if (request.getSchoolId() == null) {
             saved = createUser(request);
         } else {
@@ -208,7 +213,7 @@ public class UserService {
     }
 
     private AppUser buildUser(RegisterUserRequest request, UUID userId, String email, String passwordHash) {
-        return AppUser.builder()
+        AppUser user = AppUser.builder()
             .id(userId)
             .schoolId(request.getSchoolId())
             .firstName(request.getFirstName())
@@ -219,6 +224,8 @@ public class UserService {
             .role(request.getRole())
             .status(UserStatus.ACTIVE)
             .build();
+        user.setAdditionalRoles(request.getAdditionalRoles());
+        return user;
     }
 
     public AuthResponse login(LoginRequest request) {
@@ -388,6 +395,13 @@ public class UserService {
     }
 
     public UserProfile updateUser(UUID userId, UserUpdateRequest request) {
+        if (request.getAdditionalRoles() != null && request.getAdditionalRoles().contains(UserRole.SUPER_ADMIN)) {
+            throw new BusinessLogicException("SUPER_ADMIN cannot be an additional role");
+        }
+        if (request.getRole() == UserRole.SUPER_ADMIN) {
+            // schoolId is irrelevant here: promoting anyone needs a super admin caller.
+            assertCallerMayAssign(UUID.randomUUID(), request.getRole(), request.getAdditionalRoles());
+        }
         if (request.getSchoolId() == null) {
             return updateCurrentDataSourceUser(userId, request);
         }
@@ -407,6 +421,7 @@ public class UserService {
         if (request.getEmail() != null) user.setEmail(request.getEmail().toLowerCase().trim());
         if (request.getPhone() != null) user.setPhone(request.getPhone());
         if (request.getRole() != null) user.setRole(request.getRole());
+        if (request.getAdditionalRoles() != null) user.setAdditionalRoles(request.getAdditionalRoles());
         return toProfile(appUserRepository.save(user));
     }
 
@@ -588,10 +603,37 @@ public class UserService {
         profile.setEmail(user.getEmail());
         profile.setPhone(user.getPhone());
         profile.setRole(user.getRole());
+        profile.setRoles(List.copyOf(user.getRoles()));
+        profile.setAdditionalRoles(List.copyOf(user.getAdditionalRoles()));
         profile.setStatus(user.getStatus());
         profile.setLastLoginAt(user.getLastLoginAt());
         profile.setCreatedAt(user.getCreatedAt());
         profile.setUpdatedAt(user.getUpdatedAt());
         return profile;
+    }
+
+    /**
+     * Only a platform super admin may hand out SUPER_ADMIN or create users that
+     * belong to no school. Previously any USER_CREATE/USER_UPDATE holder (a
+     * school admin) could create or promote a platform super admin.
+     * Unauthenticated callers (first-run setup, internal jobs) are not checked here.
+     */
+    private void assertCallerMayAssign(UUID schoolId, UserRole role, java.util.Collection<UserRole> additionalRoles) {
+        org.springframework.security.core.Authentication auth =
+            org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || !(auth.getPrincipal() instanceof com.mgps.user.security.AuthenticatedUser caller)) {
+            return;
+        }
+        if (caller.hasRole(UserRole.SUPER_ADMIN)) {
+            return;
+        }
+        boolean grantsSuperAdmin = role == UserRole.SUPER_ADMIN
+            || (additionalRoles != null && additionalRoles.contains(UserRole.SUPER_ADMIN));
+        if (grantsSuperAdmin) {
+            throw new org.springframework.security.access.AccessDeniedException("Only a super admin can assign the SUPER_ADMIN role");
+        }
+        if (schoolId == null) {
+            throw new org.springframework.security.access.AccessDeniedException("School users must belong to a school");
+        }
     }
 }

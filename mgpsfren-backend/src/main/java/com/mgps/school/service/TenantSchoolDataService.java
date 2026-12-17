@@ -110,6 +110,8 @@ public class TenantSchoolDataService {
                     profile.setEmail(user.getEmail());
                     profile.setPhone(user.getPhone());
                     profile.setRole(user.getRole());
+                    profile.setRoles(List.copyOf(user.getRoles()));
+                    profile.setAdditionalRoles(List.copyOf(user.getAdditionalRoles()));
                     profile.setStatus(user.getStatus());
                     profile.setLastLoginAt(user.getLastLoginAt());
                     profile.setCreatedAt(user.getCreatedAt());

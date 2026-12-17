@@ -51,29 +51,37 @@ public class AccessScopeService {
         this.studentRepository = studentRepository;
     }
 
-    /** What the current caller may see. */
+    /**
+     * What the current caller may see. With several roles the widest wins: any
+     * school-wide role makes the caller unrestricted; otherwise the teacher
+     * classes and parent children are combined.
+     */
     public Scope currentScope() {
         AuthenticatedUser user = currentUser();
         if (user == null || user.getRole() == null) {
-            return Scope.unrestricted(null);
+            return Scope.unrestricted(null, Set.of());
         }
-        if (CLASS_SCOPED.contains(user.getRole())) {
-            Set<UUID> classIds = teacherClassRepository.findByTeacherUserId(user.getUserId()).stream()
-                .map(TeacherClassAssignment::getClassId)
-                .collect(Collectors.toSet());
-            return new Scope(false, user.getRole(), classIds, Set.of());
+        Set<UserRole> roles = user.getRoles();
+        if (!isScopedUser(roles)) {
+            return Scope.unrestricted(user.getRole(), roles);
         }
-        if (CHILD_SCOPED.contains(user.getRole())) {
-            Set<UUID> studentIds = parentStudentRepository.findByParentUserId(user.getUserId()).stream()
-                .map(ParentStudentLink::getStudentId)
-                .collect(Collectors.toSet());
-            Set<UUID> classIds = studentIds.isEmpty() ? Set.of() : studentRepository.findAllById(studentIds).stream()
-                .map(Student::getClassId)
-                .filter(Objects::nonNull)
-                .collect(Collectors.toSet());
-            return new Scope(false, user.getRole(), classIds, studentIds);
+        Set<UUID> classIds = new java.util.HashSet<>();
+        Set<UUID> studentIds = new java.util.HashSet<>();
+        if (roles.stream().anyMatch(CLASS_SCOPED::contains)) {
+            teacherClassRepository.findByTeacherUserId(user.getUserId())
+                .forEach(a -> classIds.add(a.getClassId()));
         }
-        return Scope.unrestricted(user.getRole());
+        if (roles.stream().anyMatch(CHILD_SCOPED::contains)) {
+            parentStudentRepository.findByParentUserId(user.getUserId())
+                .forEach(l -> studentIds.add(l.getStudentId()));
+            if (!studentIds.isEmpty()) {
+                studentRepository.findAllById(studentIds).stream()
+                    .map(Student::getClassId)
+                    .filter(Objects::nonNull)
+                    .forEach(classIds::add);
+            }
+        }
+        return new Scope(false, user.getRole(), roles, Set.copyOf(classIds), Set.copyOf(studentIds));
     }
 
     public void assertClassAccessible(UUID classId) {
@@ -112,6 +120,11 @@ public class AccessScopeService {
         return role != null && (CLASS_SCOPED.contains(role) || CHILD_SCOPED.contains(role));
     }
 
+    /** True when every role the user holds is narrowed (no school-wide role among them). */
+    public static boolean isScopedUser(Set<UserRole> roles) {
+        return roles != null && !roles.isEmpty() && roles.stream().allMatch(AccessScopeService::isScopedRole);
+    }
+
     public UUID currentUserId() {
         AuthenticatedUser user = currentUser();
         return user != null ? user.getUserId() : null;
@@ -130,14 +143,31 @@ public class AccessScopeService {
      * @param classIds     classes a restricted caller may see
      * @param studentIds   for parents: the linked students; empty for teachers
      */
-    public record Scope(boolean unrestricted, UserRole role, Set<UUID> classIds, Set<UUID> studentIds) {
+    /**
+     * @param unrestricted true when the caller holds a school-wide role
+     * @param role         primary role
+     * @param roles        all roles held
+     * @param classIds     classes a restricted caller may see (teacher classes + children's classes)
+     * @param studentIds   linked children (parents / student logins)
+     */
+    public record Scope(boolean unrestricted, UserRole role, Set<UserRole> roles,
+                        Set<UUID> classIds, Set<UUID> studentIds) {
 
-        static Scope unrestricted(UserRole role) {
-            return new Scope(true, role, Set.of(), Set.of());
+        static Scope unrestricted(UserRole role, Set<UserRole> roles) {
+            return new Scope(true, role, roles, Set.of(), Set.of());
         }
 
+        public boolean hasRole(UserRole candidate) {
+            return roles != null && roles.contains(candidate);
+        }
+
+        /** Has parent/student child links to show. */
         public boolean isChildScoped() {
-            return !unrestricted && role != null && CHILD_SCOPED.contains(role);
+            return !unrestricted && roles != null && roles.stream().anyMatch(CHILD_SCOPED::contains);
+        }
+
+        private boolean isClassScoped() {
+            return !unrestricted && roles != null && roles.stream().anyMatch(CLASS_SCOPED::contains);
         }
 
         public boolean canSeeClass(UUID classId) {
@@ -148,10 +178,11 @@ public class AccessScopeService {
             if (unrestricted) {
                 return true;
             }
-            if (isChildScoped()) {
-                return studentIds.contains(student.getId());
+            if (studentIds.contains(student.getId())) {
+                return true;
             }
-            return canSeeClass(student.getClassId());
+            // Teachers see every student in their classes; parents only their own children.
+            return isClassScoped() && classIds.contains(student.getClassId());
         }
     }
 }

@@ -15,6 +15,16 @@ public enum UserPermission {
     USER_MANAGE_PERMISSIONS,
     ACADEMIC_MANAGE,
     STUDENT_MANAGE,
+    /** Read students (lists, profiles) without admitting/editing them. */
+    STUDENT_VIEW,
+    /** See attendance registers and summaries. */
+    ATTENDANCE_VIEW,
+    /** Take / correct student attendance. Teachers only. */
+    ATTENDANCE_MARK,
+    /** See uploaded timetables. */
+    TIMETABLE_VIEW,
+    /** Upload / remove timetables (and use the advanced timetable builder). */
+    TIMETABLE_MANAGE,
     STAFF_MANAGE,
     FEE_MANAGE,
     EXAM_MANAGE,

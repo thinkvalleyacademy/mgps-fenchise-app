@@ -31,7 +31,7 @@ public class StudentController {
     }
 
     @GetMapping("/{studentId}")
-    @PreAuthorize("hasAuthority('STUDENT_MANAGE')")
+    @PreAuthorize("hasAnyAuthority('STUDENT_MANAGE','STUDENT_VIEW')")
     public ResponseEntity<ApiResponse<?>> getStudent(@PathVariable UUID studentId) {
         return ResponseEntity.ok(ApiResponse.success(studentService.getStudent(studentId), "Student retrieved successfully"));
     }
@@ -51,7 +51,7 @@ public class StudentController {
     }
 
     @GetMapping
-    @PreAuthorize("hasAuthority('STUDENT_MANAGE')")
+    @PreAuthorize("hasAnyAuthority('STUDENT_MANAGE','STUDENT_VIEW')")
     public ResponseEntity<ApiResponse<?>> listStudents(@RequestParam UUID schoolId,
                                                        @RequestParam(defaultValue = "0") int page,
                                                        @RequestParam(defaultValue = "20") int size) {
@@ -61,7 +61,7 @@ public class StudentController {
     }
 
     @GetMapping("/class")
-    @PreAuthorize("hasAuthority('STUDENT_MANAGE')")
+    @PreAuthorize("hasAnyAuthority('STUDENT_MANAGE','STUDENT_VIEW')")
     public ResponseEntity<ApiResponse<?>> listByClass(@RequestParam UUID schoolId,
                                                       @RequestParam UUID classId) {
         return ResponseEntity.ok(ApiResponse.success(studentService.getStudentsByClass(schoolId, classId), "Class students retrieved successfully"));
@@ -89,7 +89,7 @@ public class StudentController {
     }
 
     @GetMapping("/attendance/class")
-    @PreAuthorize("hasAuthority('STUDENT_MANAGE')")
+    @PreAuthorize("hasAnyAuthority('ATTENDANCE_VIEW','ATTENDANCE_MARK')")
     public ResponseEntity<ApiResponse<?>> classAttendance(@RequestParam UUID schoolId,
                                                           @RequestParam UUID classId,
                                                           @RequestParam(required = false)
@@ -99,20 +99,20 @@ public class StudentController {
     }
 
     @PostMapping("/attendance/class")
-    @PreAuthorize("hasAuthority('STUDENT_MANAGE')")
+    @PreAuthorize("hasAuthority('ATTENDANCE_MARK')")
     public ResponseEntity<ApiResponse<?>> markClassAttendance(@RequestBody ClassAttendanceRequest request) {
         return ResponseEntity.ok(ApiResponse.success(studentService.markClassAttendance(request), "Class attendance saved successfully"));
     }
 
     @PostMapping("/{studentId}/attendance")
-    @PreAuthorize("hasAuthority('STUDENT_MANAGE')")
+    @PreAuthorize("hasAuthority('ATTENDANCE_MARK')")
     public ResponseEntity<ApiResponse<?>> markAttendance(@PathVariable UUID studentId,
                                                          @RequestBody StudentAttendanceRequest request) {
         return ResponseEntity.ok(ApiResponse.success(studentService.markAttendance(studentId, request), "Attendance marked successfully"));
     }
 
     @GetMapping("/{studentId}/attendance/summary")
-    @PreAuthorize("hasAuthority('STUDENT_MANAGE')")
+    @PreAuthorize("hasAnyAuthority('ATTENDANCE_VIEW','STUDENT_MANAGE')")
     public ResponseEntity<ApiResponse<?>> attendanceSummary(@PathVariable UUID studentId) {
         return ResponseEntity.ok(ApiResponse.success(studentService.getAttendanceSummary(studentId), "Attendance summary retrieved successfully"));
     }
