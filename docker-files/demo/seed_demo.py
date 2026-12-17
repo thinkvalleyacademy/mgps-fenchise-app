@@ -71,6 +71,18 @@ def try_login(email, password):
         return None, None
 
 
+def oid(obj, *prefer):
+    """Id of a created object; endpoints name it id, planId, studentId, ..."""
+    for k in prefer + ("id",):
+        if obj.get(k):
+            return obj[k]
+    keys = [k for k in obj if k.endswith("Id") and k not in ("schoolId", "academicYearId", "classId",
+                                                              "sectionId", "departmentId", "feeCategoryId")]
+    if len(keys) == 1:
+        return obj[keys[0]]
+    raise KeyError(f"no id in {list(obj)}")
+
+
 def d(x):
     return x.isoformat()
 
@@ -86,7 +98,7 @@ def main():
 
     # ---- school -------------------------------------------------------------
     plans = call("GET", "/subscription-plans", token=super_token) or []
-    plan_id = next((p["id"] for p in plans if "PRO" in str(p.get("name", "")).upper()), plans[0]["id"] if plans else None)
+    plan_id = next((p["planId"] for p in plans if p.get("planName") == "BASIC"), plans[0]["planId"] if plans else None)
     school = call("POST", "/schools", {
         "name": SCHOOL_NAME, "adminEmail": ADMIN_EMAIL, "adminPassword": PW["admin"],
         "adminPhone": "9876500001", "address": "Churk Road, Sahijan Khurd",
@@ -103,7 +115,7 @@ def main():
     today = dt.date.today()
     year = call("POST", "/academic/years", {"schoolId": sid, "name": "2026-27",
                 "startDate": "2026-04-01", "endDate": "2027-03-31"}, token=admin)
-    year_id = year["id"]
+    year_id = oid(year)
 
     class_defs = [("Playgroup", "PG", "Pre-Nursery"), ("Nursery", "NUR", "Nursery"),
                   ("LKG", "LKG", "KG-1"), ("UKG", "UKG", "KG-2")]
@@ -112,16 +124,16 @@ def main():
     for name, code, grade in class_defs:
         c = call("POST", "/academic/classes", {"schoolId": sid, "academicYearId": year_id, "name": name,
                  "gradeLevel": grade, "code": code, "description": f"{name} 2026-27"}, token=admin)
-        sections = [call("POST", "/academic/sections", {"schoolId": sid, "classId": c["id"], "name": s,
+        sections = [call("POST", "/academic/sections", {"schoolId": sid, "classId": oid(c), "name": s,
                     "capacity": 25}, token=admin) for s in ("A", "B")]
-        subjects = [call("POST", "/academic/subjects", {"schoolId": sid, "classId": c["id"], "name": sub,
+        subjects = [call("POST", "/academic/subjects", {"schoolId": sid, "classId": oid(c), "name": sub,
                     "code": f"{code}-{i + 1:02d}", "subjectType": "CORE" if i < 4 else "CO_SCHOLASTIC",
                     "description": sub}, token=admin) for i, sub in enumerate(subjects_by_level)]
         classes.append({"cls": c, "sections": sections, "subjects": subjects})
     print(f"classes: {len(classes)} with sections and subjects")
 
-    depts = {n: call("POST", "/academic/departments", {"schoolId": sid, "name": n, "code": c, "headName": h},
-                     token=admin)["id"]
+    depts = {n: oid(call("POST", "/academic/departments", {"schoolId": sid, "name": n, "code": c, "headName": h},
+                     token=admin))
              for n, c, h in [("Pre-Primary", "PP", "Anita Verma"), ("Administration", "ADM", "Rakesh Gupta"),
                              ("Activities", "ACT", "Pooja Singh")]}
     for n, col, motto in [("Sunflower", "Yellow", "Shine bright"), ("Lotus", "Pink", "Grow with grace"),
@@ -148,26 +160,26 @@ def main():
     print(f"staff: {len(staff)}")
 
     # ---- fees -------------------------------------------------------------
-    cat = {n: call("POST", "/fees/categories", {"schoolId": sid, "name": n, "description": desc,
-                   "isActive": True}, token=admin)["id"]
+    cat = {n: oid(call("POST", "/fees/categories", {"schoolId": sid, "name": n, "description": desc,
+                   "isActive": True}, token=admin))
            for n, desc in [("Tuition Fee", "Monthly tuition"), ("Admission Fee", "One-time at admission"),
                            ("Annual Charges", "Books, uniform kit and activities"),
                            ("Transport Fee", "School van, monthly")]}
     tuition = {"Playgroup": 1200, "Nursery": 1400, "LKG": 1600, "UKG": 1800}
     structures = {}
     for c in classes:
-        cid, cname = c["cls"]["id"], c["cls"]["name"]
+        cid, cname = oid(c["cls"]), c["cls"]["name"]
         structures[cid] = [
-            call("POST", "/fees/structures", {"schoolId": sid, "academicYearId": year_id, "classId": cid,
+            oid(call("POST", "/fees/structures", {"schoolId": sid, "academicYearId": year_id, "classId": cid,
                  "feeCategoryId": cat["Tuition Fee"], "amount": tuition[cname], "dueDate": "2026-04-10",
                  "recurrenceType": "MONTHLY", "fineType": "FIXED", "fineAmount": 50, "gracePeriodDays": 10,
-                 "isDefault": True, "isActive": True}, token=admin)["id"],
-            call("POST", "/fees/structures", {"schoolId": sid, "academicYearId": year_id, "classId": cid,
+                 "isDefault": True, "isActive": True}, token=admin)),
+            oid(call("POST", "/fees/structures", {"schoolId": sid, "academicYearId": year_id, "classId": cid,
                  "feeCategoryId": cat["Admission Fee"], "amount": 3000, "dueDate": "2026-04-05",
-                 "recurrenceType": "ONE_TIME", "isDefault": True, "isActive": True}, token=admin)["id"],
-            call("POST", "/fees/structures", {"schoolId": sid, "academicYearId": year_id, "classId": cid,
+                 "recurrenceType": "ONE_TIME", "isDefault": True, "isActive": True}, token=admin)),
+            oid(call("POST", "/fees/structures", {"schoolId": sid, "academicYearId": year_id, "classId": cid,
                  "feeCategoryId": cat["Annual Charges"], "amount": 4500, "dueDate": "2026-04-30",
-                 "recurrenceType": "ONE_TIME", "isDefault": True, "isActive": True}, token=admin)["id"],
+                 "recurrenceType": "ONE_TIME", "isDefault": True, "isActive": True}, token=admin)),
         ]
 
     # ---- students ---------------------------------------------------------
@@ -191,12 +203,12 @@ def main():
             sec = c["sections"][k % 2]
             born = dt.date(2026 - age_by_class[c["cls"]["name"]] - 1, (n % 12) + 1, (n * 3) % 27 + 1)
             st = call("POST", "/students/admission", {
-                "schoolId": sid, "academicYearId": year_id, "classId": c["cls"]["id"], "sectionId": sec["id"],
+                "schoolId": sid, "academicYearId": year_id, "classId": oid(c["cls"]), "sectionId": oid(sec),
                 "firstName": fn, "lastName": ln, "dateOfBirth": d(born), "gender": "FEMALE" if girl else "MALE",
                 "email": f"{pf.lower()}.{ln.lower()}{n}@example.com", "phone": f"9450{n:06d}",
                 "address": f"Ward {n % 9 + 1}, Robertsganj, Sonbhadra", "parentName": f"{pf} {ln}",
                 "parentPhone": f"9450{n:06d}", "medicalInfo": "Peanut allergy" if n == 5 else "",
-                "feeStructureIds": structures[c["cls"]["id"]],
+                "feeStructureIds": structures[oid(c["cls"])],
             }, token=admin)
             students.append((st, c))
             n += 1
@@ -219,7 +231,7 @@ def main():
             else:
                 amount = 0
             if amount > 0:
-                body = {"schoolId": sid, "studentFeeId": f["id"], "amountPaid": amount,
+                body = {"schoolId": sid, "studentFeeId": oid(f), "amountPaid": amount,
                         "paymentMode": ["CASH", "UPI", "BANK_TRANSFER"][i % 3],
                         "transactionId": f"DEMO{i:03d}{paid:03d}" if i % 3 else None,
                         "remarks": "Demo payment"}
@@ -245,9 +257,9 @@ def main():
                     continue
                 r = random.random()
                 status = "PRESENT" if r < 0.88 else ("ABSENT" if r < 0.96 else "LEAVE")
-                entries.append({"studentId": st["id"], "status": status,
+                entries.append({"studentId": oid(st), "status": status,
                                 "remarks": "Fever" if status == "LEAVE" else ""})
-            call("POST", "/students/attendance/class", {"schoolId": sid, "classId": c["cls"]["id"],
+            call("POST", "/students/attendance/class", {"schoolId": sid, "classId": oid(c["cls"]),
                  "attendanceDate": d(day), "entries": entries}, token=admin)
             marked += len(entries)
         for s in staff:
@@ -258,17 +270,17 @@ def main():
     # ---- exam with marks ---------------------------------------------------
     exams = 0
     for c in classes[2:]:  # LKG and UKG
-        exam = call("POST", "/exams", {"schoolId": sid, "academicYearId": year_id, "classId": c["cls"]["id"],
+        exam = call("POST", "/exams", {"schoolId": sid, "academicYearId": year_id, "classId": oid(c["cls"]),
                     "name": "Term 1 Assessment", "examType": "TERM", "startDate": "2026-09-14",
                     "endDate": "2026-09-18"}, token=admin)
         for k, sub in enumerate(c["subjects"][:4]):
-            sched = call("POST", "/exams/schedules", {"examId": exam["id"], "subjectId": sub["id"],
+            sched = call("POST", "/exams/schedules", {"examId": oid(exam), "subjectId": oid(sub),
                          "examDate": d(dt.date(2026, 9, 14 + k)), "startTime": "09:30:00", "endTime": "10:30:00",
                          "roomNumber": f"{c['cls']['code']}-A", "maxMarks": 50, "passingMarks": 17},
                          token=admin)
-            entries = [{"studentId": st["id"], "marksObtained": random.randint(28, 50), "absent": False,
+            entries = [{"studentId": oid(st), "marksObtained": random.randint(28, 50), "absent": False,
                         "remarks": ""} for st, sc in students if sc is c]
-            call("POST", "/exams/marks", {"examScheduleId": sched["id"], "entries": entries}, token=admin)
+            call("POST", "/exams/marks", {"examScheduleId": oid(sched), "entries": entries}, token=admin)
         exams += 1
     print(f"exams with marks: {exams}")
 
@@ -284,19 +296,19 @@ def main():
     teacher = call("POST", "/users", {"schoolId": sid, "firstName": "Sunita", "lastName": "Sharma",
                    "email": TEACHER_EMAIL, "phone": "9876510001", "password": PW["teacher"],
                    "role": "TEACHER"}, token=admin)
-    teacher_id = (teacher.get("profile") or teacher).get("id") or (teacher.get("profile") or {}).get("userId")
+    teacher_id = oid(teacher.get("profile") or teacher, "userId")
     call("PUT", f"/access/teachers/{teacher_id}/classes",
-         {"classIds": [classes[2]["cls"]["id"], classes[3]["cls"]["id"]]}, token=admin)
+         {"classIds": [oid(classes[2]["cls"]), oid(classes[3]["cls"])]}, token=admin)
 
     parent = call("POST", "/users", {"schoolId": sid, "firstName": "Rajesh", "lastName": "Sharma",
                   "email": PARENT_EMAIL, "phone": "9876510099", "password": PW["parent"],
                   "role": "PARENT"}, token=admin)
-    parent_id = (parent.get("profile") or parent).get("id") or (parent.get("profile") or {}).get("userId")
+    parent_id = oid(parent.get("profile") or parent, "userId")
     lkg_child = next(st for st, sc in students if sc is classes[2])
     ukg_child = next(st for st, sc in students if sc is classes[3])
     call("PUT", f"/access/parents/{parent_id}/students",
-         {"students": [{"studentId": lkg_child["id"], "relationship": "FATHER"},
-                       {"studentId": ukg_child["id"], "relationship": "FATHER"}]}, token=admin)
+         {"students": [{"studentId": oid(lkg_child), "relationship": "FATHER"},
+                       {"studentId": oid(ukg_child), "relationship": "FATHER"}]}, token=admin)
     print("teacher + parent logins created and linked")
 
     # ---- public enquiries (land on the super admin's Enquiries screen) ---------
