@@ -57,8 +57,8 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   }
 
   const response = await fetch(`${apiBaseUrl}${path}`, {
-    headers,
-    ...init
+    ...init,
+    headers
   });
 
   if (!response.ok) {
@@ -111,9 +111,11 @@ export async function checkSuperAdminStatus(): Promise<SuperAdminStatus> {
 }
 
 export async function registerSuperAdmin(payload: SuperAdminSetupPayload): Promise<AuthResponse> {
+  const { setupToken, ...body } = payload;
   return request('/setup/superadmin', {
     method: 'POST',
-    body: JSON.stringify(payload)
+    headers: setupToken ? { 'X-Setup-Token': setupToken } : undefined,
+    body: JSON.stringify(body)
   });
 }
 

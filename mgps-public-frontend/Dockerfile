@@ -4,7 +4,9 @@ FROM node:20-alpine AS build
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm ci --legacy-peer-deps
+# patch-package runs on postinstall and needs the patches dir present.
+COPY patches ./patches
+RUN npm ci --legacy-peer-deps --no-audit --no-fund
 
 COPY . .
 
@@ -15,7 +17,7 @@ ENV REACT_APP_API_BASE_URL=${REACT_APP_API_BASE_URL}
 RUN npm run build
 
 # Production stage - use existing nginx:alpine
-FROM nginx:alpine
+FROM nginx:1.27-alpine
 
 COPY --from=build /app/build /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf

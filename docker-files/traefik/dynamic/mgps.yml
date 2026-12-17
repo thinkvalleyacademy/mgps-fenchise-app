@@ -1,0 +1,53 @@
+http:
+  routers:
+    # ---- School management ------------------------------------------------
+    mgps-app:
+      rule: "Host(`mgpsfren.thinkvalleysoftwares.in`)"
+      entryPoints: [web]
+      service: mgps-app
+
+    # ---- Public website -----------------------------------------------------
+    # The enquiry form on mothersgoose.in posts to same-origin /api/enquiries.
+    # Higher priority than both the site and the www redirect (a 301 would
+    # turn the POST into a GET).
+    mgps-public-enquiry:
+      rule: "(Host(`mothersgoose.in`) || Host(`www.mothersgoose.in`)) && Path(`/api/enquiries`)"
+      entryPoints: [web]
+      priority: 1000
+      service: mgps-app
+
+    mgps-public:
+      rule: "Host(`mothersgoose.in`)"
+      entryPoints: [web]
+      service: mgps-public
+
+    mgps-public-www:
+      rule: "Host(`www.mothersgoose.in`)"
+      entryPoints: [web]
+      middlewares: [www-to-apex]
+      service: mgps-public
+
+  middlewares:
+    www-to-apex:
+      redirectRegex:
+        regex: "^https?://www\\.mothersgoose\\.in/(.*)"
+        replacement: "https://mothersgoose.in/${1}"
+        permanent: true
+
+  services:
+    mgps-app:
+      loadBalancer:
+        servers:
+          - url: "http://mgps-prod-proxy:80"
+        healthCheck:
+          path: /api/actuator/health
+          interval: 30s
+          timeout: 5s
+    mgps-public:
+      loadBalancer:
+        servers:
+          - url: "http://mgps-public-web:80"
+        healthCheck:
+          path: /healthz
+          interval: 30s
+          timeout: 5s

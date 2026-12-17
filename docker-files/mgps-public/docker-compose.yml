@@ -1,9 +1,25 @@
+# Public school website — https://mothersgoose.in (and www.) via
+# Cloudflare Tunnel -> Traefik -> 127.0.0.1:${PUBLIC_PORT}.
+# The admission-enquiry form posts to /api/enquiries on the same host;
+# Traefik routes that one path to the school-management nginx-proxy.
+name: ${COMPOSE_PROJECT_NAME:-mgps-public}
+
 services:
   public-website:
     build:
-      context: ${CODE_DIR:-/home/mgps01/mgpsv2/code/mgpsfren/mgps-fenchise-app/mgps-public-frontend}
+      context: ${PUBLIC_CODE_DIR:-../../mgps-public-frontend}
       dockerfile: Dockerfile
-    container_name: mgps-public-website
+      network: host
     restart: unless-stopped
     ports:
-      - "${PUBLIC_PORT:-6079}:80"
+      # Localhost only — Traefik is the only intended client.
+      - "${PUBLIC_BIND:-127.0.0.1}:${PUBLIC_PORT:-6079}:80"
+    networks:
+      edge:
+        aliases:
+          - mgps-public-web
+
+networks:
+  edge:
+    name: ${EDGE_NETWORK_NAME:-mgps-edge}
+    external: true

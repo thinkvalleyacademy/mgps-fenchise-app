@@ -2,10 +2,13 @@ package com.mgps.tenant;
 
 import com.mgps.user.service.JwtService;
 import com.mgps.user.entity.UserRole;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import jakarta.servlet.http.HttpServletRequest;
+import java.util.Arrays;
 import java.util.Set;
+import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -50,8 +53,27 @@ public class TenantIdentifierImpl implements TenantIdentifier {
         "/enquiries"
     );
 
+    /**
+     * Leading host labels that are part of a deployment's own hostname rather
+     * than a school code, e.g. {@code www.mothersgoose.in} or
+     * {@code mgpsfren.thinkvalleysoftwares.in}. Anonymous requests from these
+     * hosts stay on master instead of being routed to a non-existent tenant.
+     */
+    private final Set<String> ignoredSubdomains;
+
     public TenantIdentifierImpl(JwtService jwtService) {
+        this(jwtService, "www,api,mgpsfren");
+    }
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public TenantIdentifierImpl(JwtService jwtService,
+                                @Value("${app.tenant.ignored-subdomains:www,api,mgpsfren}") String ignoredSubdomains) {
         this.jwtService = jwtService;
+        this.ignoredSubdomains = Arrays.stream(ignoredSubdomains == null ? new String[0] : ignoredSubdomains.split(","))
+            .map(String::trim)
+            .map(String::toLowerCase)
+            .filter(v -> !v.isEmpty())
+            .collect(Collectors.toUnmodifiableSet());
     }
 
     @Override
@@ -214,7 +236,8 @@ public class TenantIdentifierImpl implements TenantIdentifier {
 
         String[] parts = serverName.split("\\.");
         if (parts.length >= 3) {
-            return parts[0].toLowerCase();
+            String candidate = parts[0].toLowerCase();
+            return ignoredSubdomains.contains(candidate) ? null : candidate;
         }
 
         return null;

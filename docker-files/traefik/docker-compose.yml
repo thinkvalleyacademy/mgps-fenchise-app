@@ -1,0 +1,45 @@
+# Edge router for both MGPS sites, run in mgps01's rootless Docker.
+#
+#   Cloudflare -> cloudflared (system service) -> 127.0.0.1:${TRAEFIK_PORT} -> Traefik
+#     mgpsfren.thinkvalleysoftwares.in      -> mgps-prod-proxy   (school management)
+#     mothersgoose.in                       -> mgps-public-web   (public website)
+#     mothersgoose.in/api/enquiries         -> mgps-prod-proxy   (enquiry form)
+#     www.mothersgoose.in                   -> 301 to mothersgoose.in
+#
+# Routes live in ./dynamic/*.yml (file provider, hot-reloaded). The Docker
+# socket is deliberately NOT mounted: it would give Traefik full control of
+# the Docker daemon. Backends are reached by alias on the mgps-edge network.
+name: mgps-edge
+
+services:
+  traefik:
+    image: traefik:${TRAEFIK_VERSION:-v3.6}
+    container_name: mgps-traefik
+    restart: unless-stopped
+    command:
+      - --entrypoints.web.address=:80
+      # Only cloudflared (same host) can reach this port, so trust its
+      # X-Forwarded-Proto: https / X-Forwarded-For.
+      - --entrypoints.web.forwardedHeaders.insecure=true
+      - --providers.file.directory=/etc/traefik/dynamic
+      - --providers.file.watch=true
+      - --ping=true
+      - --log.level=INFO
+      - --accesslog=true
+      - --accesslog.fields.headers.names.CF-Connecting-IP=keep
+    ports:
+      - "${TRAEFIK_BIND:-127.0.0.1}:${TRAEFIK_PORT:-6090}:80"
+    volumes:
+      - ./dynamic:/etc/traefik/dynamic:ro
+    healthcheck:
+      test: ["CMD", "traefik", "healthcheck", "--ping"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks:
+      - edge
+
+networks:
+  edge:
+    name: ${EDGE_NETWORK_NAME:-mgps-edge}
+    external: true

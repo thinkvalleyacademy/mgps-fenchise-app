@@ -1,5 +1,5 @@
 node_modules
-.dist
+dist
 build
 .git
 .gitignore
@@ -7,3 +7,4 @@ build
 coverage
 playwright-report
 test-results
+tsconfig.tsbuildinfo

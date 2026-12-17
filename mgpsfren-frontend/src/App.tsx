@@ -51,8 +51,9 @@ const initialSetupForm: SuperAdminSetupPayload = {
   firstName: 'MGPS',
   lastName: 'Admin',
   email: 'superadmin@mgps.example',
-  phone: '9876543210',
-  password: 'StrongPass!2026'
+  phone: '',
+  password: '',
+  setupToken: ''
 };
 
 function formatDate(value?: string) {
@@ -1141,6 +1142,17 @@ export default function App() {
                       value={setupForm.password}
                       onChange={(event) => updateSetupField('password', event.target.value)}
                       placeholder="Strong password"
+                    />
+                  </label>
+
+                  <label className="full">
+                    Setup token
+                    <input
+                      type="password"
+                      value={setupForm.setupToken ?? ''}
+                      onChange={(event) => updateSetupField('setupToken', event.target.value)}
+                      placeholder="SETUP_TOKEN from the server's .env"
+                      autoComplete="off"
                     />
                   </label>
                 </div>

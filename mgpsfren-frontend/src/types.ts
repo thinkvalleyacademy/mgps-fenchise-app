@@ -76,6 +76,8 @@ export interface SuperAdminSetupPayload {
   email: string;
   phone: string;
   password: string;
+  /** One-time token from the server's SETUP_TOKEN env var; sent as a header, never in the body. */
+  setupToken?: string;
 }
 
 export interface SuperAdminStatus {

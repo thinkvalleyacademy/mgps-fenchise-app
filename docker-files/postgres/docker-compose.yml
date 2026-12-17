@@ -1,61 +1,62 @@
-version: '3.8'
-
+# Shared Postgres for every MGPS app environment on this server.
+#
+#   cp .env.example .env   # set POSTGRES_PASSWORD
+#   docker compose up -d
+#
+# No host port is published: the app reaches Postgres over the mgps-shared
+# Docker network, and admins use `docker compose exec postgres psql -U postgres`.
+# (This server's host Postgres 18 already owns 127.0.0.1:5432.)
 services:
   postgres:
     image: postgres:15-alpine
     container_name: mgps-postgres
+    restart: unless-stopped
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres123
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      # The app's master (control-plane) database. Its tables are created by
+      # the backend (Hibernate ddl-auto=update); tenant databases are created
+      # and migrated by the backend's DatabaseProvisioningService.
+      POSTGRES_DB: ${POSTGRES_DB:-mgps_master}
       POSTGRES_INITDB_ARGS: "--encoding=UTF8"
-    ports:
-      - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-mgps_master}"]
       interval: 10s
       timeout: 5s
       retries: 5
     networks:
       - mgps-shared
-    restart: unless-stopped
 
+  # Optional admin UI, off by default:  docker compose --profile tools up -d pgadmin
+  # Bound to localhost only — reach it with an SSH tunnel:
+  #   ssh -L 5050:127.0.0.1:5050 mgps01@SERVER   then open http://localhost:5050/pgadmin
   pgadmin:
-    image: dpage/pgadmin4:latest
+    image: dpage/pgadmin4:8
     container_name: mgps-pgadmin
+    profiles: ["tools"]
+    restart: unless-stopped
     environment:
-      PGADMIN_DEFAULT_EMAIL: thinkvalleyacademy@gmail.com
-      PGADMIN_DEFAULT_PASSWORD: admin123
-      # Enable server mode with auto-refresh
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@mgps.local}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:?Set PGADMIN_PASSWORD in .env to use pgadmin}
       SCRIPT_NAME: /pgadmin
-      # Auto-discovery settings
-      PGADMIN_CONFIG_ENHANCED_COOKIE_PROTECTION: 'False'
-      # Provisioning mode for auto server registration
-      PGADMIN_CONFIG_CONSOLE_LOG_LEVEL: 10
-      # Auto-register servers on startup
-      PGADMIN_CONFIG_SERVER_INACTIVITY_TIMEOUT: 0
     ports:
-      - "5050:80"
+      - "127.0.0.1:${PGADMIN_PORT:-5050}:80"
     volumes:
       - pgadmin_data:/var/lib/pgadmin
-      - ./servers.json:/pgadmin4/servers.json
-      - ./provisioning:/var/lib/pgadmin/storage/provisioning
+      - ./servers.json:/pgadmin4/servers.json:ro
     depends_on:
       - postgres
     networks:
       - mgps-shared
-    restart: unless-stopped
-    user: root:root
 
 volumes:
   postgres_data:
-    driver: local
   pgadmin_data:
-    driver: local
 
 networks:
+  # Created by ../deploy-all.sh (or: docker network create mgps-shared).
   mgps-shared:
     name: ${DB_NETWORK_NAME:-mgps-shared}
     external: true
