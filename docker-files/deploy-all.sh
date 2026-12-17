@@ -83,7 +83,7 @@ echo "== public website"
 mkdir -p "$HOME/mgpsv2/backups"
 if ! crontab -l 2>/dev/null | grep -qF "postgres/backup/backup.sh"; then
   echo "== installing nightly backup cron (02:15) -> ~/mgpsv2/backups"
-  ( crontab -l 2>/dev/null
+  ( crontab -l 2>/dev/null || true   # exits 1 when the crontab is empty
     echo "15 2 * * * BACKUP_DIR=\$HOME/mgpsv2/backups ${ROOT}/postgres/backup/backup.sh >> \$HOME/mgpsv2/backups/backup.log 2>&1"
   ) | crontab -
 fi
