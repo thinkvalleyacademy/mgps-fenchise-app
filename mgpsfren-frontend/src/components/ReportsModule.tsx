@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { printAccentRgb, printTableHeadStyles } from '../theme';
 import {
   fetchAcademicYears,
   fetchAttendanceReport,
@@ -58,14 +59,16 @@ function exportCsv(filename: string, tables: Table[]) {
 function exportPdf(filename: string, heading: string, subtitle: string, tables: Table[]) {
   const doc = new jsPDF({ orientation: 'landscape' });
   doc.setFontSize(16);
+  doc.setTextColor(...printAccentRgb());
   doc.text(heading, 14, 16);
+  doc.setTextColor(0, 0, 0);
   doc.setFontSize(10);
   doc.text(subtitle, 14, 23);
   let y = 30;
   tables.forEach((t) => {
     doc.setFontSize(12);
     doc.text(t.title, 14, y);
-    autoTable(doc, { startY: y + 3, head: [t.head], body: t.rows.map((r) => r.map(String)), styles: { fontSize: 9 } });
+    autoTable(doc, { startY: y + 3, head: [t.head], body: t.rows.map((r) => r.map(String)), styles: { fontSize: 9 }, headStyles: printTableHeadStyles() });
     y = ((doc as any).lastAutoTable?.finalY ?? y) + 12;
   });
   doc.save(`${filename}.pdf`);

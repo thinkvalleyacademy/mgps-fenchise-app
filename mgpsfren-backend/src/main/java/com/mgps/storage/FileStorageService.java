@@ -153,6 +153,27 @@ public class FileStorageService {
         return REFERENCE_PREFIX + schoolId + "/" + safeCategory + "/" + filename;
     }
 
+    /** Category for files that must never be served by the public /files endpoint. */
+    public static final String PRIVATE_STUDENT_DOCUMENTS = "student-documents";
+
+    /** Opens a stored {@code /files/...} reference (for authenticated download endpoints). */
+    public Resource openReference(String reference) {
+        Path path = resolveReference(reference);
+        if (!Files.exists(path)) {
+            throw new ResourceNotFoundException("File not found");
+        }
+        return new FileSystemResource(path);
+    }
+
+    public String contentTypeOfReference(String reference) {
+        try {
+            String mime = Files.probeContentType(resolveReference(reference));
+            return mime != null ? mime : "application/octet-stream";
+        } catch (IOException ex) {
+            return "application/octet-stream";
+        }
+    }
+
     private Path resolveReference(String reference) {
         String trimmed = isStoredReference(reference) ? reference.substring(REFERENCE_PREFIX.length()) : reference;
         String[] parts = trimmed.split("/");

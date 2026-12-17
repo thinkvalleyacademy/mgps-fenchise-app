@@ -57,6 +57,10 @@ public class FileStorageController {
     public ResponseEntity<Resource> download(@PathVariable UUID schoolId,
                                              @PathVariable String category,
                                              @PathVariable String filename) {
+        if (FileStorageService.PRIVATE_STUDENT_DOCUMENTS.equalsIgnoreCase(category)) {
+            // Student documents are only served through the authenticated /students/{id}/documents endpoint.
+            return ResponseEntity.notFound().build();
+        }
         Resource resource = fileStorageService.resolve(schoolId, category, filename);
         String contentType = fileStorageService.probeContentType(schoolId, category, filename);
         return ResponseEntity.ok()

@@ -14,6 +14,7 @@ public interface StaffMemberRepository extends JpaRepository<StaffMember, UUID> 
     boolean existsByEmployeeCode(String employeeCode);
     Optional<StaffMember> findBySchoolIdAndEmployeeCode(UUID schoolId, String employeeCode);
     Page<StaffMember> findBySchoolId(UUID schoolId, Pageable pageable);
+    List<StaffMember> findBySchoolId(UUID schoolId);
     List<StaffMember> findBySchoolIdAndDepartmentId(UUID schoolId, UUID departmentId);
     Page<StaffMember> findByStatus(StaffStatus status, Pageable pageable);
 }

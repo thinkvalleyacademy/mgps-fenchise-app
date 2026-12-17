@@ -82,6 +82,12 @@ public class StudentService {
     }
 
     public StudentResponse admitStudent(StudentAdmissionRequest request) {
+        if (request.getSchoolId() == null) {
+            throw new com.mgps.common.exception.BusinessLogicException("schoolId is required");
+        }
+        if (request.getClassId() == null) {
+            throw new com.mgps.common.exception.BusinessLogicException("Choose the class the student is joining");
+        }
         tenantGuard.assertSchoolAccessible(request.getSchoolId());
         UUID yearId = request.getAcademicYearId();
         if (yearId == null) {

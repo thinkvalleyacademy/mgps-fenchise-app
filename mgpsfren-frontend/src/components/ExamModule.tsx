@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { jsPDF } from 'jspdf';
+import { printAccentRgb } from '../theme';
 import {
   createExam,
   createExamPaper,
@@ -437,9 +438,17 @@ function ResultsTab({ exam, classId, className, schoolName, students, onError }:
     const result = resultByStudent[student.studentId];
     const report = reports[student.studentId];
     let y = 20;
+    const accent = printAccentRgb();
     doc.setFontSize(16);
+    doc.setTextColor(...accent);
     doc.text(schoolName || 'Progress report', 105, y, { align: 'center' });
-    y += 8;
+    doc.setTextColor(0, 0, 0);
+    doc.setDrawColor(...accent);
+    doc.setLineWidth(0.8);
+    doc.line(20, y + 3, 190, y + 3);
+    doc.setLineWidth(0.2);
+    doc.setDrawColor(0, 0, 0);
+    y += 10;
     doc.setFontSize(12);
     doc.text(`${exam.name} · ${className}`, 105, y, { align: 'center' });
     y += 14;

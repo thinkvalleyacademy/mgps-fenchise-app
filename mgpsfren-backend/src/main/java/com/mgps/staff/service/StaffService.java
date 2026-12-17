@@ -189,10 +189,49 @@ public class StaffService {
             null,
             null
         );
-        member.setStatus(StaffStatus.ON_LEAVE);
-        staffMemberRepository.save(member);
+        // The staff member is only marked on leave once the application is approved.
         return mapLeave(leaveRepository.save(application));
     }
+
+    /** One row per staff member with their attendance for the date (status null = not marked yet). */
+    @Transactional(readOnly = true)
+    public List<StaffRegisterRow> getAttendanceRegister(UUID schoolId, LocalDate date) {
+        tenantGuard.assertSchoolAccessible(schoolId);
+        LocalDate day = date != null ? date : LocalDate.now();
+        List<StaffMember> staff = staffMemberRepository.findBySchoolId(schoolId).stream()
+            .sorted(java.util.Comparator.comparing(m -> (m.getFirstName() + " " + m.getLastName()).toLowerCase()))
+            .toList();
+        java.util.Map<UUID, StaffAttendanceRecord> byStaff = attendanceRepository
+            .findByAttendanceDateAndStaffIdIn(day, staff.stream().map(StaffMember::getId).toList()).stream()
+            .collect(Collectors.toMap(StaffAttendanceRecord::getStaffId, r -> r, (a, b) -> a));
+        return staff.stream().map(m -> {
+            StaffAttendanceRecord r = byStaff.get(m.getId());
+            return new StaffRegisterRow(m.getId(), (m.getFirstName() + " " + m.getLastName()).trim(), m.getEmployeeCode(),
+                m.getDesignation(), r != null ? r.getStatus() : null, r != null ? r.getRemarks() : null);
+        }).toList();
+    }
+
+    /** Leave applications across the school, newest first, with the staff member's name. */
+    @Transactional(readOnly = true)
+    public List<SchoolLeaveRow> getSchoolLeaves(UUID schoolId, StaffLeaveStatus status) {
+        tenantGuard.assertSchoolAccessible(schoolId);
+        java.util.Map<UUID, StaffMember> staff = staffMemberRepository.findBySchoolId(schoolId).stream()
+            .collect(Collectors.toMap(StaffMember::getId, m -> m));
+        return leaveRepository.findBySchoolIdOrderByCreatedAtDesc(schoolId).stream()
+            .filter(l -> status == null || l.getStatus() == status)
+            .map(l -> {
+                StaffMember m = staff.get(l.getStaffId());
+                return new SchoolLeaveRow(mapLeave(l),
+                    m != null ? (m.getFirstName() + " " + m.getLastName()).trim() : "Unknown",
+                    m != null ? m.getDesignation() : null);
+            })
+            .toList();
+    }
+
+    public record StaffRegisterRow(UUID staffId, String name, String employeeCode, String designation,
+                                   StaffAttendanceStatus status, String remarks) {}
+
+    public record SchoolLeaveRow(StaffLeaveResponse leave, String staffName, String designation) {}
 
     public List<StaffLeaveResponse> getLeaves(UUID staffId) {
         getStaffEntity(staffId);
