@@ -85,6 +85,8 @@ def try_login(email, password, school_code=None):
 
 def oid(obj, *prefer):
     """Id of a created object: the API names it classId, studentId, id, ..."""
+    if isinstance(obj, list) and len(obj) == 1:   # e.g. fee structures: one per class
+        obj = obj[0]
     for k in prefer + ("id",):
         if isinstance(obj, dict) and obj.get(k):
             return obj[k]
