@@ -2,7 +2,9 @@ import React, { useEffect, useRef } from "react";
 import QuickRegistrationForm from "./QuickRegistrationForm";
 import { CONTACT_DETAILS } from "../../../constants/contactDetails";
 
-const AutoOpenModal = () => {
+const AUTO_OPEN_KEY = "mg-enquiry-popup-shown";
+
+const AutoOpenModal = ({ autoOpen = true }) => {
   const modalRef = useRef(null);
 
   const whatsappLink1 = `https://wa.me/${String(CONTACT_DETAILS.phone2).replace(/\D/g, "")}`;
@@ -30,18 +32,21 @@ const AutoOpenModal = () => {
     // Listen for custom event to open modal
     window.addEventListener('openEnquiryModal', openModal);
 
-    // Initial modal show (for homepage load)
-    const timer = setTimeout(() => {
-      // Only show on homepage, not if triggered by event
+    // Invite new visitors once per browser session, after they have had a
+    // moment to look around (not instantly on every page load).
+    let alreadyShown = false;
+    try { alreadyShown = sessionStorage.getItem(AUTO_OPEN_KEY) === "1"; } catch (e) { /* private mode */ }
+    const timer = autoOpen && !alreadyShown ? setTimeout(() => {
       const modalElement = document.getElementById("myModal");
       if (modalElement && window.bootstrap && window.bootstrap.Modal && !modalRef.current) {
+        try { sessionStorage.setItem(AUTO_OPEN_KEY, "1"); } catch (e) { /* ignore */ }
         openModal();
       }
-    }, 200);
+    }, 8000) : null;
 
     // Cleanup function
     return () => {
-      clearTimeout(timer);
+      if (timer) clearTimeout(timer);
       window.removeEventListener('openEnquiryModal', openModal);
       if (modalRef.current) {
         try {
@@ -52,7 +57,7 @@ const AutoOpenModal = () => {
         }
       }
     };
-  }, []);
+  }, [autoOpen]);
 
   const closePopup = () => {
     if (modalRef.current) {

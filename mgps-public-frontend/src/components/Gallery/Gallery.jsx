@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import styles from './Gallery.module.css';
-import HomeNav from '../public_page/HomePage/homeNav/HomeNavChildFriendly';
-import MyFooter from '../public_page/HomePage/footerComponent/MyFooterChildFriendly';
+import SiteHeader from '../../site/SiteHeader';
+import SiteFooter from '../../site/SiteFooter';
+import AutoOpenModal from '../public_page/quick-register-popup/quick-registration-popup';
+import '../../site/site.css';
 import { getAllGalleryItems, getCategoryCounts } from '../../data/galleryImages';
 
 const Gallery = () => {
@@ -17,8 +19,8 @@ const Gallery = () => {
     : galleryItems.filter(item => item.type === activeTab);
 
   return (
-    <>
-      <HomeNav isOtherOptions={false} />
+    <div className="mg-site">
+      <SiteHeader />
       
       <div className={styles.galleryPage}>
         {/* Hero Section */}
@@ -143,8 +145,9 @@ const Gallery = () => {
         )}
       </div>
 
-      <MyFooter />
-    </>
+      <SiteFooter />
+      <AutoOpenModal autoOpen={false} />
+    </div>
   );
 };
 
