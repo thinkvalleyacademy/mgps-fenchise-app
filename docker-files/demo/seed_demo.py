@@ -375,6 +375,8 @@ def extras_for_existing(admin, sid, b):
     years = call("GET", f"/academic/years?schoolId={sid}", token=admin) or []
     year = years[0]
     year_id = oid(year, "yearId")
+    if not year.get("isActive", year.get("active")):
+        call("PATCH", f"/academic/years/{year_id}/activate?schoolId={sid}", token=admin)
     classes = [{"classId": oid(c, "classId"), "name": c["name"]}
                for c in call("GET", f"/academic/classes?schoolId={sid}", token=admin) or []]
     teacher_logins(admin, sid, b, classes)
@@ -403,6 +405,7 @@ def seed_branch(super_token, b, plans):
     year = call("POST", "/academic/years", {"schoolId": sid, "name": "2026-27",
                 "startDate": "2026-04-01", "endDate": "2027-03-31"}, token=admin)
     year_id = oid(year, "yearId")
+    call("PATCH", f"/academic/years/{year_id}/activate?schoolId={sid}", token=admin)
     classes = []
     for cname, code, grade, age, fee in CLASS_DEFS:
         c = call("POST", "/academic/classes", {"schoolId": sid, "academicYearId": year_id, "name": cname,
