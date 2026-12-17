@@ -200,7 +200,7 @@ def main():
         structures[cid] = [
             oid(call("POST", "/fees/structures", {"schoolId": sid, "academicYearId": year_id, "classId": cid,
                  "feeCategoryId": cat["Tuition Fee"], "amount": tuition[cname], "dueDate": "2026-04-10",
-                 "recurrenceType": "MONTHLY", "fineType": "FIXED", "fineAmount": 50, "gracePeriodDays": 10,
+                 "recurrenceType": "MONTHLY", "fineType": "FLAT", "fineAmount": 50, "gracePeriodDays": 10,
                  "isDefault": True, "isActive": True}, token=admin), "structureId", "feeStructureId"),
             oid(call("POST", "/fees/structures", {"schoolId": sid, "academicYearId": year_id, "classId": cid,
                  "feeCategoryId": cat["Admission Fee"], "amount": 3000, "dueDate": "2026-04-05",
