@@ -36,6 +36,14 @@ public class Enquiry {
     @Column(columnDefinition = "TEXT")
     private String query;
 
+    /** Follow-up state: NEW, CONTACTED, VISIT_SCHEDULED, ADMITTED, CLOSED. Null on old rows = NEW. */
+    @Column(length = 20)
+    private String status;
+
+    /** Internal follow-up notes (never shown publicly). */
+    @Column(columnDefinition = "TEXT")
+    private String notes;
+
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -69,6 +77,10 @@ public class Enquiry {
     public void setStudentClass(String studentClass) { this.studentClass = studentClass; }
     public String getQuery() { return query; }
     public void setQuery(String query) { this.query = query; }
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+    public String getNotes() { return notes; }
+    public void setNotes(String notes) { this.notes = notes; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
     public LocalDateTime getUpdatedAt() { return updatedAt; }

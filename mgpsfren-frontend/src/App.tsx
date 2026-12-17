@@ -219,16 +219,20 @@ export default function App() {
       return;
     }
 
-    if (authProfile) {
+    // The school list and plans are super-admin data: load them once a super admin is
+    // signed in (fresh login or a restored session), never on the login page.
+    if (!authProfile || !rolesOf(authProfile).includes('SUPER_ADMIN')) {
+      setIsLoadingSchools(false);
       return;
     }
 
     let active = true;
+    setIsLoadingSchools(true);
 
     fetchSchools()
       .then((items) => {
         if (!active) return;
-        setSchools(items.slice(0, 5));
+        setSchools(items);
       })
       .catch((err) => {
         if (!active) return;
