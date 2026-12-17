@@ -12,6 +12,7 @@ The demo super admin must already exist (see seed_demo.sh, which inserts it).
 Usage:  DEMO_PASSWORD_ADMIN=... DEMO_PASSWORD_TEACHER=... DEMO_PASSWORD_PARENT=... \
         DEMO_PASSWORD_SUPER=... python3 seed_demo.py
 """
+import base64
 import datetime as dt
 import json
 import os
@@ -83,6 +84,15 @@ def oid(obj, *prefer):
     raise KeyError(f"no id in {list(obj)}")
 
 
+def logo_data_url():
+    """The school's real logo from the public site, as the data URL the
+    onboarding form would upload."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..",
+                        "mgps-public-frontend", "public", "mgps_logo.png")
+    with open(path, "rb") as fh:
+        return "data:image/png;base64," + base64.b64encode(fh.read()).decode()
+
+
 def d(x):
     return x.isoformat()
 
@@ -103,7 +113,7 @@ def main():
         "name": SCHOOL_NAME, "adminEmail": ADMIN_EMAIL, "adminPassword": PW["admin"],
         "adminPhone": "9876500001", "address": "Churk Road, Sahijan Khurd",
         "city": "Sonbhadra", "state": "Uttar Pradesh", "postalCode": "231216",
-        "subscriptionPlanId": plan_id,
+        "subscriptionPlanId": plan_id, "logoUrl": logo_data_url(),
     }, token=super_token)
     school_id = school["schoolId"]
     print(f"school created: {school['name']} db={school['databaseName']}")
