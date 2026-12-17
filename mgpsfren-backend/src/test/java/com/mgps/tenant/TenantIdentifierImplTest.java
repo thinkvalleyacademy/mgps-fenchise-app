@@ -72,6 +72,31 @@ class TenantIdentifierImplTest {
     }
 
     @Test
+    @DisplayName("Should not treat www or the deployment's own host label as a tenant code")
+    void testIgnoredSubdomainsStayOnMaster() {
+        for (String host : new String[] {"www.mothersgoose.in", "mgpsfren.thinkvalleysoftwares.in", "mothersgoose.in"}) {
+            MockHttpServletRequest request = new MockHttpServletRequest();
+            request.setRequestURI("/api/enquiries");
+            request.setServerName(host);
+
+            assertThat(tenantIdentifier.resolveTenant(request)).as(host).isNull();
+        }
+    }
+
+    @Test
+    @DisplayName("Ignored-subdomain list is configurable")
+    void testIgnoredSubdomainsConfigurable() {
+        TenantIdentifierImpl custom = new TenantIdentifierImpl(jwtService, "portal");
+        MockHttpServletRequest request = new MockHttpServletRequest();
+        request.setRequestURI("/api/enquiries");
+        request.setServerName("portal.example.com");
+        assertThat(custom.resolveTenant(request)).isNull();
+
+        request.setServerName("www.example.com");
+        assertThat(custom.resolveTenant(request)).isEqualTo("www");
+    }
+
+    @Test
     @DisplayName("Should ignore the header on anonymous endpoints that are not allow-listed")
     void testAnonymousHeaderIgnoredOnOtherEndpoints() {
         MockHttpServletRequest request = new MockHttpServletRequest();

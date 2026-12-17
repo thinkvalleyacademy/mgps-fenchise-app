@@ -141,7 +141,7 @@ public class AccessAdminService {
         AppUser user = appUserRepository.findById(userId)
             .orElseThrow(() -> new ResourceNotFoundException("User not found"));
         tenantGuard.assertSchoolAccessible(user.getSchoolId());
-        if (user.getRole() != expectedRole) {
+        if (!user.hasRole(expectedRole)) {
             throw new BusinessLogicException("User is not a " + expectedRole.name().toLowerCase());
         }
         return user;

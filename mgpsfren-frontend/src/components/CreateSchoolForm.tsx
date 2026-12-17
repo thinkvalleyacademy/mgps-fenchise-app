@@ -1,3 +1,4 @@
+import ThemeColorPicker from './ThemeColorPicker';
 import React, { useEffect, useMemo, useState } from 'react';
 import type { SchoolRegistrationPayload, SubscriptionPlan } from '../types';
 
@@ -127,6 +128,11 @@ export default function CreateSchoolForm({ initial, plans, submitting, submitLab
           ) : null}
           {errors.logoUrl ? <small className="error">{errors.logoUrl}</small> : null}
         </label>
+
+        <div className="full">
+          <span>Theme colour <small className="hint">(portal colour for this school's users)</small></span>
+          <ThemeColorPicker value={form.themeColor ?? ''} onChange={(c) => updateField('themeColor', c)} />
+        </div>
 
         <label className="full">
           Subscription plan

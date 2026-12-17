@@ -4,105 +4,78 @@ import com.mgps.user.entity.UserPermission;
 import com.mgps.user.entity.UserRole;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.EnumSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import static com.mgps.user.entity.UserPermission.*;
+
 /**
- * Central role-to-permission mapping for the MVP.
+ * Central role-to-permission mapping.
+ *
+ * <p>A user may hold several roles (primary role + additional roles, e.g. a
+ * school admin who also teaches); their permissions are the union.
+ *
+ * <pre>
+ *                     students  attendance  fees  exams  timetable  users  academics
+ *   SCHOOL_ADMIN      manage    view        yes   yes    upload     yes    yes
+ *   PRINCIPAL         manage    view        yes   yes    upload     read   yes
+ *   TEACHER           view      view+MARK   -     yes    view       -      -
+ *   ACCOUNTANT        view      -           yes   -      -          read   -
+ *   STAFF             -         -           -     -      view       -      -
+ *   PARENT / STUDENT  own child (portal)    -     -      view       -      -
+ * </pre>
+ * Only teachers take attendance (ATTENDANCE_MARK); everyone else who sees
+ * attendance sees it read-only.
  */
 @Service
 public class RolePermissionService {
 
+    private static final Set<UserPermission> BASE = EnumSet.of(USER_VIEW_SELF, AUTH_REFRESH_TOKEN, AUTH_LOGOUT);
+
     private final EnumMap<UserRole, Set<UserPermission>> permissionMap = new EnumMap<>(UserRole.class);
 
     public RolePermissionService() {
-        permissionMap.put(UserRole.SUPER_ADMIN, EnumSet.allOf(UserPermission.class));
-        permissionMap.put(UserRole.SCHOOL_ADMIN, EnumSet.of(
-            UserPermission.USER_VIEW_SELF,
-            UserPermission.USER_LIST,
-            UserPermission.USER_READ,
-            UserPermission.USER_CREATE,
-            UserPermission.USER_UPDATE,
-            UserPermission.USER_UPDATE_STATUS,
-            UserPermission.USER_DELETE,
-            UserPermission.USER_BULK_IMPORT,
-            UserPermission.ACADEMIC_MANAGE,
-            UserPermission.STUDENT_MANAGE,
-            UserPermission.STAFF_MANAGE,
-            UserPermission.FEE_MANAGE,
-            UserPermission.EXAM_MANAGE,
-            UserPermission.COMMUNICATION_MANAGE,
-            UserPermission.CURRICULUM_VIEW,
-            UserPermission.CURRICULUM_MANAGE,
-            UserPermission.PERMISSION_VIEW,
-            UserPermission.AUTH_REFRESH_TOKEN,
-            UserPermission.AUTH_LOGOUT
-        ));
-        permissionMap.put(UserRole.PRINCIPAL, EnumSet.of(
-            UserPermission.USER_VIEW_SELF,
-            UserPermission.USER_LIST,
-            UserPermission.USER_READ,
-            UserPermission.USER_BULK_IMPORT,
-            UserPermission.ACADEMIC_MANAGE,
-            UserPermission.STUDENT_MANAGE,
-            UserPermission.STAFF_MANAGE,
-            UserPermission.FEE_MANAGE,
-            UserPermission.EXAM_MANAGE,
-            UserPermission.COMMUNICATION_MANAGE,
-            UserPermission.CURRICULUM_VIEW,
-            UserPermission.CURRICULUM_MANAGE,
-            UserPermission.PERMISSION_VIEW,
-            UserPermission.AUTH_REFRESH_TOKEN,
-            UserPermission.AUTH_LOGOUT
-        ));
-        permissionMap.put(UserRole.TEACHER, EnumSet.of(
-            UserPermission.USER_VIEW_SELF,
-            UserPermission.ACADEMIC_MANAGE,
-            UserPermission.STUDENT_MANAGE,
-            UserPermission.STAFF_MANAGE,
-            UserPermission.EXAM_MANAGE,
-            UserPermission.COMMUNICATION_MANAGE,
-            UserPermission.CURRICULUM_VIEW,
-            UserPermission.CURRICULUM_MANAGE,
-            UserPermission.PERMISSION_VIEW,
-            UserPermission.AUTH_REFRESH_TOKEN,
-            UserPermission.AUTH_LOGOUT
-        ));
-        permissionMap.put(UserRole.STUDENT, EnumSet.of(
-            UserPermission.USER_VIEW_SELF,
-            UserPermission.AUTH_REFRESH_TOKEN,
-            UserPermission.AUTH_LOGOUT
-        ));
-        permissionMap.put(UserRole.PARENT, EnumSet.of(
-            UserPermission.USER_VIEW_SELF,
-            UserPermission.CURRICULUM_VIEW,
-            UserPermission.AUTH_REFRESH_TOKEN,
-            UserPermission.AUTH_LOGOUT
-        ));
-        permissionMap.put(UserRole.ACCOUNTANT, EnumSet.of(
-            UserPermission.USER_VIEW_SELF,
-            UserPermission.USER_LIST,
-            UserPermission.USER_READ,
-            UserPermission.ACADEMIC_MANAGE,
-            UserPermission.STAFF_MANAGE,
-            UserPermission.FEE_MANAGE,
-            UserPermission.PERMISSION_VIEW,
-            UserPermission.AUTH_REFRESH_TOKEN,
-            UserPermission.AUTH_LOGOUT
-        ));
-        permissionMap.put(UserRole.STAFF, EnumSet.of(
-            UserPermission.USER_VIEW_SELF,
-            UserPermission.CURRICULUM_VIEW,
-            UserPermission.ACADEMIC_MANAGE,
-            UserPermission.STUDENT_MANAGE,
-            UserPermission.STAFF_MANAGE,
-            UserPermission.AUTH_REFRESH_TOKEN,
-            UserPermission.AUTH_LOGOUT
-        ));
+        // Platform operator: everything except taking class attendance.
+        Set<UserPermission> superAdmin = EnumSet.allOf(UserPermission.class);
+        superAdmin.remove(ATTENDANCE_MARK);
+        permissionMap.put(UserRole.SUPER_ADMIN, superAdmin);
+
+        permissionMap.put(UserRole.SCHOOL_ADMIN, with(
+            USER_LIST, USER_READ, USER_CREATE, USER_UPDATE, USER_UPDATE_STATUS, USER_DELETE, USER_BULK_IMPORT,
+            ACADEMIC_MANAGE, STUDENT_MANAGE, STUDENT_VIEW, STAFF_MANAGE, FEE_MANAGE, EXAM_MANAGE,
+            COMMUNICATION_MANAGE, CURRICULUM_VIEW, CURRICULUM_MANAGE,
+            ATTENDANCE_VIEW, TIMETABLE_VIEW, TIMETABLE_MANAGE, PERMISSION_VIEW));
+
+        permissionMap.put(UserRole.PRINCIPAL, with(
+            USER_LIST, USER_READ, USER_BULK_IMPORT,
+            ACADEMIC_MANAGE, STUDENT_MANAGE, STUDENT_VIEW, STAFF_MANAGE, FEE_MANAGE, EXAM_MANAGE,
+            COMMUNICATION_MANAGE, CURRICULUM_VIEW, CURRICULUM_MANAGE,
+            ATTENDANCE_VIEW, TIMETABLE_VIEW, TIMETABLE_MANAGE, PERMISSION_VIEW));
+
+        permissionMap.put(UserRole.TEACHER, with(
+            STUDENT_VIEW, ATTENDANCE_VIEW, ATTENDANCE_MARK, EXAM_MANAGE, COMMUNICATION_MANAGE,
+            CURRICULUM_VIEW, CURRICULUM_MANAGE, TIMETABLE_VIEW, PERMISSION_VIEW));
+
+        permissionMap.put(UserRole.ACCOUNTANT, with(
+            USER_LIST, USER_READ, STUDENT_VIEW, FEE_MANAGE, PERMISSION_VIEW));
+
+        permissionMap.put(UserRole.STAFF, with(CURRICULUM_VIEW, TIMETABLE_VIEW));
+
+        permissionMap.put(UserRole.PARENT, with(CURRICULUM_VIEW, TIMETABLE_VIEW));
+
+        permissionMap.put(UserRole.STUDENT, with(TIMETABLE_VIEW));
+    }
+
+    private static Set<UserPermission> with(UserPermission... extra) {
+        Set<UserPermission> set = EnumSet.copyOf(BASE);
+        Collections.addAll(set, extra);
+        return set;
     }
 
     public Set<UserPermission> getPermissionsForRole(UserRole role) {
@@ -112,6 +85,15 @@ public class RolePermissionService {
         return Collections.unmodifiableSet(permissionMap.getOrDefault(role, Collections.emptySet()));
     }
 
+    /** Union of the permissions of every given role. */
+    public Set<UserPermission> getPermissionsForRoles(Collection<UserRole> roles) {
+        Set<UserPermission> all = EnumSet.noneOf(UserPermission.class);
+        if (roles != null) {
+            roles.forEach(r -> all.addAll(getPermissionsForRole(r)));
+        }
+        return Collections.unmodifiableSet(all);
+    }
+
     public List<String> getPermissionNamesForRole(UserRole role) {
         return getPermissionsForRole(role).stream().map(Enum::name).sorted().collect(Collectors.toList());
     }
@@ -119,6 +101,12 @@ public class RolePermissionService {
     public Set<String> getAuthorityNamesForRole(UserRole role) {
         return getPermissionsForRole(role).stream()
             .map(Enum::name)
-            .collect(Collectors.toCollection(java.util.LinkedHashSet::new));
+            .collect(Collectors.toCollection(LinkedHashSet::new));
+    }
+
+    public Set<String> getAuthorityNamesForRoles(Collection<UserRole> roles) {
+        return getPermissionsForRoles(roles).stream()
+            .map(Enum::name)
+            .collect(Collectors.toCollection(LinkedHashSet::new));
     }
 }

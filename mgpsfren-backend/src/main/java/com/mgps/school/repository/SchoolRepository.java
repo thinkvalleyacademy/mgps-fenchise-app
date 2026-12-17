@@ -25,6 +25,11 @@ public interface SchoolRepository extends JpaRepository<School, UUID> {
     @Query("select s from School s where s.id = :id")
     Optional<School> findByIdWithSubscriptionPlan(@Param("id") UUID id);
 
+    /** Plan and domains loaded eagerly, for building a SchoolDTO outside a transaction. */
+    @EntityGraph(attributePaths = {"subscriptionPlan", "domains"})
+    @Query("select s from School s where s.id = :id")
+    Optional<School> findByIdWithPlanAndDomains(@Param("id") UUID id);
+
     @EntityGraph(attributePaths = "subscriptionPlan")
     @Query("select s from School s")
     List<School> findAllWithSubscriptionPlan();

@@ -96,7 +96,7 @@ public class AnnouncementService {
         if (scope.unrestricted()) {
             return true;
         }
-        if (announcement.getAudienceRole() != null && announcement.getAudienceRole() != scope.role()) {
+        if (announcement.getAudienceRole() != null && !scope.hasRole(announcement.getAudienceRole())) {
             return false;
         }
         return announcement.getClassId() == null || scope.canSeeClass(announcement.getClassId());
@@ -128,7 +128,7 @@ public class AnnouncementService {
             }
             // Class-targeted: teachers and parents only if linked to that class.
             if (linkedToClass != null
-                && com.mgps.access.AccessScopeService.isScopedRole(recipient.getRole())
+                && com.mgps.access.AccessScopeService.isScopedUser(recipient.getRoles())
                 && !linkedToClass.contains(recipient.getId())) {
                 continue;
             }

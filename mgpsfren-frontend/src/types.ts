@@ -30,6 +30,7 @@ export interface SchoolSummary {
   state?: string;
   databaseName: string;
   logoUrl?: string;
+  themeColor?: string | null;
   status: SchoolStatus;
   subscriptionPlan?: SubscriptionPlan;
   createdAt?: string;
@@ -45,6 +46,8 @@ export interface SchoolRegistrationPayload {
   state: string;
   postalCode: string;
   logoUrl: string;
+  /** Brand colour #RRGGBB; empty = default MGPS theme. */
+  themeColor?: string;
   subscriptionPlanId: string;
 }
 
@@ -64,6 +67,9 @@ export interface AuthProfile {
   email: string;
   phone?: string;
   role: string;
+  /** Primary role plus any additional roles. */
+  roles?: string[];
+  additionalRoles?: string[];
   status: string;
   lastLoginAt?: string;
   createdAt?: string;
@@ -76,6 +82,8 @@ export interface SuperAdminSetupPayload {
   email: string;
   phone: string;
   password: string;
+  /** One-time token from the server's SETUP_TOKEN env var; sent as a header, never in the body. */
+  setupToken?: string;
 }
 
 export interface SuperAdminStatus {
@@ -105,6 +113,7 @@ export interface TenantSchoolOverview {
     status?: string;
     databaseName?: string;
     logoUrl?: string;
+    themeColor?: string | null;
     subscriptionPlanId?: string;
     subscriptionPlanName?: string;
     maxStudents?: number;

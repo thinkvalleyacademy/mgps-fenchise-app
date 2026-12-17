@@ -98,3 +98,15 @@ site/
 # Misc
 .tern-port
 .aider*
+
+# Build outputs (built inside Docker; never commit)
+mgps-public-frontend/build/
+mgps-public-frontend/build.zip
+mgpsfren-frontend/dist/
+mgpsfren-frontend/test-results/
+mgpsfren-frontend/playwright-report/
+*.tsbuildinfo
+
+# Deployment runtime files
+docker-files/**/logs/
+docker-files/**/.env

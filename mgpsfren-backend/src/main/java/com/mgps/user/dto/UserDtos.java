@@ -34,6 +34,10 @@ public class UserDtos {
         public void setPassword(String password) { this.password = password; }
         public UserRole getRole() { return role; }
         public void setRole(UserRole role) { this.role = role; }
+        /** Extra roles on top of {@code role} (e.g. SCHOOL_ADMIN who also teaches). */
+        private List<UserRole> additionalRoles;
+        public List<UserRole> getAdditionalRoles() { return additionalRoles; }
+        public void setAdditionalRoles(List<UserRole> additionalRoles) { this.additionalRoles = additionalRoles; }
     }
 
     public static class LoginRequest {
@@ -96,6 +100,10 @@ public class UserDtos {
         public void setPhone(String phone) { this.phone = phone; }
         public UserRole getRole() { return role; }
         public void setRole(UserRole role) { this.role = role; }
+        /** Extra roles on top of {@code role} (e.g. SCHOOL_ADMIN who also teaches). */
+        private List<UserRole> additionalRoles;
+        public List<UserRole> getAdditionalRoles() { return additionalRoles; }
+        public void setAdditionalRoles(List<UserRole> additionalRoles) { this.additionalRoles = additionalRoles; }
     }
 
     public static class BulkImportResult {
@@ -176,6 +184,13 @@ public class UserDtos {
         public void setPhone(String phone) { this.phone = phone; }
         public UserRole getRole() { return role; }
         public void setRole(UserRole role) { this.role = role; }
+        /** All roles: primary + additional. */
+        private List<UserRole> roles;
+        private List<UserRole> additionalRoles;
+        public List<UserRole> getRoles() { return roles; }
+        public void setRoles(List<UserRole> roles) { this.roles = roles; }
+        public List<UserRole> getAdditionalRoles() { return additionalRoles; }
+        public void setAdditionalRoles(List<UserRole> additionalRoles) { this.additionalRoles = additionalRoles; }
         public UserStatus getStatus() { return status; }
         public void setStatus(UserStatus status) { this.status = status; }
         public LocalDateTime getLastLoginAt() { return lastLoginAt; }

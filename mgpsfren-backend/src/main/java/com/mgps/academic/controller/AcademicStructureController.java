@@ -73,7 +73,7 @@ public class AcademicStructureController {
     }
 
     @GetMapping("/sections")
-    @PreAuthorize("hasAuthority('ACADEMIC_MANAGE')")
+    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<ApiResponse<?>> getSections(@RequestParam UUID classId) {
         return ResponseEntity.ok(ApiResponse.success(academicStructureService.getSections(classId), "Sections retrieved successfully"));
     }
@@ -86,7 +86,7 @@ public class AcademicStructureController {
     }
 
     @GetMapping("/streams")
-    @PreAuthorize("hasAuthority('ACADEMIC_MANAGE')")
+    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<ApiResponse<?>> getStreams(@RequestParam UUID classId) {
         return ResponseEntity.ok(ApiResponse.success(academicStructureService.getStreams(classId), "Streams retrieved successfully"));
     }
@@ -118,7 +118,7 @@ public class AcademicStructureController {
     }
 
     @GetMapping("/departments")
-    @PreAuthorize("hasAuthority('ACADEMIC_MANAGE')")
+    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<ApiResponse<?>> getDepartments(@RequestParam UUID schoolId) {
         return ResponseEntity.ok(ApiResponse.success(academicStructureService.getDepartments(schoolId), "Departments retrieved successfully"));
     }
@@ -131,7 +131,7 @@ public class AcademicStructureController {
     }
 
     @GetMapping("/houses")
-    @PreAuthorize("hasAuthority('ACADEMIC_MANAGE')")
+    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<ApiResponse<?>> getHouses(@RequestParam UUID schoolId) {
         return ResponseEntity.ok(ApiResponse.success(academicStructureService.getHouses(schoolId), "Houses retrieved successfully"));
     }

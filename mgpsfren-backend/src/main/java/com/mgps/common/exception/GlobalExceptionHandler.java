@@ -87,7 +87,21 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             HttpStatus.BAD_REQUEST
         );
     }
-    
+
+    /**
+     * Services validate input with IllegalArgumentException (e.g. "School logo
+     * is required"); that is the caller's mistake, not a server error.
+     */
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ApiResponse<?>> handleIllegalArgument(
+            IllegalArgumentException ex, WebRequest request) {
+        log.warn("Invalid request: {}", ex.getMessage());
+        return new ResponseEntity<>(
+            ApiResponse.error("INVALID_REQUEST", ex.getMessage()),
+            HttpStatus.BAD_REQUEST
+        );
+    }
+
     /**
      * Handle MgpsException (base exception)
      */

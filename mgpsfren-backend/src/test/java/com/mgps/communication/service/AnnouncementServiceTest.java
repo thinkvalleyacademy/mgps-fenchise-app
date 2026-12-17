@@ -76,7 +76,7 @@ class AnnouncementServiceTest {
         UUID lkg = UUID.randomUUID();
         com.mgps.access.AccessScopeService scope = org.mockito.Mockito.mock(com.mgps.access.AccessScopeService.class);
         when(scope.currentScope()).thenReturn(new com.mgps.access.AccessScopeService.Scope(
-            false, UserRole.PARENT, java.util.Set.of(nursery), java.util.Set.of(UUID.randomUUID())));
+            false, UserRole.PARENT, java.util.Set.of(UserRole.PARENT), java.util.Set.of(nursery), java.util.Set.of(UUID.randomUUID())));
         org.springframework.test.util.ReflectionTestUtils.setField(service, "accessScope", scope);
 
         Announcement everyone = new Announcement(UUID.randomUUID(), schoolId, "Holiday", "b", null, null, adminId, null);

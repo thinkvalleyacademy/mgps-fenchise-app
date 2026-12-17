@@ -1,63 +1,71 @@
 #!/usr/bin/env bash
+# Deploy / redeploy the school-management stack (backend + frontend + nginx-proxy).
+#
+#   cd <repo>/docker-files/application/production && ./deploy.sh
+#
+# Steps: git pull (ff-only) -> build images -> recreate changed containers ->
+# wait until https-facing health check passes. Postgres and the public website
+# are separate compose projects and are not touched.
 set -euo pipefail
 
-# Usage:
-#   cd /home/mgps01/mgpsv2/prod    # or .../dev for a second environment
-#   ./deploy.sh
-#
-# This script:
-#   1) pulls the latest code from /home/mgps01/mgpsv2/code/mgpsfren/mgps-fenchise-app
-#   2) rebuilds the Docker stack
-#   3) starts the services in the background
-
-SOURCE_DIR="${SOURCE_DIR:-/home/mgps01/mgpsv2/code/mgpsfren/mgps-fenchise-app}"
-DEPLOY_DIR="${DEPLOY_DIR:-$(cd "$(dirname "$0")" && pwd)}"
+DEPLOY_DIR="$(cd "$(dirname "$0")" && pwd)"
+SOURCE_DIR="${SOURCE_DIR:-$(cd "${DEPLOY_DIR}/../../.." && pwd)}"
 GIT_PULL_TIMEOUT="${GIT_PULL_TIMEOUT:-60}"
+SKIP_PULL="${SKIP_PULL:-0}"
+HEALTH_TIMEOUT="${HEALTH_TIMEOUT:-240}"
 
-if [[ ! -d "${SOURCE_DIR}" ]]; then
-  echo "Source code directory not found: ${SOURCE_DIR}" >&2
-  exit 1
-fi
-
-if [[ ! -f "${DEPLOY_DIR}/docker-compose.yml" ]]; then
-  echo "Deployment compose file not found in: ${DEPLOY_DIR}" >&2
-  exit 1
-fi
-
-if [[ ! -f "${DEPLOY_DIR}/.env" ]]; then
-  echo "No .env found in ${DEPLOY_DIR} — copy .env.example to .env and fill it in first." >&2
-  exit 1
-fi
-
-cd "${SOURCE_DIR}"
-
-echo "[1/4] Pulling latest code from ${SOURCE_DIR}"
-if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-  # GIT_TERMINAL_PROMPT=0 makes git fail immediately with an error instead of
-  # hanging forever on a credential prompt when run non-interactively (e.g.
-  # an expired/missing SSH key or HTTPS credential helper). The `timeout`
-  # wrapper is a second line of defense for a plain network hang.
-  if ! GIT_TERMINAL_PROMPT=0 timeout "${GIT_PULL_TIMEOUT}" git pull --ff-only; then
-    echo "git pull failed or timed out after ${GIT_PULL_TIMEOUT}s." >&2
-    echo "Common causes: no cached credentials for a non-interactive shell," >&2
-    echo "an expired/missing SSH key, or the local branch has diverged from" >&2
-    echo "origin (--ff-only refuses to merge/rebase automatically)." >&2
-    echo "Fix manually with 'cd ${SOURCE_DIR} && git pull', then re-run this script." >&2
-    exit 1
-  fi
-else
-  echo "Git repository not found in ${SOURCE_DIR}; skipping git pull." >&2
+# Rootless Docker (this server's mgps01 user) when no DOCKER_HOST is set.
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+if [[ -z "${DOCKER_HOST:-}" && -S "${XDG_RUNTIME_DIR}/docker.sock" ]]; then
+  export DOCKER_HOST="unix://${XDG_RUNTIME_DIR}/docker.sock"
 fi
 
 cd "${DEPLOY_DIR}"
+if [[ ! -f .env ]]; then
+  echo "No .env in ${DEPLOY_DIR} — cp .env.example .env and fill it in first." >&2
+  exit 1
+fi
+# shellcheck disable=SC1091
+set -a; . ./.env; set +a
 
-echo "[2/4] Rebuilding containers using CODE_DIR=${SOURCE_DIR}"
-export CODE_DIR="${SOURCE_DIR}"
+echo "[1/4] Updating code in ${SOURCE_DIR}"
+if [[ "${SKIP_PULL}" != "1" ]] && git -C "${SOURCE_DIR}" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  if ! GIT_TERMINAL_PROMPT=0 timeout "${GIT_PULL_TIMEOUT}" git -C "${SOURCE_DIR}" pull --ff-only; then
+    echo "git pull failed or timed out after ${GIT_PULL_TIMEOUT}s (credentials, or a diverged branch)." >&2
+    echo "Fix with 'cd ${SOURCE_DIR} && git status && git pull', then re-run." >&2
+    exit 1
+  fi
+  git -C "${SOURCE_DIR}" log -1 --format='      now at %h %s'
+else
+  echo "      skipped"
+fi
 
-docker compose down --remove-orphans || true
+for net in "${DB_NETWORK_NAME:-mgps-shared}" "${EDGE_NETWORK_NAME:-mgps-edge}"; do
+  docker network inspect "${net}" >/dev/null 2>&1 || docker network create "${net}" >/dev/null
+done
+if ! docker inspect mgps-postgres >/dev/null 2>&1; then
+  echo "Postgres (mgps-postgres) is not running — start ../../postgres first, or use ../../deploy-all.sh." >&2
+  exit 1
+fi
 
-echo "[3/4] Starting services"
-docker compose up -d --build
+mkdir -p "${APP_LOG_DIR:-./logs}/backend" "${APP_LOG_DIR:-./logs}/nginx"
 
-echo "[4/4] Deployment finished."
+echo "[2/4] Building images"
+docker compose build
+
+echo "[3/4] Starting services (only changed containers are recreated)"
+docker compose up -d --remove-orphans
+
+echo "[4/4] Waiting for backend health via nginx-proxy"
+url="http://127.0.0.1:${PROXY_PORT:-6080}/api/actuator/health"
+deadline=$((SECONDS + HEALTH_TIMEOUT))
+until curl -fsS -m 5 "${url}" 2>/dev/null | grep -q '"UP"'; do
+  if (( SECONDS > deadline )); then
+    echo "Backend not healthy after ${HEALTH_TIMEOUT}s. Recent logs:" >&2
+    docker compose logs --tail=80 backend >&2
+    exit 1
+  fi
+  sleep 5
+done
 docker compose ps
+echo "Deployed. Health: ${url} is UP"

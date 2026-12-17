@@ -57,8 +57,8 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   }
 
   const response = await fetch(`${apiBaseUrl}${path}`, {
-    headers,
-    ...init
+    ...init,
+    headers
   });
 
   if (!response.ok) {
@@ -111,9 +111,11 @@ export async function checkSuperAdminStatus(): Promise<SuperAdminStatus> {
 }
 
 export async function registerSuperAdmin(payload: SuperAdminSetupPayload): Promise<AuthResponse> {
+  const { setupToken, ...body } = payload;
   return request('/setup/superadmin', {
     method: 'POST',
-    body: JSON.stringify(payload)
+    headers: setupToken ? { 'X-Setup-Token': setupToken } : undefined,
+    body: JSON.stringify(body)
   });
 }
 
@@ -137,6 +139,10 @@ export async function updateSchool(schoolId: string, payload: Partial<SchoolRegi
     method: 'PUT',
     body: JSON.stringify(payload)
   });
+}
+
+export async function updateSchoolTheme(schoolId: string, themeColor: string): Promise<{ themeColor: string | null }> {
+  return request(`/schools/${schoolId}/theme`, { method: 'PUT', body: JSON.stringify({ themeColor }) });
 }
 
 export async function updateSchoolStatus(schoolId: string, status: SchoolStatus): Promise<SchoolSummary> {
@@ -722,4 +728,37 @@ export type AlertRunResult = { absenceNotices: number; feeDueSoonNotices: number
 
 export async function runParentAlerts(schoolId: string): Promise<AlertRunResult> {
   return request(`/alerts/run?schoolId=${schoolId}`, { method: 'POST' });
+}
+
+// ---- Uploaded timetables (simple image/PDF timetable per class or whole school) ----
+
+export interface TimetableDocument {
+  id: string;
+  schoolId: string;
+  classId?: string | null;
+  title: string;
+  fileUrl: string;
+  fileName?: string | null;
+  contentType?: string | null;
+  uploadedBy?: string | null;
+  createdAt?: string;
+}
+
+export async function fetchTimetableDocuments(schoolId: string, classId?: string): Promise<TimetableDocument[]> {
+  const query = classId ? `&classId=${classId}` : '';
+  return request(`/timetable/documents?schoolId=${schoolId}${query}`);
+}
+
+export async function uploadTimetableDocument(payload: {
+  schoolId: string;
+  classId?: string | null;
+  title: string;
+  fileName?: string;
+  dataUrl: string;
+}): Promise<TimetableDocument> {
+  return request('/timetable/documents', { method: 'POST', body: JSON.stringify(payload) });
+}
+
+export async function deleteTimetableDocument(id: string): Promise<void> {
+  return request(`/timetable/documents/${id}`, { method: 'DELETE' });
 }

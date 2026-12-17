@@ -21,7 +21,7 @@ function todayIso(): string {
 
 type Draft = Record<string, { status: AttendanceStatus | null; remarks: string }>;
 
-export default function AttendanceModule({ schoolId }: { schoolId: string }) {
+export default function AttendanceModule({ schoolId, canMark = true }: { schoolId: string; canMark?: boolean }) {
   const [classes, setClasses] = useState<any[]>([]);
   const [classId, setClassId] = useState('');
   const [date, setDate] = useState(todayIso());
@@ -70,6 +70,7 @@ export default function AttendanceModule({ schoolId }: { schoolId: string }) {
   }, [draft]);
 
   const isFuture = date > todayIso();
+  const locked = isFuture || !canMark;
 
   function setStatus(studentId: string, status: AttendanceStatus) {
     setDraft((d) => ({ ...d, [studentId]: { ...d[studentId], status } }));
@@ -120,7 +121,7 @@ export default function AttendanceModule({ schoolId }: { schoolId: string }) {
       <div className="module-header">
         <div>
           <p className="section-label">Attendance</p>
-          <h2>Daily class register</h2>
+          <h2>{canMark ? 'Daily class register' : 'Class attendance (view only)'}</h2>
         </div>
         <span className="badge">{date}</span>
       </div>
@@ -156,9 +157,13 @@ export default function AttendanceModule({ schoolId }: { schoolId: string }) {
         </div>
       ) : (
         <>
-          <div className="actions" style={{ marginBottom: 12 }}>
-            <button type="button" className="secondary" onClick={markAllPresent} disabled={isFuture}>Mark all present</button>
-          </div>
+          {canMark ? (
+            <div className="actions" style={{ marginBottom: 12 }}>
+              <button type="button" className="secondary" onClick={markAllPresent} disabled={isFuture}>Mark all present</button>
+            </div>
+          ) : (
+            <p className="hint" style={{ marginBottom: 12 }}>Attendance is taken by class teachers. You can review it here.</p>
+          )}
           <div className="table-wrap">
             <table className="module-table">
               <thead>
@@ -188,7 +193,7 @@ export default function AttendanceModule({ schoolId }: { schoolId: string }) {
                               role="radio"
                               aria-checked={current?.status === s.value}
                               title={s.label}
-                              disabled={isFuture}
+                              disabled={locked}
                               className={`attendance-choice ${s.value.toLowerCase()} ${current?.status === s.value ? 'selected' : ''}`}
                               onClick={() => setStatus(row.studentId, s.value)}
                             >
@@ -201,7 +206,7 @@ export default function AttendanceModule({ schoolId }: { schoolId: string }) {
                         <input
                           value={current?.remarks ?? ''}
                           placeholder="Optional"
-                          disabled={isFuture}
+                          disabled={locked}
                           onChange={(e) => setRemarks(row.studentId, e.target.value)}
                         />
                       </td>
@@ -211,9 +216,11 @@ export default function AttendanceModule({ schoolId }: { schoolId: string }) {
               </tbody>
             </table>
           </div>
-          <button type="button" className="primary" style={{ marginTop: 20 }} onClick={handleSave} disabled={saving || isFuture}>
-            {saving ? 'Saving…' : 'Save attendance'}
-          </button>
+          {canMark && (
+            <button type="button" className="primary" style={{ marginTop: 20 }} onClick={handleSave} disabled={saving || isFuture}>
+              {saving ? 'Saving…' : 'Save attendance'}
+            </button>
+          )}
         </>
       )}
     </section>

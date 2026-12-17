@@ -57,6 +57,9 @@ public class School {
     @Column(name = "logo_url", columnDefinition = "TEXT")
     private String logoUrl;
 
+    @Column(name = "theme_color", length = 7)
+    private String themeColor;
+
     @Column(nullable = false, unique = true, length = 100)
     private String databaseName;
 
@@ -121,6 +124,9 @@ public class School {
     public void setPostalCode(String postalCode) { this.postalCode = postalCode; }
     public String getLogoUrl() { return logoUrl; }
     public void setLogoUrl(String logoUrl) { this.logoUrl = logoUrl; }
+    /** Brand colour for the school's portal, as #RRGGBB; null means the default MGPS theme. */
+    public String getThemeColor() { return themeColor; }
+    public void setThemeColor(String themeColor) { this.themeColor = themeColor; }
     public String getDatabaseName() { return databaseName; }
     public void setDatabaseName(String databaseName) { this.databaseName = databaseName; }
     public SubscriptionPlan getSubscriptionPlan() { return subscriptionPlan; }

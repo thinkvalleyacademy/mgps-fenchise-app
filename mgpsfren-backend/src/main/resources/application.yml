@@ -40,11 +40,6 @@ spring:
       fail-on-unknown-properties: false
     default-property-inclusion: non_null
 
-  # Security Configuration
-  security:
-    user:
-      name: admin
-      password: admin123
 
   servlet:
     multipart:

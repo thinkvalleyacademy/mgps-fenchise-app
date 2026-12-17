@@ -1,7 +1,16 @@
+# School management app (backend + admin frontend + nginx-proxy) for one
+# environment. Served publicly at https://mgpsfren.thinkvalleysoftwares.in via
+# Cloudflare Tunnel -> Traefik -> 127.0.0.1:${PROXY_PORT}.
+#
+# Requires the shared Postgres stack (../../postgres) to be up first.
+name: ${COMPOSE_PROJECT_NAME:-mgps-prod}
+
 services:
   backend:
     build:
-      context: ${CODE_DIR:-/home/mgps01/mgpsv2/code/mgpsfren/mgps-fenchise-app}
+      # Repo root. Defaults to the checkout this file lives in, so the stack
+      # can be run in place: docker-files/application/production -> ../../..
+      context: ${CODE_DIR:-../../..}
       dockerfile: mgpsfren-backend/Dockerfile
       network: host
     restart: unless-stopped
@@ -13,35 +22,31 @@ services:
       SERVER_PORT: 8080
       SPRING_DATASOURCE_URL: jdbc:postgresql://${DB_HOST:-postgres}:${DB_PORT:-5432}/${DB_NAME:-mgps_master}
       SPRING_DATASOURCE_USERNAME: ${DB_USERNAME:-postgres}
-      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-postgres123}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
       APP_JWT_SECRET_KEY: ${JWT_SECRET:?Set JWT_SECRET in .env}
       APP_ENCRYPTION_KEY: ${ENCRYPTION_KEY:?Set ENCRYPTION_KEY in .env}
-      APP_CORS_ALLOWED_ORIGINS: ${APP_CORS_ALLOWED_ORIGINS:-https://mgpsfren.thinkvalleysoftwares.in,http://100.101.103.63:6080}
+      SETUP_TOKEN: ${SETUP_TOKEN:?Set SETUP_TOKEN in .env}
+      APP_CORS_ALLOWED_ORIGINS: ${APP_CORS_ALLOWED_ORIGINS:-https://mgpsfren.thinkvalleysoftwares.in,https://mothersgoose.in,https://www.mothersgoose.in}
+      APP_TENANT_IGNORED_SUBDOMAINS: ${APP_TENANT_IGNORED_SUBDOMAINS:-www,api,mgpsfren}
+      JAVA_TOOL_OPTIONS: ${BACKEND_JAVA_OPTS:--Xms256m -Xmx1g -XX:+ExitOnOutOfMemoryError}
+      TZ: ${TZ:-Asia/Kolkata}
     volumes:
       - mgps-uploads:/app/uploads
-      # Bind-mounted (not a named volume) so the app's log file is browsable
-      # directly on the server filesystem, e.g. for `tail -f` or logrotate,
-      # and so the monitoring-logging stack's Filebeat can read it read-only
-      # without needing access to this compose project or its containers.
-      - ${APP_LOG_DIR:-/var/log/mgps}/backend:/app/logs
-    # No host port publish here on purpose: the backend is only reachable via
-    # nginx-proxy over the internal app-net network, so nginx's CORS/rate
-    # limiting rules can't be bypassed by hitting the backend directly.
+      # Bind-mounted so logs are readable on the host (tail -f / Filebeat).
+      - ${APP_LOG_DIR:-./logs}/backend:/app/logs
+    # No host port on purpose: only nginx-proxy can reach the backend, so its
+    # rate limits and /api/actuator block can't be bypassed.
 
   frontend:
     build:
-      context: ${CODE_DIR:-/home/mgps01/mgpsv2/code/mgpsfren/mgps-fenchise-app}
+      context: ${CODE_DIR:-../../..}
       dockerfile: mgpsfren-frontend/Dockerfile
       network: host
       args:
         VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api}
     restart: unless-stopped
-    depends_on:
-      - backend
     networks:
       - app-net
-    expose:
-      - "80"
 
   nginx-proxy:
     image: nginx:1.27-alpine
@@ -50,27 +55,26 @@ services:
       - frontend
       - backend
     networks:
-      - app-net
+      app-net: {}
+      edge:
+        # Traefik (../../traefik) routes to this alias.
+        aliases:
+          - ${EDGE_ALIAS:-mgps-prod-proxy}
     ports:
-      - "${PROXY_PORT:-6080}:80"
+      # Localhost only (direct checks / fallback): Traefik (same host) is the only intended client.
+      # Docker-published ports bypass ufw, so never bind 0.0.0.0 here.
+      - "${PROXY_BIND:-127.0.0.1}:${PROXY_PORT:-6080}:80"
     volumes:
       - ./nginx-proxy.conf:/etc/nginx/conf.d/default.conf:ro
-      - ${APP_LOG_DIR:-/var/log/mgps}/nginx:/var/log/nginx
+      - ${APP_LOG_DIR:-./logs}/nginx:/var/log/nginx
 
 networks:
-  # Private to this compose project (this environment only) — Compose creates
-  # it automatically, no manual `docker network create` needed. Give a second
-  # environment (e.g. a `dev` copy of this folder) a different
-  # APP_NETWORK_NAME in its own .env and the two environments' identically-
-  # named services (backend, frontend, nginx-proxy) never collide.
   app-net:
     name: ${APP_NETWORK_NAME:-mgps-net-prod}
-
-  # Shared infrastructure network Postgres lives on (see ../../postgres).
-  # Deliberately the SAME network name across every environment on this
-  # server, since they all talk to the one shared Postgres instance,
-  # isolated from each other only by DB_NAME. Must already exist — see
-  # ../../postgres/docker-compose.yml / README.
+  # Shared networks — created by ../../deploy-all.sh (or `docker network create`).
+  edge:
+    name: ${EDGE_NETWORK_NAME:-mgps-edge}
+    external: true
   db-net:
     name: ${DB_NETWORK_NAME:-mgps-shared}
     external: true

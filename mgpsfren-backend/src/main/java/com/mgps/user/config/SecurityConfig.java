@@ -40,6 +40,8 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
             .csrf(AbstractHttpConfigurer::disable)
+            // SAMEORIGIN so uploaded timetable PDFs can be shown inline in the app.
+            .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
             .cors(Customizer.withDefaults())
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
@@ -49,9 +51,8 @@ public class SecurityConfig {
                     "/health/**",
                     "/actuator/health",
                     "/actuator/info",
-                    // Scraped by Prometheus over the internal Docker network only —
-                    // nginx-proxy has no route to /api/actuator/**, so this isn't
-                    // reachable from outside the app stack's own network.
+                    // Scraped by Prometheus over the internal Docker network only;
+                    // nginx-proxy refuses /api/actuator/* (except health) from outside.
                     "/actuator/prometheus"
                 ).permitAll()
                 .requestMatchers(

@@ -62,7 +62,7 @@ class ParentPortalServiceTest {
         otherChild = new Student(UUID.randomUUID(), school, "ADM-2", "Kabir", "Das", null, Gender.MALE, null, null, null,
             "P", "9", null, null, UUID.randomUUID(), classId, null, LocalDate.now(), null, StudentStatus.ACTIVE, null, null);
         when(accessScope.currentScope()).thenReturn(
-            new AccessScopeService.Scope(false, UserRole.PARENT, Set.of(classId), Set.of(child.getId())));
+            new AccessScopeService.Scope(false, UserRole.PARENT, Set.of(UserRole.PARENT), Set.of(classId), Set.of(child.getId())));
     }
 
     @Test

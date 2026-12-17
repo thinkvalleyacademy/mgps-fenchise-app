@@ -237,7 +237,7 @@ class CurriculumServiceTest {
     void teacherOnlySeesAndEditsAssignedClasses() {
         load();
         AccessScopeService scope = mock(AccessScopeService.class);
-        when(scope.currentScope()).thenReturn(new AccessScopeService.Scope(false, UserRole.TEACHER, Set.of(LKG), Set.of()));
+        when(scope.currentScope()).thenReturn(new AccessScopeService.Scope(false, UserRole.TEACHER, Set.of(UserRole.TEACHER), Set.of(LKG), Set.of()));
         doAnswer(i -> {
             if (!LKG.equals(i.getArgument(0))) throw new AccessDeniedException("This class is not assigned to you");
             return null;

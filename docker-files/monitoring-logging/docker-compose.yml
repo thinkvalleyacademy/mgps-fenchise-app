@@ -85,7 +85,7 @@ services:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD in .env}
       GF_USERS_ALLOW_SIGN_UP: "false"
     ports:
-      - "${GRAFANA_PORT:-3000}:3000"
+      - "127.0.0.1:${GRAFANA_PORT:-3001}:3000"
     volumes:
       - grafana-data:/var/lib/grafana
       - ./grafana/provisioning:/etc/grafana/provisioning:ro
@@ -155,7 +155,7 @@ services:
       GRAYLOG_MONGODB_URI: mongodb://mongodb:27017/graylog
       GRAYLOG_ELASTICSEARCH_HOSTS: http://opensearch:9200
     ports:
-      - "${GRAYLOG_PORT:-9000}:9000" # web UI + REST API
+      - "127.0.0.1:${GRAYLOG_PORT:-9000}:9000" # web UI + REST API
       # 5044 (Beats input) and 12201 (GELF) are reached by Filebeat over the
       # internal network only — not published to the host.
     volumes:

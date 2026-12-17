@@ -32,13 +32,9 @@ public class AppUserDetailsService implements UserDetailsService {
     }
 
     private List<SimpleGrantedAuthority> buildAuthorities(AppUser user) {
-        List<SimpleGrantedAuthority> authorities = rolePermissionService.getAuthorityNamesForRole(user.getRole())
-            .stream()
-            .map(SimpleGrantedAuthority::new)
-            .toList();
-
-        authorities = new java.util.ArrayList<>(authorities);
-        authorities.add(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()));
-        return List.copyOf(authorities);
+        java.util.Set<String> names = new java.util.LinkedHashSet<>(
+            rolePermissionService.getAuthorityNamesForRoles(user.getRoles()));
+        user.getRoles().forEach(r -> names.add("ROLE_" + r.name()));
+        return names.stream().map(SimpleGrantedAuthority::new).toList();
     }
 }

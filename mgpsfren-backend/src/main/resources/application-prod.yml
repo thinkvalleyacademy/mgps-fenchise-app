@@ -1,8 +1,19 @@
+server:
+  # Behind Cloudflare Tunnel -> Traefik -> nginx-proxy. Trust X-Forwarded-*
+  # so generated URLs/redirects use https and the public host.
+  forward-headers-strategy: framework
+  error:
+    # Never hand stack traces / binding internals to internet clients.
+    include-stacktrace: never
+    include-binding-errors: never
+    include-message: always
+
 spring:
   datasource:
     url: jdbc:postgresql://${DB_HOST:postgres}:${DB_PORT:5432}/${DB_NAME:mgps_master}
     username: ${DB_USERNAME:postgres}
-    password: ${DB_PASSWORD:postgres123}
+    # No default: production must supply a real password.
+    password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
 
   jpa:
@@ -10,14 +21,20 @@ spring:
       ddl-auto: update  # never "create": it drops all master tables on every startup
 
 app:
+  setup:
+    # Required header X-Setup-Token for POST /setup/superadmin.
+    token: ${SETUP_TOKEN:}
+  tenant:
+    ignored-subdomains: ${APP_TENANT_IGNORED_SUBDOMAINS:www,api,mgpsfren}
   cors:
-    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:https://mgpsfren.thinkvalleysoftwares.in,http://100.101.103.63:6080,https://mothersgoose.in,http://localhost:8081}
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:https://mgpsfren.thinkvalleysoftwares.in,https://mothersgoose.in,https://www.mothersgoose.in}
 
 logging:
   level:
     root: INFO
     com.mgps: INFO
-    org.hibernate.SQL: INFO
+    org.hibernate.SQL: WARN
+    org.springframework.web: INFO
     org.springframework.security: INFO
 
 # API docs: off in production unless explicitly switched on for a debugging session.

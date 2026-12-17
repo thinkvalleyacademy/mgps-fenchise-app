@@ -6,14 +6,18 @@ import com.mgps.user.dto.UserDtos.AuthResponse;
 import com.mgps.user.dto.UserDtos.RegisterUserRequest;
 import com.mgps.user.entity.UserRole;
 import com.mgps.user.service.UserService;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.Collections;
 import java.util.Map;
 
@@ -23,8 +27,18 @@ public class SetupController {
 
     private final UserService userService;
 
-    public SetupController(UserService userService) {
+    /**
+     * Shared secret required to bootstrap the first super admin. The endpoint is
+     * reachable without a login, so without this anyone who reaches a freshly
+     * deployed (empty) instance first could claim the platform. Blank means
+     * "not required", which is only acceptable for local development.
+     */
+    private final String setupToken;
+
+    public SetupController(UserService userService,
+                           @Value("${app.setup.token:}") String setupToken) {
         this.userService = userService;
+        this.setupToken = setupToken == null ? "" : setupToken.trim();
     }
 
     @GetMapping("/superadmin")
@@ -34,7 +48,13 @@ public class SetupController {
     }
 
     @PostMapping("/superadmin")
-    public ResponseEntity<ApiResponse<?>> bootstrapSuperAdmin(@RequestBody SuperAdminSetupRequest request) {
+    public ResponseEntity<ApiResponse<?>> bootstrapSuperAdmin(
+            @RequestHeader(value = "X-Setup-Token", required = false) String providedToken,
+            @RequestBody SuperAdminSetupRequest request) {
+        if (!setupToken.isEmpty() && !constantTimeEquals(setupToken, providedToken)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                .body(ApiResponse.error("SETUP_TOKEN_INVALID", "Invalid or missing setup token"));
+        }
         if (userService.hasSuperAdmin()) {
             throw new BusinessLogicException("A Super Admin is already configured for this instance");
         }
@@ -51,6 +71,15 @@ public class SetupController {
         AuthResponse response = userService.registerUser(register);
         return ResponseEntity.status(HttpStatus.CREATED)
             .body(ApiResponse.success(response, "Super admin created successfully"));
+    }
+
+    private static boolean constantTimeEquals(String expected, String provided) {
+        if (provided == null) {
+            return false;
+        }
+        return MessageDigest.isEqual(
+            expected.getBytes(StandardCharsets.UTF_8),
+            provided.trim().getBytes(StandardCharsets.UTF_8));
     }
 
     public static class SuperAdminSetupRequest {

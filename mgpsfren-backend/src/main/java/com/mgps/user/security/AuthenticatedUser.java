@@ -22,6 +22,7 @@ public class AuthenticatedUser extends User {
     private final UUID userId;
     private final UUID schoolId;
     private final UserRole role;
+    private final java.util.Set<UserRole> roles;
 
     public AuthenticatedUser(AppUser user, Collection<? extends GrantedAuthority> authorities) {
         super(
@@ -36,6 +37,7 @@ public class AuthenticatedUser extends User {
         this.userId = user.getId();
         this.schoolId = user.getSchoolId();
         this.role = user.getRole();
+        this.roles = java.util.Collections.unmodifiableSet(user.getRoles());
     }
 
     public UUID getUserId() {
@@ -46,7 +48,17 @@ public class AuthenticatedUser extends User {
         return schoolId;
     }
 
+    /** Primary role. */
     public UserRole getRole() {
         return role;
+    }
+
+    /** Primary + additional roles. */
+    public java.util.Set<UserRole> getRoles() {
+        return roles;
+    }
+
+    public boolean hasRole(UserRole candidate) {
+        return roles.contains(candidate);
     }
 }

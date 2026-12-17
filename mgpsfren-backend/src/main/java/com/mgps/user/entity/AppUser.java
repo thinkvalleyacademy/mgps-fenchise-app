@@ -51,6 +51,13 @@ public class AppUser implements Persistable<UUID> {
     @Column(nullable = false, length = 50)
     private UserRole role;
 
+    /**
+     * Extra roles on top of {@link #role}, e.g. a SCHOOL_ADMIN who also teaches.
+     * Stored as a comma-separated list; permissions are the union of all roles.
+     */
+    @Column(name = "additional_roles", columnDefinition = "TEXT")
+    private String additionalRoles;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 50)
     private UserStatus status = UserStatus.ACTIVE;
@@ -107,6 +114,56 @@ public class AppUser implements Persistable<UUID> {
     public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
     public UserRole getRole() { return role; }
     public void setRole(UserRole role) { this.role = role; }
+
+    public java.util.Set<UserRole> getAdditionalRoles() {
+        java.util.Set<UserRole> roles = java.util.EnumSet.noneOf(UserRole.class);
+        if (additionalRoles != null) {
+            for (String part : additionalRoles.split(",")) {
+                String name = part.trim();
+                if (!name.isEmpty()) {
+                    try {
+                        roles.add(UserRole.valueOf(name));
+                    } catch (IllegalArgumentException ignored) {
+                        // unknown/removed role name: ignore rather than lock the user out
+                    }
+                }
+            }
+        }
+        if (role != null) {
+            roles.remove(role);
+        }
+        return roles;
+    }
+
+    public void setAdditionalRoles(java.util.Collection<UserRole> roles) {
+        if (roles == null || roles.isEmpty()) {
+            this.additionalRoles = null;
+            return;
+        }
+        this.additionalRoles = roles.stream()
+            .filter(r -> r != null && r != role)
+            .distinct()
+            .sorted()
+            .map(Enum::name)
+            .collect(java.util.stream.Collectors.joining(","));
+        if (this.additionalRoles.isEmpty()) {
+            this.additionalRoles = null;
+        }
+    }
+
+    /** Primary role plus additional roles. */
+    public java.util.Set<UserRole> getRoles() {
+        java.util.Set<UserRole> roles = java.util.EnumSet.noneOf(UserRole.class);
+        if (role != null) {
+            roles.add(role);
+        }
+        roles.addAll(getAdditionalRoles());
+        return roles;
+    }
+
+    public boolean hasRole(UserRole candidate) {
+        return candidate != null && getRoles().contains(candidate);
+    }
     public UserStatus getStatus() { return status; }
     public void setStatus(UserStatus status) { this.status = status; }
     public LocalDateTime getLastLoginAt() { return lastLoginAt; }
