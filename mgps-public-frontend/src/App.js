@@ -1,7 +1,7 @@
 import './App.css';
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import Gallery from './components/Gallery/Gallery';
-import HomePage from './site/HomePage';
+import HomePage from './website/HomePage';
 import RegistrationQuery from './components/public_page/Registration_query';
 import ClientOnboarding from './components/public_page/ClientOnboarding';
 import OnboardingForm from './components/Onboarding/OnboardingForm';

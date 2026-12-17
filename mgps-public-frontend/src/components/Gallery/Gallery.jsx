@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import styles from './Gallery.module.css';
-import SiteHeader from '../../site/SiteHeader';
-import SiteFooter from '../../site/SiteFooter';
+import SiteHeader from '../../website/SiteHeader';
+import SiteFooter from '../../website/SiteFooter';
 import AutoOpenModal from '../public_page/quick-register-popup/quick-registration-popup';
-import '../../site/site.css';
+import '../../website/site.css';
 import { getAllGalleryItems, getCategoryCounts } from '../../data/galleryImages';
 
 const Gallery = () => {
