@@ -91,8 +91,8 @@
 .mg-header__bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 78px; }
 .mg-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 .mg-brand img { width: 54px; height: 54px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px var(--mg-line); object-fit: contain; }
-.mg-brand__name { font-family: var(--mg-heading); font-weight: 800; font-size: 1.35rem; color: var(--mg-maroon); line-height: 1; }
-.mg-brand__tag { font-size: 0.78rem; color: var(--mg-muted); font-weight: 700; margin-top: 4px; }
+.mg-brand__name { display: block; font-family: var(--mg-heading); font-weight: 800; font-size: 1.35rem; color: var(--mg-maroon); line-height: 1; }
+.mg-brand__tag { display: block; font-size: 0.78rem; color: var(--mg-muted); font-weight: 700; margin-top: 4px; }
 .mg-nav { display: flex; align-items: center; gap: 6px; }
 .mg-nav__link {
   background: none; border: 0; cursor: pointer; text-decoration: none;
@@ -130,10 +130,10 @@
 }
 .mg-hero__grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
 .mg-hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; margin: 18px 0 18px; }
-.mg-hero h1 em { font-style: normal; color: var(--mg-berry); position: relative; white-space: nowrap; }
-.mg-hero h1 em::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0.04em; height: 0.28em;
-  background: var(--mg-sun); opacity: .45; border-radius: 6px; z-index: -1;
+.mg-hero h1 em {
+  font-style: normal; color: var(--mg-berry); white-space: nowrap;
+  /* highlighter stroke behind the lower half of the words */
+  background: linear-gradient(transparent 58%, rgba(246, 185, 59, .45) 58%, rgba(246, 185, 59, .45) 88%, transparent 88%);
 }
 .mg-hero__lead { font-size: 1.15rem; color: var(--mg-muted); max-width: 540px; }
 .mg-hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
