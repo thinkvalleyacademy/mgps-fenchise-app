@@ -143,7 +143,7 @@ def main():
     today = dt.date.today()
     year = call("POST", "/academic/years", {"schoolId": sid, "name": "2026-27",
                 "startDate": "2026-04-01", "endDate": "2027-03-31"}, token=admin)
-    year_id = oid(year, "academicYearId")
+    year_id = oid(year, "yearId")
 
     class_defs = [("Playgroup", "PG", "Pre-Nursery"), ("Nursery", "NUR", "Nursery"),
                   ("LKG", "LKG", "KG-1"), ("UKG", "UKG", "KG-2")]
