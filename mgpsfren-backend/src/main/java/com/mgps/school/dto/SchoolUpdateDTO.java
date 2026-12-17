@@ -12,6 +12,7 @@ public class SchoolUpdateDTO {
     private String state;
     private String postalCode;
     private String logoUrl;
+    private String themeColor;
     private java.util.UUID subscriptionPlanId;
 
     public SchoolUpdateDTO() {
@@ -43,6 +44,9 @@ public class SchoolUpdateDTO {
     public void setPostalCode(String postalCode) { this.postalCode = postalCode; }
     public String getLogoUrl() { return logoUrl; }
     public void setLogoUrl(String logoUrl) { this.logoUrl = logoUrl; }
+    /** Brand colour for the school's portal, as #RRGGBB; null means the default MGPS theme. */
+    public String getThemeColor() { return themeColor; }
+    public void setThemeColor(String themeColor) { this.themeColor = themeColor; }
     public java.util.UUID getSubscriptionPlanId() { return subscriptionPlanId; }
     public void setSubscriptionPlanId(java.util.UUID subscriptionPlanId) { this.subscriptionPlanId = subscriptionPlanId; }
 

@@ -121,6 +121,21 @@ public class SchoolController {
     }
     
     /**
+     * Change the school's brand colour (school admins: their own school only).
+     * PUT /api/schools/{schoolId}/theme  {"themeColor": "#1A7F5A"}  — empty resets to default
+     */
+    @PutMapping("/{schoolId}/theme")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL')")
+    public ResponseEntity<ApiResponse<?>> updateTheme(@PathVariable UUID schoolId,
+                                                      @RequestBody java.util.Map<String, String> body) {
+        tenantGuard.assertSchoolAccessible(schoolId);
+        String color = schoolService.updateThemeColor(schoolId, body == null ? null : body.get("themeColor"));
+        java.util.Map<String, Object> result = new java.util.HashMap<>();
+        result.put("themeColor", color);
+        return ResponseEntity.ok(ApiResponse.success(result, "School theme updated"));
+    }
+
+    /**
      * Change school status
      * PATCH /api/schools/{schoolId}/status
      */

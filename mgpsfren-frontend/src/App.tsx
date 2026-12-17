@@ -14,6 +14,8 @@ import FranchiseDashboard from './components/FranchiseDashboard';
 import TeacherTodayDashboard from './components/TeacherTodayDashboard';
 import { ClassScheduleModule } from './components/ClassScheduleModule';
 import TimetableUploadsModule from './components/TimetableUploadsModule';
+import SchoolThemeCard from './components/SchoolThemeCard';
+import { applySchoolTheme } from './theme';
 
 // The period-by-period timetable builder is kept for later; schools upload a timetable file for now.
 const ADVANCED_TIMETABLE = import.meta.env.VITE_ENABLE_ADVANCED_TIMETABLE === 'true';
@@ -260,6 +262,20 @@ export default function App() {
       }
     }
   }, [authProfile]);
+
+  useEffect(() => {
+    // Colour the portal with the user's own school theme (never the theme of a school a
+    // super admin happens to be inspecting). Cached so the next visit doesn't flash.
+    const own = authProfile?.schoolId && tenantOverview?.school.schoolId === authProfile.schoolId;
+    if (!authProfile?.schoolId) {
+      applySchoolTheme(null);
+      localStorage.removeItem('mgps-theme');
+    } else if (own) {
+      applySchoolTheme(tenantOverview?.school.themeColor);
+      if (tenantOverview?.school.themeColor) localStorage.setItem('mgps-theme', tenantOverview.school.themeColor);
+      else localStorage.removeItem('mgps-theme');
+    }
+  }, [authProfile?.schoolId, tenantOverview]);
 
   useEffect(() => {
     if (selectedModule === 'User Management' && authProfile?.schoolId) {
@@ -589,6 +605,7 @@ export default function App() {
                     state: selectedSchool.state ?? '',
                     postalCode: '',
                     logoUrl: selectedSchool.logoUrl ?? '',
+                    themeColor: selectedSchool.themeColor ?? '',
                     subscriptionPlanId: selectedSchool.subscriptionPlan?.planId ?? plans[0]?.planId ?? ''
                   }}
                   onSubmit={handleEditSchool}
@@ -744,6 +761,13 @@ export default function App() {
                 <span className="badge">{tenantOverview?.school.schoolName ?? 'Tenant'}</span>
               </div>
               <TenantDashboardCards dashboard={tenantOverview?.dashboard} />
+              {myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL'].includes(r)) && (
+                <SchoolThemeCard
+                  schoolId={authProfile.schoolId}
+                  themeColor={tenantOverview?.school.themeColor}
+                  onSaved={(color) => setTenantOverview((cur) => cur ? { ...cur, school: { ...cur.school, themeColor: color } } : cur)}
+                />
+              )}
             </section>
           );
         }
@@ -876,6 +900,8 @@ export default function App() {
   }
 
   function logout() {
+    applySchoolTheme(null);
+    localStorage.removeItem('mgps-theme');
     setAuthProfile(null);
     setAccessToken(null);
     setAuthToken(null);

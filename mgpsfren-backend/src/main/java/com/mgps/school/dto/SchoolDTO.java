@@ -21,6 +21,7 @@ public class SchoolDTO {
     private String state;
     private String postalCode;
     private String logoUrl;
+    private String themeColor;
     private String databaseName;
     private SchoolStatus status;
     private List<SchoolDomainDTO> domains = new ArrayList<>();
@@ -70,6 +71,9 @@ public class SchoolDTO {
     public void setPostalCode(String postalCode) { this.postalCode = postalCode; }
     public String getLogoUrl() { return logoUrl; }
     public void setLogoUrl(String logoUrl) { this.logoUrl = logoUrl; }
+    /** Brand colour for the school's portal, as #RRGGBB; null means the default MGPS theme. */
+    public String getThemeColor() { return themeColor; }
+    public void setThemeColor(String themeColor) { this.themeColor = themeColor; }
     public String getDatabaseName() { return databaseName; }
     public void setDatabaseName(String databaseName) { this.databaseName = databaseName; }
     public SchoolStatus getStatus() { return status; }

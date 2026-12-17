@@ -30,6 +30,7 @@ export interface SchoolSummary {
   state?: string;
   databaseName: string;
   logoUrl?: string;
+  themeColor?: string | null;
   status: SchoolStatus;
   subscriptionPlan?: SubscriptionPlan;
   createdAt?: string;
@@ -45,6 +46,8 @@ export interface SchoolRegistrationPayload {
   state: string;
   postalCode: string;
   logoUrl: string;
+  /** Brand colour #RRGGBB; empty = default MGPS theme. */
+  themeColor?: string;
   subscriptionPlanId: string;
 }
 
@@ -110,6 +113,7 @@ export interface TenantSchoolOverview {
     status?: string;
     databaseName?: string;
     logoUrl?: string;
+    themeColor?: string | null;
     subscriptionPlanId?: string;
     subscriptionPlanName?: string;
     maxStudents?: number;

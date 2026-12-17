@@ -16,6 +16,7 @@ public class SchoolRegistrationDTO {
     private String state;
     private String postalCode;
     private String logoUrl;
+    private String themeColor;
     private UUID subscriptionPlanId;
 
     public SchoolRegistrationDTO() {
@@ -114,6 +115,9 @@ public class SchoolRegistrationDTO {
     public void setLogoUrl(String logoUrl) {
         this.logoUrl = logoUrl;
     }
+    /** Brand colour for the school's portal, as #RRGGBB; null means the default MGPS theme. */
+    public String getThemeColor() { return themeColor; }
+    public void setThemeColor(String themeColor) { this.themeColor = themeColor; }
 
     public static Builder builder() {
         return new Builder();

@@ -63,6 +63,9 @@ public class SchoolService {
     @Autowired
     private FileStorageService fileStorageService;
 
+    @Autowired
+    private com.mgps.tenant.TenantExecutionService tenantExecutionService;
+
     /**
      * Register a new school
      * Steps:
@@ -123,6 +126,7 @@ public class SchoolService {
             .subscriptionPlan(plan)
             .status(SchoolStatus.ACTIVE)
             .build();
+        school.setThemeColor(normalizeThemeColor(dto.getThemeColor()));
         
         // Generate database name and tenant key from school metadata
         String databaseName = generateDatabaseName(dto.getName(), dto.getCity(), dto.getPostalCode());
@@ -198,6 +202,25 @@ public class SchoolService {
     }
     
     /**
+     * Change only the school's brand colour. School admins may call this for their own school,
+     * so it always reads/writes the master schools table regardless of the caller's tenant.
+     * Returns the stored colour (null = default theme).
+     */
+    public String updateThemeColor(UUID schoolId, String themeColor) {
+        String normalized = normalizeThemeColor(themeColor);
+        School saved = tenantExecutionService.inMaster(() -> {
+            School school = schoolRepository.findByIdWithSubscriptionPlan(schoolId)
+                .orElseThrow(() -> new ResourceNotFoundException("School not found"));
+            school.setThemeColor(normalized);
+            schoolRepository.save(school);
+            return school;
+        });
+        tenantSchoolDataService.synchronizeSnapshot(saved);
+        log.info("School {} theme colour set to {}", schoolId, normalized == null ? "default" : normalized);
+        return normalized;
+    }
+
+    /**
      * Update school details
      */
     public SchoolDTO updateSchool(UUID schoolId, SchoolUpdateDTO dto) {
@@ -221,6 +244,10 @@ public class SchoolService {
             SubscriptionPlan plan = subscriptionPlanRepository.findById(dto.getSubscriptionPlanId())
                 .orElseThrow(() -> new ResourceNotFoundException("Subscription plan not found"));
             school.setSubscriptionPlan(plan);
+        }
+        if (dto.getThemeColor() != null) {
+            // An empty value resets the school to the default theme.
+            school.setThemeColor(normalizeThemeColor(dto.getThemeColor()));
         }
         
         School updated = schoolRepository.save(school);
@@ -281,7 +308,7 @@ public class SchoolService {
             planDTO = mapPlanToDTO(school.getSubscriptionPlan());
         }
         
-        return SchoolDTO.builder()
+        SchoolDTO result = SchoolDTO.builder()
             .schoolId(school.getId())
             .name(school.getName())
             .adminEmail(school.getAdminEmail())
@@ -298,6 +325,22 @@ public class SchoolService {
             .createdAt(school.getCreatedAt())
             .updatedAt(school.getUpdatedAt())
             .build();
+        result.setThemeColor(school.getThemeColor());
+        return result;
+    }
+
+    private static final java.util.regex.Pattern HEX_COLOR = java.util.regex.Pattern.compile("^#?([0-9a-fA-F]{6})$");
+
+    /** Accepts "#1a7f5a" or "1A7F5A"; blank means "use the default theme". */
+    static String normalizeThemeColor(String value) {
+        if (value == null || value.isBlank()) {
+            return null;
+        }
+        java.util.regex.Matcher m = HEX_COLOR.matcher(value.trim());
+        if (!m.matches()) {
+            throw new IllegalArgumentException("Theme colour must be a hex colour like #1A7F5A");
+        }
+        return "#" + m.group(1).toUpperCase();
     }
     
     /**

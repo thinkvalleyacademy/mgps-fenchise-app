@@ -141,6 +141,10 @@ export async function updateSchool(schoolId: string, payload: Partial<SchoolRegi
   });
 }
 
+export async function updateSchoolTheme(schoolId: string, themeColor: string): Promise<{ themeColor: string | null }> {
+  return request(`/schools/${schoolId}/theme`, { method: 'PUT', body: JSON.stringify({ themeColor }) });
+}
+
 export async function updateSchoolStatus(schoolId: string, status: SchoolStatus): Promise<SchoolSummary> {
   return request(`/schools/${schoolId}/status`, {
     method: 'PATCH',

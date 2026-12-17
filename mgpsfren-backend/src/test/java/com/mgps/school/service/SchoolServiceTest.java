@@ -388,4 +388,13 @@ class SchoolServiceTest {
         verify(schoolRepository).findByIdWithSubscriptionPlan(schoolId);
         verify(schoolRepository).save(any(School.class));
     }
+
+    @org.junit.jupiter.api.Test
+    void themeColorIsNormalisedOrRejected() {
+        org.assertj.core.api.Assertions.assertThat(SchoolService.normalizeThemeColor("1a7f5a")).isEqualTo("#1A7F5A");
+        org.assertj.core.api.Assertions.assertThat(SchoolService.normalizeThemeColor(" #c0392b ")).isEqualTo("#C0392B");
+        org.assertj.core.api.Assertions.assertThat(SchoolService.normalizeThemeColor("")).isNull();
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> SchoolService.normalizeThemeColor("red; background:url(x)"))
+            .isInstanceOf(IllegalArgumentException.class);
+    }
 }
