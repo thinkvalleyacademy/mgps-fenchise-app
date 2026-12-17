@@ -18,6 +18,7 @@ import json
 import os
 import random
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -46,13 +47,20 @@ def call(method, path, body=None, token=None, host=HOST, ok=(200, 201)):
     if token:
         headers["Authorization"] = f"Bearer {token}"
     data = json.dumps(body).encode() if body is not None else None
-    req = urllib.request.Request(BASE + path, data=data, method=method, headers=headers)
+    for attempt in range(10):
+        req = urllib.request.Request(BASE + path, data=data, method=method, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                status, raw = r.status, r.read()
+        except urllib.error.HTTPError as e:
+            status, raw = e.code, e.read()
+        if status not in (502, 503, 504):
+            break
+        time.sleep(6)  # backend restarting / Traefik health check catching up
     try:
-        with urllib.request.urlopen(req, timeout=120) as r:
-            status, raw = r.status, r.read()
-    except urllib.error.HTTPError as e:
-        status, raw = e.code, e.read()
-    payload = json.loads(raw) if raw else None
+        payload = json.loads(raw) if raw else None
+    except ValueError:
+        raise RuntimeError(f"{method} {path} -> {status}: non-JSON {raw[:200]!r}")
     if status not in ok:
         raise RuntimeError(f"{method} {path} -> {status}: {raw[:400]!r}")
     if isinstance(payload, dict) and "success" in payload and "data" in payload:
