@@ -1,0 +1,317 @@
+#!/usr/bin/env python3
+"""Seed a self-contained demo school into a running MGPS deployment via its API.
+
+Creates (only if the demo school doesn't exist yet):
+  * "Mother's Goose Demo School" with its own tenant database
+  * academic year, 4 pre-primary classes x 2 sections, subjects, departments, houses
+  * staff, a TEACHER login linked to two classes, a PARENT login linked to two children
+  * fee categories/structures, ~24 admitted students with fees, some payments
+  * a week of attendance, a term exam with marks, announcements, public enquiries
+
+The demo super admin must already exist (see seed_demo.sh, which inserts it).
+Usage:  DEMO_PASSWORD_ADMIN=... DEMO_PASSWORD_TEACHER=... DEMO_PASSWORD_PARENT=... \
+        DEMO_PASSWORD_SUPER=... python3 seed_demo.py
+"""
+import datetime as dt
+import json
+import os
+import random
+import sys
+import urllib.error
+import urllib.request
+
+BASE = os.environ.get("MGPS_BASE", "http://127.0.0.1:6090/api")
+HOST = os.environ.get("MGPS_HOST", "mgpsfren.thinkvalleysoftwares.in")
+PUBLIC_HOST = os.environ.get("MGPS_PUBLIC_HOST", "mothersgoose.in")
+
+SUPER_EMAIL = "demo.superadmin@example.com"
+ADMIN_EMAIL = "demo.admin@example.com"
+TEACHER_EMAIL = "demo.teacher@example.com"
+PARENT_EMAIL = "demo.parent@example.com"
+PW = {k: os.environ[f"DEMO_PASSWORD_{k.upper()}"] for k in ("super", "admin", "teacher", "parent")}
+
+SCHOOL_NAME = "Mother's Goose Demo School"
+random.seed(2026)
+_ip = 0
+
+
+def call(method, path, body=None, token=None, host=HOST, ok=(200, 201)):
+    """JSON request through Traefik. Each call uses its own fake client IP so
+    the per-IP login/enquiry rate limits don't throttle the seeding run."""
+    global _ip
+    _ip += 1
+    headers = {"Host": host, "Content-Type": "application/json",
+               "CF-Connecting-IP": f"10.77.{_ip // 250}.{_ip % 250 + 1}"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(BASE + path, data=data, method=method, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            status, raw = r.status, r.read()
+    except urllib.error.HTTPError as e:
+        status, raw = e.code, e.read()
+    payload = json.loads(raw) if raw else None
+    if status not in ok:
+        raise RuntimeError(f"{method} {path} -> {status}: {raw[:400]!r}")
+    if isinstance(payload, dict) and "success" in payload and "data" in payload:
+        return payload["data"]
+    return payload
+
+
+def login(email, password):
+    data = call("POST", "/auth/login", {"email": email, "password": password})
+    return data["accessToken"], data.get("profile") or {}
+
+
+def try_login(email, password):
+    try:
+        return login(email, password)
+    except RuntimeError:
+        return None, None
+
+
+def d(x):
+    return x.isoformat()
+
+
+def main():
+    super_token, _ = login(SUPER_EMAIL, PW["super"])
+    print("super admin login OK")
+
+    existing_token, _ = try_login(ADMIN_EMAIL, PW["admin"])
+    if existing_token:
+        print("Demo school already seeded (demo admin can log in) — nothing to do.")
+        return
+
+    # ---- school -------------------------------------------------------------
+    plans = call("GET", "/subscription-plans", token=super_token) or []
+    plan_id = next((p["id"] for p in plans if "PRO" in str(p.get("name", "")).upper()), plans[0]["id"] if plans else None)
+    school = call("POST", "/schools", {
+        "name": SCHOOL_NAME, "adminEmail": ADMIN_EMAIL, "adminPassword": PW["admin"],
+        "adminPhone": "9876500001", "address": "Churk Road, Sahijan Khurd",
+        "city": "Sonbhadra", "state": "Uttar Pradesh", "postalCode": "231216",
+        "subscriptionPlanId": plan_id,
+    }, token=super_token)
+    school_id = school["schoolId"]
+    print(f"school created: {school['name']} db={school['databaseName']}")
+
+    admin, profile = login(ADMIN_EMAIL, PW["admin"])
+    sid = profile.get("schoolId") or school_id
+
+    # ---- academic structure -----------------------------------------------
+    today = dt.date.today()
+    year = call("POST", "/academic/years", {"schoolId": sid, "name": "2026-27",
+                "startDate": "2026-04-01", "endDate": "2027-03-31"}, token=admin)
+    year_id = year["id"]
+
+    class_defs = [("Playgroup", "PG", "Pre-Nursery"), ("Nursery", "NUR", "Nursery"),
+                  ("LKG", "LKG", "KG-1"), ("UKG", "UKG", "KG-2")]
+    subjects_by_level = ["English", "Hindi", "Numbers", "EVS", "Rhymes & Music", "Art & Craft"]
+    classes = []
+    for name, code, grade in class_defs:
+        c = call("POST", "/academic/classes", {"schoolId": sid, "academicYearId": year_id, "name": name,
+                 "gradeLevel": grade, "code": code, "description": f"{name} 2026-27"}, token=admin)
+        sections = [call("POST", "/academic/sections", {"schoolId": sid, "classId": c["id"], "name": s,
+                    "capacity": 25}, token=admin) for s in ("A", "B")]
+        subjects = [call("POST", "/academic/subjects", {"schoolId": sid, "classId": c["id"], "name": sub,
+                    "code": f"{code}-{i + 1:02d}", "subjectType": "CORE" if i < 4 else "CO_SCHOLASTIC",
+                    "description": sub}, token=admin) for i, sub in enumerate(subjects_by_level)]
+        classes.append({"cls": c, "sections": sections, "subjects": subjects})
+    print(f"classes: {len(classes)} with sections and subjects")
+
+    depts = {n: call("POST", "/academic/departments", {"schoolId": sid, "name": n, "code": c, "headName": h},
+                     token=admin)["id"]
+             for n, c, h in [("Pre-Primary", "PP", "Anita Verma"), ("Administration", "ADM", "Rakesh Gupta"),
+                             ("Activities", "ACT", "Pooja Singh")]}
+    for n, col, motto in [("Sunflower", "Yellow", "Shine bright"), ("Lotus", "Pink", "Grow with grace"),
+                          ("Peacock", "Blue", "Be proud, be kind"), ("Banyan", "Green", "Strong roots")]:
+        call("POST", "/academic/houses", {"schoolId": sid, "name": n, "color": col, "motto": motto}, token=admin)
+
+    # ---- staff ------------------------------------------------------------
+    staff_defs = [
+        ("Anita", "Verma", "Head Mistress", "Pre-Primary", "M.A., B.Ed.", 14),
+        ("Sunita", "Sharma", "Class Teacher - LKG", "Pre-Primary", "B.Ed., NTT", 8),
+        ("Kavita", "Mishra", "Class Teacher - UKG", "Pre-Primary", "B.Ed.", 6),
+        ("Neha", "Yadav", "Class Teacher - Nursery", "Pre-Primary", "NTT", 4),
+        ("Pooja", "Singh", "Music & Activity Teacher", "Activities", "B.Mus.", 5),
+        ("Rakesh", "Gupta", "Accountant", "Administration", "B.Com.", 10),
+    ]
+    staff = []
+    for i, (fn, ln, desig, dept, qual, exp) in enumerate(staff_defs):
+        staff.append(call("POST", "/staff", {"schoolId": sid, "departmentId": depts[dept], "firstName": fn,
+                     "lastName": ln, "dateOfBirth": d(dt.date(1984 + i * 2, (i % 12) + 1, 10)),
+                     "designation": desig, "email": f"{fn.lower()}.{ln.lower()}@example.com",
+                     "phone": f"98765100{i:02d}", "address": "Sonbhadra, Uttar Pradesh", "qualification": qual,
+                     "experienceYears": exp, "joiningDate": d(dt.date(2026 - min(exp, 9), 4, 1)),
+                     "payrollEmployeeId": f"MGD-{101 + i}"}, token=admin))
+    print(f"staff: {len(staff)}")
+
+    # ---- fees -------------------------------------------------------------
+    cat = {n: call("POST", "/fees/categories", {"schoolId": sid, "name": n, "description": desc,
+                   "isActive": True}, token=admin)["id"]
+           for n, desc in [("Tuition Fee", "Monthly tuition"), ("Admission Fee", "One-time at admission"),
+                           ("Annual Charges", "Books, uniform kit and activities"),
+                           ("Transport Fee", "School van, monthly")]}
+    tuition = {"Playgroup": 1200, "Nursery": 1400, "LKG": 1600, "UKG": 1800}
+    structures = {}
+    for c in classes:
+        cid, cname = c["cls"]["id"], c["cls"]["name"]
+        structures[cid] = [
+            call("POST", "/fees/structures", {"schoolId": sid, "academicYearId": year_id, "classId": cid,
+                 "feeCategoryId": cat["Tuition Fee"], "amount": tuition[cname], "dueDate": "2026-04-10",
+                 "recurrenceType": "MONTHLY", "fineType": "FIXED", "fineAmount": 50, "gracePeriodDays": 10,
+                 "isDefault": True, "isActive": True}, token=admin)["id"],
+            call("POST", "/fees/structures", {"schoolId": sid, "academicYearId": year_id, "classId": cid,
+                 "feeCategoryId": cat["Admission Fee"], "amount": 3000, "dueDate": "2026-04-05",
+                 "recurrenceType": "ONE_TIME", "isDefault": True, "isActive": True}, token=admin)["id"],
+            call("POST", "/fees/structures", {"schoolId": sid, "academicYearId": year_id, "classId": cid,
+                 "feeCategoryId": cat["Annual Charges"], "amount": 4500, "dueDate": "2026-04-30",
+                 "recurrenceType": "ONE_TIME", "isDefault": True, "isActive": True}, token=admin)["id"],
+        ]
+
+    # ---- students ---------------------------------------------------------
+    first_b = ["Aarav", "Vivaan", "Reyansh", "Arjun", "Ayaan", "Krishna", "Ishaan", "Shaurya", "Atharv", "Kabir",
+               "Rudra", "Advik"]
+    first_g = ["Aadhya", "Saanvi", "Ananya", "Diya", "Pari", "Myra", "Kiara", "Anika", "Navya", "Ira", "Siya",
+               "Riya"]
+    surnames = ["Sharma", "Verma", "Gupta", "Singh", "Yadav", "Mishra", "Pandey", "Tiwari", "Maurya", "Jaiswal",
+                "Srivastava", "Chaurasia"]
+    parents_m = ["Rajesh", "Sanjay", "Amit", "Vikas", "Manoj", "Deepak", "Alok", "Ravi", "Sunil", "Pankaj",
+                 "Ashok", "Vinod"]
+    students = []  # (student, class entry)
+    age_by_class = {"Playgroup": 2, "Nursery": 3, "LKG": 4, "UKG": 5}
+    n = 0
+    for c in classes:
+        for k in range(6):
+            girl = k % 2 == 1
+            fn = (first_g if girl else first_b)[n % 12]
+            ln = surnames[(n * 5) % 12]
+            pf = parents_m[(n * 7) % 12]
+            sec = c["sections"][k % 2]
+            born = dt.date(2026 - age_by_class[c["cls"]["name"]] - 1, (n % 12) + 1, (n * 3) % 27 + 1)
+            st = call("POST", "/students/admission", {
+                "schoolId": sid, "academicYearId": year_id, "classId": c["cls"]["id"], "sectionId": sec["id"],
+                "firstName": fn, "lastName": ln, "dateOfBirth": d(born), "gender": "FEMALE" if girl else "MALE",
+                "email": f"{pf.lower()}.{ln.lower()}{n}@example.com", "phone": f"9450{n:06d}",
+                "address": f"Ward {n % 9 + 1}, Robertsganj, Sonbhadra", "parentName": f"{pf} {ln}",
+                "parentPhone": f"9450{n:06d}", "medicalInfo": "Peanut allergy" if n == 5 else "",
+                "feeStructureIds": structures[c["cls"]["id"]],
+            }, token=admin)
+            students.append((st, c))
+            n += 1
+    print(f"students admitted: {len(students)}")
+
+    # ---- fee payments -----------------------------------------------------
+    paid = 0
+    for i, (st, _) in enumerate(students):
+        fees = call("GET", f"/fees/student/{st['id']}", token=admin) or []
+        for f in fees:
+            cat_name = f.get("feeCategoryName", "")
+            due_now = float(f.get("totalDueTillDate") or f.get("outstandingBalance") or f.get("amountDue") or 0)
+            if cat_name == "Admission Fee":
+                amount = due_now
+            elif cat_name == "Tuition Fee":
+                # 1 in 4 families is behind (shows up in dues/defaulter reports)
+                amount = due_now if i % 4 != 3 else 0
+            elif cat_name == "Annual Charges":
+                amount = due_now if i % 3 == 0 else round(due_now / 2, 2)
+            else:
+                amount = 0
+            if amount > 0:
+                body = {"schoolId": sid, "studentFeeId": f["id"], "amountPaid": amount,
+                        "paymentMode": ["CASH", "UPI", "BANK_TRANSFER"][i % 3],
+                        "transactionId": f"DEMO{i:03d}{paid:03d}" if i % 3 else None,
+                        "remarks": "Demo payment"}
+                try:
+                    call("POST", "/fees/payments", body, token=admin)
+                    paid += 1
+                except RuntimeError as e:
+                    print("  payment skipped:", str(e)[:200])
+    print(f"fee payments: {paid}")
+
+    # ---- attendance: last 6 school days -------------------------------------
+    days, cur = [], today
+    while len(days) < 6:
+        cur -= dt.timedelta(days=1)
+        if cur.weekday() < 6:
+            days.append(cur)
+    marked = 0
+    for day in days:
+        for c in classes:
+            entries = []
+            for j, (st, sc) in enumerate(students):
+                if sc is not c:
+                    continue
+                r = random.random()
+                status = "PRESENT" if r < 0.88 else ("ABSENT" if r < 0.96 else "LEAVE")
+                entries.append({"studentId": st["id"], "status": status,
+                                "remarks": "Fever" if status == "LEAVE" else ""})
+            call("POST", "/students/attendance/class", {"schoolId": sid, "classId": c["cls"]["id"],
+                 "attendanceDate": d(day), "entries": entries}, token=admin)
+            marked += len(entries)
+        for s in staff:
+            call("POST", f"/staff/{s['id']}/attendance", {"attendanceDate": d(day),
+                 "status": "PRESENT" if random.random() < 0.93 else "ABSENT"}, token=admin)
+    print(f"attendance records: {marked} student + {len(days) * len(staff)} staff")
+
+    # ---- exam with marks ---------------------------------------------------
+    exams = 0
+    for c in classes[2:]:  # LKG and UKG
+        exam = call("POST", "/exams", {"schoolId": sid, "academicYearId": year_id, "classId": c["cls"]["id"],
+                    "name": "Term 1 Assessment", "examType": "TERM", "startDate": "2026-09-14",
+                    "endDate": "2026-09-18"}, token=admin)
+        for k, sub in enumerate(c["subjects"][:4]):
+            sched = call("POST", "/exams/schedules", {"examId": exam["id"], "subjectId": sub["id"],
+                         "examDate": d(dt.date(2026, 9, 14 + k)), "startTime": "09:30:00", "endTime": "10:30:00",
+                         "roomNumber": f"{c['cls']['code']}-A", "maxMarks": 50, "passingMarks": 17},
+                         token=admin)
+            entries = [{"studentId": st["id"], "marksObtained": random.randint(28, 50), "absent": False,
+                        "remarks": ""} for st, sc in students if sc is c]
+            call("POST", "/exams/marks", {"examScheduleId": sched["id"], "entries": entries}, token=admin)
+        exams += 1
+    print(f"exams with marks: {exams}")
+
+    # ---- announcements ------------------------------------------------------
+    for title, body in [
+        ("Annual Day rehearsals", "Annual Day rehearsals begin Monday. Children may stay till 1:30 pm on rehearsal days."),
+        ("Winter timings from 1 December", "School timings will be 9:30 am to 1:30 pm from 1 December."),
+        ("Parent-Teacher Meeting", "PTM for all classes on Saturday, 10 am to 12 noon. Please bring the diary."),
+    ]:
+        call("POST", "/announcements", {"schoolId": sid, "title": title, "body": body}, token=admin)
+
+    # ---- logins: teacher + parent ------------------------------------------------
+    teacher = call("POST", "/users", {"schoolId": sid, "firstName": "Sunita", "lastName": "Sharma",
+                   "email": TEACHER_EMAIL, "phone": "9876510001", "password": PW["teacher"],
+                   "role": "TEACHER"}, token=admin)
+    teacher_id = (teacher.get("profile") or teacher).get("id") or (teacher.get("profile") or {}).get("userId")
+    call("PUT", f"/access/teachers/{teacher_id}/classes",
+         {"classIds": [classes[2]["cls"]["id"], classes[3]["cls"]["id"]]}, token=admin)
+
+    parent = call("POST", "/users", {"schoolId": sid, "firstName": "Rajesh", "lastName": "Sharma",
+                  "email": PARENT_EMAIL, "phone": "9876510099", "password": PW["parent"],
+                  "role": "PARENT"}, token=admin)
+    parent_id = (parent.get("profile") or parent).get("id") or (parent.get("profile") or {}).get("userId")
+    lkg_child = next(st for st, sc in students if sc is classes[2])
+    ukg_child = next(st for st, sc in students if sc is classes[3])
+    call("PUT", f"/access/parents/{parent_id}/students",
+         {"students": [{"studentId": lkg_child["id"], "relationship": "FATHER"},
+                       {"studentId": ukg_child["id"], "relationship": "FATHER"}]}, token=admin)
+    print("teacher + parent logins created and linked")
+
+    # ---- public enquiries (land on the super admin's Enquiries screen) ---------
+    for name, cls_, q in [("Meena Tiwari", "Nursery", "Is van facility available from Churk?"),
+                          ("Arvind Pandey", "LKG", "What is the admission process for 2027-28?"),
+                          ("Shalini Gupta", "Playgroup", "Can we visit the school on Saturday?")]:
+        call("POST", "/enquiries", {"fullName": name, "email": f"{name.split()[0].lower()}@example.com",
+             "mobileNumber": "9415000000", "studentClass": cls_, "query": q}, host=PUBLIC_HOST)
+    print("enquiries: 3")
+    print("DONE")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except RuntimeError as e:
+        print("FAILED:", e, file=sys.stderr)
+        sys.exit(1)
