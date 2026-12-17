@@ -336,6 +336,14 @@ def main():
     parent_id = oid(parent.get("profile") or parent, "userId")
     lkg_child = next(st for st, sc in students if sc is classes[2])
     ukg_child = next(st for st, sc in students if sc is classes[3])
+    for child in (lkg_child, ukg_child):  # make them siblings of the parent login
+        cid_ = oid(child, "studentId")
+        cur = call("GET", f"/students/{cid_}", token=admin)
+        body = {k: cur.get(k) for k in ("firstName", "lastName", "dateOfBirth", "gender", "email", "phone",
+                                        "address", "parentName", "parentPhone", "medicalInfo", "photoUrl")}
+        body.update(lastName="Sharma", parentName="Rajesh Sharma", parentPhone="9876510099",
+                    email=PARENT_EMAIL, address="Ward 3, Robertsganj, Sonbhadra")
+        call("PUT", f"/students/{cid_}", body, token=admin)
     call("PUT", f"/access/parents/{parent_id}/students",
          {"students": [{"studentId": oid(lkg_child, "studentId"), "relationship": "FATHER"},
                        {"studentId": oid(ukg_child, "studentId"), "relationship": "FATHER"}]}, token=admin)
