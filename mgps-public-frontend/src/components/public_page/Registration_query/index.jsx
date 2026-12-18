@@ -102,7 +102,7 @@ const Registration_query = () => {
               <div className="admission-left">
                 {/* Admission Open Banner with WhatsApp */}
                 <div className="admission-banner">
-                  <h1>🎉 Admission Open for Session 2026-2027 🎉</h1>
+                  <h1>🎉 Admission Open for Session 2027-2028 🎉</h1>
                   <a 
                     href={whatsappLink}
                     target="_blank"

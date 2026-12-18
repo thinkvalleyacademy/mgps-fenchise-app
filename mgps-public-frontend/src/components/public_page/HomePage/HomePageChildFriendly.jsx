@@ -46,7 +46,7 @@ const HomePage = () => {
         <div id="section1" className={`${styles.section1Class} col-sm-12`}>
           <div className={styles.heroTopBanner}>
             <h2 className={styles.heroTopTitle}>
-              🎉 Admission Open for Session 2026-2027 🎉
+              🎉 Admission Open for Session 2027-2028 🎉
             </h2>
             <p className={styles.heroTopSubtitle}>
               We welcome children to begin their learning journey at Mother&apos;s Goose Preschool!
@@ -208,7 +208,7 @@ const HomePage = () => {
         <section className={styles.aboutSection}>
           <div style={{ textAlign: 'center', color: 'white' }}>
             <h2 style={{ fontSize: '2.2rem', marginBottom: '15px', fontWeight: 'bold' }}>
-              🎉 Admission Open for Session 2026-2027 🎉
+              🎉 Admission Open for Session 2027-2028 🎉
             </h2>
             <p style={{ fontSize: '1.15rem', marginBottom: '20px' }}>
               We welcome children to begin their learning journey at Mother's Goose Preschool!

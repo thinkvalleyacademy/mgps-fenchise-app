@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { FaWhatsapp, FaPhoneAlt, FaTimes } from "react-icons/fa";
 import QuickRegistrationForm from "./QuickRegistrationForm";
 import { CONTACT_DETAILS } from "../../../constants/contactDetails";
+import { ADMISSION_SESSION } from "../../../constants/admission";
 import logo from "../HomePage/Logo.png";
 
 const AUTO_OPEN_KEY = "mg-enquiry-popup-shown";
@@ -68,7 +69,7 @@ const AutoOpenModal = ({ autoOpen = true }) => {
           <div className="mg-enq__grid">
             <aside className="mg-enq__aside">
               <img src={logo} alt="" className="mg-enq__logo" />
-              <span className="mg-enq__badge">Admissions open · 2026–27</span>
+              <span className="mg-enq__badge">Admissions open · {ADMISSION_SESSION}</span>
               <h2>Give your child a happy start</h2>
               <p>Share a few details and we&apos;ll call you back to answer your questions and plan a school visit.</p>
               <ul>

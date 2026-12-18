@@ -5,6 +5,7 @@ import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 import AutoOpenModal from "../components/public_page/quick-register-popup/quick-registration-popup";
 import { CONTACT_DETAILS, WHATSAPP_LINK } from "../constants/contactDetails";
+import { ADMISSION_SESSION } from "../constants/admission";
 import { openEnquiry, scrollToSection, useReveal } from "./siteActions";
 import kidsPhoto from "../components/public_page/HomePage/welcomeImages/wc_img1.jpeg";
 import festivalPhoto from "../components/public_page/HomePage/welcomeImages/wc_img2.jpeg";
@@ -56,7 +57,7 @@ export default function HomePage() {
     <div className="mg-site">
       <div className="mg-ribbon">
         <div className="mg-container">
-          <span>🎉 Admissions open for session 2026–27 · Playgroup to UKG</span>
+          <span>🎉 Admissions open for session {ADMISSION_SESSION} · Playgroup to UKG</span>
           <button type="button" onClick={openEnquiry}>Enquire now</button>
         </div>
       </div>
@@ -106,7 +107,7 @@ export default function HomePage() {
               <figure><img src={christmasPhoto} alt="Christmas celebration at school" /></figure>
               <div className="mg-collage__badge">
                 <span>🏫</span>
-                <span><strong>Admissions open</strong><small>Session 2026–27</small></span>
+                <span><strong>Admissions open</strong><small>Session {ADMISSION_SESSION}</small></span>
               </div>
             </div>
           </div>
@@ -211,7 +212,7 @@ export default function HomePage() {
           <div className="mg-container">
             <div className="mg-cta mg-reveal">
               <div>
-                <h2>Admissions open for 2026–27</h2>
+                <h2>Admissions open for {ADMISSION_SESSION}</h2>
                 <p>Seats are limited in each class. Getting started is simple:</p>
                 <ol className="mg-cta__steps">
                   <li><b>1</b> Send an enquiry or call us</li>
