@@ -4,7 +4,6 @@
 
 export const galleryImages = {
   // Each photo once, with a caption parents will recognise.
-  // (activities/ holds copies of these same files; wc_img5 is a copy of wc_img3.)
   events: [
     { src: '/GalleryImages/events/wc_img1.jpeg', alt: "Teachers' Day celebration" },
     { src: '/GalleryImages/events/wc_img2.jpeg', alt: 'Janmashtami — little Krishnas and Radhas' },

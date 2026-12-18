@@ -1,7 +1,7 @@
 # Daily Curriculum (Academic Planner)
 
 Day-by-day lesson plans per class, seeded from the built-in Mother Goose curriculum and edited per school.
-Requirement background: `YEAYLY_SCHEDULE_REQUIREMENT.MD`.
+Requirement background: `docs/archive/YEARLY_SCHEDULE_REQUIREMENT.md`.
 
 ## Tracks
 

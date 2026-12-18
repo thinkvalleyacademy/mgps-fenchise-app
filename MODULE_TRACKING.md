@@ -314,30 +314,11 @@ this file predate that and are kept for history.
 
 ## Cross-Cutting Concerns
 
-- ⬜ Error Handling & Validation
-  - Global exception handler
-  - Input validation
-  - Custom error responses
-  
-- ⬜ Audit Logging
-  - Track all data changes
-  - User action logging
-  - Audit trail queries
-  
-- ⬜ API Security
-  - Rate limiting
-  - CORS configuration
-  - HTTPS/SSL setup
-  
-- ⬜ Testing
-  - Unit tests (80% coverage target)
-  - Integration tests
-  - Test data fixtures
-  
-- ⬜ Documentation
-  - API documentation (Swagger/OpenAPI)
-  - Database ER diagrams
-  - Architecture diagrams
+- 🟢 Error Handling & Validation — `common/exception/GlobalExceptionHandler`, bean validation on request DTOs
+- 🟢 Audit Logging — `audit/` (audit log entity + `AuditLogController` queries)
+- 🟢 API Security — JWT auth, `config/CorsConfig`, rate limits in `docker-files/application/production/nginx-proxy.conf` (API, login, enquiry), HTTPS at Cloudflare
+- 🟡 Testing — 37 backend test classes run in CI (`.github/workflows/ci.yml`); no coverage target enforced; Playwright smoke test in `mgpsfren-frontend/tests/e2e`
+- 🟡 Documentation — Swagger UI via springdoc; architecture/database/deployment notes in `docs/`; no ER diagrams yet
 
 ---
 
@@ -364,9 +345,9 @@ cleanly.
 
 ### Important Links
 - Requirements: `mgpsfren-backend/MGPS-requirement-doc.md`
-- Context: `DEVELOPMENT_CONTEXT.md`
-- Database: Configure in `docker-compose.yml`
-- Final Report: `BACKEND_PHASE1-4.6_FINAL_REPORT.md`
+- Architecture: `docs/architecture.md`; old phase reports: `docs/archive/`
+- Database: `docs/database.md`, `docker-files/postgres/`
+- Deployment: `docs/deployment.md`
 
 ### Dependencies & Versions
 - Java: 21 LTS

@@ -11,12 +11,17 @@ Production runs on the `tvadev` server (`ssh mgps01@100.101.103.63`) in the
 ## Traffic path
 
 ```
-browser ─► Cloudflare ─► cloudflared (system service, /etc/cloudflared/config.yml)
-        ─► 127.0.0.1:6090  Traefik  (docker-files/traefik, routes in dynamic/mgps.yml)
-             ├─ mgpsfren.thinkvalleysoftwares.in  ─► mgps-prod-proxy:80 ─► frontend / backend:8080
-             ├─ mothersgoose.in/api/enquiries     ─► mgps-prod-proxy:80 (enquiry form)
-             ├─ mothersgoose.in                   ─► mgps-public-web:80
-             └─ www.mothersgoose.in               ─► 301 https://mothersgoose.in
+mgpsfren.thinkvalleysoftwares.in
+  browser ─► Cloudflare ─► cloudflared (system service, /etc/cloudflared/config.yml)
+          ─► 127.0.0.1:6090  Traefik  (docker-files/traefik, routes in dynamic/mgps.yml)
+          ─► mgps-prod-proxy:80 ─► frontend / backend:8080
+
+mothersgoose.in (a different Cloudflare account, so its own tunnel)
+  browser ─► Cloudflare ─► mgps-mothersgoose-tunnel container (docker-files/cloudflared-mothersgoose)
+          ─► mgps-traefik:80 on the mgps-edge network
+             ├─ mothersgoose.in/api/enquiries  ─► mgps-prod-proxy:80 (enquiry form)
+             ├─ mothersgoose.in                ─► mgps-public-web:80
+             └─ www.mothersgoose.in            ─► 301 https://mothersgoose.in
 ```
 
 Postgres (`mgps-postgres`) has no host port; it is reachable only on the
@@ -61,28 +66,26 @@ grep ^SETUP_TOKEN docker-files/application/production/.env
 Open https://mgpsfren.thinkvalleysoftwares.in/setup/superadmin and paste it into
 "Setup token", or send it as the `X-Setup-Token` header.
 
-## Cloudflare Tunnel (needs root, one-time)
+## Cloudflare tunnels
 
-`/etc/cloudflared/config.yml` ingress entries:
+**mgpsfren.thinkvalleysoftwares.in** uses the system tunnel (needs root, one-time).
+`/etc/cloudflared/config.yml` ingress entry, above the final `- service: http_status:404`:
 
 ```yaml
   - hostname: mgpsfren.thinkvalleysoftwares.in
     service: http://127.0.0.1:6090
-  - hostname: mothersgoose.in
-    service: http://127.0.0.1:6090
-  - hostname: www.mothersgoose.in
-    service: http://127.0.0.1:6090
 ```
-
-Keep them above the final `- service: http_status:404`, then:
 
 ```bash
 sudo cloudflared tunnel ingress validate --config /etc/cloudflared/config.yml
 sudo systemctl restart cloudflared
-# DNS (only if mothersgoose.in is a zone in the same Cloudflare account):
-cloudflared tunnel route dns <TUNNEL_NAME_OR_ID> mothersgoose.in
-cloudflared tunnel route dns <TUNNEL_NAME_OR_ID> www.mothersgoose.in
 ```
+
+**mothersgoose.in** uses the remotely managed "mothersgoose" tunnel in its own
+Cloudflare account. Its connector runs in mgps01's Docker; the token lives in
+`~/mgpsv2/mothersgoose-tunnel.env` (chmod 600, never committed). Public hostnames
+(`mothersgoose.in`, `www.mothersgoose.in` → `http://mgps-traefik:80`) are set in the
+Cloudflare dashboard. See `docker-files/cloudflared-mothersgoose/docker-compose.yml`.
 
 In the Cloudflare dashboard for both zones set SSL/TLS mode to **Full** and
 enable "Always Use HTTPS".
