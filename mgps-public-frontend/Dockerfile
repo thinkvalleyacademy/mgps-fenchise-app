@@ -4,8 +4,6 @@ FROM node:20-alpine AS build
 WORKDIR /app
 
 COPY package*.json ./
-# patch-package runs on postinstall and needs the patches dir present.
-COPY patches ./patches
 RUN npm ci --legacy-peer-deps --no-audit --no-fund
 
 COPY . .

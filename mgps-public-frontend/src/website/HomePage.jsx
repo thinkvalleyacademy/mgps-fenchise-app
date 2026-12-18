@@ -43,6 +43,10 @@ export default function HomePage() {
 
   // Links like /#programs from other pages land on the right section.
   useEffect(() => {
+    if (hash === "#enquire") {
+      const t = setTimeout(openEnquiry, 300);
+      return () => clearTimeout(t);
+    }
     if (hash) {
       const id = hash.slice(1);
       const t = setTimeout(() => scrollToSection(id), 60);
