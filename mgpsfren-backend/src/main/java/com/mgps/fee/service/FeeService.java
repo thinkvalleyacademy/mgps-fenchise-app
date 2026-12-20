@@ -158,6 +158,32 @@ public class FeeService {
         return created;
     }
 
+    /**
+     * Edit a fee plan line: amount, due date, auto-assign on admission, or switch it off.
+     * Fees already assigned to students keep the amount they were assigned with.
+     */
+    public FeeStructureDTO updateStructure(UUID id, FeeStructureDTO dto) {
+        FeeStructure structure = structureRepository.findById(id)
+                .orElseThrow(() -> new BusinessLogicException("Fee plan not found"));
+        tenantGuard.assertSchoolAccessible(structure.getSchoolId());
+        if (dto.getAmount() != null) {
+            if (dto.getAmount().signum() < 0) {
+                throw new BusinessLogicException("Amount cannot be negative");
+            }
+            structure.setAmount(dto.getAmount());
+        }
+        if (!RECURRENCE_MONTHLY.equals(structure.getRecurrenceType())) {
+            structure.setDueDate(dto.getDueDate());
+        }
+        if (dto.getIsDefault() != null) {
+            structure.setIsDefault(dto.getIsDefault());
+        }
+        if (dto.getActive() != null) {
+            structure.setActive(dto.getActive());
+        }
+        return mapToDTO(structureRepository.save(structure));
+    }
+
     public List<FeeStructureDTO> getStructures(UUID schoolId, UUID academicYearId) {
         tenantGuard.assertSchoolAccessible(schoolId);
         return structureRepository.findBySchoolIdAndAcademicYearId(schoolId, academicYearId).stream()
@@ -206,8 +232,19 @@ public class FeeService {
     public void applyDiscount(UUID studentFeeId, BigDecimal discountAmount, String reason) {
         StudentFee studentFee = studentFeeRepository.findById(studentFeeId)
                 .orElseThrow(() -> new RuntimeException("Student Fee record not found"));
-        
-        studentFee.setDiscountAmount(discountAmount);
+        tenantGuard.assertSchoolAccessible(studentFee.getSchoolId());
+        BigDecimal amount = discountAmount != null ? discountAmount : BigDecimal.ZERO;
+        if (amount.signum() < 0) {
+            throw new BusinessLogicException("Discount cannot be negative");
+        }
+        BigDecimal fullAmount = RECURRENCE_MONTHLY.equals(studentFee.getFeeStructure().getRecurrenceType())
+                ? studentFee.getAmountDue().multiply(new BigDecimal(calculateTotalMonthsInSession(studentFee)))
+                : studentFee.getAmountDue();
+        if (amount.compareTo(fullAmount) > 0) {
+            throw new BusinessLogicException("Discount cannot be more than the fee for the session");
+        }
+
+        studentFee.setDiscountAmount(amount);
         studentFee.setDiscountReason(reason);
         
         // Recalculate status

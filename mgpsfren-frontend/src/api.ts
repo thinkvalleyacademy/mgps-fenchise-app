@@ -673,6 +673,11 @@ export async function createFeeStructure(payload: any): Promise<any[]> {
   return request('/fees/structures', { method: 'POST', body: JSON.stringify(payload) });
 }
 
+/** Edit a fee plan line. Fees already assigned to students keep their old amount. */
+export async function updateFeeStructure(id: string, payload: { amount?: number; dueDate?: string | null; isDefault?: boolean; active?: boolean }): Promise<any> {
+  return request(`/fees/structures/${id}`, { method: 'PUT', body: JSON.stringify(payload) });
+}
+
 export async function fetchFeeSettings(schoolId: string): Promise<{ schoolId: string; yearlyDiscountPercent: number }> {
   return request(`/fees/settings?schoolId=${schoolId}`);
 }

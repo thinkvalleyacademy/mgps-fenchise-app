@@ -46,6 +46,11 @@ public class FeeController {
         return ResponseEntity.ok(feeService.createStructure(dto));
     }
 
+    @PutMapping("/structures/{id}")
+    public ResponseEntity<FeeStructureDTO> updateStructure(@PathVariable UUID id, @RequestBody FeeStructureDTO dto) {
+        return ResponseEntity.ok(feeService.updateStructure(id, dto));
+    }
+
     @GetMapping("/structures")
     public ResponseEntity<List<FeeStructureDTO>> getStructures(@RequestParam UUID schoolId, @RequestParam UUID academicYearId) {
         return ResponseEntity.ok(feeService.getStructures(schoolId, academicYearId));
