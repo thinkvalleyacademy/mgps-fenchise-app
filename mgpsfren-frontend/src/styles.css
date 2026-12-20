@@ -706,8 +706,10 @@ input:disabled, select:disabled, textarea:disabled { background: var(--surface-3
 }
 
 /* Examination */
-.exam-toolbar { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 20px; }
-.exam-cards { display: flex; flex-wrap: wrap; gap: 10px; flex: 1 1 400px; }
+.exam-toolbar { display: grid; gap: 16px; }
+.exam-toolbar-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.exam-toolbar-top > button { display: inline-flex; align-items: center; gap: 6px; }
+.exam-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
 .exam-card { display: grid; gap: 4px; justify-items: start; text-align: left; min-width: 180px; padding: 12px 14px; border-radius: var(--radius); border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); }
 .exam-card .muted { font-size: 0.78rem; }
 .exam-card:hover { background: var(--surface-2); }
@@ -759,3 +761,19 @@ button.small { padding: 6px 10px; font-size: 0.82rem; display: inline-flex; alig
   .save-bar-msg { flex: 1 0 100%; font-size: 0.82rem; }
   .save-bar button { flex: 1 1 0; justify-content: center; padding-left: 8px; padding-right: 8px; font-size: 0.84rem; }
 }
+
+/* Reports */
+.report-picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.report-pick { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; text-align: left; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+.report-pick:hover { border-color: var(--border-strong); }
+.report-pick.on { border-color: var(--accent-strong); box-shadow: inset 0 0 0 1px var(--accent-strong); background: var(--accent-soft); }
+.report-pick strong { display: block; font-size: 0.95rem; }
+.report-pick small { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
+.report-pick-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--surface-3); color: var(--accent); flex-shrink: 0; }
+.report-pick.on .report-pick-icon { background: var(--surface); }
+.report-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.report-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 18px; }
+.report-controls .field select { min-width: 220px; }
+.report-export { display: flex; gap: 8px; }
+.report-export button { display: inline-flex; align-items: center; gap: 6px; }
+.strong-cell { font-weight: 600; }

@@ -103,25 +103,27 @@ export default function ExamModule({ schoolId, schoolName }: { schoolId: string;
   return (
     <div className="layout" style={{ gap: 16 }}>
       <section className="card exam-toolbar">
-        <label className="field" style={{ minWidth: 200 }}>Class
-          <select value={classId} onChange={(e) => setClassId(e.target.value)}>
-            {classes.length === 0 && <option value="">No classes yet</option>}
-            {classes.map((c) => <option key={c.classId} value={c.classId}>{c.name}</option>)}
-          </select>
-        </label>
-        <div className="exam-cards" role="listbox" aria-label="Exams">
-          {classExams.map((e) => (
-            <button key={e.examId} type="button" role="option" aria-selected={e.examId === examId}
-              className={`exam-card ${e.examId === examId ? 'on' : ''}`} onClick={() => setExamId(e.examId)}>
-              <strong>{e.name}</strong>
-              <span className="muted">{typeLabel(e.examType)} · {dateRange(e)}</span>
-              <StatusPill status={e.status} />
-            </button>
-          ))}
-          <button type="button" className="exam-card add" onClick={() => setShowNewExam(true)} disabled={!classId}>
-            <Plus size={18} aria-hidden /><strong>New exam</strong><span className="muted">for {className || 'this class'}</span>
-          </button>
+        <div className="exam-toolbar-top">
+          <label className="field" style={{ minWidth: 220 }}>Class
+            <select value={classId} onChange={(e) => setClassId(e.target.value)}>
+              {classes.length === 0 && <option value="">No classes yet</option>}
+              {classes.map((c) => <option key={c.classId} value={c.classId}>{c.name}</option>)}
+            </select>
+          </label>
+          <button type="button" className="secondary" onClick={() => setShowNewExam(true)} disabled={!classId}><Plus size={16} aria-hidden /> New exam</button>
         </div>
+        {classExams.length > 0 && (
+          <div className="exam-cards" role="listbox" aria-label="Exams">
+            {classExams.map((e) => (
+              <button key={e.examId} type="button" role="option" aria-selected={e.examId === examId}
+                className={`exam-card ${e.examId === examId ? 'on' : ''}`} onClick={() => setExamId(e.examId)}>
+                <strong>{e.name}</strong>
+                <span className="muted">{typeLabel(e.examType)} · {dateRange(e)}</span>
+                <StatusPill status={e.status} />
+              </button>
+            ))}
+          </div>
+        )}
       </section>
 
       {error && <p className="error" style={{ margin: 0 }}>{error}</p>}
@@ -345,7 +347,7 @@ function ProgressReportsTab({ exam, students, onError }: { exam: ExamSummary; st
             <label className="field" style={{ marginTop: 6 }}>Teacher’s remarks
               <textarea rows={4} value={remarks} placeholder="Strengths, interests and what to work on next" onChange={(e) => setRemarks(e.target.value)} />
             </label>
-            <div className="actions" style={{ marginTop: 4, alignItems: 'center' }}>
+            <div className="actions" style={{ marginTop: 4, alignItems: 'center', justifyContent: 'flex-start' }}>
               <button type="button" className="primary" disabled={saving || !studentId} onClick={() => save(true)}>
                 {saving ? 'Saving…' : <>Save and next <ChevronRight size={16} aria-hidden /></>}
               </button>
@@ -399,11 +401,11 @@ function MarksTab({ exam, classId, students, onError }: { exam: ExamSummary; cla
   const max = paper?.maxMarks ?? 0;
 
   const stats = useMemo(() => {
-    const vals = students.map((s) => marks[s.studentId]).filter((m) => m && !m.absent && m.marks !== '').map((m) => Number(m!.marks)).filter((n) => !Number.isNaN(n));
+    const vals = students.map((s) => marks[s.studentId]).filter((m) => m && !m.absent && m.marks !== '').map((m) => Number(m!.marks)).filter((n) => !Number.isNaN(n) && n >= 0 && n <= max);
     const absent = students.filter((s) => marks[s.studentId]?.absent).length;
     const avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
     return { entered: vals.length + absent, absent, avg, high: vals.length ? Math.max(...vals) : null, low: vals.length ? Math.min(...vals) : null };
-  }, [marks, students]);
+  }, [marks, students, max]);
 
   const invalid = (m?: MarkDraft) => !!m && !m.absent && m.marks !== '' && (Number.isNaN(Number(m.marks)) || Number(m.marks) < 0 || Number(m.marks) > max);
   const invalidCount = students.filter((s) => invalid(marks[s.studentId])).length;
@@ -683,7 +685,7 @@ function ResultsTab({ exam, classId, className, schoolName, students, onError }:
         <Kpi label="Children" icon={<Users size={18} />} value={students.length} sub={className} />
       </div>
 
-      <div className="dash-grid">
+      <div className="dash-grid" style={{ alignItems: 'start' }}>
         <ChartCard className="span-4" title="Grade spread" subtitle="Children per grade"
           table={{ columns: ['Grade', 'Children'], numeric: [false, true], rows: grades.map(([g, n]) => [g, n]) }}>
           <BarList empty={loaded ? 'Grades appear once marks are entered.' : 'Loading…'}
@@ -701,7 +703,7 @@ function ResultsTab({ exam, classId, className, schoolName, students, onError }:
                   const has = r && r.totalMaxMarks;
                   return (
                     <tr key={s.studentId}>
-                      <td className="num muted">{r?.rank ?? '—'}</td>
+                      <td className="num muted">{has ? r.rank ?? '—' : '—'}</td>
                       <td><strong>{studentName(s)}</strong></td>
                       <td className="num nowrap">{has ? `${r.totalMarksObtained ?? 0} / ${r.totalMaxMarks}` : '—'}</td>
                       <td style={{ minWidth: 140 }}>
@@ -709,7 +711,7 @@ function ResultsTab({ exam, classId, className, schoolName, students, onError }:
                       </td>
                       <td>{r?.grade ? <span className="grade-badge">{r.grade}</span> : <span className="muted">—</span>}</td>
                       <td><span className={`status-pill ${reports[s.studentId] ? 'paid' : 'inactive'}`}>{reports[s.studentId] ? 'Written' : 'Missing'}</span></td>
-                      <td><button type="button" className="secondary small" onClick={() => printReportCard(s)}><Download size={14} aria-hidden /> Report card</button></td>
+                      <td className="nowrap"><button type="button" className="secondary small" onClick={() => printReportCard(s)}><Download size={14} aria-hidden /> Report card</button></td>
                     </tr>
                   );
                 })}
