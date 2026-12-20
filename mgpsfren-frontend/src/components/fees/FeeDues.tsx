@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Search, Download, Phone, HandCoins } from 'lucide-react';
 import { fetchFeeReport, type FeeReport } from '../../api';
-import { ChartCard, MeterList, inr, pct } from '../ui/charts';
+import { ChartCard, MeterList, inr, pct, byClassName } from '../ui/charts';
 
 function toCsv(rows: (string | number)[][]) {
   return rows.map((r) => r.map((c) => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
@@ -39,17 +39,19 @@ export default function FeeDues({ schoolId, yearId, onCollect }: { schoolId: str
     a.click(); URL.revokeObjectURL(url);
   }
 
+  const classes = [...(report?.classes ?? [])].sort(byClassName);
+
   return (
-    <div className="dash-grid">
+    <div className="dash-grid dues-grid">
       <ChartCard className="span-4" title="Collected by class" subtitle="Click a class to filter the list">
         <MeterList empty={report ? 'No fees assigned yet.' : error ?? 'Loading…'}
-          items={(report?.classes ?? []).map((c) => ({
+          items={classes.map((c) => ({
             key: c.classId, name: c.className, value: pct(c.collected, c.expected), figure: `${pct(c.collected, c.expected)}%`,
             tip: `${c.className}\nCollected ${inr(c.collected)} of ${inr(c.expected)}\nStill due ${inr(c.outstanding)}`
           }))} />
         <div className="chips">
           <button type="button" className={`chip ${!classId ? 'on' : ''}`} onClick={() => setClassId('')}>All classes</button>
-          {(report?.classes ?? []).map((c) => (
+          {classes.map((c) => (
             <button key={c.classId} type="button" className={`chip ${classId === c.classId ? 'on' : ''}`} onClick={() => setClassId(c.classId)}>{c.className}</button>
           ))}
         </div>
@@ -73,9 +75,9 @@ export default function FeeDues({ schoolId, yearId, onCollect }: { schoolId: str
               <tbody>
                 {rows.map((d) => (
                   <tr key={d.studentId}>
-                    <td><strong>{d.studentName}</strong><div className="muted" style={{ fontSize: '0.78rem' }}>{d.className} · {d.admissionNumber}</div></td>
+                    <td><strong>{d.studentName}</strong><div className="muted nowrap" style={{ fontSize: '0.78rem' }}>{d.className} · {d.admissionNumber}</div></td>
                     <td>{d.parentName || '—'}{d.parentPhone && <div style={{ fontSize: '0.8rem' }}><a href={`tel:${d.parentPhone}`}><Phone size={12} aria-hidden style={{ verticalAlign: -1 }} /> {d.parentPhone}</a></div>}</td>
-                    <td className="num">{inr(d.paid)}<div className="muted" style={{ fontSize: '0.76rem' }}>of {inr(d.totalDue + d.fine)}</div></td>
+                    <td className="num nowrap">{inr(d.paid)}<div className="muted" style={{ fontSize: '0.76rem' }}>of {inr(d.totalDue + d.fine)}</div></td>
                     <td className="num"><span className="amount-due">{inr(d.outstanding)}</span></td>
                     <td className="nowrap">{d.oldestDueDate ? new Date(d.oldestDueDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '—'}</td>
                     <td className="nowrap"><button type="button" className="primary small" onClick={() => onCollect(d.studentId)}><HandCoins size={15} aria-hidden />Collect</button></td>

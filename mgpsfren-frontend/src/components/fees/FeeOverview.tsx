@@ -1,12 +1,17 @@
 import { useEffect, useState } from 'react';
 import { Wallet, AlertCircle, BadgePercent, Receipt, Eye, Download, HandCoins } from 'lucide-react';
 import { fetchFeeReport, fetchRecentPayments, type FeeReport } from '../../api';
-import { BarList, ChartCard, Kpi, Legend, Meter, SERIES, inr, pct } from '../ui/charts';
+import { BarList, ChartCard, Kpi, Legend, Meter, SERIES, inr, pct, byClassName } from '../ui/charts';
 import Dialog from '../ui/Dialog';
 import { downloadPaymentReceipt, modeLabel, periodLabel } from './receipts';
 
 const fmtDate = (d: string) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-const fmtDateTime = (d: string) => new Date(d).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+const fmtDateTime = (d: string) => {
+  const t = new Date(d);
+  // Payments entered with only a date come back as midnight: show just the date.
+  return t.getHours() === 0 && t.getMinutes() === 0 ? fmtDate(d)
+    : t.toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+};
 
 export default function FeeOverview({ schoolId, yearId, yearName, onCollect, onOpenTab }: {
   schoolId: string; yearId: string; yearName?: string;
@@ -24,7 +29,7 @@ export default function FeeOverview({ schoolId, yearId, yearName, onCollect, onO
     fetchRecentPayments(schoolId).then(setPayments).catch(() => setPayments([]));
   }, [schoolId, yearId]);
 
-  const classes = [...(report?.classes ?? [])].sort((a, b) => b.expected - a.expected);
+  const classes = [...(report?.classes ?? [])].sort(byClassName);
   const collectedPct = report ? pct(report.collected, report.expected) : 0;
   const topDues = (report?.dues ?? []).slice(0, 5);
 

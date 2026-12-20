@@ -22,6 +22,18 @@ export function inrShort(n: number | null | undefined): string {
   return `₹${Math.round(v)}`;
 }
 
+/** Sort key for school classes: pre-primary levels first, then numbered classes. */
+const CLASS_LEVELS = ['pre', 'play', 'toddler', 'nursery', 'lkg', 'ukg', 'kg'];
+export function classRank(name: string): number {
+  const n = name.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const i = CLASS_LEVELS.findIndex((l) => n.startsWith(l));
+  if (i >= 0) return i;
+  const num = n.match(/\d+/);
+  return num ? 100 + Number(num[0]) : 1000;
+}
+export const byClassName = <T extends { className: string }>(a: T, b: T) =>
+  classRank(a.className) - classRank(b.className) || a.className.localeCompare(b.className);
+
 export const pct = (part: number, whole: number) => (whole > 0 ? Math.round((part / whole) * 1000) / 10 : 0);
 
 export type Status = 'good' | 'warning' | 'critical';

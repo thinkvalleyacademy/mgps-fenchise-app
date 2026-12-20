@@ -275,7 +275,7 @@ export default function BulkFeeCollectionModal({ student, studentFees, schoolId,
                     </label>
                 )}
                 <label className="field">
-                    Note <span className="help">optional</span>
+                    <span>Note <span className="help">optional</span></span>
                     <input value={remarks} onChange={e => setRemarks(e.target.value)} placeholder="e.g. Paid by father at the counter" />
                 </label>
                 {totalCollected > 0 && <p className="muted" style={{ margin: 0, fontSize: '0.82rem' }}>Already received this session for these fees: ₹{totalCollected.toLocaleString('en-IN')}.</p>}

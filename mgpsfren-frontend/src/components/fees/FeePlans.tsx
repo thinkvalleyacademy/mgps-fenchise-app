@@ -197,7 +197,7 @@ function AddFeeToPlan({ schoolId, yearId, yearName, categories, classes, onClose
           <div className="money-input"><span>₹</span><input type="number" min={0} inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0" aria-label="Amount in rupees" /></div>
         </div>
         {!monthly && (
-          <label className="field">Due date <span className="help">optional</span>
+          <label className="field"><span>Due date <span className="help">optional</span></span>
             <input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
           </label>
         )}
@@ -259,7 +259,7 @@ function EditPlanCell({ structure, row, className, onClose, onSaved }: { structu
         <div className="money-input"><span>₹</span><input type="number" min={0} autoFocus value={amount} onChange={(e) => setAmount(e.target.value)} aria-label="Amount in rupees" /></div>
       </div>
       {!row.monthly && (
-        <label className="field">Due date <span className="help">optional</span>
+        <label className="field"><span>Due date <span className="help">optional</span></span>
           <input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
         </label>
       )}

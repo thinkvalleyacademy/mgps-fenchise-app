@@ -638,3 +638,10 @@ input:disabled, select:disabled, textarea:disabled { background: var(--surface-3
 .plan-cell.off { color: var(--faint); text-decoration: line-through; font-weight: 400; }
 .plan-empty { color: var(--faint); }
 .freq { font-size: 0.74rem; color: var(--muted); font-weight: 500; }
+
+/* Dues: narrower class panel that doesn't stretch to the table's height */
+.dues-grid { align-items: start; }
+.dues-grid > .span-4 { grid-column: span 3; }
+.dues-grid > .span-8 { grid-column: span 9; }
+@media (max-width: 1100px) { .dues-grid > .span-4, .dues-grid > .span-8 { grid-column: span 12; } }
+.field .help { margin-left: 4px; }

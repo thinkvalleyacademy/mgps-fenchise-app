@@ -3,8 +3,7 @@ import { GraduationCap, BriefcaseBusiness, CalendarCheck, Wallet, UserPlus, Hand
 import { fetchAttendanceReport, fetchFeeReport, type AttendanceReport, type FeeReport } from '../api';
 import type { TenantSchoolOverview } from '../types';
 import {
-  BarList, ChartCard, Kpi, Legend, Meter, MeterList, StatusIcon, SERIES, STATUS_LABEL, attendanceStatus, inr, inrShort, pct
-} from './ui/charts';
+  BarList, ChartCard, Kpi, Legend, Meter, MeterList, StatusIcon, SERIES, STATUS_LABEL, attendanceStatus, inr, inrShort, pct, byClassName } from './ui/charts';
 
 function isoDaysAgo(days: number): string {
   const d = new Date(Date.now() - days * 86400000);
@@ -39,7 +38,7 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, children }: 
   const collectedPct = f ? pct(f.collected, f.expected) : 0;
   const attPct = a?.overallPercent ?? null;
   const attStatus = attendanceStatus(attPct);
-  const classesByFee = [...(f?.classes ?? [])].sort((x, y) => y.expected - x.expected);
+  const classesByFee = [...(f?.classes ?? [])].sort(byClassName);
   const topDues = [...(f?.dues ?? [])].filter((d) => d.outstanding > 0).sort((x, y) => y.outstanding - x.outstanding).slice(0, 6);
   const lowAttendance = [...(a?.lowAttendance ?? [])].sort((x, y) => x.attendancePercent - y.attendancePercent).slice(0, 6);
   const markedClasses = (a?.classes ?? []).filter((c) => c.daysMarked > 0);
@@ -106,7 +105,7 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, children }: 
         >
           <MeterList
             empty={attendance.error ?? (a ? 'No attendance marked in the last 30 days.' : 'Loading…')}
-            items={(a?.classes ?? []).map((c) => {
+            items={[...(a?.classes ?? [])].sort(byClassName).map((c) => {
               const marked = c.daysMarked > 0;
               return {
                 key: c.classId, name: c.className, value: marked ? c.attendancePercent : null,
