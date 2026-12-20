@@ -542,3 +542,10 @@ input:disabled, select:disabled, textarea:disabled { background: var(--surface-3
 .auth-main .primary { width: 100%; padding: 11px 16px; }
 .success { color: var(--good-text); background: var(--good-soft); border-radius: var(--radius-sm); padding: 10px 14px; }
 .theme-card .actions { justify-content: flex-start; }
+.sidebar-brand .brand-mark, .auth-brand .brand-mark { display: grid; color: var(--on-accent); font-size: 0.9rem; font-weight: 800; }
+@media (max-width: 560px) {
+  .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kpi { padding: 12px 14px; }
+  .kpi-value { font-size: 1.35rem; }
+  .kpi-icon { display: none; }
+}
