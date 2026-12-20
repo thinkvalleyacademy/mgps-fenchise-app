@@ -777,3 +777,51 @@ button.small { padding: 6px 10px; font-size: 0.82rem; display: inline-flex; alig
 .report-export { display: flex; gap: 8px; }
 .report-export button { display: inline-flex; align-items: center; gap: 6px; }
 .strong-cell { font-weight: 600; }
+
+/* ------------------------------------------------------------------ Phones and tablets */
+html { -webkit-text-size-adjust: 100%; }
+/* Wide tables scroll sideways: fade the right edge so it's clear there is more. */
+.table-wrap { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+  background:
+    linear-gradient(to right, var(--surface) 30%, rgba(255,255,255,0)) left / 24px 100% no-repeat local,
+    linear-gradient(to left, var(--surface) 30%, rgba(255,255,255,0)) right / 24px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(16,24,40,0.14), transparent) left / 10px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(16,24,40,0.14), transparent) right / 10px 100% no-repeat scroll,
+    var(--surface); }
+/* Touch screens: comfortable tap targets. */
+@media (pointer: coarse) {
+  .chip { min-height: 36px; }
+  .icon-button { width: 40px; height: 40px; }
+  .tabs button { min-height: 38px; }
+  .att-toggle button { min-height: 40px; }
+  button.primary, button.secondary { min-height: 40px; }
+}
+@media (max-width: 960px) {
+  .main-area { min-width: 0; }
+  .topbar { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+  .dash-grid { gap: 12px; }
+}
+@media (max-width: 760px) {
+  /* 16px stops iPhone Safari zooming in when a field is tapped. */
+  input, select, textarea { font-size: 16px; }
+  .card, .chart-card { padding: 16px; }
+  .card.form-panel { padding: 16px; }
+  .module-table th, .module-table td { padding: 9px 10px; }
+  .topbar h1 { font-size: 1.12rem; }
+  .topbar .page-sub { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { flex: 0 0 auto; }
+  .chart-card-head { flex-wrap: wrap; }
+  /* Dialogs become bottom sheets. */
+  .dlg-backdrop:not(.drawer) { align-items: flex-end; padding: 0; }
+  .dlg:not(.drawer) { max-width: none !important; border-radius: 16px 16px 0 0; max-height: 92vh; animation: dlg-sheet 0.2s ease; }
+  .dlg.drawer { max-width: none; }
+  .dlg-foot { border-radius: 0; padding-bottom: max(14px, env(safe-area-inset-bottom)); flex-wrap: wrap; }
+  .dlg-foot > button { flex: 1 1 auto; }
+  .report-toolbar, .report-controls, .exam-toolbar-top, .reg-toolbar { align-items: stretch; }
+  .report-controls > *, .report-controls .field select { min-width: 0; width: 100%; }
+  .report-export { width: 100%; }
+  .report-export button { flex: 1; justify-content: center; }
+}
+@keyframes dlg-sheet { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
