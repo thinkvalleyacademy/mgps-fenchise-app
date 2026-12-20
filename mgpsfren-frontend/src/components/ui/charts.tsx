@@ -136,6 +136,47 @@ export function BarList({ items, colors = SERIES, format = (n: number) => n.toLo
   );
 }
 
+/* ------------------------------------------------------------------ Column chart */
+export type ColumnItem = { key: string; label: string; value: number; tip?: string };
+
+/**
+ * Vertical columns over time, one series, one axis (0–max). Optional dashed reference
+ * line (e.g. an attendance threshold). Only every n-th x label is printed so they never collide.
+ */
+export function ColumnChart({ items, max = 100, unit = '%', reference, color = SERIES[0], height = 170, empty = 'No data yet.' }: {
+  items: ColumnItem[]; max?: number; unit?: string; reference?: { value: number; label: string };
+  color?: string; height?: number; empty?: string;
+}) {
+  if (items.length === 0) return <p className="muted" style={{ margin: 0 }}>{empty}</p>;
+  const every = Math.max(1, Math.ceil(items.length / 8));
+  const ticks = [0, max / 2, max];
+  return (
+    <div className="col-chart" style={{ ['--h' as any]: `${height}px` }}>
+      <div className="col-axis" aria-hidden>
+        {ticks.slice().reverse().map((t) => <span key={t}>{Math.round(t)}{unit}</span>)}
+      </div>
+      <div className="col-plot">
+        {ticks.map((t) => <i key={t} className="col-grid" style={{ bottom: `${(t / max) * 100}%` }} />)}
+        {reference && (
+          <i className="col-ref" style={{ bottom: `${(reference.value / max) * 100}%` }}>
+            <em>{reference.label}</em>
+          </i>
+        )}
+        <div className="col-bars" role="img" aria-label={items.map((i) => `${i.label}: ${i.value}${unit}`).join(', ')}>
+          {items.map((it) => (
+            <span key={it.key} className="col" data-tip={it.tip ?? `${it.label}: ${it.value}${unit}`} tabIndex={0}>
+              <span className="col-fill" style={{ height: `${Math.max(0, Math.min(100, (it.value / max) * 100))}%`, background: color }} />
+            </span>
+          ))}
+        </div>
+        <div className="col-labels" aria-hidden>
+          {items.map((it, i) => <span key={it.key}>{i % every === 0 || i === items.length - 1 ? it.label : ''}</span>)}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------------ Segmented bar */
 export type Segment = { key: string; name: string; value: number; color: string; darkInk?: boolean };
 

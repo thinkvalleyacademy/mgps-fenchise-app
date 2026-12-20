@@ -203,8 +203,17 @@ public class ReportService {
                 .thenComparing(StudentAttendanceSummary::studentName, String.CASE_INSENSITIVE_ORDER))
             .toList();
 
+        List<DayAttendance> days = records.stream()
+            .collect(Collectors.groupingBy(StudentAttendance::getAttendanceDate, java.util.TreeMap::new, Collectors.toList()))
+            .entrySet().stream()
+            .map(e -> {
+                int[] c = count(e.getValue());
+                return new DayAttendance(e.getKey(), c[0], c[1], c[2], percent(c[0], e.getValue().size()));
+            })
+            .toList();
+
         int present = count(records)[0];
-        return new AttendanceReport(start, end, limit, percent(present, records.size()), classes, low);
+        return new AttendanceReport(start, end, limit, percent(present, records.size()), classes, low, days);
     }
 
     // ------------------------------------------------------------- franchise

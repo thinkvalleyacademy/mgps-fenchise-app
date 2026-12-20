@@ -915,7 +915,7 @@ export default function App() {
         return <EnquiryModule />;
 
       case 'Attendance':
-        return <AttendanceModule schoolId={schoolId!} canMark={myRoles.includes('TEACHER')} />;
+        return <AttendanceModule schoolId={schoolId!} canMark={myRoles.includes('TEACHER')} canSeeOverview={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL', 'SUPER_ADMIN'].includes(r))} />;
 
       case 'My Child':
         return <ParentPortalModule />;

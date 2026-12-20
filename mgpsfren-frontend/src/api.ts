@@ -816,7 +816,8 @@ export type FeeReport = {
 };
 export type ClassAttendanceSummary = { classId: string; className: string; students: number; daysMarked: number; present: number; absent: number; leave: number; attendancePercent: number };
 export type StudentAttendanceSummary = { studentId: string; studentName: string; admissionNumber?: string | null; className: string; parentPhone?: string | null; present: number; absent: number; leave: number; attendancePercent: number };
-export type AttendanceReport = { from: string; to: string; threshold: number; overallPercent: number; classes: ClassAttendanceSummary[]; lowAttendance: StudentAttendanceSummary[] };
+export type DayAttendance = { date: string; present: number; absent: number; leave: number; attendancePercent: number };
+export type AttendanceReport = { from: string; to: string; threshold: number; overallPercent: number; classes: ClassAttendanceSummary[]; lowAttendance: StudentAttendanceSummary[]; days?: DayAttendance[] };
 export type FranchiseSchoolRow = {
   schoolId: string; schoolName: string; city?: string | null; status?: string | null; planName?: string | null; activeStudents: number;
   feeCollected: number; feeOutstanding: number; attendancePercent30d?: number | null; error?: string | null;
