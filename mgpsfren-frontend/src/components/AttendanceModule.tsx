@@ -27,7 +27,7 @@ export default function AttendanceModule({ schoolId, canMark = true, canSeeOverv
   return (
     <div className="layout">
       {tabs.length > 0 && (
-        <div className="tabs" role="tablist" style={{ alignSelf: 'flex-start' }}>
+        <div className="tabs" role="tablist" style={{ alignSelf: 'flex-start', justifySelf: 'start' }}>
           {tabs.map((t) => (
             <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} className={tab === t.id ? 'active' : ''} onClick={() => setTab(t.id)}>
               {t.label}

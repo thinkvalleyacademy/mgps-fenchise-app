@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { jsPDF } from 'jspdf';
+import { Check, CheckCircle2, Download, FilePlus2, Plus, RotateCcw, Save, ChevronRight, Trophy, Users, Sigma, NotebookPen } from 'lucide-react';
 import { printAccentRgb } from '../theme';
 import {
   createExam,
@@ -22,30 +23,50 @@ import {
   type ProgressReport,
   type StudentResult
 } from '../api';
+import Dialog from './ui/Dialog';
+import { BarList, ChartCard, Kpi, Meter } from './ui/charts';
+import { initials } from './AppNav';
 
 type Tab = 'progress' | 'marks' | 'results';
 
-const EXAM_TYPES = ['TERM', 'UNIT_TEST', 'ASSESSMENT', 'ANNUAL'];
+const EXAM_TYPES = [
+  { value: 'TERM', label: 'Term' },
+  { value: 'UNIT_TEST', label: 'Unit test' },
+  { value: 'ASSESSMENT', label: 'Assessment' },
+  { value: 'ANNUAL', label: 'Annual' }
+];
+const typeLabel = (t: string) => EXAM_TYPES.find((x) => x.value === t)?.label ?? t.replace('_', ' ').toLowerCase();
 
 function studentName(s: any): string {
   return `${s.firstName ?? ''} ${s.lastName ?? ''}`.trim();
 }
+const fmt = (iso?: string | null) => (iso ? new Date(`${iso}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '');
+const dateRange = (e: ExamSummary) => (e.startDate ? (e.endDate && e.endDate !== e.startDate ? `${fmt(e.startDate)} – ${fmt(e.endDate)}` : fmt(e.startDate)) : 'No dates set');
+
+function StatusPill({ status }: { status: ExamSummary['status'] }) {
+  const cls = status === 'COMPLETED' ? 'paid' : status === 'CANCELLED' ? 'inactive' : 'pending';
+  const label = status === 'COMPLETED' ? 'Completed' : status === 'CANCELLED' ? 'Cancelled' : 'Scheduled';
+  return <span className={`status-pill ${cls}`}>{label}</span>;
+}
 
 export default function ExamModule({ schoolId, schoolName }: { schoolId: string; schoolName?: string }) {
   const [classes, setClasses] = useState<any[]>([]);
-  const [classId, setClassId] = useState('');
+  const [classId, setClassId] = useState(() => sessionStorage.getItem('mgps-exam-class') || '');
   const [exams, setExams] = useState<ExamSummary[]>([]);
   const [examId, setExamId] = useState('');
   const [students, setStudents] = useState<any[]>([]);
-  const [tab, setTab] = useState<Tab>('progress');
+  const [tab, setTab] = useState<Tab>(() => (sessionStorage.getItem('mgps-exam-tab') as Tab) || 'progress');
   const [showNewExam, setShowNewExam] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => { sessionStorage.setItem('mgps-exam-tab', tab); }, [tab]);
+  useEffect(() => { if (classId) sessionStorage.setItem('mgps-exam-class', classId); }, [classId]);
 
   useEffect(() => {
     fetchVisibleClasses(schoolId)
       .then((list) => {
         setClasses(list);
-        if (list.length > 0) setClassId((c) => c || list[0].classId);
+        setClassId((c) => (c && list.some((x: any) => x.classId === c) ? c : list[0]?.classId ?? ''));
       })
       .catch((e) => setError(e.message));
     fetchExams(schoolId).then(setExams).catch((e) => setError(e.message));
@@ -58,7 +79,10 @@ export default function ExamModule({ schoolId, schoolName }: { schoolId: string;
       .catch((e) => setError(e.message));
   }, [schoolId, classId]);
 
-  const classExams = useMemo(() => exams.filter((e) => e.classId === classId), [exams, classId]);
+  const classExams = useMemo(
+    () => exams.filter((e) => e.classId === classId).sort((a, b) => (b.startDate ?? '').localeCompare(a.startDate ?? '')),
+    [exams, classId]
+  );
   const exam = classExams.find((e) => e.examId === examId) ?? null;
   const className = classes.find((c) => c.classId === classId)?.name ?? '';
 
@@ -77,61 +101,62 @@ export default function ExamModule({ schoolId, schoolName }: { schoolId: string;
   }
 
   return (
-    <section className="module-panel">
-      <div className="module-header">
-        <div>
-          <p className="section-label">Examination</p>
-          <h2>Assessments and report cards</h2>
-        </div>
-        <button className="primary small" onClick={() => setShowNewExam((v) => !v)}>{showNewExam ? 'Cancel' : 'New exam'}</button>
-      </div>
-
-      <div className="form-grid" style={{ marginBottom: 16 }}>
-        <label>Class
+    <div className="layout" style={{ gap: 16 }}>
+      <section className="card exam-toolbar">
+        <label className="field" style={{ minWidth: 200 }}>Class
           <select value={classId} onChange={(e) => setClassId(e.target.value)}>
             {classes.length === 0 && <option value="">No classes yet</option>}
             {classes.map((c) => <option key={c.classId} value={c.classId}>{c.name}</option>)}
           </select>
         </label>
-        <label>Exam / term
-          <select value={examId} onChange={(e) => setExamId(e.target.value)}>
-            {classExams.length === 0 && <option value="">No exams for this class yet</option>}
-            {classExams.map((e) => <option key={e.examId} value={e.examId}>{e.name} ({e.status.toLowerCase()})</option>)}
-          </select>
-        </label>
-      </div>
+        <div className="exam-cards" role="listbox" aria-label="Exams">
+          {classExams.map((e) => (
+            <button key={e.examId} type="button" role="option" aria-selected={e.examId === examId}
+              className={`exam-card ${e.examId === examId ? 'on' : ''}`} onClick={() => setExamId(e.examId)}>
+              <strong>{e.name}</strong>
+              <span className="muted">{typeLabel(e.examType)} · {dateRange(e)}</span>
+              <StatusPill status={e.status} />
+            </button>
+          ))}
+          <button type="button" className="exam-card add" onClick={() => setShowNewExam(true)} disabled={!classId}>
+            <Plus size={18} aria-hidden /><strong>New exam</strong><span className="muted">for {className || 'this class'}</span>
+          </button>
+        </div>
+      </section>
 
-      {error && <p className="error-text">{error}</p>}
+      {error && <p className="error" style={{ margin: 0 }}>{error}</p>}
 
       {showNewExam && (
-        <NewExamForm
-          schoolId={schoolId}
-          classId={classId}
+        <NewExamDialog schoolId={schoolId} classId={classId} className={className} onClose={() => setShowNewExam(false)}
           onCreated={(created) => {
             setExams((list) => [...list, created]);
             setExamId(created.examId);
             setShowNewExam(false);
-          }}
-          onError={setError}
-        />
+          }} />
+      )}
+
+      {!exam && classExams.length === 0 && classId && (
+        <div className="empty-state">
+          <strong>No exams for {className} yet.</strong>
+          Create one to write progress reports and record marks.
+          <div style={{ marginTop: 12 }}><button type="button" className="primary" onClick={() => setShowNewExam(true)}><FilePlus2 size={16} aria-hidden /> New exam</button></div>
+        </div>
       )}
 
       {exam && (
         <>
-          <div className="actions" style={{ marginBottom: 16, flexWrap: 'wrap' }}>
+          <div className="exam-head">
             <div className="tabs" role="tablist">
-              {(['progress', 'marks', 'results'] as Tab[]).map((t) => (
-                <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'primary small' : 'secondary'} onClick={() => setTab(t)}>
-                  {t === 'progress' ? 'Progress reports' : t === 'marks' ? 'Marks' : 'Results'}
-                </button>
+              {([['progress', 'Progress reports'], ['marks', 'Marks'], ['results', 'Results']] as [Tab, string][]).map(([t, label]) => (
+                <button key={t} type="button" role="tab" aria-selected={tab === t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>{label}</button>
               ))}
             </div>
-            {exam.status === 'SCHEDULED' && <button className="secondary" onClick={() => changeStatus('COMPLETED')}>Mark exam completed</button>}
-            {exam.status === 'COMPLETED' && <button className="secondary" onClick={() => changeStatus('SCHEDULED')}>Reopen exam</button>}
+            {exam.status === 'SCHEDULED' && <button type="button" className="secondary" onClick={() => changeStatus('COMPLETED')}><CheckCircle2 size={16} aria-hidden /> Mark exam completed</button>}
+            {exam.status === 'COMPLETED' && <button type="button" className="secondary" onClick={() => changeStatus('SCHEDULED')}><RotateCcw size={16} aria-hidden /> Reopen exam</button>}
           </div>
 
           {students.length === 0 ? (
-            <div className="empty-state"><strong>No students in this class.</strong><p>Assign students to the class in Student Management.</p></div>
+            <div className="empty-state"><strong>No children in this class.</strong>Put children in this class from Student Management.</div>
           ) : tab === 'progress' ? (
             <ProgressReportsTab exam={exam} students={students} onError={setError} />
           ) : tab === 'marks' ? (
@@ -141,51 +166,67 @@ export default function ExamModule({ schoolId, schoolName }: { schoolId: string;
           )}
         </>
       )}
-    </section>
+    </div>
   );
 }
 
-function NewExamForm({ schoolId, classId, onCreated, onError }: {
-  schoolId: string; classId: string; onCreated: (e: ExamSummary) => void; onError: (m: string) => void;
+function NewExamDialog({ schoolId, classId, className, onCreated, onClose }: {
+  schoolId: string; classId: string; className: string; onCreated: (e: ExamSummary) => void; onClose: () => void;
 }) {
   const [form, setForm] = useState({ name: '', examType: 'TERM', startDate: '', endDate: '' });
   const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
+  async function submit() {
+    if (!form.name.trim()) { setError('Give the exam a name.'); return; }
+    if (form.startDate && form.endDate && form.endDate < form.startDate) { setError('The end date is before the start date.'); return; }
     setSaving(true);
+    setError(null);
     try {
       const years = await fetchAcademicYears(schoolId);
       const active = years.find((y: any) => y.isActive);
-      if (!active) throw new Error('Activate an academic session first (Academic Session module).');
+      if (!active) throw new Error('Make an academic session current first (School setup → Academic Session).');
       const created = await createExam({
-        schoolId, classId, academicYearId: active.yearId, name: form.name, examType: form.examType,
+        schoolId, classId, academicYearId: active.yearId, name: form.name.trim(), examType: form.examType,
         startDate: form.startDate || undefined, endDate: form.endDate || undefined
       });
       onCreated(created);
     } catch (err: any) {
-      onError(err.message || 'Could not create exam');
+      setError(err.message || 'Could not create the exam');
     } finally {
       setSaving(false);
     }
   }
 
   return (
-    <form onSubmit={submit} className="card-form-wrap" style={{ marginBottom: 20 }}>
-      <div className="form-grid">
-        <label>Name <input value={form.name} placeholder="Term 1 assessment" onChange={(e) => setForm({ ...form, name: e.target.value })} required /></label>
-        <label>Type
-          <select value={form.examType} onChange={(e) => setForm({ ...form, examType: e.target.value })}>
-            {EXAM_TYPES.map((t) => <option key={t} value={t}>{t.replace('_', ' ').toLowerCase()}</option>)}
-          </select>
+    <Dialog title="New exam" subtitle={`For ${className}`} onClose={onClose} size="sm"
+      footer={<>
+        <button type="button" className="secondary" onClick={onClose}>Cancel</button>
+        <button type="button" className="primary" onClick={submit} disabled={saving}>{saving ? 'Creating…' : 'Create exam'}</button>
+      </>}>
+      <div className="layout" style={{ gap: 14 }}>
+        <label className="field">Name
+          <input autoFocus value={form.name} placeholder="e.g. Term 1 assessment" onChange={(e) => setForm({ ...form, name: e.target.value })} />
         </label>
-        <label>Start date <input type="date" value={form.startDate} onChange={(e) => setForm({ ...form, startDate: e.target.value })} /></label>
-        <label>End date <input type="date" value={form.endDate} onChange={(e) => setForm({ ...form, endDate: e.target.value })} /></label>
+        <div className="field">
+          <span>Type</span>
+          <div className="chips">
+            {EXAM_TYPES.map((t) => (
+              <button key={t.value} type="button" className={`chip ${form.examType === t.value ? 'on' : ''}`} onClick={() => setForm({ ...form, examType: t.value })}>{t.label}</button>
+            ))}
+          </div>
+        </div>
+        <div className="form-row-2">
+          <label className="field"><span>Starts <span className="help">optional</span></span><input type="date" value={form.startDate} onChange={(e) => setForm({ ...form, startDate: e.target.value })} /></label>
+          <label className="field"><span>Ends <span className="help">optional</span></span><input type="date" value={form.endDate} min={form.startDate || undefined} onChange={(e) => setForm({ ...form, endDate: e.target.value })} /></label>
+        </div>
+        {error && <p className="error" style={{ margin: 0 }}>{error}</p>}
       </div>
-      <button type="submit" className="primary" style={{ marginTop: 16 }} disabled={saving || !classId}>{saving ? 'Creating…' : 'Create exam'}</button>
-    </form>
+    </Dialog>
   );
 }
+
+/* ------------------------------------------------------------------ Progress reports */
 
 function ProgressReportsTab({ exam, students, onError }: { exam: ExamSummary; students: any[]; onError: (m: string) => void }) {
   const [template, setTemplate] = useState<{ skillAreas: string[]; ratingScale: string[] }>({ skillAreas: [], ratingScale: [] });
@@ -204,8 +245,10 @@ function ProgressReportsTab({ exam, students, onError }: { exam: ExamSummary; st
   }, [exam.examId]);
 
   useEffect(() => {
-    if (!studentId && students.length > 0) setStudentId(students[0].studentId);
-  }, [students, studentId]);
+    if (!studentId && students.length > 0) {
+      setStudentId((students.find((s) => !reports[s.studentId]) ?? students[0]).studentId);
+    }
+  }, [students, studentId, reports]);
 
   useEffect(() => {
     const existing = reports[studentId];
@@ -220,6 +263,14 @@ function ProgressReportsTab({ exam, students, onError }: { exam: ExamSummary; st
   }, [template, reports]);
 
   const doneCount = students.filter((s) => reports[s.studentId]).length;
+  const student = students.find((s) => s.studentId === studentId);
+  const ratedCount = areas.filter((a) => ratings[a]).length;
+
+  function nextTodo(after: string): string | null {
+    const i = students.findIndex((s) => s.studentId === after);
+    const order = [...students.slice(i + 1), ...students.slice(0, i)];
+    return order.find((s) => !reports[s.studentId] && s.studentId !== after)?.studentId ?? null;
+  }
 
   async function save(goNext: boolean) {
     setSaving(true);
@@ -230,10 +281,12 @@ function ProgressReportsTab({ exam, students, onError }: { exam: ExamSummary; st
       };
       const saved = await saveProgressReport(exam.examId, studentId, payload);
       setReports((r) => ({ ...r, [studentId]: saved }));
-      setMessage('Saved.');
       if (goNext) {
-        const i = students.findIndex((s) => s.studentId === studentId);
-        if (i >= 0 && i < students.length - 1) setStudentId(students[i + 1].studentId);
+        const next = nextTodo(studentId);
+        if (next) setStudentId(next);
+        else setMessage('Saved — every report is written.');
+      } else {
+        setMessage('Saved.');
       }
     } catch (e: any) {
       onError(e.message || 'Could not save report');
@@ -243,59 +296,80 @@ function ProgressReportsTab({ exam, students, onError }: { exam: ExamSummary; st
   }
 
   return (
-    <div className="exam-progress">
-      <p className="hint" style={{ marginBottom: 12 }}>{doneCount} of {students.length} reports written</p>
-      <div className="exam-progress-layout">
-        <ul className="exam-student-list">
-          {students.map((s) => (
-            <li key={s.studentId}>
-              <button type="button" className={`exam-student ${s.studentId === studentId ? 'selected' : ''}`} onClick={() => setStudentId(s.studentId)}>
-                <span>{studentName(s)}</span>
-                <span className={`status-pill ${reports[s.studentId] ? 'paid' : 'inactive'}`}>{reports[s.studentId] ? 'Done' : 'To do'}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        <div className="exam-progress-form">
-          <div className="table-wrap">
-            <table className="module-table">
-              <thead><tr><th>Skill area</th><th>Rating</th></tr></thead>
-              <tbody>
-                {areas.map((area) => (
-                  <tr key={area}>
-                    <td>{area}</td>
-                    <td>
-                      <select value={ratings[area] ?? ''} onChange={(e) => setRatings({ ...ratings, [area]: e.target.value })}>
-                        <option value="">Not rated</option>
-                        {template.ratingScale.map((r) => <option key={r} value={r}>{r}</option>)}
-                      </select>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <label style={{ marginTop: 16 }}>Teacher's remarks
-            <textarea rows={4} value={remarks} placeholder="Strengths, interests and what to work on next" onChange={(e) => setRemarks(e.target.value)} />
-          </label>
-          <div className="actions" style={{ marginTop: 16 }}>
-            <button className="primary" disabled={saving || !studentId} onClick={() => save(true)}>{saving ? 'Saving…' : 'Save and next'}</button>
-            <button className="secondary" disabled={saving || !studentId} onClick={() => save(false)}>Save</button>
-            {message && <span className="hint">{message}</span>}
-          </div>
+    <div className="exam-split">
+      <section className="card exam-roster">
+        <div className="exam-roster-head">
+          <div><strong>{doneCount} of {students.length}</strong> <span className="muted">reports written</span></div>
+          <Meter value={doneCount} max={students.length} status={doneCount === students.length ? 'good' : undefined} label="Reports written" />
         </div>
-      </div>
+        <ul>
+          {students.map((s) => {
+            const done = !!reports[s.studentId];
+            return (
+              <li key={s.studentId}>
+                <button type="button" className={`roster-item ${s.studentId === studentId ? 'on' : ''}`} onClick={() => setStudentId(s.studentId)}>
+                  <span className={`avatar ${done ? 'done' : ''}`} aria-hidden>{done ? <Check size={15} /> : initials(s.firstName, s.lastName)}</span>
+                  <span className="roster-name">{studentName(s)}</span>
+                  <span className={done ? 'amount-ok' : 'muted'} style={{ fontSize: '0.78rem' }}>{done ? 'Done' : 'To do'}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section className="card exam-form">
+        {student && (
+          <>
+            <div className="student-head" style={{ marginBottom: 4 }}>
+              <span className="avatar" aria-hidden>{initials(student.firstName, student.lastName)}</span>
+              <div style={{ minWidth: 0 }}>
+                <h3 style={{ margin: 0 }}>{studentName(student)}</h3>
+                <span className="muted" style={{ fontSize: '0.84rem' }}>{exam.name} · {ratedCount} of {areas.length} areas rated</span>
+              </div>
+            </div>
+            <div className="rating-grid">
+              {areas.map((area) => (
+                <div key={area} className="rating-row">
+                  <span className="rating-area">{area}</span>
+                  <div className="chips" role="radiogroup" aria-label={area}>
+                    {template.ratingScale.map((r) => (
+                      <button key={r} type="button" role="radio" aria-checked={ratings[area] === r}
+                        className={`chip ${ratings[area] === r ? 'on' : ''}`}
+                        onClick={() => setRatings((cur) => ({ ...cur, [area]: cur[area] === r ? '' : r }))}>{r}</button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <label className="field" style={{ marginTop: 6 }}>Teacher’s remarks
+              <textarea rows={4} value={remarks} placeholder="Strengths, interests and what to work on next" onChange={(e) => setRemarks(e.target.value)} />
+            </label>
+            <div className="actions" style={{ marginTop: 4, alignItems: 'center' }}>
+              <button type="button" className="primary" disabled={saving || !studentId} onClick={() => save(true)}>
+                {saving ? 'Saving…' : <>Save and next <ChevronRight size={16} aria-hidden /></>}
+              </button>
+              <button type="button" className="secondary" disabled={saving || !studentId} onClick={() => save(false)}><Save size={16} aria-hidden /> Save</button>
+              {message && <span className="amount-ok" style={{ fontSize: '0.86rem' }}>{message}</span>}
+            </div>
+          </>
+        )}
+      </section>
     </div>
   );
 }
+
+/* ------------------------------------------------------------------ Marks */
+
+type MarkDraft = { marks: string; absent: boolean; remarks: string };
 
 function MarksTab({ exam, classId, students, onError }: { exam: ExamSummary; classId: string; students: any[]; onError: (m: string) => void }) {
   const [papers, setPapers] = useState<ExamPaper[]>([]);
   const [subjects, setSubjects] = useState<any[]>([]);
   const [paperId, setPaperId] = useState('');
-  const [marks, setMarks] = useState<Record<string, { marks: string; absent: boolean; remarks: string }>>({});
+  const [marks, setMarks] = useState<Record<string, MarkDraft>>({});
+  const [saved, setSaved] = useState<Record<string, MarkDraft>>({});
   const [showPaperForm, setShowPaperForm] = useState(false);
-  const [paperForm, setPaperForm] = useState({ subjectId: '', examDate: '', startTime: '09:30', endTime: '10:30', maxMarks: '25' });
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
@@ -310,44 +384,43 @@ function MarksTab({ exam, classId, students, onError }: { exam: ExamSummary; cla
     fetchPaperMarks(paperId)
       .then((list) => {
         const byStudent = Object.fromEntries(list.map((m) => [m.studentId, m]));
-        setMarks(Object.fromEntries(students.map((s) => {
+        const next = Object.fromEntries(students.map((s) => {
           const m = byStudent[s.studentId];
           return [s.studentId, { marks: m?.marksObtained != null ? String(m.marksObtained) : '', absent: m?.absent ?? false, remarks: m?.remarks ?? '' }];
-        })));
+        }));
+        setMarks(next);
+        setSaved(next);
       })
       .catch((e) => onError(e.message));
   }, [paperId, students]);
 
   const subjectName = (id: string) => subjects.find((s) => s.id === id)?.name ?? 'Subject';
   const paper = papers.find((p) => p.scheduleId === paperId);
+  const max = paper?.maxMarks ?? 0;
 
-  async function addPaper(e: React.FormEvent) {
-    e.preventDefault();
-    try {
-      const created = await createExamPaper({
-        examId: exam.examId, subjectId: paperForm.subjectId, examDate: paperForm.examDate,
-        startTime: paperForm.startTime, endTime: paperForm.endTime, maxMarks: Number(paperForm.maxMarks)
-      });
-      setPapers((p) => [...p, created]);
-      setPaperId(created.scheduleId);
-      setShowPaperForm(false);
-    } catch (err: any) {
-      onError(err.message || 'Could not add paper');
-    }
-  }
+  const stats = useMemo(() => {
+    const vals = students.map((s) => marks[s.studentId]).filter((m) => m && !m.absent && m.marks !== '').map((m) => Number(m!.marks)).filter((n) => !Number.isNaN(n));
+    const absent = students.filter((s) => marks[s.studentId]?.absent).length;
+    const avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+    return { entered: vals.length + absent, absent, avg, high: vals.length ? Math.max(...vals) : null, low: vals.length ? Math.min(...vals) : null };
+  }, [marks, students]);
+
+  const invalid = (m?: MarkDraft) => !!m && !m.absent && m.marks !== '' && (Number.isNaN(Number(m.marks)) || Number(m.marks) < 0 || Number(m.marks) > max);
+  const invalidCount = students.filter((s) => invalid(marks[s.studentId])).length;
+  const changed = students.filter((s) => JSON.stringify(marks[s.studentId]) !== JSON.stringify(saved[s.studentId])).length;
 
   async function save() {
     if (!paper) return;
+    if (invalidCount > 0) { onError(`Marks must be between 0 and ${paper.maxMarks}. Fix the boxes outlined in red.`); return; }
     const entries = students
       .map((s) => ({ s, m: marks[s.studentId] }))
       .filter(({ m }) => m && (m.absent || m.marks !== ''))
       .map(({ s, m }) => ({ studentId: s.studentId, absent: m.absent, marksObtained: m.absent ? null : Number(m.marks), remarks: m.remarks || null }));
-    const over = entries.find((e) => e.marksObtained != null && (e.marksObtained < 0 || e.marksObtained > paper.maxMarks));
-    if (over) { onError(`Marks must be between 0 and ${paper.maxMarks}.`); return; }
     setSaving(true);
     try {
       await saveMarks(paper.scheduleId, entries);
-      setMessage(`Saved marks for ${entries.length} students.`);
+      setSaved(marks);
+      setMessage(`Saved marks for ${entries.length} of ${students.length} children.`);
     } catch (e: any) {
       onError(e.message || 'Could not save marks');
     } finally {
@@ -356,61 +429,80 @@ function MarksTab({ exam, classId, students, onError }: { exam: ExamSummary; cla
   }
 
   return (
-    <div>
-      <div className="form-grid" style={{ marginBottom: 16 }}>
-        <label>Paper
-          <select value={paperId} onChange={(e) => setPaperId(e.target.value)}>
-            {papers.length === 0 && <option value="">No papers yet</option>}
-            {papers.map((p) => <option key={p.scheduleId} value={p.scheduleId}>{subjectName(p.subjectId)} · {p.examDate} · out of {p.maxMarks}</option>)}
-          </select>
-        </label>
-        <div style={{ alignSelf: 'end' }}>
-          <button type="button" className="secondary" onClick={() => setShowPaperForm((v) => !v)}>{showPaperForm ? 'Cancel' : 'Add paper'}</button>
-        </div>
+    <div className="layout" style={{ gap: 16 }}>
+      <div className="chips" role="listbox" aria-label="Papers">
+        {papers.map((p) => (
+          <button key={p.scheduleId} type="button" role="option" aria-selected={p.scheduleId === paperId}
+            className={`chip paper-chip ${p.scheduleId === paperId ? 'on' : ''}`} onClick={() => setPaperId(p.scheduleId)}>
+            <strong>{subjectName(p.subjectId)}</strong><span>{fmt(p.examDate)} · out of {p.maxMarks}</span>
+          </button>
+        ))}
+        <button type="button" className="chip paper-chip add" onClick={() => setShowPaperForm(true)}><Plus size={14} aria-hidden /> Add a paper</button>
       </div>
 
       {showPaperForm && (
-        <form onSubmit={addPaper} className="card-form-wrap" style={{ marginBottom: 16 }}>
-          <div className="form-grid">
-            <label>Subject
-              <select value={paperForm.subjectId} onChange={(e) => setPaperForm({ ...paperForm, subjectId: e.target.value })} required>
-                <option value="">Select subject</option>
-                {subjects.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-              </select>
-            </label>
-            <label>Date <input type="date" value={paperForm.examDate} onChange={(e) => setPaperForm({ ...paperForm, examDate: e.target.value })} required /></label>
-            <label>Start <input type="time" value={paperForm.startTime} onChange={(e) => setPaperForm({ ...paperForm, startTime: e.target.value })} required /></label>
-            <label>End <input type="time" value={paperForm.endTime} onChange={(e) => setPaperForm({ ...paperForm, endTime: e.target.value })} required /></label>
-            <label>Max marks <input type="number" min="1" value={paperForm.maxMarks} onChange={(e) => setPaperForm({ ...paperForm, maxMarks: e.target.value })} required /></label>
-          </div>
-          <button type="submit" className="primary" style={{ marginTop: 16 }}>Add paper</button>
-        </form>
+        <AddPaperDialog exam={exam} subjects={subjects} usedSubjectIds={papers.map((p) => p.subjectId)} onClose={() => setShowPaperForm(false)}
+          onCreated={(created) => { setPapers((p) => [...p, created]); setPaperId(created.scheduleId); setShowPaperForm(false); }} />
+      )}
+
+      {papers.length === 0 && (
+        <div className="empty-state"><strong>No papers yet.</strong>Add a paper for each subject in this exam, then enter marks here.</div>
       )}
 
       {paper && (
         <>
-          <div className="table-wrap">
-            <table className="module-table">
-              <thead><tr><th>Student</th><th>Marks (/{paper.maxMarks})</th><th>Absent</th><th>Remark</th></tr></thead>
-              <tbody>
-                {students.map((s) => {
-                  const m = marks[s.studentId] ?? { marks: '', absent: false, remarks: '' };
-                  const set = (patch: Partial<typeof m>) => setMarks((all) => ({ ...all, [s.studentId]: { ...m, ...patch } }));
-                  return (
-                    <tr key={s.studentId}>
-                      <td>{studentName(s)}</td>
-                      <td><input type="number" min="0" max={paper.maxMarks} step="0.5" value={m.marks} disabled={m.absent} onChange={(e) => set({ marks: e.target.value })} style={{ maxWidth: 110 }} /></td>
-                      <td><input type="checkbox" checked={m.absent} onChange={(e) => set({ absent: e.target.checked })} style={{ width: 'auto' }} /></td>
-                      <td><input value={m.remarks} placeholder="Optional" onChange={(e) => set({ remarks: e.target.value })} /></td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+          <div className="summary-strip">
+            <div><span>Entered</span><strong>{stats.entered} of {students.length}</strong></div>
+            <div><span>Class average</span><strong>{stats.avg == null ? '—' : `${Math.round(stats.avg * 10) / 10} / ${max}`}</strong></div>
+            <div><span>Highest</span><strong>{stats.high ?? '—'}</strong></div>
+            <div><span>Lowest</span><strong>{stats.low ?? '—'}</strong></div>
+            <div><span>Absent</span><strong>{stats.absent}</strong></div>
           </div>
-          <div className="actions" style={{ marginTop: 16 }}>
-            <button className="primary" onClick={save} disabled={saving}>{saving ? 'Saving…' : 'Save marks'}</button>
-            {message && <span className="hint">{message}</span>}
+
+          <section className="card" style={{ padding: 0 }}>
+            <div className="table-wrap" style={{ border: 0 }}>
+              <table className="module-table marks-table">
+                <thead><tr><th>Child</th><th>Marks out of {max}</th><th>Absent</th><th>Remark</th></tr></thead>
+                <tbody>
+                  {students.map((s) => {
+                    const m = marks[s.studentId] ?? { marks: '', absent: false, remarks: '' };
+                    const set = (patch: Partial<MarkDraft>) => { setMessage(null); setMarks((all) => ({ ...all, [s.studentId]: { ...m, ...patch } })); };
+                    const bad = invalid(m);
+                    const pctVal = !m.absent && m.marks !== '' && !bad && max ? Math.round((Number(m.marks) / max) * 100) : null;
+                    return (
+                      <tr key={s.studentId} className={m.absent ? 'is-absent' : ''}>
+                        <td><span className="cell-person"><span className="avatar" aria-hidden>{initials(s.firstName, s.lastName)}</span><strong>{studentName(s)}</strong></span></td>
+                        <td>
+                          <span className="mark-cell">
+                            <input type="number" inputMode="decimal" min="0" max={max} step="0.5" value={m.absent ? '' : m.marks} disabled={m.absent}
+                              className={bad ? 'invalid' : ''} aria-invalid={bad} aria-label={`Marks for ${studentName(s)}`}
+                              onChange={(e) => set({ marks: e.target.value })} />
+                            {pctVal != null && <span className="muted">{pctVal}%</span>}
+                            {bad && <span className="error-inline">0–{max}</span>}
+                          </span>
+                        </td>
+                        <td>
+                          <button type="button" className={`chip ${m.absent ? 'on absent-chip' : ''}`} aria-pressed={m.absent} onClick={() => set({ absent: !m.absent })}>
+                            {m.absent ? 'Absent' : 'Present'}
+                          </button>
+                        </td>
+                        <td><input value={m.remarks} placeholder="Optional" onChange={(e) => set({ remarks: e.target.value })} aria-label={`Remark for ${studentName(s)}`} /></td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <div className="save-bar">
+            <span className="save-bar-msg">
+              {message ? <span className="amount-ok">{message}</span>
+                : invalidCount > 0 ? <span className="amount-due">{invalidCount} mark{invalidCount === 1 ? '' : 's'} out of range</span>
+                : changed > 0 ? <><strong>{changed}</strong> unsaved change{changed === 1 ? '' : 's'}</>
+                : <span className="muted">{subjectName(paper.subjectId)} · all saved</span>}
+            </span>
+            <button type="button" className="primary" onClick={save} disabled={saving || changed === 0}><Save size={16} aria-hidden /> {saving ? 'Saving…' : 'Save marks'}</button>
           </div>
         </>
       )}
@@ -418,20 +510,105 @@ function MarksTab({ exam, classId, students, onError }: { exam: ExamSummary; cla
   );
 }
 
+function AddPaperDialog({ exam, subjects, usedSubjectIds, onCreated, onClose }: {
+  exam: ExamSummary; subjects: any[]; usedSubjectIds: string[]; onCreated: (p: ExamPaper) => void; onClose: () => void;
+}) {
+  const [form, setForm] = useState({ subjectId: '', examDate: exam.startDate ?? '', startTime: '09:30', endTime: '10:30', maxMarks: '25' });
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const available = subjects.filter((s) => !usedSubjectIds.includes(s.id));
+
+  async function submit() {
+    if (!form.subjectId) { setError('Pick a subject.'); return; }
+    if (!form.examDate) { setError('Pick the date of the paper.'); return; }
+    if (!(Number(form.maxMarks) > 0)) { setError('Maximum marks must be more than 0.'); return; }
+    if (form.endTime <= form.startTime) { setError('The paper must end after it starts.'); return; }
+    setSaving(true);
+    setError(null);
+    try {
+      onCreated(await createExamPaper({
+        examId: exam.examId, subjectId: form.subjectId, examDate: form.examDate,
+        startTime: form.startTime, endTime: form.endTime, maxMarks: Number(form.maxMarks)
+      }));
+    } catch (err: any) {
+      setError(err.message || 'Could not add the paper');
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <Dialog title="Add a paper" subtitle={exam.name} onClose={onClose} size="sm"
+      footer={<>
+        <button type="button" className="secondary" onClick={onClose}>Cancel</button>
+        <button type="button" className="primary" onClick={submit} disabled={saving}>{saving ? 'Adding…' : 'Add paper'}</button>
+      </>}>
+      <div className="layout" style={{ gap: 14 }}>
+        <div className="field">
+          <span>Subject</span>
+          {available.length === 0 ? <p className="note" style={{ margin: 0 }}>Every subject of this class already has a paper. Add subjects in Subject Management.</p> : (
+            <div className="chips">
+              {available.map((s) => (
+                <button key={s.id} type="button" className={`chip ${form.subjectId === s.id ? 'on' : ''}`} onClick={() => setForm({ ...form, subjectId: s.id })}>{s.name}</button>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className="form-row-2">
+          <label className="field">Date<input type="date" value={form.examDate} onChange={(e) => setForm({ ...form, examDate: e.target.value })} /></label>
+          <label className="field">Out of (max marks)<input type="number" min="1" value={form.maxMarks} onChange={(e) => setForm({ ...form, maxMarks: e.target.value })} /></label>
+        </div>
+        <div className="form-row-2">
+          <label className="field">Starts<input type="time" value={form.startTime} onChange={(e) => setForm({ ...form, startTime: e.target.value })} /></label>
+          <label className="field">Ends<input type="time" value={form.endTime} onChange={(e) => setForm({ ...form, endTime: e.target.value })} /></label>
+        </div>
+        {error && <p className="error" style={{ margin: 0 }}>{error}</p>}
+      </div>
+    </Dialog>
+  );
+}
+
+/* ------------------------------------------------------------------ Results */
+
+/** A+ before A before B…; A1 before A2. */
+function gradeOrder(a: string, b: string): number {
+  const key = (g: string) => [g.replace(/[^A-Z]/gi, '').toUpperCase(), g.includes('+') ? 0 : g.includes('-') ? 2 : 1, Number(g.replace(/\D/g, '') || 0)] as const;
+  const [la, pa, na] = key(a); const [lb, pb, nb] = key(b);
+  return la.localeCompare(lb) || pa - pb || na - nb;
+}
+
 function ResultsTab({ exam, classId, className, schoolName, students, onError }: {
   exam: ExamSummary; classId: string; className: string; schoolName?: string; students: any[]; onError: (m: string) => void;
 }) {
   const [results, setResults] = useState<StudentResult[]>([]);
   const [reports, setReports] = useState<Record<string, ProgressReport>>({});
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    fetchExamResults(exam.examId, classId).then(setResults).catch((e) => onError(e.message));
-    fetchProgressReports(exam.examId)
-      .then((list) => setReports(Object.fromEntries(list.map((r) => [r.studentId, r]))))
-      .catch((e) => onError(e.message));
+    setLoaded(false);
+    Promise.all([
+      fetchExamResults(exam.examId, classId).then(setResults),
+      fetchProgressReports(exam.examId).then((list) => setReports(Object.fromEntries(list.map((r) => [r.studentId, r]))))
+    ]).catch((e) => onError(e.message)).finally(() => setLoaded(true));
   }, [exam.examId, classId]);
 
   const resultByStudent = Object.fromEntries(results.map((r) => [r.studentId, r]));
+  const scored = results.filter((r) => r.totalMaxMarks && r.percentage != null);
+  const avg = scored.length ? Math.round((scored.reduce((a, r) => a + (r.percentage ?? 0), 0) / scored.length) * 10) / 10 : null;
+  const top = [...scored].sort((a, b) => (b.percentage ?? 0) - (a.percentage ?? 0))[0];
+  const written = students.filter((s) => reports[s.studentId]).length;
+
+  const grades = useMemo(() => {
+    const counts = new Map<string, number>();
+    scored.forEach((r) => { if (r.grade) counts.set(r.grade, (counts.get(r.grade) ?? 0) + 1); });
+    return [...counts.entries()].sort((a, b) => gradeOrder(a[0], b[0]));
+  }, [results]);
+
+  const rows = [...students].sort((a, b) => {
+    const ra = resultByStudent[a.studentId]?.rank ?? 9999;
+    const rb = resultByStudent[b.studentId]?.rank ?? 9999;
+    return ra - rb || studentName(a).localeCompare(studentName(b));
+  });
 
   function printReportCard(student: any) {
     const doc = new jsPDF();
@@ -494,25 +671,53 @@ function ResultsTab({ exam, classId, className, schoolName, students, onError }:
   }
 
   return (
-    <div className="table-wrap">
-      <table className="module-table">
-        <thead><tr><th>Student</th><th>Marks</th><th>%</th><th>Grade</th><th>Progress report</th><th></th></tr></thead>
-        <tbody>
-          {students.map((s) => {
-            const r = resultByStudent[s.studentId];
-            return (
-              <tr key={s.studentId}>
-                <td>{studentName(s)}</td>
-                <td>{r && r.totalMaxMarks ? `${r.totalMarksObtained ?? 0} / ${r.totalMaxMarks}` : '-'}</td>
-                <td>{r?.percentage ?? '-'}</td>
-                <td>{r?.grade ?? '-'}</td>
-                <td><span className={`status-pill ${reports[s.studentId] ? 'paid' : 'inactive'}`}>{reports[s.studentId] ? 'Written' : 'Missing'}</span></td>
-                <td><button className="secondary" onClick={() => printReportCard(s)}>Report card PDF</button></td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+    <div className="layout" style={{ gap: 16 }}>
+      <div className="kpi-row">
+        <Kpi label="Class average" icon={<Sigma size={18} />} value={avg == null ? '—' : `${avg}%`} sub={`${scored.length} of ${students.length} children with marks`}>
+          {avg != null && <Meter value={avg} label="Class average" />}
+        </Kpi>
+        <Kpi label="Top of the class" icon={<Trophy size={18} />} value={top ? `${top.percentage}%` : '—'} sub={top ? top.studentName : 'No marks yet'} />
+        <Kpi label="Progress reports" icon={<NotebookPen size={18} />} value={`${written} of ${students.length}`} sub={written === students.length ? 'All written' : `${students.length - written} still to write`}>
+          <Meter value={written} max={students.length || 1} status={written === students.length ? 'good' : undefined} label="Progress reports written" />
+        </Kpi>
+        <Kpi label="Children" icon={<Users size={18} />} value={students.length} sub={className} />
+      </div>
+
+      <div className="dash-grid">
+        <ChartCard className="span-4" title="Grade spread" subtitle="Children per grade"
+          table={{ columns: ['Grade', 'Children'], numeric: [false, true], rows: grades.map(([g, n]) => [g, n]) }}>
+          <BarList empty={loaded ? 'Grades appear once marks are entered.' : 'Loading…'}
+            items={grades.map(([g, n]) => ({ key: g, name: `Grade ${g}`, parts: [n], tip: `Grade ${g}: ${n} child${n === 1 ? '' : 'ren'}` }))} />
+        </ChartCard>
+
+        <section className="chart-card span-8">
+          <div className="chart-card-head"><div><h3>Results</h3><p>Ranked by percentage · download each child’s report card</p></div></div>
+          <div className="table-wrap">
+            <table className="module-table">
+              <thead><tr><th className="num">#</th><th>Child</th><th className="num">Marks</th><th>Percentage</th><th>Grade</th><th>Report</th><th></th></tr></thead>
+              <tbody>
+                {rows.map((s) => {
+                  const r = resultByStudent[s.studentId];
+                  const has = r && r.totalMaxMarks;
+                  return (
+                    <tr key={s.studentId}>
+                      <td className="num muted">{r?.rank ?? '—'}</td>
+                      <td><strong>{studentName(s)}</strong></td>
+                      <td className="num nowrap">{has ? `${r.totalMarksObtained ?? 0} / ${r.totalMaxMarks}` : '—'}</td>
+                      <td style={{ minWidth: 140 }}>
+                        {has ? <div className="inline-meter"><Meter value={r.percentage ?? 0} label={`${studentName(s)} percentage`} /><span>{r.percentage}%</span></div> : <span className="muted">—</span>}
+                      </td>
+                      <td>{r?.grade ? <span className="grade-badge">{r.grade}</span> : <span className="muted">—</span>}</td>
+                      <td><span className={`status-pill ${reports[s.studentId] ? 'paid' : 'inactive'}`}>{reports[s.studentId] ? 'Written' : 'Missing'}</span></td>
+                      <td><button type="button" className="secondary small" onClick={() => printReportCard(s)}><Download size={14} aria-hidden /> Report card</button></td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

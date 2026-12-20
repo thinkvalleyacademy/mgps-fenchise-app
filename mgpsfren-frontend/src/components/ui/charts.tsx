@@ -158,9 +158,7 @@ export function ColumnChart({ items, max = 100, unit = '%', reference, color = S
       <div className="col-plot">
         {ticks.map((t) => <i key={t} className="col-grid" style={{ bottom: `${(t / max) * 100}%` }} />)}
         {reference && (
-          <i className="col-ref" style={{ bottom: `${(reference.value / max) * 100}%` }}>
-            <em>{reference.label}</em>
-          </i>
+          <i className="col-ref" style={{ bottom: `${(reference.value / max) * 100}%` }} title={reference.label} />
         )}
         <div className="col-bars" role="img" aria-label={items.map((i) => `${i.label}: ${i.value}${unit}`).join(', ')}>
           {items.map((it) => (
@@ -170,7 +168,12 @@ export function ColumnChart({ items, max = 100, unit = '%', reference, color = S
           ))}
         </div>
         <div className="col-labels" aria-hidden>
-          {items.map((it, i) => <span key={it.key}>{i % every === 0 || i === items.length - 1 ? it.label : ''}</span>)}
+          {items.map((it, i) => {
+            const last = items.length - 1;
+            // Every n-th label, and always the last; drop an n-th label that would crowd the last.
+            const show = i === last || (i % every === 0 && last - i >= every);
+            return <span key={it.key}>{show ? it.label : ''}</span>;
+          })}
         </div>
       </div>
     </div>
