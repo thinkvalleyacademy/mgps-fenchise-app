@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { CalendarCheck, ChevronLeft, ChevronRight, GraduationCap, Wallet, Check, X, Clock, Quote } from 'lucide-react';
 import {
   fetchMyChildren,
   fetchChildAttendance,
@@ -8,17 +9,15 @@ import {
   type PortalAttendance,
   type PortalProgress
 } from '../api';
+import { Kpi, Meter, StatusIcon, STATUS_LABEL, attendanceStatus, inr, pct } from './ui/charts';
+import { initials } from './AppNav';
 
 type Tab = 'attendance' | 'fees' | 'progress';
 
 function isoDate(d: Date): string {
-  const offset = d.getTimezoneOffset() * 60000;
-  return new Date(d.getTime() - offset).toISOString().slice(0, 10);
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 }
-
-function currentMonth(): string {
-  return isoDate(new Date()).slice(0, 7);
-}
+const currentMonth = () => isoDate(new Date()).slice(0, 7);
 
 function monthRange(month: string): { from: string; to: string } {
   const [y, m] = month.split('-').map(Number);
@@ -27,193 +26,254 @@ function monthRange(month: string): { from: string; to: string } {
   const today = isoDate(new Date());
   return { from, to: lastDay > today ? today : lastDay };
 }
-
-function money(value: unknown): string {
-  const n = Number(value ?? 0);
-  return `₹${n.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+function shiftMonth(month: string, n: number): string {
+  const [y, m] = month.split('-').map(Number);
+  return isoDate(new Date(y, m - 1 + n, 1)).slice(0, 7);
 }
+const monthLabel = (month: string) => new Date(`${month}-01T00:00:00`).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+const nameInitials = (name: string) => { const p = name.trim().split(/\s+/); return initials(p[0], p.length > 1 ? p[p.length - 1] : ''); };
 
-const STATUS_LABEL: Record<string, string> = { PRESENT: 'Present', ABSENT: 'Absent', LEAVE: 'Leave' };
+const DAY_STATUS = {
+  PRESENT: { label: 'Present', short: 'P', icon: Check, cls: 'present' },
+  ABSENT: { label: 'Absent', short: 'A', icon: X, cls: 'absent' },
+  LEAVE: { label: 'Leave', short: 'L', icon: Clock, cls: 'leave' }
+} as const;
 
+/** A parent's view of one child: attendance calendar, fees, and progress reports. */
 export default function ParentPortalModule() {
   const [children, setChildren] = useState<ChildRef[] | null>(null);
   const [childId, setChildId] = useState('');
   const [tab, setTab] = useState<Tab>('attendance');
   const [month, setMonth] = useState(currentMonth());
   const [attendance, setAttendance] = useState<PortalAttendance | null>(null);
-  const [fees, setFees] = useState<any[]>([]);
-  const [progress, setProgress] = useState<PortalProgress[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [fees, setFees] = useState<any[] | null>(null);
+  const [progress, setProgress] = useState<PortalProgress[] | null>(null);
+  const [loadingAtt, setLoadingAtt] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
     fetchMyChildren()
-      .then(list => {
-        setChildren(list);
-        if (list.length > 0) setChildId(list[0].studentId);
-      })
-      .catch(err => {
-        setChildren([]);
-        setError(err instanceof Error ? err.message : 'Could not load your children');
-      });
+      .then((list) => { setChildren(list); if (list.length > 0) setChildId(list[0].studentId); })
+      .catch((err) => { setChildren([]); setError(err instanceof Error ? err.message : 'Could not load your children'); });
   }, []);
+
+  // Fees and progress feed the summary tiles, so load them up front for the chosen child.
+  useEffect(() => {
+    if (!childId) return;
+    setFees(null);
+    setProgress(null);
+    fetchChildFees(childId).then(setFees).catch(() => setFees([]));
+    fetchChildProgress(childId).then(setProgress).catch(() => setProgress([]));
+  }, [childId]);
 
   useEffect(() => {
     if (!childId) return;
-    setLoading(true);
+    setLoadingAtt(true);
     setError('');
-    const load = async () => {
-      if (tab === 'attendance') {
-        const { from, to } = monthRange(month);
-        setAttendance(await fetchChildAttendance(childId, from, to));
-      } else if (tab === 'fees') {
-        setFees(await fetchChildFees(childId));
-      } else {
-        setProgress(await fetchChildProgress(childId));
-      }
-    };
-    load()
-      .catch(err => setError(err instanceof Error ? err.message : 'Could not load details'))
-      .finally(() => setLoading(false));
-  }, [childId, tab, month]);
+    const { from, to } = monthRange(month);
+    fetchChildAttendance(childId, from, to)
+      .then(setAttendance)
+      .catch((err) => setError(err instanceof Error ? err.message : 'Could not load attendance'))
+      .finally(() => setLoadingAtt(false));
+  }, [childId, month]);
 
-  if (children === null) {
-    return <section className="module-panel"><p className="muted">Loading…</p></section>;
-  }
+  if (children === null) return <div className="card muted">Loading…</div>;
 
   if (children.length === 0) {
     return (
-      <section className="module-panel">
-        <p className="section-label">My Child</p>
-        {error && <p className="error-text">{error}</p>}
-        <div className="empty-state">
-          <strong>No child is linked to your account yet</strong>
-          <p>Please ask the school office to link your child to your login.</p>
-        </div>
-      </section>
+      <div className="empty-state">
+        <strong>No child is linked to your account yet</strong>
+        Please ask the school office to link your child to your login.
+        {error && <p className="error" style={{ marginTop: 10 }}>{error}</p>}
+      </div>
     );
   }
 
-  const child = children.find(c => c.studentId === childId);
-  const totalOutstanding = fees.reduce((sum, f) => sum + Number(f.outstandingBalance ?? 0), 0);
+  const child = children.find((c) => c.studentId === childId);
+  const feeTotals = (fees ?? []).reduce((t, f) => ({
+    due: t.due + Number(f.totalDueTillDate ?? f.amountDue ?? 0) + Number(f.fineAccrued ?? 0),
+    paid: t.paid + Number(f.amountPaid ?? 0),
+    balance: t.balance + Number(f.outstandingBalance ?? 0)
+  }), { due: 0, paid: 0, balance: 0 });
+  const latest = (progress ?? []).find((p) => p.marksObtained != null && p.maxMarks) ?? (progress ?? [])[0];
+  const marked = attendance ? attendance.presentDays + attendance.absentDays + attendance.leaveDays : 0;
+  const attSt = marked ? attendanceStatus(attendance!.attendancePercent) : undefined;
 
   return (
-    <section className="module-panel">
-      <div className="module-header">
-        <div>
-          <p className="section-label">My Child</p>
-          <h2>{child?.studentName ?? 'My Child'}</h2>
-          <p className="muted">
-            {child?.className ? `Class ${child.className}` : ''}
-            {child?.admissionNumber ? ` · Admission ${child.admissionNumber}` : ''}
+    <div className="layout" style={{ gap: 16 }}>
+      <section className="card child-head">
+        <span className="avatar lg" aria-hidden>{nameInitials(child?.studentName ?? '?')}</span>
+        <div style={{ minWidth: 0 }}>
+          <h2 style={{ margin: 0 }}>{child?.studentName ?? 'My Child'}</h2>
+          <p className="muted" style={{ margin: '2px 0 0' }}>
+            {[child?.className && `Class ${child.className}`, child?.admissionNumber && `Admission ${child.admissionNumber}`].filter(Boolean).join(' · ')}
           </p>
         </div>
         {children.length > 1 && (
-          <label>
-            Child
-            <select value={childId} onChange={e => setChildId(e.target.value)}>
-              {children.map(c => (
-                <option key={c.studentId} value={c.studentId}>{c.studentName}</option>
-              ))}
-            </select>
-          </label>
+          <div className="chips child-switch" role="radiogroup" aria-label="Child">
+            {children.map((c) => (
+              <button key={c.studentId} type="button" role="radio" aria-checked={c.studentId === childId}
+                className={`chip ${c.studentId === childId ? 'on' : ''}`} onClick={() => setChildId(c.studentId)}>
+                {c.studentName.split(' ')[0]}
+              </button>
+            ))}
+          </div>
         )}
+      </section>
+
+      <div className="kpi-row">
+        <Kpi label={`Attendance · ${monthLabel(month).split(' ')[0]}`} icon={<CalendarCheck size={18} />}
+          value={marked ? `${attendance!.attendancePercent}%` : '—'}
+          sub={attSt ? <span className="status-inline"><StatusIcon status={attSt} size={14} /> {STATUS_LABEL[attSt]} · {attendance!.presentDays} of {marked} days</span> : 'Not marked yet'}>
+          {attSt && <Meter value={attendance!.attendancePercent} status={attSt} label="Attendance" />}
+        </Kpi>
+        <Kpi label="Fees" icon={<Wallet size={18} />}
+          value={fees === null ? '…' : feeTotals.balance > 0 ? <span className="amount-due">{inr(feeTotals.balance)}</span> : <span className="amount-ok">Paid up</span>}
+          sub={fees === null ? '' : feeTotals.balance > 0 ? `still due · ${inr(feeTotals.paid)} paid` : `${inr(feeTotals.paid)} paid this session`}>
+          {fees !== null && feeTotals.due > 0 && <Meter value={pct(feeTotals.paid, feeTotals.due)} status={feeTotals.balance > 0 ? undefined : 'good'} label="Fees paid" />}
+        </Kpi>
+        <Kpi label="Latest result" icon={<GraduationCap size={18} />}
+          value={latest?.marksObtained != null && latest.maxMarks ? `${pct(latest.marksObtained, latest.maxMarks)}%` : latest ? 'Report ready' : '—'}
+          sub={latest ? `${latest.examName}${latest.grade ? ` · Grade ${latest.grade}` : ''}` : progress === null ? '' : 'Nothing published yet'} />
       </div>
 
-      <div className="tabs" role="tablist">
-        {(['attendance', 'fees', 'progress'] as Tab[]).map(t => (
-          <button key={t} type="button" className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>
+      <div className="tabs" role="tablist" style={{ justifySelf: 'start' }}>
+        {(['attendance', 'fees', 'progress'] as Tab[]).map((t) => (
+          <button key={t} type="button" role="tab" aria-selected={tab === t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>
             {t === 'attendance' ? 'Attendance' : t === 'fees' ? 'Fees' : 'Progress'}
           </button>
         ))}
       </div>
 
-      {error && <p className="error-text">{error}</p>}
-      {loading && <p className="muted">Loading…</p>}
+      {error && <p className="error" style={{ margin: 0 }}>{error}</p>}
 
-      {!loading && tab === 'attendance' && attendance && (
-        <div>
-          <label>
-            Month
-            <input type="month" value={month} max={currentMonth()} onChange={e => e.target.value && setMonth(e.target.value)} />
-          </label>
-          <div className="stats-grid attendance-stats">
-            <div className="stat"><span>Present</span><strong className="stat-value">{attendance.presentDays}</strong></div>
-            <div className="stat"><span>Absent</span><strong className="stat-value">{attendance.absentDays}</strong></div>
-            <div className="stat"><span>Leave</span><strong className="stat-value">{attendance.leaveDays}</strong></div>
-            <div className="stat"><span>Attendance</span><strong className="stat-value">{attendance.attendancePercent}%</strong></div>
+      {tab === 'attendance' && (
+        <section className="card">
+          <div className="month-nav">
+            <button type="button" className="icon-button" aria-label="Previous month" onClick={() => setMonth((m) => shiftMonth(m, -1))}><ChevronLeft size={18} /></button>
+            <strong>{monthLabel(month)}</strong>
+            <button type="button" className="icon-button" aria-label="Next month" disabled={month >= currentMonth()} onClick={() => setMonth((m) => shiftMonth(m, 1))}><ChevronRight size={18} /></button>
           </div>
-          {attendance.days.length === 0 ? (
-            <p className="muted">No attendance marked for this month yet.</p>
-          ) : (
-            <div className="table-wrap"><table className="module-table">
-              <thead><tr><th>Date</th><th>Status</th><th>Remarks</th></tr></thead>
-              <tbody>
-                {attendance.days.map(d => (
-                  <tr key={d.date}>
-                    <td>{new Date(d.date + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}</td>
-                    <td><span className="badge">{STATUS_LABEL[d.status] ?? d.status}</span></td>
-                    <td>{d.remarks ?? ''}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table></div>
-          )}
-        </div>
-      )}
-
-      {!loading && tab === 'fees' && (
-        <div>
-          <p><strong>Total outstanding:</strong> {money(totalOutstanding)}</p>
-          {fees.length === 0 ? (
-            <p className="muted">No fees assigned.</p>
-          ) : (
-            <div className="table-wrap"><table className="module-table">
-              <thead><tr><th>Fee</th><th>Due</th><th>Paid</th><th>Fine</th><th>Outstanding</th><th>Status</th></tr></thead>
-              <tbody>
-                {fees.map(f => (
-                  <tr key={f.id}>
-                    <td>{f.feeCategoryName}{f.recurrenceType === 'MONTHLY' ? ' (monthly)' : ''}</td>
-                    <td>{money(f.totalDueTillDate ?? f.amountDue)}</td>
-                    <td>{money(f.amountPaid)}</td>
-                    <td>{money(f.fineAccrued)}</td>
-                    <td>{money(f.outstandingBalance)}</td>
-                    <td><span className={`status-pill ${String(f.status ?? '').toLowerCase()}`}>{f.status}</span></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table></div>
-          )}
-        </div>
-      )}
-
-      {!loading && tab === 'progress' && (
-        <div>
-          {progress.length === 0 ? (
-            <p className="muted">No progress reports or results published yet.</p>
-          ) : (
-            progress.map(p => (
-              <div key={p.examId} className="card" style={{ marginBottom: 12 }}>
-                <h3>{p.examName}{p.examDate ? ` · ${new Date(p.examDate + 'T00:00:00').toLocaleDateString('en-IN')}` : ''}</h3>
-                {p.marksObtained != null && (
-                  <p><strong>Marks:</strong> {p.marksObtained}{p.maxMarks != null ? ` / ${p.maxMarks}` : ''}{p.grade ? ` · Grade ${p.grade}` : ''}</p>
-                )}
-                {p.ratings.length > 0 && (
-                  <div className="table-wrap"><table className="module-table">
-                    <thead><tr><th>Skill area</th><th>Rating</th></tr></thead>
-                    <tbody>
-                      {p.ratings.map(r => (
-                        <tr key={r.skillArea}><td>{r.skillArea}</td><td>{r.rating}</td></tr>
-                      ))}
-                    </tbody>
-                  </table></div>
-                )}
-                {p.overallRemarks && <p><strong>Teacher's remarks:</strong> {p.overallRemarks}</p>}
+          {loadingAtt || !attendance ? <p className="muted">Loading…</p> : (
+            <>
+              <AttendanceCalendar month={month} days={attendance.days} />
+              <div className="legend" style={{ marginTop: 12 }}>
+                <span><i className="cal-key present" />Present {attendance.presentDays}</span>
+                <span><i className="cal-key absent" />Absent {attendance.absentDays}</span>
+                <span><i className="cal-key leave" />Leave {attendance.leaveDays}</span>
               </div>
-            ))
+              {attendance.days.some((d) => d.remarks) && (
+                <div className="list-rows" style={{ marginTop: 12 }}>
+                  {attendance.days.filter((d) => d.remarks).map((d) => (
+                    <div key={d.date}>
+                      <span>{new Date(`${d.date}T00:00:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })} · {DAY_STATUS[d.status]?.label}</span>
+                      <span className="muted">{d.remarks}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </>
           )}
+        </section>
+      )}
+
+      {tab === 'fees' && (
+        <section className="card layout" style={{ gap: 14 }}>
+          {fees === null ? <p className="muted">Loading…</p> : fees.length === 0 ? <p className="muted">No fees assigned yet.</p> : (
+            <>
+              <div className="summary-strip">
+                <div><span>Due so far</span><strong>{inr(feeTotals.due)}</strong></div>
+                <div className="ok"><span>Paid</span><strong>{inr(feeTotals.paid)}</strong></div>
+                <div className={feeTotals.balance > 0 ? 'due' : 'ok'}><span>Balance</span><strong>{inr(feeTotals.balance)}</strong></div>
+              </div>
+              <div className="table-wrap">
+                <table className="module-table">
+                  <thead><tr><th>Fee</th><th className="num">Due so far</th><th className="num">Paid</th><th className="num">Balance</th><th>Status</th></tr></thead>
+                  <tbody>
+                    {fees.map((f) => {
+                      const bal = Number(f.outstandingBalance ?? 0);
+                      return (
+                        <tr key={f.id}>
+                          <td><strong>{f.feeCategoryName}</strong><div className="muted" style={{ fontSize: '0.78rem' }}>{f.recurrenceType === 'MONTHLY' ? 'Every month' : 'One-time'}{Number(f.fineAccrued) > 0 ? ` · late fine ${inr(f.fineAccrued)}` : ''}</div></td>
+                          <td className="num">{inr(Number(f.totalDueTillDate ?? f.amountDue ?? 0) + Number(f.fineAccrued ?? 0))}</td>
+                          <td className="num">{inr(f.amountPaid)}</td>
+                          <td className="num">{bal > 0 ? <span className="amount-due">{inr(bal)}</span> : inr(0)}</td>
+                          <td><span className={`status-pill ${bal > 0 ? 'due' : 'paid'}`}>{bal > 0 ? 'Due' : 'Paid'}</span></td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              {feeTotals.balance > 0 && <p className="note info" style={{ margin: 0 }}>Pay at the school office by cash, UPI or card. You’ll get a receipt for every payment.</p>}
+            </>
+          )}
+        </section>
+      )}
+
+      {tab === 'progress' && (
+        <div className="layout" style={{ gap: 12 }}>
+          {progress === null ? <div className="card muted">Loading…</div>
+            : progress.length === 0 ? <div className="empty-state"><strong>No reports yet</strong>Progress reports and results appear here once the teacher publishes them.</div>
+            : progress.map((p) => {
+              const score = p.marksObtained != null && p.maxMarks ? pct(p.marksObtained, p.maxMarks) : null;
+              return (
+                <section key={p.examId} className="card progress-card">
+                  <div className="progress-card-head">
+                    <div>
+                      <h3 style={{ margin: 0 }}>{p.examName}</h3>
+                      {p.examDate && <span className="muted" style={{ fontSize: '0.82rem' }}>{new Date(`${p.examDate}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>}
+                    </div>
+                    {p.grade && <span className="grade-badge lg">{p.grade}</span>}
+                  </div>
+                  {score != null && (
+                    <div className="inline-meter">
+                      <Meter value={score} label="Score" />
+                      <span className="nowrap"><strong>{p.marksObtained}</strong> / {p.maxMarks} · {score}%</span>
+                    </div>
+                  )}
+                  {p.ratings.length > 0 && (
+                    <ul className="rating-list">
+                      {p.ratings.map((r) => <li key={r.skillArea}><span>{r.skillArea}</span><span className="rating-pill">{r.rating}</span></li>)}
+                    </ul>
+                  )}
+                  {p.overallRemarks && (
+                    <blockquote className="teacher-note"><Quote size={16} aria-hidden /> {p.overallRemarks}</blockquote>
+                  )}
+                </section>
+              );
+            })}
         </div>
       )}
-    </section>
+    </div>
+  );
+}
+
+/** Month grid, Monday first. Each marked day shows a coloured cell and a letter (P / A / L). */
+function AttendanceCalendar({ month, days }: { month: string; days: PortalAttendance['days'] }) {
+  const [y, m] = month.split('-').map(Number);
+  const first = new Date(y, m - 1, 1);
+  const count = new Date(y, m, 0).getDate();
+  const lead = (first.getDay() + 6) % 7;
+  const byDate = new Map(days.map((d) => [d.date, d]));
+  const today = isoDate(new Date());
+  const cells: (number | null)[] = [...Array(lead).fill(null), ...Array.from({ length: count }, (_, i) => i + 1)];
+  return (
+    <div className="cal" role="grid" aria-label={`Attendance for ${monthLabel(month)}`}>
+      {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => <span key={d} className="cal-dow">{d}</span>)}
+      {cells.map((day, i) => {
+        if (day == null) return <span key={`x${i}`} />;
+        const iso = `${month}-${String(day).padStart(2, '0')}`;
+        const rec = byDate.get(iso);
+        const st = rec ? DAY_STATUS[rec.status] : null;
+        return (
+          <span key={iso} role="gridcell" className={`cal-day ${st?.cls ?? ''} ${iso === today ? 'today' : ''} ${iso > today ? 'future' : ''}`}
+            title={st ? `${st.label}${rec?.remarks ? ` — ${rec.remarks}` : ''}` : undefined} aria-label={`${day}${st ? `: ${st.label}` : ''}`}>
+            <span className="cal-num">{day}</span>
+            {st && <span className="cal-mark">{st.short}</span>}
+          </span>
+        );
+      })}
+    </div>
   );
 }

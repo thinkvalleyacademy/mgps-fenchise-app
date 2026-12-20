@@ -850,3 +850,52 @@ html { -webkit-text-size-adjust: 100%; }
   table[data-stack] .inline-meter { width: 60%; }
   table[data-stack] tfoot tr { background: var(--surface-2); }
 }
+
+/* My Child (parents) */
+.child-head { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.avatar.lg { width: 52px; height: 52px; font-size: 1.05rem; }
+.child-switch { margin-left: auto; }
+.month-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.month-nav .icon-button { border-color: var(--border-strong); background: var(--surface); }
+.month-nav .icon-button:disabled { opacity: 0.4; }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; max-width: 520px; margin: 0 auto; }
+.cal-dow { text-align: center; font-size: 0.72rem; font-weight: 650; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; padding-bottom: 2px; }
+.cal-day { aspect-ratio: 1; min-height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); display: grid; align-content: center; justify-items: center; gap: 1px; }
+.cal-num { font-size: 0.86rem; font-weight: 600; color: var(--text); }
+.cal-mark { font-size: 0.68rem; font-weight: 750; }
+.cal-day.present { background: var(--good-soft); border-color: #a9dcb1; } .cal-day.present .cal-mark { color: var(--good-text); }
+.cal-day.absent { background: var(--critical-soft); border-color: #f0b4b4; } .cal-day.absent .cal-mark { color: var(--critical-text); }
+.cal-day.leave { background: var(--warning-soft); border-color: #f3d68a; } .cal-day.leave .cal-mark { color: var(--warning-text); }
+.cal-day.today { box-shadow: 0 0 0 2px var(--accent-strong); }
+.cal-day.future .cal-num { color: var(--faint); }
+.cal-key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.cal-key.present { background: var(--good); } .cal-key.absent { background: var(--critical); } .cal-key.leave { background: var(--warning); }
+.progress-card { display: grid; gap: 14px; }
+.progress-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.grade-badge.lg { min-width: 44px; padding: 6px 10px; font-size: 1.05rem; }
+.rating-list { list-style: none; margin: 0; padding: 0; display: grid; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.rating-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 12px; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+.rating-list li:last-child { border-bottom: 0; }
+.rating-list li:nth-child(even) { background: var(--surface-2); }
+.rating-pill { padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 650; font-size: 0.8rem; white-space: nowrap; }
+.teacher-note { margin: 0; padding: 12px 14px; border-left: 3px solid var(--accent-strong); background: var(--surface-2); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: var(--text); font-size: 0.92rem; line-height: 1.5; }
+.teacher-note svg { color: var(--accent); vertical-align: -2px; margin-right: 4px; }
+
+/* Teacher today */
+.today-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.today-card { display: grid; gap: 16px; align-content: start; }
+.today-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.today-block { display: grid; gap: 8px; justify-items: start; }
+.today-block > .seg-bar { width: 100%; }
+.today-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 650; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.lesson-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; width: 100%; }
+.lesson-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.9rem; }
+.lesson-list li svg { flex-shrink: 0; margin-top: 2px; color: var(--faint); }
+.lesson-list li.done svg { color: var(--good); }
+.lesson-list li.done span { color: var(--muted); text-decoration: line-through; }
+@media (max-width: 560px) {
+  .today-grid { grid-template-columns: 1fr; }
+  .child-switch { margin-left: 0; width: 100%; }
+  .cal { gap: 4px; }
+  .cal-day { border-radius: 8px; min-height: 0; }
+}

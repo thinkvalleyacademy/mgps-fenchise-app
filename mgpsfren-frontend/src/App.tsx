@@ -343,7 +343,8 @@ export default function App() {
       STUDENT: ['My Child', 'Timetable', 'Communication']
     };
     // Union across every role the user holds, in a stable order.
-    const order = [...moduleMap.SUPER_ADMIN, ...schoolAdmin, 'My Child'];
+    // The first granted module is where the user lands: Dashboard for staff, My Child for families.
+    const order = ['Dashboard', 'My Child', ...moduleMap.SUPER_ADMIN, ...schoolAdmin];
     const granted = new Set(roles.flatMap((role) => moduleMap[role] ?? []));
     const modules = order.filter((m, i) => granted.has(m) && order.indexOf(m) === i);
     return modules.length > 0 ? modules : ['Dashboard'];
