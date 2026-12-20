@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Search, HandCoins, Plus, BadgePercent, Phone, Users } from 'lucide-react';
 import {
   applyFeeDiscount, assignFeeToStudent, fetchClasses, fetchFeeReport, fetchFeeStructures, fetchStudentFees, fetchStudents, type FeeDueRow
@@ -40,6 +40,7 @@ export default function FeeCollection({ schoolId, yearId, focusStudentId, onFocu
   const [filter, setFilter] = useState<Filter>('due');
   const [selected, setSelected] = useState<any | null>(null);
   const [fees, setFees] = useState<any[] | null>(null);
+  const panelRef = useRef<HTMLElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [discountFor, setDiscountFor] = useState<any | null>(null);
   const [showAddFee, setShowAddFee] = useState(false);
@@ -61,9 +62,17 @@ export default function FeeCollection({ schoolId, yearId, focusStudentId, onFocu
 
   const openStudent = useCallback(async (s: any) => {
     setSelected(s);
+    // On phones the student's fees sit below the list: bring them into view.
+    if (window.matchMedia('(max-width: 960px)').matches) {
+      requestAnimationFrame(() => panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    }
     setFees(null);
     try {
-      setFees(await fetchStudentFees(idOf(s), yearId));
+      const list = await fetchStudentFees(idOf(s), yearId);
+      // Stable order: monthly fees first, then by name, so lines don't jump after a save.
+      setFees([...list].sort((a: any, b: any) =>
+        Number(b.recurrenceType === 'MONTHLY') - Number(a.recurrenceType === 'MONTHLY')
+        || String(a.feeCategoryName ?? '').localeCompare(String(b.feeCategoryName ?? ''))));
     } catch {
       setError('Could not load this student’s fees.');
       setFees([]);
@@ -142,7 +151,7 @@ export default function FeeCollection({ schoolId, yearId, focusStudentId, onFocu
       </aside>
 
       {/* ------------------------------------------------ selected student */}
-      <section className="layout" style={{ minWidth: 0 }}>
+      <section ref={panelRef} className="layout" style={{ minWidth: 0, scrollMarginTop: 72 }}>
         {error && <p className="error">{error}</p>}
         {!selected ? (
           <div className="empty-state" style={{ padding: 48 }}>
