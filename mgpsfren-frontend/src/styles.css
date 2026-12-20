@@ -899,3 +899,10 @@ html { -webkit-text-size-adjust: 100%; }
   .cal { gap: 4px; }
   .cal-day { border-radius: 8px; min-height: 0; }
 }
+
+/* Phones: an odd last tile or summary cell takes the full row instead of leaving a gap. */
+@media (max-width: 560px) {
+  .kpi-row > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+.summary-strip > :last-child:nth-child(odd):not(:first-child) { grid-column: 1 / -1; }
+@media (min-width: 561px) { .summary-strip > :last-child:nth-child(odd):not(:first-child) { grid-column: auto; } }

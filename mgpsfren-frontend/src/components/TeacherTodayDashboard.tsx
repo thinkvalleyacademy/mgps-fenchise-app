@@ -72,11 +72,11 @@ export default function TeacherTodayDashboard({ schoolId, onOpen }: { schoolId: 
         <>
           {weekend && <p className="note info" style={{ margin: 0 }}>It’s the weekend — no register or lessons today.</p>}
           <div className="kpi-row">
-            <Kpi label="Registers taken" icon={<ClipboardCheck size={18} />} value={`${registersDone} of ${withKids.length}`}
-              sub={withKids.length === 0 ? 'No children in your classes yet' : registersDone === withKids.length ? 'All done for today' : `${withKids.length - registersDone} class${withKids.length - registersDone === 1 ? '' : 'es'} to mark`}>
-              {withKids.length > 0 && <Meter value={registersDone} max={withKids.length} status={registersDone === withKids.length ? 'good' : undefined} label="Registers taken" />}
+            <Kpi label="Registers taken" icon={<ClipboardCheck size={18} />} value={weekend ? '—' : `${registersDone} of ${withKids.length}`}
+              sub={weekend ? 'No register on the weekend' : withKids.length === 0 ? 'No children in your classes yet' : registersDone === withKids.length ? 'All done for today' : `${withKids.length - registersDone} class${withKids.length - registersDone === 1 ? '' : 'es'} to mark`}>
+              {withKids.length > 0 && !weekend && <Meter value={registersDone} max={withKids.length} status={registersDone === withKids.length ? 'good' : undefined} label="Registers taken" />}
             </Kpi>
-            <Kpi label="Present today" icon={<Users size={18} />} value={`${present} of ${children}`} sub={`across ${list.length} class${list.length === 1 ? '' : 'es'}`} />
+            <Kpi label="Present today" icon={<Users size={18} />} value={weekend ? '—' : `${present} of ${children}`} sub={`across ${list.length} class${list.length === 1 ? '' : 'es'}`} />
             <Kpi label="Lessons done" icon={<BookOpenCheck size={18} />} value={periods.length ? `${lessonsDone} of ${periods.length}` : '—'}
               sub={periods.length ? 'from today’s plans' : 'No lessons planned today'}>
               {periods.length > 0 && <Meter value={lessonsDone} max={periods.length} status={lessonsDone === periods.length ? 'good' : undefined} label="Lessons done" />}
@@ -93,7 +93,7 @@ export default function TeacherTodayDashboard({ schoolId, onOpen }: { schoolId: 
                 <article key={c.classId} className="card today-card">
                   <div className="today-card-head">
                     <h3 style={{ margin: 0 }}>{c.name}</h3>
-                    {total > 0 && <span className={`status-pill ${done ? 'paid' : 'pending'}`}>{done ? 'Register done' : 'Register to do'}</span>}
+                    {total > 0 && !weekend && <span className={`status-pill ${done ? 'paid' : 'pending'}`}>{done ? 'Register done' : 'Register to do'}</span>}
                   </div>
 
                   <div className="today-block">
