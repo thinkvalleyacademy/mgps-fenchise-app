@@ -825,3 +825,28 @@ html { -webkit-text-size-adjust: 100%; }
   .report-export button { flex: 1; justify-content: center; }
 }
 @keyframes dlg-sheet { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ------------------------------------------------------------------ Tables as cards (phones)
+   Each row becomes a card: first cell is the title, the rest are "label  value" lines.
+   Add .keep-table to a table that must stay a grid (e.g. a timetable). */
+@media (max-width: 600px) {
+  .table-wrap[data-stack] { overflow: visible; background: var(--surface); }
+  table[data-stack] { min-width: 0 !important; width: 100%; }
+  table[data-stack] thead { display: none; }
+  table[data-stack], table[data-stack] tbody, table[data-stack] tfoot,
+  table[data-stack] tr, table[data-stack] td { display: block; width: 100%; }
+  table[data-stack] tr { padding: 12px 14px; border-bottom: 1px solid var(--border); }
+  table[data-stack] tbody tr:last-child { border-bottom: 0; }
+  table[data-stack] td { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0; border: 0; text-align: right; min-height: 0; white-space: normal; }
+  table[data-stack] td > * { max-width: 70%; }
+  table[data-stack] td::before { content: attr(data-label); flex-shrink: 0; color: var(--muted); font-size: 0.72rem; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; text-align: left; }
+  table[data-stack] td[data-label=""]::before { content: none; }
+  table[data-stack] td[data-label=""] { justify-content: flex-end; }
+  table[data-stack] td:first-child { display: block; text-align: left; padding-bottom: 6px; font-size: 0.98rem; }
+  table[data-stack] td:first-child::before { content: none; }
+  table[data-stack] td:first-child > * { max-width: none; }
+  table[data-stack] td:empty { display: none; }
+  table[data-stack] td input:not([type=checkbox]), table[data-stack] td select { max-width: 60%; }
+  table[data-stack] .inline-meter { width: 60%; }
+  table[data-stack] tfoot tr { background: var(--surface-2); }
+}
