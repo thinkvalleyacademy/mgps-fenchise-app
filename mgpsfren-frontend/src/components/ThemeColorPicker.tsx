@@ -32,7 +32,7 @@ export default function ThemeColorPicker({ value, onChange }: { value: string; o
         <span className="theme-preview-badge" style={{ color: rgb(shades.accent), borderColor: rgb(shades.accent) }}>Badge</span>
         <span
           className="theme-preview-button"
-          style={{ background: `linear-gradient(135deg, ${rgb(shades.accent)}, ${rgb(shades.strong)})`, color: shades.onAccent }}
+          style={{ background: rgb(shades.strong), color: shades.onAccent }}
         >
           Button
         </span>

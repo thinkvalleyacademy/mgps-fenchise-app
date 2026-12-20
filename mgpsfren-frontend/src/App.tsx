@@ -15,10 +15,13 @@ import TeacherTodayDashboard from './components/TeacherTodayDashboard';
 import { ClassScheduleModule } from './components/ClassScheduleModule';
 import TimetableUploadsModule from './components/TimetableUploadsModule';
 import SchoolThemeCard from './components/SchoolThemeCard';
+import SchoolDashboard from './components/SchoolDashboard';
 import StudentProfilePanel from './components/StudentProfilePanel';
 import HousesDepartmentsModule from './components/HousesDepartmentsModule';
 import { StaffAttendanceRegister, StaffLeavePanel } from './components/StaffAttendanceLeave';
 import { applySchoolTheme } from './theme';
+import { Menu } from 'lucide-react';
+import { Sidebar, MODULE_SUBTITLES, initials } from './components/AppNav';
 
 // The period-by-period timetable builder is kept for later; schools upload a timetable file for now.
 const ADVANCED_TIMETABLE = import.meta.env.VITE_ENABLE_ADVANCED_TIMETABLE === 'true';
@@ -29,6 +32,11 @@ function rolesOf(profile: { role?: string; roles?: string[] } | null | undefined
   const all = new Set<string>(profile.roles ?? []);
   if (profile.role) all.add(profile.role);
   return Array.from(all);
+}
+
+function greeting(): string {
+  const h = new Date().getHours();
+  return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
 }
 
 function formatRole(role: string): string {
@@ -172,6 +180,7 @@ export default function App() {
   const [availableModules, setAvailableModules] = useState<string[]>([]);
   const [selectedModule, setSelectedModule] = useState<string>(() => sessionStorage.getItem('mgps-module') ?? 'Dashboard');
   const [linkUser, setLinkUser] = useState<any | null>(null);
+  const [navOpen, setNavOpen] = useState(false);
   const [schoolView, setSchoolView] = useState<'list' | 'create' | 'edit' | 'view'>('list');
   const [selectedSchoolId, setSelectedSchoolId] = useState<string | null>(null);
   const [detailTab, setDetailTab] = useState<'overview' | 'users' | 'subscription' | 'activity'>('overview');
@@ -649,7 +658,7 @@ export default function App() {
 
             {schoolView === 'view' && selectedSchool && (
               <div className="detail-view">
-                <div style={{ display: 'flex', gap: 12, marginBottom: 24, borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+                <div style={{ display: 'flex', gap: 12, marginBottom: 24, borderBottom: '1px solid var(--border)' }}>
                   <button className={`nav-item ${detailTab === 'overview' ? 'active' : ''}`} onClick={() => setDetailTab('overview')} style={{ border: 'none', background: 'transparent', padding: '12px 0', marginRight: 24, borderBottom: detailTab === 'overview' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Overview</button>
                   <button className={`nav-item ${detailTab === 'users' ? 'active' : ''}`} onClick={() => setDetailTab('users')} style={{ border: 'none', background: 'transparent', padding: '12px 0', marginRight: 24, borderBottom: detailTab === 'users' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Users</button>
                   <button className={`nav-item ${detailTab === 'subscription' ? 'active' : ''}`} onClick={() => setDetailTab('subscription')} style={{ border: 'none', background: 'transparent', padding: '12px 0', marginRight: 24, borderBottom: detailTab === 'subscription' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Subscription</button>
@@ -783,27 +792,20 @@ export default function App() {
           return <TeacherTodayDashboard schoolId={schoolId} onOpen={setSelectedModule} />;
         }
         if (authProfile?.schoolId) {
+          const canManage = myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL'].includes(r));
           return (
-            <section className="module-panel">
-              <div className="module-header">
-                <div>
-                  <p className="section-label">Dashboard</p>
-                  <h2>Tenant activity and operational counts</h2>
-                </div>
-                <span className="badge">{tenantOverview?.school.schoolName ?? 'Tenant'}</span>
-              </div>
-              <TenantDashboardCards dashboard={tenantOverview?.dashboard} />
-              {myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL'].includes(r)) && (
+            <SchoolDashboard schoolId={authProfile.schoolId} counts={tenantOverview?.dashboard} onOpen={setSelectedModule}>
+              {canManage && (
                 <SchoolThemeCard
                   schoolId={authProfile.schoolId}
                   themeColor={tenantOverview?.school.themeColor}
                   onSaved={(color) => setTenantOverview((cur) => cur ? { ...cur, school: { ...cur.school, themeColor: color } } : cur)}
                 />
               )}
-            </section>
+            </SchoolDashboard>
           );
         }
-        return <FranchiseDashboard schools={schools} onOpenReports={() => setSelectedModule('Reports')} />;
+        return <FranchiseDashboard schools={schools} onOpen={setSelectedModule} />;
 
       case 'User Management':
         return renderUserManagementPanel();
@@ -828,7 +830,7 @@ export default function App() {
             </div>
 
             {showPlanForm && (
-              <form onSubmit={handleCreatePlan} style={{ display: 'grid', gap: 12, marginBottom: 20, padding: 16, borderRadius: 12, background: 'rgba(255,255,255,0.04)' }}>
+              <form onSubmit={handleCreatePlan} style={{ display: 'grid', gap: 12, marginBottom: 20, padding: 16, borderRadius: 12, background: 'var(--surface-2)' }}>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
                   <label style={{ display: 'grid', gap: 6 }}>
                     <span>Plan name</span>
@@ -870,7 +872,7 @@ export default function App() {
                     <span className="badge">{plan.planId.toUpperCase()}</span>
                   </div>
                   <p>{plan.description}</p>
-                  <div style={{ margin: '16px 0', borderTop: '1px solid rgba(255,255,255,0.05)', paddingTop: 12 }}>
+                  <div style={{ margin: '16px 0', borderTop: '1px solid var(--border)', paddingTop: 12 }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
                       <span>Students</span>
                       <strong>{plan.maxStudents?.toLocaleString()}</strong>
@@ -1194,23 +1196,15 @@ export default function App() {
 
   if (isSetupRoute) {
     return (
-      <div className="app-shell">
-        <div className="ambient ambient-a" />
-        <div className="ambient ambient-b" />
-
-        <header className="topbar">
-          <div>
-            <p className="eyebrow">MGPS System Setup</p>
-            <h1>Super Admin bootstrap</h1>
+      <div className="auth-page">
+        <main className="auth-main wide">
+          <div className="auth-brand">
+            <span className="brand-mark" aria-hidden>MG</span>
+            <div>
+              <strong>MGPS System Setup</strong>
+              <span>{setupStatus?.hasSuperAdmin ? 'A super admin already exists' : 'Create the first super admin account'}</span>
+            </div>
           </div>
-
-          <div className="topbar-status">
-            <span className="dot" />
-            <span>{setupStatus?.hasSuperAdmin ? 'A Super Admin already exists' : 'Create the first Super Admin account'}</span>
-          </div>
-        </header>
-
-        <main className="layout">
           <section className="card form-panel">
             <div className="card-header">
               <div>
@@ -1306,23 +1300,15 @@ export default function App() {
 
   if (!authProfile) {
     return (
-      <div className="app-shell">
-        <div className="ambient ambient-a" />
-        <div className="ambient ambient-b" />
-
-        <header className="topbar">
-          <div>
-            <p className="eyebrow">MGPS Franchise Console</p>
-            <h1>Login to continue</h1>
+      <div className="auth-page">
+        <main className="auth-main">
+          <div className="auth-brand">
+            <span className="brand-mark" aria-hidden>MG</span>
+            <div>
+              <strong>MGPS School Portal</strong>
+              <span>Sign in to continue</span>
+            </div>
           </div>
-
-          <div className="topbar-status">
-            <span className="dot" />
-            <span>Enter your credentials to access the dashboard.</span>
-          </div>
-        </header>
-
-        <main className="layout">
           <LoginModule
             loginForm={loginForm}
             updateLoginField={updateLoginField}
@@ -1337,75 +1323,48 @@ export default function App() {
 
   return (
     <AuthContext.Provider value={{ user: authProfile, token: accessToken }}>
-      <div className="app-shell">
-        <div className="ambient ambient-a" />
-        <div className="ambient ambient-b" />
+      <div className={`app-shell ${navOpen ? 'nav-open' : ''}`}>
+        <Sidebar
+          modules={availableModules}
+          selected={selectedModule}
+          onSelect={(m) => { setSelectedModule(m); setNavOpen(false); window.scrollTo({ top: 0 }); }}
+          brand={{
+            name: authProfile.schoolId ? (tenantOverview?.school.schoolName ?? 'Loading school…') : 'MGPS Franchise',
+            sub: authProfile.schoolId ? [tenantOverview?.school.city, 'School portal'].filter(Boolean).join(' · ') : 'Head office console',
+            logo: authProfile.schoolId && tenantOverview?.school.logoUrl ? resolveLogoUrl(tenantOverview.school.logoUrl) : undefined
+          }}
+          user={{
+            name: `${authProfile.firstName ?? ''} ${authProfile.lastName ?? ''}`.trim() || authProfile.email,
+            roleLabel: rolesOf(authProfile).map(formatRole).join(', '),
+            initials: initials(authProfile.firstName, authProfile.lastName)
+          }}
+          onLogout={logout}
+          onClose={() => setNavOpen(false)}
+        />
+        <div className="sidebar-backdrop" onClick={() => setNavOpen(false)} />
 
-        <header className="topbar">
-          <div className="brand">
-            {authProfile.schoolId && tenantOverview?.school.logoUrl ? (
-              <img src={resolveLogoUrl(tenantOverview.school.logoUrl)} alt="School logo" className="school-logo" />
-            ) : null}
-            <div>
-              <p className="eyebrow">{authProfile.schoolId ? (tenantOverview?.school.schoolName ?? 'Loading school...') : 'MGPS Franchise Console'}</p>
-              <h1>Welcome back, {authProfile.firstName}</h1>
-            </div>
-          </div>
-
-          <div className="topbar-status">
-            <span className="dot" />
-            <span>{`Your role${rolesOf(authProfile).length > 1 ? 's' : ''}: ${rolesOf(authProfile).map(formatRole).join(', ')}`}</span>
-          </div>
-
-          <div className="topbar-actions">
-            <button type="button" className="secondary" onClick={logout}>
-              Logout
-            </button>
-          </div>
-        </header>
-
-        <main className="dashboard-frame">
-          <aside className="sidebar card">
-            <div className="sidebar-header">
+        <div className="main-area">
+          <header className="topbar">
+            <div className="page-title">
+              <button type="button" className="icon-button menu-toggle" onClick={() => setNavOpen(true)} aria-label="Open menu"><Menu size={20} /></button>
               <div>
-                <p className="section-label">Navigation</p>
-                <h3>Modules</h3>
+                <h1>{selectedModule === 'Dashboard' ? `${greeting()}, ${authProfile.firstName ?? ''}`.trim() : selectedModule}</h1>
+                <p className="page-sub">
+                  {selectedModule === 'Dashboard'
+                    ? new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+                    : MODULE_SUBTITLES[selectedModule] ?? moduleDefinitions[selectedModule]?.description}
+                </p>
               </div>
             </div>
-
-            <div className="nav-list">
-              {availableModules.map((moduleName) => (
-                <button
-                  key={moduleName}
-                  type="button"
-                  className={`nav-item ${moduleName === selectedModule ? 'active' : ''}`}
-                  onClick={() => setSelectedModule(moduleName)}
-                >
-                  <span>{moduleName}</span>
-                  <span>{moduleName === selectedModule ? '●' : '○'}</span>
-                </button>
-              ))}
+            <div className="topbar-meta">
+              <span className="badge hide-sm">{rolesOf(authProfile).map(formatRole).join(' · ')}</span>
             </div>
+          </header>
 
-            <div className="sidebar-footer">
-              <p className="section-label">Current module</p>
-              <strong>{selectedModule}</strong>
-            </div>
-          </aside>
-
-          <section className="module-shell">
-            <div className="module-banner card">
-              <div>
-                <p className="section-label">{selectedModule}</p>
-                <h2>{moduleDefinitions[selectedModule]?.description ?? 'Manage your selected workflow.'}</h2>
-              </div>
-              <span className="badge">{selectedModule}</span>
-            </div>
-
+          <main className="module-shell">
             {renderModuleContent()}
-          </section>
-        </main>
-
+          </main>
+        </div>
       </div>
     </AuthContext.Provider>
   );
@@ -1612,7 +1571,7 @@ function StudentManagementModule({ schoolId, school }: { schoolId: string; schoo
               </label>
             )}
             {editingStudentId && (
-              <div style={{ gridColumn: '1 / -1', padding: '12px 14px', background: 'rgba(255,255,255,0.04)', borderRadius: 8 }}>
+              <div style={{ gridColumn: '1 / -1', padding: '12px 14px', background: 'var(--surface-2)', borderRadius: 8 }}>
                 <p className="hint">Admission number and class/section cannot be changed from this quick edit form.</p>
               </div>
             )}
@@ -1623,7 +1582,7 @@ function StudentManagementModule({ schoolId, school }: { schoolId: string; schoo
               <p className="section-label">Applicable Fees</p>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 10, marginTop: 8 }}>
                 {availableFees.map(fee => (
-                  <label key={fee.id} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: 8, background: 'rgba(255,255,255,0.03)', borderRadius: 4, cursor: 'pointer' }}>
+                  <label key={fee.id} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: 8, background: 'var(--surface-2)', borderRadius: 4, cursor: 'pointer' }}>
                     <input type="checkbox" checked={selectedFeeIds.includes(fee.id)} onChange={() => toggleFee(fee.id)} />
                     <div>
                       <strong style={{ display: 'block', fontSize: '0.9rem' }}>{fee.feeCategoryName}</strong>
@@ -1833,7 +1792,7 @@ function StaffManagementModule({ schoolId }: { schoolId: string }) {
             <label>Joining Date <input type="date" value={form.joiningDate} onChange={e => setForm({ ...form, joiningDate: e.target.value })} required /></label>
           </div>
           {editingStaffId && (
-            <div style={{ marginTop: 12, padding: 12, background: 'rgba(255,255,255,0.04)', borderRadius: 8 }}>
+            <div style={{ marginTop: 12, padding: 12, background: 'var(--surface-2)', borderRadius: 8 }}>
               <p className="hint">Employee code is generated automatically by the backend and cannot be changed here.</p>
             </div>
           )}

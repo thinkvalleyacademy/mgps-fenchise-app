@@ -598,7 +598,7 @@ export default function FeeManagementModule({ schoolId }: FeeManagementModulePro
                   </div>
 
                   {showAssignForm && (
-                      <form onSubmit={handleAssignFee} style={{ marginBottom: 20, padding: 16, background: 'rgba(255,255,255,0.03)', borderRadius: 8 }}>
+                      <form onSubmit={handleAssignFee} style={{ marginBottom: 20, padding: 16, background: 'var(--surface-2)', borderRadius: 8 }}>
                           <div style={{ display: 'flex', gap: 12, alignItems: 'flex-end' }}>
                               <label style={{ flex: 1 }}>
                                   Select Fee to Assign
@@ -667,7 +667,7 @@ export default function FeeManagementModule({ schoolId }: FeeManagementModulePro
                 </div>
 
                 {showDiscountForm && (
-                    <div className="modal-overlay" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.8)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
+                    <div className="modal-overlay" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(16, 24, 40, 0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
                         <form className="card" style={{ width: '400px' }} onSubmit={handleApplyDiscount}>
                             <h3>Apply Fee Waiver / Discount</h3>
                             <div className="form-grid" style={{ gridTemplateColumns: '1fr' }}>
@@ -720,7 +720,7 @@ export default function FeeManagementModule({ schoolId }: FeeManagementModulePro
                               </thead>
                               <tbody>
                                   {classReports.map(cr => (
-                                      <tr key={cr.classId} onClick={() => setSelectedClassId(cr.classId)} style={{ cursor: 'pointer', background: selectedClassId === cr.classId ? 'rgba(255,255,255,0.05)' : '' }}>
+                                      <tr key={cr.classId} onClick={() => setSelectedClassId(cr.classId)} style={{ cursor: 'pointer', background: selectedClassId === cr.classId ? 'var(--accent-soft)' : '' }}>
                                           <td><strong>{cr.className}</strong></td>
                                           <td>₹{cr.totalExpected.toLocaleString()}</td>
                                           <td style={{ color: 'var(--accent)' }}>₹{cr.totalCollected.toLocaleString()}</td>

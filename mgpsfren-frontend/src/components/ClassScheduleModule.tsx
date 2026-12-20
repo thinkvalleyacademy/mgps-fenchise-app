@@ -576,7 +576,7 @@ export function ClassScheduleModule({ schoolId }: ClassScheduleModuleProps) {
         .schedule-filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
         .schedule-filters select { min-width: 150px; }
         .schedule-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
-        .period-setup { border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 8px; padding: 14px; margin-bottom: 14px; background: rgba(15, 23, 42, 0.18); }
+        .period-setup { border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 8px; padding: 14px; margin-bottom: 14px; background: var(--surface-2); }
         .period-header h3 { margin: 0 0 12px; color: var(--text); }
         .period-form { display: grid; grid-template-columns: minmax(100px, 1fr) 90px 130px 130px auto; gap: 10px; align-items: end; }
         .period-form label { color: var(--muted); font-size: 0.86rem; font-weight: 700; }
@@ -585,7 +585,7 @@ export function ClassScheduleModule({ schoolId }: ClassScheduleModuleProps) {
         .period-chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(148, 163, 184, 0.25); color: var(--text); }
         .period-chip span { color: var(--muted); }
         .period-chip button { border: 1px solid rgba(248, 113, 113, 0.5); background: rgba(248, 113, 113, 0.12); color: #fecaca; border-radius: 6px; padding: 4px 7px; cursor: pointer; }
-        .schedule-grid { border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 8px; overflow: hidden; background: rgba(15, 23, 42, 0.18); }
+        .schedule-grid { border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 8px; overflow: hidden; background: var(--surface-2); }
         .schedule-grid.spreadsheet { display: grid; gap: 0; }
         .grid-row { display: grid; grid-template-columns: minmax(140px, 1fr) repeat(4, minmax(120px, 1fr)) 100px; border-bottom: 1px solid rgba(148, 163, 184, 0.2); }
         .grid-row:last-child { border-bottom: 0; }
@@ -613,8 +613,8 @@ export function ClassScheduleModule({ schoolId }: ClassScheduleModuleProps) {
         .slot-actions button { border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; border-radius: 6px; padding: 5px 8px; cursor: pointer; }
         .add-slot-btn { min-width: 92px; height: 38px; border-radius: 8px; border: 1px dashed rgba(148, 163, 184, 0.8); color: var(--text); background: rgba(255, 255, 255, 0.08); cursor: pointer; }
         .empty-day, .schedule-empty { color: var(--muted); padding: 8px 0; }
-        .schedule-modal-overlay { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.7); display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 1000; }
-        .schedule-modal { width: min(520px, 100%); max-height: 90vh; overflow: auto; background: #111827; color: #f8fafc; border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 8px; padding: 20px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42); }
+        .schedule-modal-overlay { position: fixed; inset: 0; background: rgba(16, 24, 40, 0.45); display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 1000; }
+        .schedule-modal { width: min(520px, 100%); max-height: 90vh; overflow: auto; background: var(--surface); color: var(--text); border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 8px; padding: 20px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42); }
         .schedule-modal h3 { margin-top: 0; color: #ffffff; }
         .schedule-modal .form-group { margin-bottom: 14px; }
         .schedule-modal .form-group label { display: block; margin-bottom: 6px; color: #e5e7eb; font-weight: 700; }

@@ -161,14 +161,10 @@ export default function LoginModule({
   return (
     <section className="card form-panel">
       <div className="card-header">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div className="logo-placeholder" style={{ width: 40, height: 40, background: 'var(--accent)', borderRadius: '10px' }}></div>
-          <div>
-            <p className="section-label">MGPS Ecosystem</p>
-            <h3>{loginMode === 'client' ? 'Client Login' : 'Partner Login'}</h3>
-          </div>
+        <div>
+          <h2>{loginMode === 'client' ? 'Head office sign in' : 'School sign in'}</h2>
+          <p className="hint" style={{ marginTop: 4 }}>Use the email and password your school gave you.</p>
         </div>
-        <span className="badge">Secure</span>
       </div>
 
       <form onSubmit={handleLoginSubmit}>
@@ -266,7 +262,7 @@ export default function LoginModule({
           )}
         </div>
 
-        <div style={{ marginTop: '24px', padding: '16px', borderRadius: '12px', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)' }}>
+        <div style={{ marginTop: '24px', padding: '16px', borderRadius: '12px', background: 'var(--surface-2)', border: '1px solid var(--border)' }}>
           <p className="hint" style={{ margin: 0, fontSize: '0.8rem' }}>
             <strong>Security Notice:</strong> This session is encrypted. If you are an admin of a franchise school, please provide your school code for direct access.
           </p>

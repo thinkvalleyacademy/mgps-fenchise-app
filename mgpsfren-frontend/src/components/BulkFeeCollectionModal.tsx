@@ -212,7 +212,7 @@ export default function BulkFeeCollectionModal({ student, studentFees, schoolId,
                     <button type="button" onClick={onClose} style={{ background: 'none', border: 'none', color: 'var(--text)', fontSize: '1.5rem', cursor: 'pointer' }}>&times;</button>
                 </div>
 
-                <div style={{ background: 'rgba(255,255,255,0.03)', padding: 12, borderRadius: 8, marginBottom: 20, display: 'flex', justifyContent: 'space-between' }}>
+                <div style={{ background: 'var(--surface-2)', padding: 12, borderRadius: 8, marginBottom: 20, display: 'flex', justifyContent: 'space-between' }}>
                     <span className="hint">Already Collected: ₹{totalCollected.toLocaleString()}</span>
                     <span className="hint">Total Pending: ₹{totalPending.toLocaleString()}</span>
                 </div>
@@ -280,7 +280,7 @@ export default function BulkFeeCollectionModal({ student, studentFees, schoolId,
 
                 {error && <p className="error">{error}</p>}
 
-                <div style={{ marginTop: 24, padding: 16, borderTop: '1px solid rgba(255,255,255,0.05)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ marginTop: 24, padding: 16, borderTop: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     {totalDiscountNow > 0 && (
                         <span className="hint" style={{ color: 'var(--gold)' }}>Discount: -₹{totalDiscountNow.toLocaleString()}</span>
                     )}
@@ -295,6 +295,6 @@ export default function BulkFeeCollectionModal({ student, studentFees, schoolId,
 
 const overlayStyle: React.CSSProperties = {
     position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-    background: 'rgba(0,0,0,0.85)', display: 'flex', alignItems: 'center',
+    background: 'rgba(16, 24, 40, 0.45)', display: 'flex', alignItems: 'center',
     justifyContent: 'center', zIndex: 1100
 };

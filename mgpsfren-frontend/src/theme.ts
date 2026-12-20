@@ -1,8 +1,8 @@
 /**
  * Per-school theme: each school can pick one brand colour (#RRGGBB). The app is
- * dark, so we derive two shades from it that stay readable on the dark panels
- * (text/borders use --accent, buttons use the --accent → --accent-strong gradient)
- * and pick dark or light button text by contrast.
+ * light, so we derive shades from it that stay readable on white: --accent for
+ * text, links and borders (dark enough for 4.5:1 on white), --accent-strong for
+ * filled buttons, and dark or light button text by contrast.
  */
 
 export const DEFAULT_THEME_COLOR = '#7BE5C8';
@@ -65,14 +65,30 @@ function luminance([r, g, b]: [number, number, number]): number {
 
 const toHex = (rgb: number[]) => '#' + rgb.map((v) => v.toString(16).padStart(2, '0')).join('');
 
+const WHITE: [number, number, number] = [255, 255, 255];
+
+function contrastOnWhite(rgb: [number, number, number]): number {
+  return (luminance(WHITE) + 0.05) / (luminance(rgb) + 0.05);
+}
+
+/** The lightest shade of the hue (at or below `maxL`) that reaches `target` contrast on white. */
+function shadeFor(h: number, s: number, maxL: number, target: number): [number, number, number] {
+  for (let l = maxL; l > 0.05; l -= 0.01) {
+    const rgb = hslToRgb(h, s, l);
+    if (contrastOnWhite(rgb) >= target) return rgb;
+  }
+  return hslToRgb(h, s, 0.2);
+}
+
 /** Shades used by the app for a brand colour (exported for the colour-picker preview). */
 export function themeShades(color: string) {
   const [h, s, l] = rgbToHsl(...hexToRgb(color));
-  // Lift dark brand colours so text and borders stay readable on the dark background.
-  const accent = hslToRgb(h, s, Math.min(Math.max(l, 0.62), 0.8));
-  const strong = hslToRgb(h, s, Math.min(Math.max(l - 0.1, 0.48), 0.7));
-  const onAccent = luminance(strong) > 0.3 ? '#08121f' : '#ffffff';
-  return { accent, strong, onAccent };
+  const sat = Math.min(s, 0.85);
+  const maxL = Math.min(l, 0.55);
+  // Filled buttons: white text at 4.5:1 or better. Text and links: a step darker (5.5:1).
+  const strong = shadeFor(h, sat, maxL, 4.6);
+  const accent = shadeFor(h, sat, maxL, 5.6);
+  return { accent, strong, onAccent: '#ffffff' };
 }
 
 /** Apply a school's colour to the whole app, or restore the default with null. */
