@@ -1471,10 +1471,10 @@ export default function App() {
   const branchName = tenantOverview?.school.city || tenantOverview?.school.schoolName || 'This school';
   const isRegional = rolesOf(authProfile).includes('HO_REGIONAL') && !rolesOf(authProfile).includes('SUPER_ADMIN');
   const contextLabel = authProfile.schoolId
-    ? { full: activeSession ? `${branchName} · Session ${activeSession}` : `${branchName} · No active session`, short: activeSession ?? branchName }
+    ? `${branchName} · ${activeSession ? `Session ${activeSession}` : 'No active session'}`
     : isRegional
-      ? { full: `Head office · Your ${schools.length} branch${schools.length === 1 ? '' : 'es'}`, short: `${schools.length} branch${schools.length === 1 ? '' : 'es'}` }
-      : { full: `Head office · All ${schools.length} branches`, short: 'All branches' };
+      ? `Head office · Your ${schools.length} branch${schools.length === 1 ? '' : 'es'}`
+      : `Head office · All ${schools.length} branches`;
 
   return (
     <AuthContext.Provider value={{ user: authProfile, token: accessToken }}>
@@ -1515,15 +1515,16 @@ export default function App() {
                     ? new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
                     : MODULE_SUBTITLES[selectedModule] ?? moduleDefinitions[selectedModule]?.description}
                 </p>
+                {/* On phones the branch/session replaces the subtitle, so context is never off-screen. */}
+                <p className="page-context">{contextLabel}</p>
               </div>
             </div>
             <div className="topbar-meta">
               <GlobalSearchButton modules={availableModules} describe={describeModule}
                 schoolId={authProfile.schoolId} schools={schools} />
-              <span className="context-pill" title={contextLabel.full}>
+              <span className="context-pill" title={contextLabel}>
                 <Building2 size={14} aria-hidden />
-                <span className="context-full">{contextLabel.full}</span>
-                <span className="context-short">{contextLabel.short}</span>
+                <span>{contextLabel}</span>
               </span>
               {availableModules.includes('Communication') && (
                 <button type="button" className="icon-button inbox-bell" onClick={openInbox}

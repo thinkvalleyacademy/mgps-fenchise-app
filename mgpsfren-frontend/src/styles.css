@@ -1096,7 +1096,7 @@ html { -webkit-text-size-adjust: 100%; }
   background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 0.8rem; overflow: hidden;
 }
 .context-pill > span { overflow: hidden; text-overflow: ellipsis; }
-.context-short { display: none; }
+.page-context { display: none; margin: 2px 0 0; color: var(--accent); font-size: 0.82rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gsearch { display: grid; gap: 8px; }
 .gsearch-box { display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--muted); }
 .gsearch-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
@@ -1114,8 +1114,8 @@ html { -webkit-text-size-adjust: 100%; }
 .gsearch-item.active > svg { color: var(--accent); }
 @media (max-width: 960px) {
   .search-trigger { width: 34px; padding: 0; justify-content: center; }
-  .context-full { display: none; }
-  .context-short { display: inline; }
-  .context-pill { max-width: 120px; padding: 4px 8px; }
-  .context-pill > svg { display: none; }
+  .context-pill { display: none; }
+  .topbar .page-sub { display: none; }
+  .page-context { display: block; }
+  .topbar .page-title > div { min-width: 0; }
 }
