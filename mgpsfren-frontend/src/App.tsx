@@ -18,6 +18,7 @@ import ParentPortalModule from './components/ParentPortalModule';
 import ReportsModule from './components/ReportsModule';
 import FranchiseDashboard from './components/FranchiseDashboard';
 import TeacherTodayDashboard from './components/TeacherTodayDashboard';
+import ImportStudentsDialog from './components/students/ImportStudentsDialog';
 import { ClassScheduleModule } from './components/ClassScheduleModule';
 import TimetableUploadsModule from './components/TimetableUploadsModule';
 import SchoolThemeCard from './components/SchoolThemeCard';
@@ -1472,6 +1473,8 @@ function StudentManagementModule({ schoolId, school }: { schoolId: string; schoo
   const [selectedFeeIds, setSelectedFeeIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
+  const [importing, setImporting] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
   const [editingStudentId, setEditingStudentId] = useState<string | null>(null);
   const [form, setForm] = useState({
     firstName: '',
@@ -1581,15 +1584,23 @@ function StudentManagementModule({ schoolId, school }: { schoolId: string; schoo
           <p className="section-label">Student Management</p>
           <h2>Student Directory</h2>
         </div>
-        <button className="primary small" onClick={() => {
-          if (showForm) {
-            resetStudentForm();
-            setShowForm(false);
-          } else {
-            setShowForm(true);
-          }
-        }}>{showForm ? 'Cancel' : 'New Admission'}</button>
+        <div className="actions" style={{ margin: 0 }}>
+          <button className="secondary small" type="button" onClick={() => setImporting(true)}>Import from spreadsheet</button>
+          <button className="primary small" onClick={() => {
+            if (showForm) {
+              resetStudentForm();
+              setShowForm(false);
+            } else {
+              setShowForm(true);
+            }
+          }}>{showForm ? 'Cancel' : 'New Admission'}</button>
+        </div>
       </div>
+      {notice && <p className="notice" role="status" style={{ marginBottom: 12 }}>{notice} <button type="button" className="link-button" onClick={() => setNotice(null)}>Dismiss</button></p>}
+      {importing && (
+        <ImportStudentsDialog schoolId={schoolId} onClose={() => setImporting(false)}
+          onDone={(message) => { setImporting(false); setNotice(message); loadStudents(); }} />
+      )}
 
       {showForm && (
         <form onSubmit={handleSubmit} className="card-form-wrap" style={{ marginBottom: 20 }}>
@@ -1654,9 +1665,9 @@ function StudentManagementModule({ schoolId, school }: { schoolId: string; schoo
         </form>
       )}
 
-      <StudentDirectory students={students} loading={loading} error={studentsError} classes={classes}
+      <StudentDirectory schoolId={schoolId} students={students} loading={loading} error={studentsError} classes={classes}
         onRetry={loadStudents} onProfile={setProfileStudent} onEdit={handleEditStudent} onDelete={setStudentToDelete}
-        onChanged={() => fetchStudents(schoolId).then(setStudents)} />
+        onChanged={(message) => { if (message) setNotice(message); fetchStudents(schoolId).then(setStudents); }} />
       {profileStudent && (
         <StudentProfilePanel
           schoolId={schoolId}

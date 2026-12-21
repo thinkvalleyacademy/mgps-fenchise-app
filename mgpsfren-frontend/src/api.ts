@@ -687,6 +687,39 @@ export async function deleteStudent(studentId: string): Promise<void> {
   return request(`/students/${studentId}`, { method: 'DELETE' });
 }
 
+export type BulkAction = 'PROMOTE' | 'MOVE' | 'MARK_LEFT';
+export type BulkRequest = {
+  schoolId: string; action: BulkAction; studentIds: string[];
+  targetYearId?: string; classId?: string; sectionId?: string;
+  leftStatus?: 'TRANSFERRED' | 'DROPPED_OUT' | 'GRADUATED'; leftDate?: string;
+};
+export type BulkRow = { studentId: string; name: string; admissionNumber?: string; from?: string; to?: string; ok: boolean; problem?: string };
+export type BulkPreview = { action: BulkAction; rows: BulkRow[]; ready: number; blocked: number; targetYearName?: string };
+
+/** What would change for each child, without changing anything. */
+export async function previewBulkStudents(body: BulkRequest): Promise<BulkPreview> {
+  return request('/students/bulk/preview', { method: 'POST', body: JSON.stringify(body) });
+}
+export async function applyBulkStudents(body: BulkRequest): Promise<BulkPreview> {
+  return request('/students/bulk/apply', { method: 'POST', body: JSON.stringify(body) });
+}
+
+export type ImportRow = {
+  firstName?: string; lastName?: string; dateOfBirth?: string; gender?: string; className?: string; sectionName?: string;
+  parentName?: string; parentPhone?: string; email?: string; address?: string; medicalInfo?: string;
+  [extra: string]: string | undefined;
+};
+export type ImportCheck = { row: number; name: string; ok: boolean; errors: string[]; duplicateOf?: string };
+export type ImportPreview = { rows: ImportCheck[]; ready: number; blocked: number };
+export type ImportResult = { created: number; skipped: number; rows: ImportCheck[] };
+
+export async function previewStudentImport(schoolId: string, rows: ImportRow[]): Promise<ImportPreview> {
+  return request('/students/import/preview', { method: 'POST', body: JSON.stringify({ schoolId, rows }) });
+}
+export async function importStudents(schoolId: string, rows: ImportRow[]): Promise<ImportResult> {
+  return request('/students/import', { method: 'POST', body: JSON.stringify({ schoolId, rows }) });
+}
+
 export async function assignStudentClass(studentId: string, payload: { classId: string; sectionId: string }): Promise<any> {
   return request(`/students/${studentId}/assign-class`, { method: 'PATCH', body: JSON.stringify(payload) });
 }

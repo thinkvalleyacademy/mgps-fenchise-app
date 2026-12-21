@@ -1015,3 +1015,14 @@ html { -webkit-text-size-adjust: 100%; }
 .inbox-bell .count-badge { position: absolute; top: -4px; right: -6px; min-width: 18px; height: 18px; font-size: 0.68rem; padding: 0 5px; box-shadow: 0 0 0 2px var(--surface); }
 .inbox-prompt { display: flex; align-items: center; gap: 10px; margin: 0; flex-wrap: wrap; }
 .inbox-prompt .link-button { margin-left: auto; }
+
+/* Bulk student actions and spreadsheet import. */
+.row-muted td { color: var(--muted); }
+.bulk-problem { display: inline-flex; gap: 6px; align-items: center; color: var(--warning-ink, #8a5a00); font-size: 0.85rem; }
+.ok-icon { color: var(--good, #1a7f37); }
+.ok-text { display: inline-flex; gap: 6px; align-items: center; color: var(--good, #1a7f37); }
+.import-steps { margin: 0; padding-left: 20px; display: grid; gap: 12px; }
+.import-steps li > div { margin-top: 6px; }
+.import-summary { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.import-summary .status-pill { display: inline-flex; gap: 4px; align-items: center; }
+.import-errors { margin: 0; padding-left: 16px; color: var(--warning-ink, #8a5a00); font-size: 0.85rem; }
