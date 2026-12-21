@@ -35,6 +35,10 @@ public class TenantGuard {
 
     private static final String SUPER_ADMIN_AUTHORITY = "ROLE_" + UserRole.SUPER_ADMIN.name();
 
+    /** Looked up lazily: absent in plain unit tests that build a TenantGuard by hand. */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private org.springframework.beans.factory.ObjectProvider<com.mgps.headoffice.HeadOfficeAccess> headOfficeAccess;
+
     /**
      * Assert that the current principal may act on the given school.
      *
@@ -61,6 +65,15 @@ public class TenantGuard {
 
         if (isSuperAdmin()) {
             return;
+        }
+
+        com.mgps.headoffice.HeadOfficeAccess headOffice = headOfficeAccess != null ? headOfficeAccess.getIfAvailable() : null;
+        if (headOffice != null && headOffice.isHeadOfficeStaff()) {
+            if (headOffice.canSee(schoolId)) {
+                return;
+            }
+            log.warn("Head-office access outside assigned branches denied | requestedSchool={}", schoolId);
+            throw new AccessDeniedException("This branch is not assigned to you");
         }
 
         UUID callerSchool = currentSchoolId();

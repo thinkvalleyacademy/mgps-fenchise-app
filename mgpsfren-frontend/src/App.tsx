@@ -26,6 +26,7 @@ import TimetableUploadsModule from './components/TimetableUploadsModule';
 import SchoolThemeCard from './components/SchoolThemeCard';
 import SchoolDashboard from './components/SchoolDashboard';
 import SetupGuide, { SetupBanner } from './components/SetupGuide';
+import HeadOfficeUsers from './components/HeadOfficeUsers';
 import StudentProfilePanel from './components/StudentProfilePanel';
 import HousesDepartmentsModule from './components/HousesDepartmentsModule';
 import { StaffAttendanceRegister, StaffLeavePanel } from './components/StaffAttendanceLeave';
@@ -38,6 +39,9 @@ import { Sidebar, MODULE_SUBTITLES, initials } from './components/AppNav';
 // The period-by-period timetable builder is kept for later; schools upload a timetable file for now.
 const ADVANCED_TIMETABLE = import.meta.env.VITE_ENABLE_ADVANCED_TIMETABLE === 'true';
 const ASSIGNABLE_ROLES = ['SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER', 'ACCOUNTANT', 'STAFF', 'PARENT', 'STUDENT'];
+
+/** Head office: the super admin and the read-only head-office roles. */
+const HEAD_OFFICE_ROLES = ['SUPER_ADMIN', 'HO_READONLY', 'HO_FINANCE', 'HO_REGIONAL'];
 
 function rolesOf(profile: { role?: string; roles?: string[] } | null | undefined): string[] {
   if (!profile) return [];
@@ -264,7 +268,7 @@ export default function App() {
 
     // The school list and plans are super-admin data: load them once a super admin is
     // signed in (fresh login or a restored session), never on the login page.
-    if (!authProfile || !rolesOf(authProfile).includes('SUPER_ADMIN')) {
+    if (!authProfile || !rolesOf(authProfile).some((r) => HEAD_OFFICE_ROLES.includes(r))) {
       setIsLoadingSchools(false);
       return;
     }
@@ -368,6 +372,9 @@ export default function App() {
     const schoolAdmin = ['Dashboard', 'Setup Guide', 'Academic Session', 'School Calendar', 'Class Management', 'Section Management', 'Subject Management', 'Houses & Departments', 'User Management', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Curriculum', 'Attendance', 'Examination', 'Communication', 'Reports'];
     const moduleMap: Record<string, string[]> = {
       SUPER_ADMIN: ['Dashboard', 'School Management', 'User Management', 'Curriculum', 'Subscription Management', 'Enquiries', 'Audit Logs', 'Reports'],
+      HO_READONLY: ['Dashboard', 'School Management', 'Enquiries', 'Audit Logs', 'Reports'],
+      HO_FINANCE: ['Dashboard', 'School Management', 'Subscription Management', 'Reports'],
+      HO_REGIONAL: ['Dashboard', 'School Management', 'Audit Logs', 'Reports'],
       SCHOOL_ADMIN: schoolAdmin,
       PRINCIPAL: schoolAdmin,
       TEACHER: ['Dashboard', 'Timetable', 'Curriculum', 'Attendance', 'Examination', 'Communication', 'School Calendar'],
@@ -391,6 +398,8 @@ export default function App() {
   }, [schools, selectedSchoolId]);
 
   const activeUserManagementSchoolId = selectedSchoolId ?? authProfile?.schoolId ?? null;
+  // Head-office staff below the super admin read branch data but change nothing.
+  const canChangeHeadOffice = rolesOf(authProfile).includes('SUPER_ADMIN');
 
   function renderUserManagementPanel(options: { embedded?: boolean } = {}) {
     const canSelectSchool = authProfile?.role === 'SUPER_ADMIN' && !options.embedded;
@@ -416,7 +425,7 @@ export default function App() {
                 loadTenantOverview(schoolId);
               }
             }}>
-              <option value="">Select school</option>
+              <option value="">Head office</option>
               {schools.map((school) => (
                 <option key={school.schoolId} value={school.schoolId}>{school.name}</option>
               ))}
@@ -424,7 +433,12 @@ export default function App() {
           </div>
         )}
 
-        {!activeUserManagementSchoolId ? (
+        {!activeUserManagementSchoolId && canSelectSchool ? (
+          <>
+            <p className="hint" style={{ marginTop: 0 }}>Pick a branch above to manage its staff and parent logins.</p>
+            <HeadOfficeUsers schools={schools} currentUserId={authProfile?.userId} />
+          </>
+        ) : !activeUserManagementSchoolId ? (
           <div className="empty-state">
             <strong>Select a school to manage users.</strong>
             <p>Tenant users will appear after a school is selected.</p>
@@ -609,9 +623,11 @@ export default function App() {
               <button type="button" className={`secondary ${schoolView === 'list' ? 'active' : ''}`} onClick={() => { setSchoolView('list'); setSelectedSchoolId(null); }}>
                 List
               </button>
-              <button type="button" className={`primary ${schoolView === 'create' ? 'active' : ''}`} onClick={() => { setSchoolView('create'); setSelectedSchoolId(null); }}>
-                Create School
-              </button>
+              {canChangeHeadOffice && (
+                <button type="button" className={`primary ${schoolView === 'create' ? 'active' : ''}`} onClick={() => { setSchoolView('create'); setSelectedSchoolId(null); }}>
+                  Create School
+                </button>
+              )}
             </div>
 
             {schoolView === 'list' && (
@@ -646,6 +662,7 @@ export default function App() {
                           <td>
                             <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
                               <button type="button" className="secondary small" onClick={() => handleViewSchool(school.schoolId)}>View</button>
+                              {canChangeHeadOffice && <>
                               <button type="button" className="secondary small" onClick={() => handleInitiateEditSchool(school.schoolId)}>Edit</button>
                               {school.status !== 'ACTIVE' && (
                                 <button type="button" className="secondary small" onClick={() => handleSchoolStatusChange(school.schoolId, 'ACTIVE')}>Activate</button>
@@ -656,6 +673,7 @@ export default function App() {
                               {school.status !== 'INACTIVE' && (
                                 <button type="button" className="secondary small" onClick={() => handleSchoolStatusChange(school.schoolId, 'INACTIVE')}>Inactive</button>
                               )}
+                              </>}
                             </div>
                           </td>
                         </tr>
@@ -709,7 +727,7 @@ export default function App() {
               <div className="detail-view">
                 <div style={{ display: 'flex', gap: 12, marginBottom: 24, borderBottom: '1px solid var(--border)' }}>
                   <button className={`nav-item ${detailTab === 'overview' ? 'active' : ''}`} onClick={() => setDetailTab('overview')} style={{ border: 'none', background: 'transparent', padding: '12px 0', marginRight: 24, borderBottom: detailTab === 'overview' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Overview</button>
-                  <button className={`nav-item ${detailTab === 'users' ? 'active' : ''}`} onClick={() => setDetailTab('users')} style={{ border: 'none', background: 'transparent', padding: '12px 0', marginRight: 24, borderBottom: detailTab === 'users' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Users</button>
+                  {canChangeHeadOffice && <button className={`nav-item ${detailTab === 'users' ? 'active' : ''}`} onClick={() => setDetailTab('users')} style={{ border: 'none', background: 'transparent', padding: '12px 0', marginRight: 24, borderBottom: detailTab === 'users' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Users</button>}
                   <button className={`nav-item ${detailTab === 'subscription' ? 'active' : ''}`} onClick={() => setDetailTab('subscription')} style={{ border: 'none', background: 'transparent', padding: '12px 0', marginRight: 24, borderBottom: detailTab === 'subscription' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Subscription</button>
                   <button className={`nav-item ${detailTab === 'activity' ? 'active' : ''}`} onClick={() => setDetailTab('activity')} style={{ border: 'none', background: 'transparent', padding: '12px 0', borderBottom: detailTab === 'activity' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Activity Logs</button>
                 </div>
@@ -752,7 +770,7 @@ export default function App() {
                   </>
                 )}
 
-                {detailTab === 'users' && (
+                {detailTab === 'users' && canChangeHeadOffice && (
                   renderUserManagementPanel({ embedded: true })
                 )}
 
@@ -810,6 +828,7 @@ export default function App() {
 
                 <div className="actions" style={{ marginTop: 32 }}>
                   <div style={{ display: 'flex', gap: 8 }}>
+                    {canChangeHeadOffice && <>
                     <button type="button" className="primary" onClick={() => handleInitiateEditSchool(selectedSchool.schoolId)}>
                       Edit School
                     </button>
@@ -823,6 +842,7 @@ export default function App() {
                         Suspend
                       </button>
                     )}
+                    </>}
                     <button type="button" className="secondary" onClick={() => setSchoolView('list')}>
                       Back to List
                     </button>
@@ -867,11 +887,11 @@ export default function App() {
                 <h2>Plan assignment and billing</h2>
               </div>
               <div style={{ display: 'flex', gap: 8 }}>
-                <button type="button" className="primary small" onClick={() => {
+                {canChangeHeadOffice && <button type="button" className="primary small" onClick={() => {
                   setEditingPlanId(null);
                   setPlanForm({ planName: '', description: '', maxStudents: 500, maxStaff: 50, maxUsers: 100, monthlyPrice: '4999', isActive: true });
                   setShowPlanForm((current) => !current || editingPlanId !== null);
-                }}>{showPlanForm && !editingPlanId ? 'Hide form' : 'Create Plan'}</button>
+                }}>{showPlanForm && !editingPlanId ? 'Hide form' : 'Create Plan'}</button>}
                 <span className="badge">Subscriptions</span>
               </div>
             </div>
@@ -931,7 +951,7 @@ export default function App() {
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <strong style={{ fontSize: '1.4rem', color: 'var(--gold)' }}>{plan.monthlyPrice}</strong>
-                    <button className="secondary small" type="button" onClick={() => {
+                    {canChangeHeadOffice && <button className="secondary small" type="button" onClick={() => {
                       setEditingPlanId(plan.planId);
                       setPlanForm({
                         planName: plan.planName,
@@ -944,7 +964,7 @@ export default function App() {
                       });
                       setShowPlanForm(true);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}>Edit</button>
+                    }}>Edit</button>}
                   </div>
                 </article>
               ))}
@@ -956,10 +976,10 @@ export default function App() {
         return <AuditLogModule schools={schools} />;
 
       case 'Reports':
-        return <ReportsModule role={authProfile?.role ?? ''} schoolId={schoolId} schools={schools} schoolName={tenantOverview?.school.schoolName} />;
+        return <ReportsModule role={HEAD_OFFICE_ROLES.includes(authProfile?.role ?? '') ? 'SUPER_ADMIN' : authProfile?.role ?? ''} schoolId={schoolId} schools={schools} schoolName={tenantOverview?.school.schoolName} />;
 
       case 'Enquiries':
-        return <EnquiryModule />;
+        return <EnquiryModule readOnly={!canChangeHeadOffice} />;
 
       case 'Attendance':
         return <AttendanceModule schoolId={schoolId!} canMark={myRoles.includes('TEACHER')} canSeeOverview={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL', 'SUPER_ADMIN'].includes(r))} />;

@@ -64,7 +64,8 @@ export function ChangePasswordDialog({ onClose }: { onClose: () => void }) {
  */
 export function PasswordLinkDialog({ user, schoolId, isNewUser = false, onClose }: {
   user: { userId: string; firstName: string; lastName?: string; email: string; phone?: string | null };
-  schoolId: string;
+  /** Null for head-office logins, which belong to no school. */
+  schoolId: string | null;
   isNewUser?: boolean;
   onClose: () => void;
 }) {

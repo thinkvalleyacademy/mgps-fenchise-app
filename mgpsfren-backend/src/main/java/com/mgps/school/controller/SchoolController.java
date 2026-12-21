@@ -40,6 +40,9 @@ public class SchoolController {
 
     @Autowired
     private TenantGuard tenantGuard;
+
+    @Autowired
+    private com.mgps.headoffice.HeadOfficeAccess headOfficeAccess;
     
     /**
      * Register a new school
@@ -83,7 +86,7 @@ public class SchoolController {
      * GET /api/schools?page=0&size=20
      */
     @GetMapping
-    @PreAuthorize("hasRole('SUPER_ADMIN')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'HO_READONLY', 'HO_FINANCE', 'HO_REGIONAL')")
     public ResponseEntity<ApiResponse<?>> getAllSchools(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size,
@@ -94,7 +97,14 @@ public class SchoolController {
         Pageable pageable = PageRequest.of(page, size);
         Page<SchoolDTO> schools;
         
-        if (status != null) {
+        var visible = headOfficeAccess.visibleSchools();
+        if (visible.isPresent()) {
+            // Regional managers: only their assigned branches.
+            Pageable all = PageRequest.of(0, 1000);
+            List<SchoolDTO> mine = (status != null ? schoolService.getSchoolsByStatus(status, all) : schoolService.getAllSchools(all))
+                .getContent().stream().filter(s -> visible.get().contains(s.getSchoolId())).toList();
+            schools = new org.springframework.data.domain.PageImpl<>(mine, pageable, mine.size());
+        } else if (status != null) {
             schools = schoolService.getSchoolsByStatus(status, pageable);
         } else {
             schools = schoolService.getAllSchools(pageable);

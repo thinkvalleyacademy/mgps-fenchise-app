@@ -19,7 +19,7 @@ function formatWhen(value: string) {
 }
 
 /** Admission enquiries from mothersgoose.in, with simple follow-up tracking. */
-export default function EnquiryModule() {
+export default function EnquiryModule({ readOnly = false }: { readOnly?: boolean }) {
   const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -153,7 +153,7 @@ export default function EnquiryModule() {
                   <td className="enquiry-query" title={e.query}>{e.query || <span className="hint">—</span>}</td>
                   <td><span className={`status-pill ${pillOf(e.status)}`}>{labelOf(e.status)}</span></td>
                   <td className="nowrap">
-                    <button type="button" className="secondary small" onClick={() => open(e)}>Follow up</button>
+                    <button type="button" className="secondary small" onClick={() => open(e)}>{readOnly ? 'View' : 'Follow up'}</button>
                   </td>
                 </tr>
               ))}
@@ -179,21 +179,21 @@ export default function EnquiryModule() {
             <p className="section-label" style={{ marginTop: 16 }}>Status</p>
             <div className="cur-tabs" role="radiogroup" aria-label="Enquiry status">
               {STATUSES.map((s) => (
-                <button key={s.value} type="button" role="radio" aria-checked={(selected.status ?? 'NEW') === s.value} disabled={saving}
+                <button key={s.value} type="button" role="radio" aria-checked={(selected.status ?? 'NEW') === s.value} disabled={saving || readOnly}
                   className={`cur-tab ${(selected.status ?? 'NEW') === s.value ? 'active' : ''}`} onClick={() => save({ status: s.value })}>
                   {s.label}
                 </button>
               ))}
             </div>
             <label style={{ display: 'grid', gap: 6, marginTop: 16 }}>Notes
-              <textarea rows={4} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="e.g. Called on 18 Dec, visiting Saturday 10 am" />
+              <textarea rows={4} value={notes} readOnly={readOnly} onChange={(e) => setNotes(e.target.value)} placeholder="e.g. Called on 18 Dec, visiting Saturday 10 am" />
             </label>
-            <div className="actions" style={{ marginTop: 12, justifyContent: 'space-between' }}>
+            {!readOnly && <div className="actions" style={{ marginTop: 12, justifyContent: 'space-between' }}>
               <button type="button" className="primary" disabled={saving || notes === (selected.notes ?? '')} onClick={() => save({ notes })}>
                 {saving ? 'Saving…' : 'Save notes'}
               </button>
               <button type="button" className="secondary small error-text" onClick={() => remove(selected)}>Delete (spam / test)</button>
-            </div>
+            </div>}
           </div>
         </div>
       )}

@@ -45,7 +45,7 @@ public class EnquiryController {
      * Restricted to super admins.
      */
     @GetMapping
-    @PreAuthorize("hasRole('SUPER_ADMIN')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'HO_READONLY')")
     public ResponseEntity<ApiResponse<Page<EnquiryDTO>>> getAllEnquiries(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {

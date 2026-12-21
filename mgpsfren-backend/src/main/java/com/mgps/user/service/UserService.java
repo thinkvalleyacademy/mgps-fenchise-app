@@ -106,8 +106,11 @@ public class UserService {
         log.info("registerUser request | schoolId={} email={} role={} passwordLength={}",
             request.getSchoolId(), PiiMasking.maskEmail(request.getEmail()), request.getRole(),
             request.getPassword() == null ? 0 : request.getPassword().length());
-        if (request.getAdditionalRoles() != null && request.getAdditionalRoles().contains(UserRole.SUPER_ADMIN)) {
-            throw new BusinessLogicException("SUPER_ADMIN cannot be an additional role");
+        if (request.getAdditionalRoles() != null && request.getAdditionalRoles().stream().anyMatch(UserRole::isHeadOffice)) {
+            throw new BusinessLogicException("Head-office roles cannot be additional roles");
+        }
+        if (request.getRole() != null && request.getRole().isHeadOffice() && request.getSchoolId() != null) {
+            throw new BusinessLogicException("Head-office logins do not belong to a school");
         }
         assertCallerMayAssign(request.getSchoolId(), request.getRole(), request.getAdditionalRoles());
         if (request.getSchoolId() == null) {
@@ -400,10 +403,13 @@ public class UserService {
     }
 
     public UserProfile updateUser(UUID userId, UserUpdateRequest request) {
-        if (request.getAdditionalRoles() != null && request.getAdditionalRoles().contains(UserRole.SUPER_ADMIN)) {
-            throw new BusinessLogicException("SUPER_ADMIN cannot be an additional role");
+        if (request.getAdditionalRoles() != null && request.getAdditionalRoles().stream().anyMatch(UserRole::isHeadOffice)) {
+            throw new BusinessLogicException("Head-office roles cannot be additional roles");
         }
-        if (request.getRole() == UserRole.SUPER_ADMIN) {
+        if (request.getRole() != null && request.getRole().isHeadOffice() && request.getSchoolId() != null) {
+            throw new BusinessLogicException("Head-office roles are for head-office logins, not school logins");
+        }
+        if (request.getRole() != null && request.getRole().isHeadOffice()) {
             // schoolId is irrelevant here: promoting anyone needs a super admin caller.
             assertCallerMayAssign(UUID.randomUUID(), request.getRole(), request.getAdditionalRoles());
         }
@@ -526,7 +532,7 @@ public class UserService {
             return null;
         }
 
-        if (user.getRole() == UserRole.SUPER_ADMIN) {
+        if (user.getRole() != null && user.getRole().isHeadOffice()) {
             return null;
         }
 
@@ -649,10 +655,10 @@ public class UserService {
         if (caller.hasRole(UserRole.SUPER_ADMIN)) {
             return;
         }
-        boolean grantsSuperAdmin = role == UserRole.SUPER_ADMIN
-            || (additionalRoles != null && additionalRoles.contains(UserRole.SUPER_ADMIN));
-        if (grantsSuperAdmin) {
-            throw new org.springframework.security.access.AccessDeniedException("Only a super admin can assign the SUPER_ADMIN role");
+        boolean grantsHeadOffice = (role != null && role.isHeadOffice())
+            || (additionalRoles != null && additionalRoles.stream().anyMatch(UserRole::isHeadOffice));
+        if (grantsHeadOffice) {
+            throw new org.springframework.security.access.AccessDeniedException("Only a super admin can give out head-office roles");
         }
         if (schoolId == null) {
             throw new org.springframework.security.access.AccessDeniedException("School users must belong to a school");

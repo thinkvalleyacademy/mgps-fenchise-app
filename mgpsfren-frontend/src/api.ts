@@ -307,8 +307,17 @@ export function passwordLinkUrl(token: string): string {
   return `${window.location.origin}/set-password?token=${encodeURIComponent(token)}`;
 }
 
-export async function createPasswordLink(userId: string, schoolId: string): Promise<PasswordLink> {
-  return request(`/users/${userId}/password-link?schoolId=${schoolId}`, { method: 'POST' });
+export async function createPasswordLink(userId: string, schoolId?: string | null): Promise<PasswordLink> {
+  // Head-office logins belong to no school: the link is made without one.
+  return request(schoolId ? `/users/${userId}/password-link?schoolId=${schoolId}` : `/users/${userId}/password-link`, { method: 'POST' });
+}
+
+export async function fetchRegionalBranches(userId: string): Promise<string[]> {
+  return request(`/head-office/users/${userId}/branches`);
+}
+
+export async function saveRegionalBranches(userId: string, schoolIds: string[]): Promise<string[]> {
+  return request(`/head-office/users/${userId}/branches`, { method: 'PUT', body: JSON.stringify({ schoolIds }) });
 }
 
 export async function checkPasswordLink(token: string): Promise<{ valid: boolean; firstName?: string | null; reason?: string | null }> {

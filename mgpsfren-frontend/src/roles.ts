@@ -4,9 +4,9 @@
  */
 export const ROLE_HELP: Record<string, { can: string; cannot?: string }> = {
   SUPER_ADMIN: { can: 'Runs head office: every branch, plans, the master curriculum and franchise reports.', cannot: 'Sees branch totals, not individual children’s contact details or dues.' },
-  HO_READONLY: { can: 'Head office, read only: branch dashboards, reports and compliance.', cannot: 'Cannot change anything.' },
-  HO_FINANCE: { can: 'Head office finance: fee and subscription reports for every branch, plans and billing.', cannot: 'No curriculum, users or branch set-up.' },
-  HO_REGIONAL: { can: 'Regional manager: dashboards, reports and curriculum compliance for the branches they are given.', cannot: 'No other branches; cannot delete branches or change plans.' },
+  HO_READONLY: { can: 'Head office, read only: every branch’s details, franchise, fee and attendance reports, website enquiries and the audit log.', cannot: 'Cannot change anything, and sees totals, not children’s contact details.' },
+  HO_FINANCE: { can: 'Head office finance, read only: fee collection and dues for every branch, and subscription plans.', cannot: 'Cannot change anything; no enquiries, users, curriculum or audit log.' },
+  HO_REGIONAL: { can: 'Regional manager, read only: details, reports and the audit log for the branches assigned to them.', cannot: 'No other branches; cannot change anything.' },
   SCHOOL_ADMIN: { can: 'Runs the branch: admissions, staff, fees, exams, notices, set-up and user logins.', cannot: 'Does not take class attendance (teachers do).' },
   PRINCIPAL: { can: 'Same as the school admin for teaching and admissions; can see but not create or delete logins.', cannot: 'Cannot add, change or remove user logins.' },
   TEACHER: { can: 'Their own classes only: attendance, marks and progress reports, lesson plans, class notices.', cannot: 'No fees, no other classes, no school-wide notices, cannot create or complete exams.' },

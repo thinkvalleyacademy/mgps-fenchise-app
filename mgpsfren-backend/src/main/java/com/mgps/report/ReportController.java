@@ -14,14 +14,16 @@ import java.util.UUID;
 public class ReportController {
 
     private final ReportService reportService;
+    private final com.mgps.headoffice.HeadOfficeAccess headOffice;
 
-    public ReportController(ReportService reportService) {
+    public ReportController(ReportService reportService, com.mgps.headoffice.HeadOfficeAccess headOffice) {
         this.reportService = reportService;
+        this.headOffice = headOffice;
     }
 
     /** Fee collection and dues (with fines) for one academic year; the active year by default. */
     @GetMapping("/fees")
-    @PreAuthorize("hasAuthority('FEE_MANAGE')")
+    @PreAuthorize("hasAuthority('FEE_MANAGE') or hasAnyRole('HO_READONLY', 'HO_FINANCE', 'HO_REGIONAL')")
     public ResponseEntity<ApiResponse<?>> fees(@RequestParam UUID schoolId,
                                                @RequestParam(required = false) UUID academicYearId) {
         return ResponseEntity.ok(ApiResponse.success(reportService.feeReport(schoolId, academicYearId), "Fee report generated"));
@@ -29,7 +31,7 @@ public class ReportController {
 
     /** Class-wise attendance over a range (this month by default) and students below the threshold. */
     @GetMapping("/attendance")
-    @PreAuthorize("hasAnyRole('SCHOOL_ADMIN', 'PRINCIPAL', 'SUPER_ADMIN')")
+    @PreAuthorize("hasAnyRole('SCHOOL_ADMIN', 'PRINCIPAL', 'SUPER_ADMIN', 'HO_READONLY', 'HO_REGIONAL')")
     public ResponseEntity<ApiResponse<?>> attendance(@RequestParam UUID schoolId,
                                                      @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
                                                      @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
@@ -39,8 +41,19 @@ public class ReportController {
 
     /** One row per school: students, fee collection and dues, 30-day attendance. */
     @GetMapping("/franchise")
-    @PreAuthorize("hasRole('SUPER_ADMIN')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'HO_READONLY', 'HO_FINANCE', 'HO_REGIONAL')")
     public ResponseEntity<ApiResponse<?>> franchise() {
-        return ResponseEntity.ok(ApiResponse.success(reportService.franchiseReport(), "Franchise report generated"));
+        ReportDtos.FranchiseReport report = reportService.franchiseReport();
+        var visible = headOffice.visibleSchools();
+        if (visible.isPresent()) {
+            // A regional manager sees only their own branches, and totals for those alone.
+            var rows = report.rows().stream().filter(r -> visible.get().contains(r.schoolId())).toList();
+            report = new ReportDtos.FranchiseReport(report.generatedAt(), rows.size(),
+                rows.stream().mapToInt(ReportDtos.FranchiseSchoolRow::activeStudents).sum(),
+                rows.stream().map(ReportDtos.FranchiseSchoolRow::feeCollected).reduce(java.math.BigDecimal.ZERO, java.math.BigDecimal::add),
+                rows.stream().map(ReportDtos.FranchiseSchoolRow::feeOutstanding).reduce(java.math.BigDecimal.ZERO, java.math.BigDecimal::add),
+                rows);
+        }
+        return ResponseEntity.ok(ApiResponse.success(report, "Franchise report generated"));
     }
 }
