@@ -35,6 +35,8 @@ import { StaffAttendanceRegister, StaffLeavePanel } from './components/StaffAtte
 import { applySchoolTheme } from './theme';
 import { Bell, Building2, Menu } from 'lucide-react';
 import { GlobalSearchButton } from './components/GlobalSearch';
+import AccountPage from './components/AccountPage';
+import ContactChangesDialog from './components/students/ContactChangesDialog';
 import { ROLE_HELP } from './roles';
 import { openInbox, resetUnread, useUnreadCount } from './inbox';
 import { Sidebar, MODULE_SUBTITLES, initials } from './components/AppNav';
@@ -71,7 +73,7 @@ function formatRole(role: string): string {
 import { CurriculumModule } from './components/CurriculumModule';
 import { HeadOfficeCurriculum } from './components/HeadOfficeCurriculum';
 import { SchoolCalendarModule } from './components/SchoolCalendarModule';
-import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, loginWithCode, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, registerUser, setPersonalDataAllowed, fetchUsers, updateUser, updateUserStatus, deleteUser, saveSession, restoreSession, logoutSession, onSessionChange, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl, updateSubscriptionPlan } from './api';
+import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, loginWithCode, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, registerUser, setPersonalDataAllowed, fetchUsers, updateUser, updateUserStatus, deleteUser, saveSession, restoreSession, logoutSession, onSessionChange, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl, updateSubscriptionPlan, fetchContactChangeCount } from './api';
 import type {
   AuthProfile,
   SchoolRegistrationPayload,
@@ -436,7 +438,8 @@ export default function App() {
     const order = ['Dashboard', 'My Child', ...moduleMap.SUPER_ADMIN, ...schoolAdmin];
     const granted = new Set(roles.flatMap((role) => moduleMap[role] ?? []));
     const modules = order.filter((m, i) => granted.has(m) && order.indexOf(m) === i);
-    return modules.length > 0 ? modules : ['Dashboard'];
+    // Every login has its own account page (opened from their name in the menu).
+    return [...(modules.length > 0 ? modules : ['Dashboard']), 'My Account'];
   }
 
 
@@ -625,6 +628,8 @@ export default function App() {
     const myRoles = rolesOf(authProfile);
 
     switch (selectedModule) {
+      case 'My Account':
+        return <AccountPage onChangePassword={() => setShowChangePassword(true)} onTwoFactor={() => setShowTwoFactor(true)} />;
       case 'Setup Guide':
         return <SetupGuide schoolId={schoolId!} onOpen={setSelectedModule} />;
       case 'Academic Session':
@@ -1610,6 +1615,10 @@ function StudentManagementModule({ schoolId, school }: { schoolId: string; schoo
   const [formFor, setFormFor] = useState<string | null>(null);
   const [importing, setImporting] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  // Parents' contact change requests waiting for the office.
+  const [pendingContacts, setPendingContacts] = useState(0);
+  const [reviewingContacts, setReviewingContacts] = useState(false);
+  const loadPendingContacts = () => fetchContactChangeCount(schoolId).then((r) => setPendingContacts(r.pending)).catch(() => setPendingContacts(0));
 
   function loadStudents() {
     setLoading(true);
@@ -1623,7 +1632,8 @@ function StudentManagementModule({ schoolId, school }: { schoolId: string; schoo
   useEffect(() => {
     loadStudents();
     fetchClasses(schoolId).then(setClasses).catch(() => setClasses([]));
-  }, [schoolId]);
+    loadPendingContacts();
+  }, [schoolId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function handleDeleteStudent(studentId: string) {
     await deleteStudent(studentId);
@@ -1644,11 +1654,18 @@ function StudentManagementModule({ schoolId, school }: { schoolId: string; schoo
           <h2>Student Directory</h2>
         </div>
         <div className="actions" style={{ margin: 0 }}>
+          <button className={`secondary small ${pendingContacts ? 'has-count' : ''}`} type="button" onClick={() => setReviewingContacts(true)}>
+            Contact changes{pendingContacts ? <span className="count-badge" aria-label={`${pendingContacts} waiting`}>{pendingContacts}</span> : null}
+          </button>
           <button className="secondary small" type="button" onClick={() => setImporting(true)}>Import from spreadsheet</button>
           <button className="primary small" type="button" onClick={() => setFormFor('')}>New Admission</button>
         </div>
       </div>
       {notice && <p className="notice" role="status" style={{ marginBottom: 12 }}>{notice} <button type="button" className="link-button" onClick={() => setNotice(null)}>Dismiss</button></p>}
+      {reviewingContacts && (
+        <ContactChangesDialog schoolId={schoolId} onClose={() => setReviewingContacts(false)}
+          onChanged={() => { loadPendingContacts(); loadStudents(); }} />
+      )}
       {importing && (
         <ImportStudentsDialog schoolId={schoolId} onClose={() => setImporting(false)}
           onDone={(message) => { setImporting(false); setNotice(message); loadStudents(); }} />

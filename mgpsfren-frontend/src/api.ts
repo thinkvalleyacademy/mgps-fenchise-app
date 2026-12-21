@@ -1202,3 +1202,49 @@ export async function resetUserTwoFactor(userId: string, schoolId?: string | nul
 export async function loginWithCode(challengeToken: string, code: string): Promise<AuthResponse> {
   return request('/auth/login/2fa', { method: 'POST', body: JSON.stringify({ challengeToken, code }) });
 }
+
+// ---------------------------------------------------------------- My account (#27)
+export type AccountPreferences = { language: 'en' | 'hi'; attendanceAlerts: boolean; feeReminders: boolean; messageAlerts: boolean };
+export type Account = {
+  userId: string; firstName: string; lastName: string; email: string; phone?: string | null; roles: string[];
+  lastLoginAt?: string | null; memberSince?: string | null;
+  school?: { name: string; city?: string; phone?: string; email?: string; address?: string } | null;
+  preferences: AccountPreferences;
+};
+export function fetchAccount(): Promise<Account> {
+  return request('/account');
+}
+export function saveAccountProfile(body: { firstName: string; lastName: string; phone: string }): Promise<Account> {
+  return request('/account/profile', { method: 'PUT', body: JSON.stringify(body) });
+}
+export function saveAccountPreferences(body: Partial<AccountPreferences>): Promise<AccountPreferences> {
+  return request('/account/preferences', { method: 'PUT', body: JSON.stringify(body) });
+}
+
+export type ChildContacts = {
+  emergencyName?: string | null; emergencyPhone?: string | null; emergencyRelation?: string | null;
+  guardian2Name?: string | null; guardian2Phone?: string | null; guardian2Relation?: string | null;
+  pickupPeople?: string | null;
+};
+export type ContactChange = {
+  requestId: string; studentId: string; studentName: string; admissionNumber?: string; className?: string;
+  requestedByName?: string; parentNote?: string; status: 'PENDING' | 'APPROVED' | 'REJECTED' | 'WITHDRAWN';
+  current?: ChildContacts | null; proposed: ChildContacts; decidedByName?: string; decidedAt?: string; decisionNote?: string;
+  createdAt: string;
+};
+export type ParentContactView = { studentId: string; studentName: string; onFile: ChildContacts; latest?: ContactChange | null };
+export function fetchMyChildContacts(): Promise<ParentContactView[]> {
+  return request('/portal/contacts');
+}
+export function requestContactChange(studentId: string, contacts: ChildContacts, note: string): Promise<ContactChange> {
+  return request(`/portal/children/${studentId}/contact-change`, { method: 'POST', body: JSON.stringify({ contacts, note }) });
+}
+export function fetchContactChanges(schoolId: string, pending = true): Promise<ContactChange[]> {
+  return request(`/contact-changes?schoolId=${schoolId}&pending=${pending}`);
+}
+export function fetchContactChangeCount(schoolId: string): Promise<{ pending: number }> {
+  return request(`/contact-changes/count?schoolId=${schoolId}`);
+}
+export function decideContactChange(id: string, approve: boolean, note?: string): Promise<ContactChange> {
+  return request(`/contact-changes/${id}/${approve ? 'approve' : 'reject'}`, { method: 'POST', body: JSON.stringify({ note }) });
+}
