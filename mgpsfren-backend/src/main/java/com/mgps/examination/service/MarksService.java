@@ -76,6 +76,16 @@ public class MarksService {
         assertClassInScope(exam.getClassId());
         ExamService.assertOpenForMarks(exam);
 
+        // Marks are only for children in this exam's class: anything else is a bad request, not a server error.
+        java.util.Set<UUID> inClass = exam.getClassId() == null ? null
+            : studentRepository.findBySchoolIdAndClassId(exam.getSchoolId(), exam.getClassId()).stream()
+                .map(com.mgps.student.entity.Student::getId).collect(java.util.stream.Collectors.toSet());
+        for (MarkEntryItem item : request.getEntries()) {
+            if (inClass != null && item.getStudentId() != null && !inClass.contains(item.getStudentId())) {
+                throw new BusinessLogicException("One of these children is not in this exam's class. Refresh the page and try again.");
+            }
+        }
+
         List<ExamMarkResponse> results = new ArrayList<>();
         for (MarkEntryItem item : request.getEntries()) {
             results.add(map(upsertMark(schedule, exam, item, enteredBy)));

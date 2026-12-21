@@ -185,7 +185,7 @@ export default function ExamModule({ schoolId, schoolName, canManage = false }: 
           )}
 
           {students.length === 0 ? (
-            <div className="empty-state"><strong>No children in this class.</strong>Put children in this class from Student Management.</div>
+            <div className="empty-state"><strong>No children in this class.</strong>{canManage ? 'Put children in this class from Student Management.' : 'Ask the school office to add children to this class.'}</div>
           ) : tab === 'progress' ? (
             <ProgressReportsTab exam={exam} students={students} onError={setError} onSaved={refreshExams} />
           ) : tab === 'marks' ? (

@@ -247,7 +247,7 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
         ) : rows.length === 0 ? (
           <div className="empty-state" style={{ margin: 20 }}>
             <strong>No children in this class.</strong>
-            Admit children and put them in this class from Student Management.
+            {canMark ? 'Ask the school office to add children to this class.' : 'Admit children and put them in this class from Student Management.'}
           </div>
         ) : visible.length === 0 ? (
           <p className="muted" style={{ padding: 20, margin: 0 }}>No one matches this filter.</p>
