@@ -922,10 +922,10 @@ export default function App() {
         return <ParentPortalModule />;
 
       case 'Examination':
-        return <ExamModule schoolId={schoolId!} schoolName={tenantOverview?.school.schoolName} />;
+        return <ExamModule schoolId={schoolId!} schoolName={tenantOverview?.school.schoolName} canManage={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL', 'SUPER_ADMIN'].includes(r))} />;
 
       case 'Communication':
-        return <CommunicationModule schoolId={schoolId!} canPost={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER'].includes(r))} canRunAlerts={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL'].includes(r))} />;
+        return <CommunicationModule schoolId={schoolId!} canPost={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER'].includes(r))} canRunAlerts={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL'].includes(r))} schoolWide={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL', 'SUPER_ADMIN'].includes(r))} currentUserId={authProfile?.userId} />;
 
     }
   }

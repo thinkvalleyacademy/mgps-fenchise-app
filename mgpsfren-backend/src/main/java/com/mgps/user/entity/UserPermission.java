@@ -28,6 +28,8 @@ public enum UserPermission {
     STAFF_MANAGE,
     FEE_MANAGE,
     EXAM_MANAGE,
+    /** Enter marks and write progress reports for exams in the caller's own classes. */
+    EXAM_MARKS,
     COMMUNICATION_MANAGE,
     CURRICULUM_VIEW,
     CURRICULUM_MANAGE,

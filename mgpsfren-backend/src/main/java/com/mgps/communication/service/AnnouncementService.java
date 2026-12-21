@@ -50,6 +50,18 @@ public class AnnouncementService {
             throw new BusinessLogicException("schoolId, title and body are required");
         }
         tenantGuard.assertSchoolAccessible(request.getSchoolId());
+        if (accessScope != null) {
+            com.mgps.access.AccessScopeService.Scope scope = accessScope.currentScope();
+            // Teachers post to their own classes only; the whole-school board is for admins.
+            if (!scope.unrestricted()) {
+                if (request.getClassId() == null) {
+                    throw new BusinessLogicException("Choose one of your classes. School-wide announcements are posted by the school admin.");
+                }
+                if (!scope.canSeeClass(request.getClassId())) {
+                    throw new BusinessLogicException("You can post only to classes assigned to you.");
+                }
+            }
+        }
 
         Announcement announcement = new Announcement(
             UUID.randomUUID(),
@@ -81,6 +93,10 @@ public class AnnouncementService {
     public void deleteAnnouncement(UUID announcementId) {
         Announcement announcement = getEntity(announcementId);
         tenantGuard.assertSchoolAccessible(announcement.getSchoolId());
+        if (accessScope != null && !accessScope.currentScope().unrestricted()
+            && !java.util.Objects.equals(accessScope.currentUserId(), announcement.getCreatedBy())) {
+            throw new BusinessLogicException("You can delete only announcements you posted.");
+        }
         announcementRepository.deleteById(announcementId);
     }
 

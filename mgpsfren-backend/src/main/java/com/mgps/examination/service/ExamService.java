@@ -27,6 +27,23 @@ public class ExamService {
     @org.springframework.beans.factory.annotation.Autowired(required = false)
     private com.mgps.access.AccessScopeService accessScope;
 
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.audit.ActivityLogService activityLogService;
+
+    /**
+     * Marks and progress reports can change only while an exam is scheduled. Once it is
+     * completed (or cancelled) they are locked for everyone until a school admin reopens it.
+     */
+    static void assertOpenForMarks(Exam exam) {
+        if (exam.getStatus() == ExamStatus.COMPLETED) {
+            throw new BusinessLogicException("This exam is completed, so marks and reports are locked. "
+                + "Ask the school admin to reopen it if something needs correcting.");
+        }
+        if (exam.getStatus() == ExamStatus.CANCELLED) {
+            throw new BusinessLogicException("This exam was cancelled, so marks and reports can't be changed.");
+        }
+    }
+
     private void assertClassInScope(UUID classId) {
         if (accessScope != null && classId != null) {
             accessScope.assertClassAccessible(classId);
@@ -83,8 +100,35 @@ public class ExamService {
             throw new BusinessLogicException("status is required");
         }
         Exam exam = getExamEntity(examId);
+        ExamStatus previous = exam.getStatus();
         exam.setStatus(request.getStatus());
-        return map(examRepository.save(exam));
+        Exam saved = examRepository.save(exam);
+        if (previous != request.getStatus()) {
+            recordStatusChange(saved, previous);
+        }
+        return map(saved);
+    }
+
+    private void recordStatusChange(Exam exam, ExamStatus previous) {
+        if (activityLogService == null) {
+            return;
+        }
+        var auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+        UUID actorId = auth != null && auth.getPrincipal() instanceof com.mgps.user.security.AuthenticatedUser user
+            ? user.getUserId() : null;
+        String action = previous == ExamStatus.COMPLETED && exam.getStatus() == ExamStatus.SCHEDULED
+            ? "EXAM_REOPENED" : "EXAM_STATUS_CHANGED";
+        java.util.Map<String, Object> details = new java.util.LinkedHashMap<>();
+        details.put("exam", exam.getName());
+        details.put("from", previous != null ? previous.name() : null);
+        details.put("to", exam.getStatus().name());
+        try {
+            activityLogService.record(exam.getSchoolId(), actorId, auth != null ? auth.getName() : null,
+                action, "EXAM", exam.getId(), details);
+        } catch (RuntimeException ex) {
+            // An audit failure must not undo the status change the admin asked for.
+            org.slf4j.LoggerFactory.getLogger(ExamService.class).warn("Could not record {} for exam {}", action, exam.getId(), ex);
+        }
     }
 
     Exam getExamEntity(UUID examId) {

@@ -49,7 +49,7 @@ function StatusPill({ status }: { status: ExamSummary['status'] }) {
   return <span className={`status-pill ${cls}`}>{label}</span>;
 }
 
-export default function ExamModule({ schoolId, schoolName }: { schoolId: string; schoolName?: string }) {
+export default function ExamModule({ schoolId, schoolName, canManage = false }: { schoolId: string; schoolName?: string; canManage?: boolean }) {
   const [classes, setClasses] = useState<any[]>([]);
   const [classId, setClassId] = useState(() => sessionStorage.getItem('mgps-exam-class') || '');
   const [exams, setExams] = useState<ExamSummary[]>([]);
@@ -110,7 +110,7 @@ export default function ExamModule({ schoolId, schoolName }: { schoolId: string;
               {classes.map((c) => <option key={c.classId} value={c.classId}>{c.name}</option>)}
             </select>
           </label>
-          <button type="button" className="secondary" onClick={() => setShowNewExam(true)} disabled={!classId}><Plus size={16} aria-hidden /> New exam</button>
+          {canManage && <button type="button" className="secondary" onClick={() => setShowNewExam(true)} disabled={!classId}><Plus size={16} aria-hidden /> New exam</button>}
         </div>
         {classExams.length > 0 && (
           <div className="exam-cards" role="listbox" aria-label="Exams">
@@ -140,8 +140,10 @@ export default function ExamModule({ schoolId, schoolName }: { schoolId: string;
       {!exam && classExams.length === 0 && classId && (
         <div className="empty-state">
           <strong>No exams for {className} yet.</strong>
-          Create one to write progress reports and record marks.
-          <div style={{ marginTop: 12 }}><button type="button" className="primary" onClick={() => setShowNewExam(true)}><FilePlus2 size={16} aria-hidden /> New exam</button></div>
+          {canManage ? <>
+            Create one to write progress reports and record marks.
+            <div style={{ marginTop: 12 }}><button type="button" className="primary" onClick={() => setShowNewExam(true)}><FilePlus2 size={16} aria-hidden /> New exam</button></div>
+          </> : 'The school admin sets up exams. Once one is created you can write progress reports and enter marks here.'}
         </div>
       )}
 
@@ -153,16 +155,25 @@ export default function ExamModule({ schoolId, schoolName }: { schoolId: string;
                 <button key={t} type="button" role="tab" aria-selected={tab === t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>{label}</button>
               ))}
             </div>
-            {exam.status === 'SCHEDULED' && <button type="button" className="secondary" onClick={() => changeStatus('COMPLETED')}><CheckCircle2 size={16} aria-hidden /> Mark exam completed</button>}
-            {exam.status === 'COMPLETED' && <button type="button" className="secondary" onClick={() => changeStatus('SCHEDULED')}><RotateCcw size={16} aria-hidden /> Reopen exam</button>}
+            {canManage && exam.status === 'SCHEDULED' && <button type="button" className="secondary" onClick={() => changeStatus('COMPLETED')}><CheckCircle2 size={16} aria-hidden /> Mark exam completed</button>}
+            {canManage && exam.status === 'COMPLETED' && <button type="button" className="secondary" onClick={() => changeStatus('SCHEDULED')}><RotateCcw size={16} aria-hidden /> Reopen exam</button>}
           </div>
+
+          {exam.status !== 'SCHEDULED' && (
+            <p className="notice" role="status" style={{ margin: 0 }}>
+              {exam.status === 'COMPLETED'
+                ? (canManage ? 'This exam is completed, so marks and progress reports are locked. Reopen it to make a correction.'
+                  : 'This exam is completed, so marks and progress reports are locked. Ask the school admin to reopen it if something needs correcting.')
+                : 'This exam was cancelled, so marks and progress reports can’t be changed.'}
+            </p>
+          )}
 
           {students.length === 0 ? (
             <div className="empty-state"><strong>No children in this class.</strong>Put children in this class from Student Management.</div>
           ) : tab === 'progress' ? (
             <ProgressReportsTab exam={exam} students={students} onError={setError} />
           ) : tab === 'marks' ? (
-            <MarksTab exam={exam} classId={classId} students={students} onError={setError} />
+            <MarksTab exam={exam} classId={classId} students={students} canManage={canManage} onError={setError} />
           ) : (
             <ResultsTab exam={exam} classId={classId} className={className} schoolName={schoolName} students={students} onError={setError} />
           )}
@@ -231,6 +242,7 @@ function NewExamDialog({ schoolId, classId, className, onCreated, onClose }: {
 /* ------------------------------------------------------------------ Progress reports */
 
 function ProgressReportsTab({ exam, students, onError }: { exam: ExamSummary; students: any[]; onError: (m: string) => void }) {
+  const locked = exam.status !== 'SCHEDULED';
   const [template, setTemplate] = useState<{ skillAreas: string[]; ratingScale: string[] }>({ skillAreas: [], ratingScale: [] });
   const [reports, setReports] = useState<Record<string, ProgressReport>>({});
   const [studentId, setStudentId] = useState('');
@@ -348,10 +360,10 @@ function ProgressReportsTab({ exam, students, onError }: { exam: ExamSummary; st
               <textarea rows={4} value={remarks} placeholder="Strengths, interests and what to work on next" onChange={(e) => setRemarks(e.target.value)} />
             </label>
             <div className="actions" style={{ marginTop: 4, alignItems: 'center', justifyContent: 'flex-start' }}>
-              <button type="button" className="primary" disabled={saving || !studentId} onClick={() => save(true)}>
+              <button type="button" className="primary" disabled={locked || saving || !studentId} onClick={() => save(true)}>
                 {saving ? 'Saving…' : <>Save and next <ChevronRight size={16} aria-hidden /></>}
               </button>
-              <button type="button" className="secondary" disabled={saving || !studentId} onClick={() => save(false)}><Save size={16} aria-hidden /> Save</button>
+              <button type="button" className="secondary" disabled={locked || saving || !studentId} onClick={() => save(false)}><Save size={16} aria-hidden /> Save</button>
               {message && <span className="amount-ok" style={{ fontSize: '0.86rem' }}>{message}</span>}
             </div>
           </>
@@ -365,7 +377,8 @@ function ProgressReportsTab({ exam, students, onError }: { exam: ExamSummary; st
 
 type MarkDraft = { marks: string; absent: boolean; remarks: string };
 
-function MarksTab({ exam, classId, students, onError }: { exam: ExamSummary; classId: string; students: any[]; onError: (m: string) => void }) {
+function MarksTab({ exam, classId, students, canManage, onError }: { exam: ExamSummary; classId: string; students: any[]; canManage: boolean; onError: (m: string) => void }) {
+  const locked = exam.status !== 'SCHEDULED';
   const [papers, setPapers] = useState<ExamPaper[]>([]);
   const [subjects, setSubjects] = useState<any[]>([]);
   const [paperId, setPaperId] = useState('');
@@ -439,7 +452,7 @@ function MarksTab({ exam, classId, students, onError }: { exam: ExamSummary; cla
             <strong>{subjectName(p.subjectId)}</strong><span>{fmt(p.examDate)} · out of {p.maxMarks}</span>
           </button>
         ))}
-        <button type="button" className="chip paper-chip add" onClick={() => setShowPaperForm(true)}><Plus size={14} aria-hidden /> Add a paper</button>
+        {canManage && !locked && <button type="button" className="chip paper-chip add" onClick={() => setShowPaperForm(true)}><Plus size={14} aria-hidden /> Add a paper</button>}
       </div>
 
       {showPaperForm && (
@@ -504,7 +517,7 @@ function MarksTab({ exam, classId, students, onError }: { exam: ExamSummary; cla
                 : changed > 0 ? <><strong>{changed}</strong> unsaved change{changed === 1 ? '' : 's'}</>
                 : <span className="muted">{subjectName(paper.subjectId)} · all saved</span>}
             </span>
-            <button type="button" className="primary" onClick={save} disabled={saving || changed === 0}><Save size={16} aria-hidden /> {saving ? 'Saving…' : 'Save marks'}</button>
+            <button type="button" className="primary" onClick={save} disabled={locked || saving || changed === 0}><Save size={16} aria-hidden /> {saving ? 'Saving…' : 'Save marks'}</button>
           </div>
         </>
       )}
