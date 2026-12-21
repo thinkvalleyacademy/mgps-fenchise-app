@@ -37,9 +37,14 @@ public final class ReportDtos {
                                            double attendancePercent) {
     }
 
+    /** One school day that has at least one mark: the trend behind the overall percent. */
+    public record DayAttendance(LocalDate date, int present, int absent, int leave, double attendancePercent) {
+    }
+
     public record AttendanceReport(LocalDate from, LocalDate to, int threshold, double overallPercent,
                                    List<ClassAttendanceSummary> classes,
-                                   List<StudentAttendanceSummary> lowAttendance) {
+                                   List<StudentAttendanceSummary> lowAttendance,
+                                   List<DayAttendance> days) {
     }
 
     // --- Franchise ---

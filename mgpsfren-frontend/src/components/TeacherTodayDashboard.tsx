@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
+import { BookOpenCheck, CalendarCheck, CheckCircle2, Circle, ClipboardCheck, Users } from 'lucide-react';
 import { fetchClassAttendance, fetchVisibleClasses, type ClassAttendanceSheet } from '../api';
 import { curriculumApi, type DayDetail } from '../curriculumApi';
+import { Kpi, Meter, SegmentedBar } from './ui/charts';
 
 function todayIso(): string {
   const now = new Date();
@@ -46,71 +48,99 @@ export default function TeacherTodayDashboard({ schoolId, onOpen }: { schoolId: 
     return () => { cancelled = true; };
   }, [schoolId, today]);
 
-  const dateLabel = new Date(today + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
+  const list = classes ?? [];
+  const withKids = list.filter((c) => (c.attendance?.rows.length ?? 0) > 0);
+  const registersDone = withKids.filter((c) => c.attendance!.unmarkedCount === 0).length;
+  const present = list.reduce((n, c) => n + (c.attendance?.presentCount ?? 0), 0);
+  const children = list.reduce((n, c) => n + (c.attendance?.rows.length ?? 0), 0);
+  const periods = list.flatMap((c) => c.plan?.day.periods ?? []);
+  const lessonsDone = periods.filter((p) => p.done).length;
 
   return (
-    <section className="module-panel">
-      <div className="module-header">
-        <div>
-          <p className="section-label">Today</p>
-          <h2>{dateLabel}</h2>
-        </div>
-      </div>
-
-      {error && <p className="error-text">{error}</p>}
-      {!classes && !error && <p className="muted">Loading your classes…</p>}
+    <div className="layout" style={{ gap: 16 }}>
+      {error && <p className="error" style={{ margin: 0 }}>{error}</p>}
+      {!classes && !error && <div className="card muted">Loading your classes…</div>}
 
       {classes && classes.length === 0 && (
         <div className="empty-state">
           <strong>No classes assigned to you yet</strong>
-          <p>Ask the school admin to assign your classes from User Management → Classes.</p>
+          Ask the school admin to assign your classes from User Management → Classes.
         </div>
       )}
 
       {classes && classes.length > 0 && (
-        <div className="module-card-grid">
-          {classes.map((c) => {
-            const a = c.attendance;
-            const marked = a ? a.rows.length - a.unmarkedCount : 0;
-            const done = a && a.rows.length > 0 && a.unmarkedCount === 0;
-            const periods = c.plan?.day.periods ?? [];
-            return (
-              <article key={c.classId} className="module-card">
-                <h4>{c.name}</h4>
-                {c.error ? <p className="error-text">{c.error}</p> : a && (
-                  <p>
-                    {a.rows.length === 0 ? 'No students in this class yet.'
-                      : done ? `Attendance done: ${a.presentCount} present, ${a.absentCount} absent, ${a.leaveCount} on leave.`
-                      : `Attendance: ${marked} of ${a.rows.length} marked.`}
-                  </p>
-                )}
-                {!weekend && a && a.rows.length > 0 && !done && (
-                  <button className="primary small" onClick={() => onOpen('Attendance')}>Take attendance</button>
-                )}
-                <div style={{ marginTop: 12 }}>
-                  {c.plan ? (
-                    <>
-                      <p className="muted" style={{ marginBottom: 4 }}>
-                        Week {c.plan.week.weekNo}: {c.plan.week.theme}{c.plan.day.title ? ` · ${c.plan.day.title}` : ''}
-                      </p>
-                      {periods.length > 0 ? (
-                        <ul style={{ margin: 0, paddingLeft: 18 }}>
-                          {periods.map((p) => (
-                            <li key={p.id} style={{ textDecoration: p.done ? 'line-through' : undefined }}>
-                              {p.subject}: {p.topic}
-                            </li>
-                          ))}
-                        </ul>
-                      ) : <p className="muted">No periods planned for today.</p>}
-                      <button className="secondary small" style={{ marginTop: 8 }} onClick={() => onOpen('Curriculum')}>Open today's plan</button>
-                    </>
-                  ) : <p className="muted">{weekend ? 'No classes today.' : 'No curriculum plan for today.'}</p>}
-                </div>
-              </article>
-            );
-          })}
-        </div>
+        <>
+          {weekend && <p className="note info" style={{ margin: 0 }}>It’s the weekend — no register or lessons today.</p>}
+          <div className="kpi-row">
+            <Kpi label="Registers taken" icon={<ClipboardCheck size={18} />} value={weekend ? '—' : `${registersDone} of ${withKids.length}`}
+              sub={weekend ? 'No register on the weekend' : withKids.length === 0 ? 'No children in your classes yet' : registersDone === withKids.length ? 'All done for today' : `${withKids.length - registersDone} class${withKids.length - registersDone === 1 ? '' : 'es'} to mark`}>
+              {withKids.length > 0 && !weekend && <Meter value={registersDone} max={withKids.length} status={registersDone === withKids.length ? 'good' : undefined} label="Registers taken" />}
+            </Kpi>
+            <Kpi label="Present today" icon={<Users size={18} />} value={weekend ? '—' : `${present} of ${children}`} sub={`across ${list.length} class${list.length === 1 ? '' : 'es'}`} />
+            <Kpi label="Lessons done" icon={<BookOpenCheck size={18} />} value={periods.length ? `${lessonsDone} of ${periods.length}` : '—'}
+              sub={periods.length ? 'from today’s plans' : 'No lessons planned today'}>
+              {periods.length > 0 && <Meter value={lessonsDone} max={periods.length} status={lessonsDone === periods.length ? 'good' : undefined} label="Lessons done" />}
+            </Kpi>
+          </div>
+
+          <div className="today-grid">
+            {classes.map((c) => {
+              const a = c.attendance;
+              const total = a?.rows.length ?? 0;
+              const done = !!a && total > 0 && a.unmarkedCount === 0;
+              const ps = c.plan?.day.periods ?? [];
+              return (
+                <article key={c.classId} className="card today-card">
+                  <div className="today-card-head">
+                    <h3 style={{ margin: 0 }}>{c.name}</h3>
+                    {total > 0 && !weekend && <span className={`status-pill ${done ? 'paid' : 'pending'}`}>{done ? 'Register done' : 'Register to do'}</span>}
+                  </div>
+
+                  <div className="today-block">
+                    <span className="today-label"><CalendarCheck size={15} aria-hidden /> Attendance</span>
+                    {c.error ? <p className="error" style={{ margin: 0 }}>{c.error}</p>
+                      : total === 0 ? <p className="muted" style={{ margin: 0 }}>No children in this class yet.</p>
+                      : (
+                        <>
+                          <SegmentedBar segments={[
+                            { key: 'p', name: 'Present', value: a!.presentCount, color: 'var(--good)' },
+                            { key: 'a', name: 'Absent', value: a!.absentCount, color: 'var(--critical)' },
+                            { key: 'l', name: 'Leave', value: a!.leaveCount, color: 'var(--warning)', darkInk: true },
+                            { key: 'u', name: 'Not marked', value: a!.unmarkedCount, color: 'var(--border-strong)', darkInk: true }
+                          ]} />
+                          <span className="muted" style={{ fontSize: '0.82rem' }}>
+                            {a!.presentCount} present · {a!.absentCount} absent · {a!.leaveCount} leave{a!.unmarkedCount ? ` · ${a!.unmarkedCount} not marked` : ''}
+                          </span>
+                          {!weekend && !done && <button type="button" className="primary" onClick={() => onOpen('Attendance')}>Take attendance</button>}
+                        </>
+                      )}
+                  </div>
+
+                  <div className="today-block">
+                    <span className="today-label"><BookOpenCheck size={15} aria-hidden /> Today’s plan</span>
+                    {c.plan ? (
+                      <>
+                        <span className="muted" style={{ fontSize: '0.84rem' }}>Week {c.plan.week.weekNo} · {c.plan.week.theme}{c.plan.day.title ? ` · ${c.plan.day.title}` : ''}</span>
+                        {ps.length > 0 ? (
+                          <ul className="lesson-list">
+                            {ps.map((p) => (
+                              <li key={p.id} className={p.done ? 'done' : ''}>
+                                {p.done ? <CheckCircle2 size={16} aria-label="Done" /> : <Circle size={16} aria-label="Not done" />}
+                                <span><strong>{p.subject}</strong> · {p.topic}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : <p className="muted" style={{ margin: 0 }}>No periods planned for today.</p>}
+                        <button type="button" className="secondary" onClick={() => onOpen('Curriculum')}>Open today’s plan</button>
+                      </>
+                    ) : <p className="muted" style={{ margin: 0 }}>{weekend ? 'No classes today.' : 'No curriculum plan for today.'}</p>}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </>
       )}
-    </section>
+    </div>
   );
 }

@@ -1,0 +1,121 @@
+import type { LucideIcon } from 'lucide-react';
+import {
+  LayoutDashboard, Building2, Users, CreditCard, Inbox, ScrollText, BarChart3, CalendarRange, Layers, Rows3,
+  BookOpen, Flag, GraduationCap, BriefcaseBusiness, Wallet, Clock, NotebookPen, CalendarCheck, ClipboardList,
+  Megaphone, Baby, LogOut, X
+} from 'lucide-react';
+
+export const MODULE_ICONS: Record<string, LucideIcon> = {
+  Dashboard: LayoutDashboard,
+  'My Child': Baby,
+  Reports: BarChart3,
+  'School Management': Building2,
+  Enquiries: Inbox,
+  'Subscription Management': CreditCard,
+  'Audit Logs': ScrollText,
+  'Student Management': GraduationCap,
+  'Staff Management': BriefcaseBusiness,
+  'User Management': Users,
+  Attendance: CalendarCheck,
+  Fees: Wallet,
+  'Academic Session': CalendarRange,
+  'Class Management': Layers,
+  'Section Management': Rows3,
+  'Subject Management': BookOpen,
+  'Houses & Departments': Flag,
+  Timetable: Clock,
+  Curriculum: NotebookPen,
+  Examination: ClipboardList,
+  Communication: Megaphone
+};
+
+/** Sidebar groups, in display order. A module appears only if the user's roles allow it. */
+const NAV_GROUPS: { label: string; modules: string[] }[] = [
+  { label: 'Overview', modules: ['Dashboard', 'My Child', 'Reports'] },
+  { label: 'Franchise', modules: ['School Management', 'Enquiries', 'Subscription Management', 'Audit Logs'] },
+  { label: 'Daily work', modules: ['Attendance', 'Fees', 'Examination', 'Communication'] },
+  { label: 'People', modules: ['Student Management', 'Staff Management', 'User Management'] },
+  { label: 'Teaching', modules: ['Curriculum', 'Timetable'] },
+  { label: 'School setup', modules: ['Academic Session', 'Class Management', 'Section Management', 'Subject Management', 'Houses & Departments'] }
+];
+
+/** Short, friendly page subtitles shown under the page title. */
+export const MODULE_SUBTITLES: Record<string, string> = {
+  Reports: 'Fees, attendance and franchise reports, ready to download.',
+  'School Management': 'All franchise branches and their details.',
+  Enquiries: 'Admission enquiries from the website. Follow up and track each one.',
+  'Subscription Management': 'Plans and limits for each branch.',
+  'Audit Logs': 'Who changed what, and when.',
+  'Student Management': 'Admissions, student profiles and class placement.',
+  'Staff Management': 'Staff profiles, attendance and leave.',
+  'User Management': 'Logins and roles for staff and parents.',
+  Attendance: 'Mark and review daily class attendance.',
+  Fees: 'Fee plans, collection, receipts and dues.',
+  'Academic Session': 'Academic years and the active session.',
+  'Class Management': 'Classes offered in this school.',
+  'Section Management': 'Sections within each class.',
+  'Subject Management': 'Subjects taught in each class.',
+  'Houses & Departments': 'Student houses and staff departments.',
+  Timetable: 'Class timetables for teachers and parents.',
+  Curriculum: 'Week-by-week lesson plans for every class.',
+  Examination: 'Assessments, marks and report cards.',
+  Communication: 'Notices for parents, teachers and staff.',
+  'My Child': 'Attendance, fees and progress for your child.'
+};
+
+export function initials(first?: string, last?: string) {
+  return `${(first ?? '').trim()[0] ?? ''}${(last ?? '').trim()[0] ?? ''}`.toUpperCase() || 'U';
+}
+
+export function Sidebar({ modules, selected, onSelect, brand, user, onLogout, onClose }: {
+  modules: string[];
+  selected: string;
+  onSelect: (m: string) => void;
+  brand: { name: string; sub: string; logo?: string };
+  user: { name: string; roleLabel: string; initials: string };
+  onLogout: () => void;
+  onClose: () => void;
+}) {
+  const allowed = new Set(modules);
+  const grouped = NAV_GROUPS.map((g) => ({ ...g, modules: g.modules.filter((m) => allowed.has(m)) })).filter((g) => g.modules.length > 0);
+  const placed = new Set(grouped.flatMap((g) => g.modules));
+  const rest = modules.filter((m) => !placed.has(m));
+  if (rest.length) grouped.push({ label: 'More', modules: rest });
+
+  return (
+    <aside className="sidebar" aria-label="Main navigation">
+      <div className="sidebar-brand">
+        {brand.logo ? <img src={brand.logo} alt="" className="school-logo" /> : <span className="brand-mark" aria-hidden>MG</span>}
+        <div style={{ minWidth: 0, flex: 1 }}>
+          <strong>{brand.name}</strong>
+          <span>{brand.sub}</span>
+        </div>
+        <button type="button" className="icon-button menu-toggle" onClick={onClose} aria-label="Close menu"><X size={18} /></button>
+      </div>
+      <nav className="sidebar-nav">
+        {grouped.map((g, gi) => (
+          <div className="nav-group" key={g.label} style={gi === 0 ? { marginTop: 0 } : undefined}>
+            {grouped.length > 1 && <p className="nav-group-label">{g.label}</p>}
+            <div className="nav-list">
+              {g.modules.map((m) => {
+                const Icon = MODULE_ICONS[m] ?? LayoutDashboard;
+                return (
+                  <button key={m} type="button" className={`nav-item ${m === selected ? 'active' : ''}`}
+                    aria-current={m === selected ? 'page' : undefined} onClick={() => onSelect(m)}>
+                    <Icon size={18} aria-hidden />
+                    <span>{m}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </nav>
+      <div className="sidebar-user">
+        <span className="avatar" aria-hidden>{user.initials}</span>
+        <div className="who"><strong>{user.name}</strong><span>{user.roleLabel}</span></div>
+        <button type="button" className="icon-button" onClick={onLogout} aria-label="Log out" title="Log out"><LogOut size={17} /></button>
+      </div>
+    </aside>
+  );
+}

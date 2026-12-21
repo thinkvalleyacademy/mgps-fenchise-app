@@ -124,7 +124,7 @@ export default function CreateSchoolForm({ initial, plans, submitting, submitLab
           School logo
           <input type="file" accept="image/*" onChange={handleLogoChange} />
           {form.logoUrl ? (
-            <img src={form.logoUrl} alt="School logo preview" style={{ width: 72, height: 72, objectFit: 'contain', marginTop: 10, borderRadius: 8, background: 'rgba(255,255,255,0.06)', padding: 6 }} />
+            <img src={form.logoUrl} alt="School logo preview" style={{ width: 72, height: 72, objectFit: 'contain', marginTop: 10, borderRadius: 8, background: 'var(--surface-2)', padding: 6 }} />
           ) : null}
           {errors.logoUrl ? <small className="error">{errors.logoUrl}</small> : null}
         </label>

@@ -673,6 +673,11 @@ export async function createFeeStructure(payload: any): Promise<any[]> {
   return request('/fees/structures', { method: 'POST', body: JSON.stringify(payload) });
 }
 
+/** Edit a fee plan line. Fees already assigned to students keep their old amount. */
+export async function updateFeeStructure(id: string, payload: { amount?: number; dueDate?: string | null; isDefault?: boolean; active?: boolean }): Promise<any> {
+  return request(`/fees/structures/${id}`, { method: 'PUT', body: JSON.stringify(payload) });
+}
+
 export async function fetchFeeSettings(schoolId: string): Promise<{ schoolId: string; yearlyDiscountPercent: number }> {
   return request(`/fees/settings?schoolId=${schoolId}`);
 }
@@ -811,7 +816,8 @@ export type FeeReport = {
 };
 export type ClassAttendanceSummary = { classId: string; className: string; students: number; daysMarked: number; present: number; absent: number; leave: number; attendancePercent: number };
 export type StudentAttendanceSummary = { studentId: string; studentName: string; admissionNumber?: string | null; className: string; parentPhone?: string | null; present: number; absent: number; leave: number; attendancePercent: number };
-export type AttendanceReport = { from: string; to: string; threshold: number; overallPercent: number; classes: ClassAttendanceSummary[]; lowAttendance: StudentAttendanceSummary[] };
+export type DayAttendance = { date: string; present: number; absent: number; leave: number; attendancePercent: number };
+export type AttendanceReport = { from: string; to: string; threshold: number; overallPercent: number; classes: ClassAttendanceSummary[]; lowAttendance: StudentAttendanceSummary[]; days?: DayAttendance[] };
 export type FranchiseSchoolRow = {
   schoolId: string; schoolName: string; city?: string | null; status?: string | null; planName?: string | null; activeStudents: number;
   feeCollected: number; feeOutstanding: number; attendancePercent30d?: number | null; error?: string | null;

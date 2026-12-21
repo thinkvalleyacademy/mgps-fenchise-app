@@ -1,0 +1,170 @@
+import { useEffect, useState } from 'react';
+import { GraduationCap, BriefcaseBusiness, CalendarCheck, Wallet, UserPlus, HandCoins, Megaphone, BarChart3 } from 'lucide-react';
+import { fetchAttendanceReport, fetchFeeReport, type AttendanceReport, type FeeReport } from '../api';
+import type { TenantSchoolOverview } from '../types';
+import {
+  BarList, ChartCard, Kpi, Legend, Meter, MeterList, StatusIcon, SERIES, STATUS_LABEL, attendanceStatus, inr, inrShort, pct, byClassName } from './ui/charts';
+
+function isoDaysAgo(days: number): string {
+  const d = new Date(Date.now() - days * 86400000);
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+
+type Loaded<T> = { data?: T; error?: string };
+
+/** School admin / principal home: headline numbers, fee collection and attendance at a glance. */
+export default function SchoolDashboard({ schoolId, counts, onOpen, children }: {
+  schoolId: string;
+  counts?: TenantSchoolOverview['dashboard'];
+  onOpen: (module: string) => void;
+  children?: React.ReactNode;
+}) {
+  const [fees, setFees] = useState<Loaded<FeeReport>>({});
+  const [attendance, setAttendance] = useState<Loaded<AttendanceReport>>({});
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchFeeReport(schoolId)
+      .then((data) => !cancelled && setFees({ data }))
+      .catch((e) => !cancelled && setFees({ error: e instanceof Error ? e.message : 'Could not load fees' }));
+    fetchAttendanceReport(schoolId, isoDaysAgo(30), isoDaysAgo(0), 75)
+      .then((data) => !cancelled && setAttendance({ data }))
+      .catch((e) => !cancelled && setAttendance({ error: e instanceof Error ? e.message : 'Could not load attendance' }));
+    return () => { cancelled = true; };
+  }, [schoolId]);
+
+  const f = fees.data;
+  const a = attendance.data;
+  const collectedPct = f ? pct(f.collected, f.expected) : 0;
+  const attPct = a?.overallPercent ?? null;
+  const attStatus = attendanceStatus(attPct);
+  const classesByFee = [...(f?.classes ?? [])].sort(byClassName);
+  const topDues = [...(f?.dues ?? [])].filter((d) => d.outstanding > 0).sort((x, y) => y.outstanding - x.outstanding).slice(0, 6);
+  const lowAttendance = [...(a?.lowAttendance ?? [])].sort((x, y) => x.attendancePercent - y.attendancePercent).slice(0, 6);
+  const markedClasses = (a?.classes ?? []).filter((c) => c.daysMarked > 0);
+
+  return (
+    <div className="layout">
+      <div className="quick-actions">
+        <button type="button" className="primary small" onClick={() => onOpen('Fees')}><HandCoins size={16} aria-hidden />Collect fee</button>
+        <button type="button" className="secondary small" onClick={() => onOpen('Student Management')}><UserPlus size={16} aria-hidden />Admit student</button>
+        <button type="button" className="secondary small" onClick={() => onOpen('Communication')}><Megaphone size={16} aria-hidden />Post a notice</button>
+        <button type="button" className="secondary small" onClick={() => onOpen('Reports')}><BarChart3 size={16} aria-hidden />Reports</button>
+      </div>
+
+      <div className="kpi-row">
+        <Kpi label="Students" icon={<GraduationCap size={17} />} value={counts ? counts.students.toLocaleString('en-IN') : '…'}
+          sub={counts ? `${counts.classes} classes` : undefined} />
+        <Kpi label="Staff" icon={<BriefcaseBusiness size={17} />} value={counts ? counts.staff.toLocaleString('en-IN') : '…'}
+          sub={counts ? `${counts.users} portal logins` : undefined} />
+        <Kpi label="Attendance · last 30 days" icon={<CalendarCheck size={17} />}
+          value={attPct == null ? (attendance.error ? '—' : '…') : `${attPct}%`}
+          sub={attStatus ? <span style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}><StatusIcon status={attStatus} size={14} />{STATUS_LABEL[attStatus]}</span> : attendance.error}>
+          {attPct != null && <Meter value={attPct} status={attStatus} label="Attendance, last 30 days" />}
+        </Kpi>
+        <Kpi label={`Fees collected${f?.academicYearName ? ` · ${f.academicYearName}` : ''}`} icon={<Wallet size={17} />}
+          value={f ? inr(f.collected) : fees.error ? '—' : '…'}
+          sub={f ? `${collectedPct}% of ${inr(f.expected)}` : fees.error}>
+          {f && <Meter value={f.collected} max={f.expected || 1} label="Share of fees collected" />}
+        </Kpi>
+      </div>
+
+      <div className="dash-grid">
+        <ChartCard
+          className="span-7"
+          title="Fee collection by class"
+          subtitle={f ? `${inr(f.outstanding)} still due from ${f.studentsWithDues} student${f.studentsWithDues === 1 ? '' : 's'}` : fees.error ?? 'Loading…'}
+          legend={<Legend items={[{ name: 'Collected', color: SERIES[0] }, { name: 'Outstanding', color: SERIES[1] }]} />}
+          actions={<button type="button" className="link-button" onClick={() => onOpen('Fees')}>Open fees</button>}
+          table={f ? {
+            columns: ['Class', 'Students', 'Expected', 'Collected', 'Outstanding', 'Collected %'],
+            numeric: [false, true, true, true, true, true],
+            rows: classesByFee.map((c) => [c.className, c.students, inr(c.expected), inr(c.collected), inr(c.outstanding), `${pct(c.collected, c.expected)}%`])
+          } : undefined}
+        >
+          <BarList
+            empty={fees.error ?? 'No fee plans assigned yet.'}
+            items={classesByFee.map((c) => ({
+              key: c.classId, name: c.className, parts: [c.collected, c.outstanding],
+              label: `${pct(c.collected, c.expected)}%`,
+              tip: `${c.className}\nCollected ${inr(c.collected)}\nOutstanding ${inr(c.outstanding)}\nExpected ${inr(c.expected)}`
+            }))}
+          />
+        </ChartCard>
+
+        <ChartCard
+          className="span-5"
+          title="Attendance by class"
+          subtitle="Last 30 days · 90%+ good, below 75% low"
+          actions={<button type="button" className="link-button" onClick={() => onOpen('Attendance')}>Open attendance</button>}
+          table={a ? {
+            columns: ['Class', 'Students', 'Days marked', 'Present', 'Absent', 'Attendance'],
+            numeric: [false, true, true, true, true, true],
+            rows: a.classes.map((c) => [c.className, c.students, c.daysMarked, c.present, c.absent, c.daysMarked ? `${c.attendancePercent}%` : '—'])
+          } : undefined}
+        >
+          <MeterList
+            empty={attendance.error ?? (a ? 'No attendance marked in the last 30 days.' : 'Loading…')}
+            items={[...(a?.classes ?? [])].sort(byClassName).map((c) => {
+              const marked = c.daysMarked > 0;
+              return {
+                key: c.classId, name: c.className, value: marked ? c.attendancePercent : null,
+                status: marked ? attendanceStatus(c.attendancePercent) : undefined,
+                tip: marked ? `${c.className}: ${c.attendancePercent}%\n${c.present} present · ${c.absent} absent · ${c.leave} leave\n${c.daysMarked} days marked` : undefined
+              };
+            })}
+          />
+          {a && markedClasses.length > 0 && (
+            <p className="muted" style={{ margin: 0, fontSize: '0.8rem' }}>
+              School average {a.overallPercent}% across {markedClasses.length} class{markedClasses.length === 1 ? '' : 'es'}.
+            </p>
+          )}
+        </ChartCard>
+
+        <ChartCard className="span-6" title="Highest fee dues" subtitle="Students with the most outstanding"
+          actions={<button type="button" className="link-button" onClick={() => onOpen('Reports')}>All dues</button>}>
+          {topDues.length === 0 ? <p className="muted" style={{ margin: 0 }}>{f ? 'No outstanding fees.' : fees.error ?? 'Loading…'}</p> : (
+            <div className="list-rows">
+              {topDues.map((d) => (
+                <div key={d.studentId}>
+                  <div style={{ minWidth: 0 }}>
+                    <div>{d.studentName}</div>
+                    <div className="sub">{d.className}{d.parentPhone ? ` · ${d.parentPhone}` : ''}</div>
+                  </div>
+                  <span className="amount" title={`Paid ${inr(d.paid)} of ${inr(d.totalDue)}`}>{inr(d.outstanding)}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </ChartCard>
+
+        <ChartCard className="span-6" title="Children below 75% attendance" subtitle="Last 30 days — worth a call to the parents"
+          actions={<button type="button" className="link-button" onClick={() => onOpen('Reports')}>Full report</button>}>
+          {lowAttendance.length === 0 ? <p className="muted" style={{ margin: 0 }}>{a ? 'Every child is at 75% or above.' : attendance.error ?? 'Loading…'}</p> : (
+            <div className="list-rows">
+              {lowAttendance.map((s) => (
+                <div key={s.studentId}>
+                  <div style={{ minWidth: 0 }}>
+                    <div>{s.studentName}</div>
+                    <div className="sub">{s.className}{s.parentPhone ? ` · ${s.parentPhone}` : ''}</div>
+                  </div>
+                  <span className="amount" style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}>
+                    <StatusIcon status={attendanceStatus(s.attendancePercent)} size={14} />{s.attendancePercent}%
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </ChartCard>
+      </div>
+
+      {f && (f.discounted > 0 || f.fines > 0) && (
+        <p className="muted" style={{ margin: 0, fontSize: '0.82rem' }}>
+          This session: {inrShort(f.discounted)} in discounts and {inrShort(f.fines)} in late fees.
+        </p>
+      )}
+
+      {children}
+    </div>
+  );
+}

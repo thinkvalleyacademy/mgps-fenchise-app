@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { jsPDF } from 'jspdf';
 import { printAccentRgb } from '../theme';
 import { bulkCollectFees, fetchFeeSettings } from '../api';
+import { CheckCircle2, Download } from 'lucide-react';
+import Dialog from './ui/Dialog';
 
 interface BulkFeeCollectionModalProps {
     student: any;
@@ -178,123 +180,107 @@ export default function BulkFeeCollectionModal({ student, studentFees, schoolId,
         doc.text(`INR ${result.totalCollected.toLocaleString()}`, 160, y);
         doc.setFont('helvetica', 'normal');
 
-        doc.text(`Payment Mode: ${paymentMode}`, 20, y + 16);
+        doc.text(`Payment Mode: ${paymentMode === 'ONLINE' ? 'Bank transfer / card' : paymentMode === 'UPI' ? 'UPI' : 'Cash'}`, 20, y + 16);
         doc.setFont('helvetica', 'italic');
         doc.text('Thank you for your payment.', 105, y + 36, { align: 'center' });
 
         saveReceiptPdf(doc, first.receiptNumber);
     }
 
+    const studentName = `${student.firstName} ${student.lastName}`;
+    const monthlyLeft = pendingFees.some(f => f.recurrenceType === 'MONTHLY');
+
     if (result) {
         return (
-            <div className="modal-overlay" style={overlayStyle}>
-                <div className="card" style={{ width: '480px', textAlign: 'center' }}>
-                    <div style={{ fontSize: '3rem', color: 'var(--accent)', marginBottom: 16 }}>✅</div>
-                    <h2>Fees Collected!</h2>
-                    <p className="hint" style={{ marginBottom: 24 }}>
-                        Collected ₹{result.totalCollected.toLocaleString()} across {result.payments.length} fee item(s)
-                        {result.totalDiscountApplied > 0 && ` (₹${result.totalDiscountApplied.toLocaleString()} discount applied)`}.
-                    </p>
-                    <div className="actions" style={{ flexDirection: 'column', gap: 12 }}>
-                        <button className="primary full" onClick={downloadConsolidatedReceipt}>Download Receipt</button>
-                        <button className="secondary full" onClick={onClose}>Close</button>
-                    </div>
+            <Dialog size="sm" title="Payment recorded" subtitle={studentName} onClose={onClose}
+                footer={<>
+                    <button type="button" className="secondary" onClick={onClose}>Done</button>
+                    <button type="button" className="primary" onClick={downloadConsolidatedReceipt}><Download size={16} aria-hidden />Download receipt</button>
+                </>}>
+                <div style={{ textAlign: 'center', display: 'grid', gap: 6, justifyItems: 'center' }}>
+                    <CheckCircle2 size={44} style={{ color: 'var(--good)' }} aria-hidden />
+                    <strong style={{ fontSize: '1.6rem' }}>₹{Number(result.totalCollected).toLocaleString('en-IN')}</strong>
+                    <span className="muted">
+                        collected for {result.payments.length} fee{result.payments.length === 1 ? '' : 's'}
+                        {result.totalDiscountApplied > 0 && ` · ₹${Number(result.totalDiscountApplied).toLocaleString('en-IN')} yearly discount`}
+                    </span>
                 </div>
-            </div>
+            </Dialog>
         );
     }
 
+    const periods: [CollectionType, string, string][] = [
+        ['MONTH', 'This month', 'Next unpaid month'],
+        ['QUARTER', '3 months', 'Next three months'],
+        ['YEAR', 'Full year', yearlyDiscountPercent > 0 ? `${yearlyDiscountPercent}% discount` : 'Rest of the session']
+    ];
+    const modes: [typeof paymentMode, string][] = [['CASH', 'Cash'], ['UPI', 'UPI'], ['ONLINE', 'Bank / card']];
+
     return (
-        <div className="modal-overlay" style={overlayStyle}>
-            <form className="card" style={{ width: '640px', maxHeight: '85vh', overflowY: 'auto' }} onSubmit={handleSubmit}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-                    <h3>Collect All Fees — {student.firstName} {student.lastName}</h3>
-                    <button type="button" onClick={onClose} style={{ background: 'none', border: 'none', color: 'var(--text)', fontSize: '1.5rem', cursor: 'pointer' }}>&times;</button>
-                </div>
+        <Dialog size="md" title="Collect payment" subtitle={`${studentName} · ₹${totalPending.toLocaleString('en-IN')} due so far`} onClose={onClose}
+            footer={<>
+                <button type="button" className="secondary" onClick={onClose}>Cancel</button>
+                <button type="submit" form="collect-form" className="primary" disabled={isSubmitting || previewRows.length === 0}>
+                    {isSubmitting ? 'Saving…' : `Receive ₹${totalToCollectNow.toLocaleString('en-IN')}`}
+                </button>
+            </>}>
+            <form id="collect-form" onSubmit={handleSubmit} style={{ display: 'grid', gap: 16 }}>
+                {monthlyLeft && (
+                    <div className="field">
+                        <span>Monthly fees: collect for</span>
+                        <div className="segmented">
+                            {periods.map(([k, label, sub]) => (
+                                <button key={k} type="button" className={collectionType === k ? 'on' : ''} onClick={() => setCollectionType(k)}>
+                                    <strong>{label}</strong><small>{sub}</small>
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                )}
 
-                <div style={{ background: 'rgba(255,255,255,0.03)', padding: 12, borderRadius: 8, marginBottom: 20, display: 'flex', justifyContent: 'space-between' }}>
-                    <span className="hint">Already Collected: ₹{totalCollected.toLocaleString()}</span>
-                    <span className="hint">Total Pending: ₹{totalPending.toLocaleString()}</span>
-                </div>
-
-                <label style={{ marginBottom: 16, display: 'block' }}>
-                    Collection Type
-                    <select value={collectionType} onChange={e => setCollectionType(e.target.value as CollectionType)}>
-                        <option value="MONTH">Month</option>
-                        <option value="QUARTER">Quarter</option>
-                        <option value="YEAR">Full Year {yearlyDiscountPercent > 0 ? `(${yearlyDiscountPercent}% discount)` : ''}</option>
-                    </select>
-                </label>
-
-                <div className="table-wrap" style={{ marginBottom: 16 }}>
+                <div className="table-wrap">
                     <table className="module-table">
-                        <thead>
-                            <tr>
-                                <th>Fee Head</th>
-                                <th>Pending</th>
-                                <th>Amount to Collect Now</th>
-                            </tr>
-                        </thead>
+                        <thead><tr><th>Fee</th><th className="num">Due so far</th><th className="num">Collect now</th></tr></thead>
                         <tbody>
                             {previewRows.map(row => (
                                 <tr key={row.fee.id}>
                                     <td>{row.fee.feeCategoryName}</td>
-                                    <td>₹{(row.fee.outstandingBalance ?? 0).toLocaleString()}</td>
-                                    <td>
-                                        ₹{row.amountToCollect.toLocaleString()}
-                                        {row.discount > 0 && (
-                                            <div className="hint" style={{ color: 'var(--gold)' }}>-₹{row.discount.toLocaleString()} discount</div>
-                                        )}
+                                    <td className="num">₹{Number(row.fee.outstandingBalance ?? 0).toLocaleString('en-IN')}</td>
+                                    <td className="num">
+                                        <strong>₹{row.amountToCollect.toLocaleString('en-IN')}</strong>
+                                        {row.discount > 0 && <div className="fee-line-sub">−₹{row.discount.toLocaleString('en-IN')} discount</div>}
                                     </td>
                                 </tr>
                             ))}
-                            {previewRows.length === 0 && (
-                                <tr><td colSpan={3} style={{ textAlign: 'center' }}>Nothing due for this period.</td></tr>
-                            )}
+                            {previewRows.length === 0 && <tr><td colSpan={3} style={{ textAlign: 'center' }} className="muted">Nothing due for this period.</td></tr>}
                         </tbody>
+                        {previewRows.length > 0 && (
+                            <tfoot><tr><td><strong>Total</strong></td><td></td><td className="num"><strong>₹{totalToCollectNow.toLocaleString('en-IN')}</strong>{totalDiscountNow > 0 && <div className="fee-line-sub">saves ₹{totalDiscountNow.toLocaleString('en-IN')}</div>}</td></tr></tfoot>
+                        )}
                     </table>
                 </div>
 
-                <div className="form-grid" style={{ gridTemplateColumns: '1fr' }}>
-                    <label>
-                        Payment Mode
-                        <select value={paymentMode} onChange={e => setPaymentMode(e.target.value as any)}>
-                            <option value="CASH">Offline (Cash)</option>
-                            <option value="UPI">Online (UPI)</option>
-                            <option value="ONLINE">Bank Transfer / Card</option>
-                        </select>
-                    </label>
-
-                    {paymentMode !== 'CASH' && (
-                        <label>
-                            Transaction ID / Reference
-                            <input value={transactionId} onChange={e => setTransactionId(e.target.value)} placeholder="Ref No" required />
-                        </label>
-                    )}
-
-                    <label>
-                        Remarks (optional)
-                        <input value={remarks} onChange={e => setRemarks(e.target.value)} placeholder="Notes for this collection" />
-                    </label>
+                <div className="field">
+                    <span>Paid by</span>
+                    <div className="segmented">
+                        {modes.map(([k, label]) => (
+                            <button key={k} type="button" className={paymentMode === k ? 'on' : ''} onClick={() => setPaymentMode(k)}><strong>{label}</strong></button>
+                        ))}
+                    </div>
                 </div>
-
-                {error && <p className="error">{error}</p>}
-
-                <div style={{ marginTop: 24, padding: 16, borderTop: '1px solid rgba(255,255,255,0.05)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    {totalDiscountNow > 0 && (
-                        <span className="hint" style={{ color: 'var(--gold)' }}>Discount: -₹{totalDiscountNow.toLocaleString()}</span>
-                    )}
-                    <button type="submit" className="primary" disabled={isSubmitting || previewRows.length === 0} style={{ padding: '12px 32px', marginLeft: 'auto' }}>
-                        {isSubmitting ? 'Processing...' : `Confirm ₹${totalToCollectNow.toLocaleString()}`}
-                    </button>
-                </div>
+                {paymentMode !== 'CASH' && (
+                    <label className="field">
+                        Transaction reference
+                        <input value={transactionId} onChange={e => setTransactionId(e.target.value)} placeholder="UPI / bank reference number" required />
+                    </label>
+                )}
+                <label className="field">
+                    <span>Note <span className="help">optional</span></span>
+                    <input value={remarks} onChange={e => setRemarks(e.target.value)} placeholder="e.g. Paid by father at the counter" />
+                </label>
+                {totalCollected > 0 && <p className="muted" style={{ margin: 0, fontSize: '0.82rem' }}>Already received this session for these fees: ₹{totalCollected.toLocaleString('en-IN')}.</p>}
+                {error && <p className="error" style={{ margin: 0 }}>{error}</p>}
             </form>
-        </div>
+        </Dialog>
     );
 }
-
-const overlayStyle: React.CSSProperties = {
-    position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-    background: 'rgba(0,0,0,0.85)', display: 'flex', alignItems: 'center',
-    justifyContent: 'center', zIndex: 1100
-};
