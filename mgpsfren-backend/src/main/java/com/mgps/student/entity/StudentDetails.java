@@ -1,7 +1,9 @@
 package com.mgps.student.entity;
 
 import com.mgps.student.dto.StudentDetailsDto;
+import com.mgps.common.crypto.EncryptedStringConverter;
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -21,45 +23,55 @@ public class StudentDetails {
     @Column(name = "parent_relation", length = 30)
     private String parentRelation;
 
+    @Convert(converter = EncryptedStringConverter.class)
     @Column(name = "guardian2_name", columnDefinition = "TEXT")
     private String guardian2Name;
 
+    @Convert(converter = EncryptedStringConverter.class)
     @Column(name = "guardian2_phone", columnDefinition = "TEXT")
     private String guardian2Phone;
 
     @Column(name = "guardian2_relation", length = 30)
     private String guardian2Relation;
 
+    @Convert(converter = EncryptedStringConverter.class)
     @Column(name = "emergency_name", columnDefinition = "TEXT")
     private String emergencyName;
 
+    @Convert(converter = EncryptedStringConverter.class)
     @Column(name = "emergency_phone", columnDefinition = "TEXT")
     private String emergencyPhone;
 
     @Column(name = "emergency_relation", length = 30)
     private String emergencyRelation;
 
+    @Convert(converter = EncryptedStringConverter.class)
     @Column(name = "pickup_people", columnDefinition = "TEXT")
     private String pickupPeople;
 
-    @Column(name = "blood_group", length = 5)
+    @Convert(converter = EncryptedStringConverter.class)
+    @Column(name = "blood_group", columnDefinition = "TEXT")
     private String bloodGroup;
 
+    @Convert(converter = EncryptedStringConverter.class)
     @Column(name = "allergies", columnDefinition = "TEXT")
     private String allergies;
 
     @Column(name = "immunisation_status", length = 20)
     private String immunisationStatus;
 
+    @Convert(converter = EncryptedStringConverter.class)
     @Column(name = "immunisation_notes", columnDefinition = "TEXT")
     private String immunisationNotes;
 
+    @Convert(converter = EncryptedStringConverter.class)
     @Column(name = "previous_school", columnDefinition = "TEXT")
     private String previousSchool;
 
     @Column(name = "transport_mode", length = 20)
     private String transportMode;
 
+    @Convert(converter = EncryptedStringConverter.class)
     @Column(name = "transport_route", columnDefinition = "TEXT")
     private String transportRoute;
 

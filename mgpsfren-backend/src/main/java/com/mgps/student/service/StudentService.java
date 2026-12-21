@@ -280,6 +280,40 @@ public class StudentService {
         return contact;
     }
 
+    /**
+     * Other children sharing a guardian phone (main or second guardian). Phones are encrypted
+     * at rest with a random IV, so the match is done here on the decrypted, normalised numbers.
+     */
+    private java.util.List<Sibling> findSiblings(Student s, com.mgps.student.entity.StudentDetails d) {
+        java.util.Set<String> phones = new java.util.HashSet<>();
+        addPhone(phones, s.getParentPhone());
+        if (d != null) addPhone(phones, d.getGuardian2Phone());
+        if (phones.isEmpty()) return java.util.List.of();
+        java.util.List<Student> others = studentRepository.findBySchoolId(s.getSchoolId(), Pageable.unpaged()).getContent().stream()
+            .filter(o -> !o.getId().equals(s.getId())).toList();
+        java.util.Map<UUID, com.mgps.student.entity.StudentDetails> otherDetails = detailsRepository
+            .findAllById(others.stream().map(Student::getId).toList()).stream()
+            .collect(Collectors.toMap(com.mgps.student.entity.StudentDetails::getStudentId, x -> x));
+        return others.stream().filter(o -> {
+                java.util.Set<String> theirs = new java.util.HashSet<>();
+                addPhone(theirs, o.getParentPhone());
+                com.mgps.student.entity.StudentDetails od = otherDetails.get(o.getId());
+                if (od != null) addPhone(theirs, od.getGuardian2Phone());
+                return theirs.stream().anyMatch(phones::contains);
+            })
+            .map(o -> new Sibling(o.getId(), (o.getFirstName() + " " + (o.getLastName() == null ? "" : o.getLastName())).trim(),
+                o.getClassId() == null ? null : academicClassRepository.findById(o.getClassId()).map(AcademicClass::getName).orElse(null),
+                o.getAdmissionNumber(), o.getStatus() == null ? null : o.getStatus().name()))
+            .toList();
+    }
+
+    private static void addPhone(java.util.Set<String> into, String phone) {
+        if (phone == null) return;
+        String d = phone.replaceAll("\\D", "");
+        if (d.length() == 12 && d.startsWith("91")) d = d.substring(2);
+        if (d.length() >= 10) into.add(d.substring(d.length() - 10));
+    }
+
     /** One child with the full record: details and siblings. */
     public StudentResponse getStudent(UUID studentId) {
         Student s = getStudentEntity(studentId);
@@ -287,16 +321,7 @@ public class StudentService {
         if (detailsRepository != null) {
             com.mgps.student.entity.StudentDetails d = detailsRepository.findById(studentId).orElse(null);
             r.setDetails(d != null ? d.toDto() : null);
-            java.util.Set<String> phones = new java.util.HashSet<>();
-            if (s.getParentPhone() != null && !s.getParentPhone().isBlank()) phones.add(s.getParentPhone());
-            if (d != null && d.getGuardian2Phone() != null && !d.getGuardian2Phone().isBlank()) phones.add(d.getGuardian2Phone());
-            if (!phones.isEmpty()) {
-                r.setSiblings(studentRepository.findSiblings(s.getSchoolId(), s.getId(), phones).stream()
-                    .map(o -> new Sibling(o.getId(), (o.getFirstName() + " " + (o.getLastName() == null ? "" : o.getLastName())).trim(),
-                        o.getClassId() == null ? null : academicClassRepository.findById(o.getClassId()).map(AcademicClass::getName).orElse(null),
-                        o.getAdmissionNumber(), o.getStatus() == null ? null : o.getStatus().name()))
-                    .toList());
-            }
+            r.setSiblings(findSiblings(s, d));
         }
         return r;
     }
