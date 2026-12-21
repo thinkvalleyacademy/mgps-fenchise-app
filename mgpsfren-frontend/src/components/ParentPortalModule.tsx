@@ -266,17 +266,20 @@ type ClosedDay = NonNullable<PortalAttendance['closedDays']>[number];
 
 /** Holidays and breaks in the month (weekly days off are left out), consecutive days grouped. */
 function ClosedList({ closedDays }: { closedDays: ClosedDay[] }) {
+  // One row per holiday or break: a break stays one row even when a holiday or Sunday sits inside it.
+  const closedSet = new Set(closedDays.map((d) => d.date));
+  const nextDay = (isoDay: string) => isoDate(new Date(new Date(`${isoDay}T00:00:00`).getTime() + 86400000));
+  const allClosedBetween = (a: string, b: string) => {
+    for (let d = nextDay(a); d < b; d = nextDay(d)) if (!closedSet.has(d)) return false;
+    return true;
+  };
   const groups: { from: string; to: string; reason: string; kind: string }[] = [];
   closedDays.filter((d) => d.kind !== 'WEEKLY_OFF').forEach((d) => {
-    const last = groups[groups.length - 1];
-    const prevDay = last && isoDate(new Date(new Date(`${last.to}T00:00:00`).getTime() + 86400000));
-    // A Sunday inside a break keeps the break in one line.
-    if (last && last.reason === d.reason && (prevDay === d.date || closedDays.some((c) => c.date === prevDay && c.kind === 'WEEKLY_OFF'))) {
-      last.to = d.date;
-    } else {
-      groups.push({ from: d.date, to: d.date, reason: d.reason, kind: d.kind });
-    }
+    const same = [...groups].reverse().find((g) => g.reason === d.reason);
+    if (same && allClosedBetween(same.to, d.date)) same.to = d.date;
+    else groups.push({ from: d.date, to: d.date, reason: d.reason, kind: d.kind });
   });
+  groups.sort((a, b) => a.from.localeCompare(b.from));
   if (groups.length === 0) return null;
   const fmt = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
   return (
