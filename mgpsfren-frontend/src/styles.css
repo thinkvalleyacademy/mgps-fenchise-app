@@ -1360,3 +1360,7 @@ details > summary { cursor: pointer; font-weight: 600; margin-bottom: 6px; }
 
 .school-cal-kind.event { background: var(--good-soft); color: var(--good-text); }
 .school-cal-grid .cal-day.event { background: var(--good-soft); border-color: #a9dcb1; }
+.diary-row > .link-button { justify-self: start; }
+.gate-layout .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gate-layout .summary-strip > :last-child:nth-child(odd):not(:first-child) { grid-column: 1 / -1; }
+.gate-summary-head label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
