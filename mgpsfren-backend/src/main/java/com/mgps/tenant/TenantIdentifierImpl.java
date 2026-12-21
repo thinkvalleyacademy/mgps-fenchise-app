@@ -155,6 +155,8 @@ public class TenantIdentifierImpl implements TenantIdentifier {
     private boolean isMasterEndpoint(String path) {
         return path.endsWith("/auth/login")
             || path.endsWith("/auth/refresh")
+            || path.endsWith("/auth/password/link-status")
+            || path.endsWith("/auth/password/set")
             || path.contains("/setup/")
             || path.equals("/schools")
             || path.startsWith("/schools/")

@@ -348,7 +348,7 @@ function ProgressReportsTab({ exam, students, onError }: { exam: ExamSummary; st
                   <span className="rating-area">{area}</span>
                   <div className="chips" role="radiogroup" aria-label={area}>
                     {template.ratingScale.map((r) => (
-                      <button key={r} type="button" role="radio" aria-checked={ratings[area] === r}
+                      <button key={r} type="button" role="radio" disabled={locked} aria-checked={ratings[area] === r}
                         className={`chip ${ratings[area] === r ? 'on' : ''}`}
                         onClick={() => setRatings((cur) => ({ ...cur, [area]: cur[area] === r ? '' : r }))}>{r}</button>
                     ))}
@@ -357,7 +357,7 @@ function ProgressReportsTab({ exam, students, onError }: { exam: ExamSummary; st
               ))}
             </div>
             <label className="field" style={{ marginTop: 6 }}>Teacher’s remarks
-              <textarea rows={4} value={remarks} placeholder="Strengths, interests and what to work on next" onChange={(e) => setRemarks(e.target.value)} />
+              <textarea rows={4} disabled={locked} value={remarks} placeholder="Strengths, interests and what to work on next" onChange={(e) => setRemarks(e.target.value)} />
             </label>
             <div className="actions" style={{ marginTop: 4, alignItems: 'center', justifyContent: 'flex-start' }}>
               <button type="button" className="primary" disabled={locked || saving || !studentId} onClick={() => save(true)}>
@@ -489,7 +489,7 @@ function MarksTab({ exam, classId, students, canManage, onError }: { exam: ExamS
                         <td><span className="cell-person"><span className="avatar" aria-hidden>{initials(s.firstName, s.lastName)}</span><strong>{studentName(s)}</strong></span></td>
                         <td>
                           <span className="mark-cell">
-                            <input type="number" inputMode="decimal" min="0" max={max} step="0.5" value={m.absent ? '' : m.marks} disabled={m.absent}
+                            <input type="number" inputMode="decimal" min="0" max={max} step="0.5" value={m.absent ? '' : m.marks} disabled={locked || m.absent}
                               className={bad ? 'invalid' : ''} aria-invalid={bad} aria-label={`Marks for ${studentName(s)}`}
                               onChange={(e) => set({ marks: e.target.value })} />
                             {pctVal != null && <span className="muted">{pctVal}%</span>}
@@ -497,11 +497,11 @@ function MarksTab({ exam, classId, students, canManage, onError }: { exam: ExamS
                           </span>
                         </td>
                         <td>
-                          <button type="button" className={`chip ${m.absent ? 'on absent-chip' : ''}`} aria-pressed={m.absent} onClick={() => set({ absent: !m.absent })}>
+                          <button type="button" className={`chip ${m.absent ? 'on absent-chip' : ''}`} disabled={locked} aria-pressed={m.absent} onClick={() => set({ absent: !m.absent })}>
                             {m.absent ? 'Absent' : 'Present'}
                           </button>
                         </td>
-                        <td><input value={m.remarks} placeholder="Optional" onChange={(e) => set({ remarks: e.target.value })} aria-label={`Remark for ${studentName(s)}`} /></td>
+                        <td><input disabled={locked} value={m.remarks} placeholder="Optional" onChange={(e) => set({ remarks: e.target.value })} aria-label={`Remark for ${studentName(s)}`} /></td>
                       </tr>
                     );
                   })}
@@ -510,7 +510,7 @@ function MarksTab({ exam, classId, students, canManage, onError }: { exam: ExamS
             </div>
           </section>
 
-          <div className="save-bar">
+          {!locked && <div className="save-bar">
             <span className="save-bar-msg">
               {message ? <span className="amount-ok">{message}</span>
                 : invalidCount > 0 ? <span className="amount-due">{invalidCount} mark{invalidCount === 1 ? '' : 's'} out of range</span>
@@ -518,7 +518,7 @@ function MarksTab({ exam, classId, students, canManage, onError }: { exam: ExamS
                 : <span className="muted">{subjectName(paper.subjectId)} · all saved</span>}
             </span>
             <button type="button" className="primary" onClick={save} disabled={locked || saving || changed === 0}><Save size={16} aria-hidden /> {saving ? 'Saving…' : 'Save marks'}</button>
-          </div>
+          </div>}
         </>
       )}
     </div>

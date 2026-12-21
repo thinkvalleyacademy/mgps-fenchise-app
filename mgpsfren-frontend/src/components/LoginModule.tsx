@@ -15,148 +15,33 @@ export default function LoginModule({
   isLoggingIn,
   loginError
 }: LoginModuleProps) {
-  const [view, setView] = useState<'login' | 'forgot-password' | 'reset-password'>('login');
+  const [view, setView] = useState<'login' | 'forgot-password'>('login');
   const [loginMode, setLoginMode] = useState<'client' | 'partner'>('partner');
-  const [forgotEmail, setForgotEmail] = useState('');
-  const [passwords, setPasswords] = useState({ new: '', confirm: '' });
-  const [isSendingReset, setIsSendingReset] = useState(false);
-  const [resetSuccess, setResetSuccess] = useState<string | null>(null);
-  const [resetError, setResetError] = useState<string | null>(null);
-
-  const handleForgotSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSendingReset(true);
-    setResetError(null);
-    setResetSuccess(null);
-    
-    // Simulate API call for now as per the spec
-    try {
-      // In a real app, we would call an API here
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      setResetSuccess(`If an account exists for ${forgotEmail}, a reset link has been sent.`);
-      // For demo purposes, let's allow jumping to reset
-      setTimeout(() => setView('reset-password'), 2000);
-    } catch (err) {
-      setResetError('Unable to process request. Please try again.');
-    } finally {
-      setIsSendingReset(false);
-    }
-  };
-
-  const handleResetSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (passwords.new !== passwords.confirm) {
-      setResetError('Passwords do not match');
-      return;
-    }
-    setIsSendingReset(true);
-    setResetError(null);
-    
-    try {
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      setResetSuccess('Password has been successfully reset. Redirecting to login...');
-      setTimeout(() => {
-        setResetSuccess(null);
-        setView('login');
-      }, 2000);
-    } catch (err) {
-      setResetError('Unable to reset password.');
-    } finally {
-      setIsSendingReset(false);
-    }
-  };
-
-  if (view === 'reset-password') {
-    return (
-      <section className="card form-panel">
-        <div className="card-header">
-          <div>
-            <p className="section-label">Authentication</p>
-            <h3>Reset Password</h3>
-          </div>
-          <span className="badge">Security</span>
-        </div>
-
-        <form onSubmit={handleResetSubmit}>
-          <div className="form-grid">
-            <label className="full">
-              New Password
-              <input
-                type="password"
-                value={passwords.new}
-                onChange={(e) => setPasswords({ ...passwords, new: e.target.value })}
-                placeholder="Enter new password"
-                required
-              />
-            </label>
-            <label className="full">
-              Confirm Password
-              <input
-                type="password"
-                value={passwords.confirm}
-                onChange={(e) => setPasswords({ ...passwords, confirm: e.target.value })}
-                placeholder="Confirm new password"
-                required
-              />
-            </label>
-          </div>
-
-          {resetError ? <p className="error">{resetError}</p> : null}
-          {resetSuccess ? <p className="success">{resetSuccess}</p> : null}
-
-          <div className="actions">
-            <button type="submit" className="primary" disabled={isSendingReset}>
-              {isSendingReset ? 'Resetting...' : 'Reset Password'}
-            </button>
-            <button type="button" className="secondary" onClick={() => setView('login')}>
-              Cancel
-            </button>
-          </div>
-        </form>
-      </section>
-    );
-  }
 
   if (view === 'forgot-password') {
+    // There is no email service, so we don't pretend to send one. The school admin
+    // creates a one-time set-password link from User Management and shares it.
     return (
       <section className="card form-panel">
         <div className="card-header">
           <div>
-            <p className="section-label">Authentication</p>
-            <h3>Forgot Password</h3>
+            <p className="section-label">Sign-in help</p>
+            <h3>Forgot your password?</h3>
           </div>
-          <span className="badge">Reset</span>
         </div>
-
-        <form onSubmit={handleForgotSubmit}>
-          <div className="form-grid">
-            <label className="full">
-              Username/Email
-              <input
-                type="email"
-                value={forgotEmail}
-                onChange={(e) => setForgotEmail(e.target.value)}
-                placeholder="Enter your registered email"
-                required
-              />
-            </label>
-          </div>
-
-          {resetError ? <p className="error">{resetError}</p> : null}
-          {resetSuccess ? <p className="success">{resetSuccess}</p> : null}
-
-          <div className="actions">
-            <button type="submit" className="primary" disabled={isSendingReset}>
-              {isSendingReset ? 'Sending...' : 'Send Reset Link'}
-            </button>
-            <button type="button" className="secondary" onClick={() => setView('login')}>
-              Back to Login
-            </button>
-          </div>
-        </form>
+        <ol style={{ margin: '0 0 4px', paddingLeft: 20, display: 'grid', gap: 8, lineHeight: 1.5 }}>
+          <li>Contact your school office or school admin and ask for a <strong>password link</strong>.</li>
+          <li>They will send you a link on WhatsApp or SMS. It works once and expires after 3 days.</li>
+          <li>Open the link, choose a new password, then sign in here.</li>
+        </ol>
+        <p className="hint" style={{ marginTop: 8 }}>School admins: ask your head office for a link, or use “Change password” (the key icon next to Log out) if you can still sign in.</p>
+        <div className="actions">
+          <button type="button" className="primary" onClick={() => setView('login')}>Back to sign in</button>
+        </div>
       </section>
     );
   }
+
 
   return (
     <section className="card form-panel">

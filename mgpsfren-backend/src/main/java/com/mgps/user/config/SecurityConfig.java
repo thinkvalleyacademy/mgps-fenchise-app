@@ -58,7 +58,10 @@ public class SecurityConfig {
                 .requestMatchers(
                     "/auth/login",
                     "/auth/refresh",
-                    "/auth/logout"
+                    "/auth/logout",
+                    // One-time set-password links (the token is the credential).
+                    "/auth/password/link-status",
+                    "/auth/password/set"
                 ).permitAll()
                 .requestMatchers("/setup/superadmin").permitAll()
                 // API docs. Disabled entirely in prod unless SPRINGDOC_ENABLED=true

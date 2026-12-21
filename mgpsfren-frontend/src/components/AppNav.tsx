@@ -2,7 +2,7 @@ import type { LucideIcon } from 'lucide-react';
 import {
   LayoutDashboard, Building2, Users, CreditCard, Inbox, ScrollText, BarChart3, CalendarRange, Layers, Rows3,
   BookOpen, Flag, GraduationCap, BriefcaseBusiness, Wallet, Clock, NotebookPen, CalendarCheck, ClipboardList,
-  Megaphone, Baby, LogOut, X
+  Megaphone, Baby, LogOut, X, KeyRound
 } from 'lucide-react';
 
 export const MODULE_ICONS: Record<string, LucideIcon> = {
@@ -67,13 +67,14 @@ export function initials(first?: string, last?: string) {
   return `${(first ?? '').trim()[0] ?? ''}${(last ?? '').trim()[0] ?? ''}`.toUpperCase() || 'U';
 }
 
-export function Sidebar({ modules, selected, onSelect, brand, user, onLogout, onClose }: {
+export function Sidebar({ modules, selected, onSelect, brand, user, onLogout, onChangePassword, onClose }: {
   modules: string[];
   selected: string;
   onSelect: (m: string) => void;
   brand: { name: string; sub: string; logo?: string };
   user: { name: string; roleLabel: string; initials: string };
   onLogout: () => void;
+  onChangePassword?: () => void;
   onClose: () => void;
 }) {
   const allowed = new Set(modules);
@@ -114,6 +115,7 @@ export function Sidebar({ modules, selected, onSelect, brand, user, onLogout, on
       <div className="sidebar-user">
         <span className="avatar" aria-hidden>{user.initials}</span>
         <div className="who"><strong>{user.name}</strong><span>{user.roleLabel}</span></div>
+        {onChangePassword && <button type="button" className="icon-button" onClick={onChangePassword} aria-label="Change password" title="Change password"><KeyRound size={17} /></button>}
         <button type="button" className="icon-button" onClick={onLogout} aria-label="Log out" title="Log out"><LogOut size={17} /></button>
       </div>
     </aside>

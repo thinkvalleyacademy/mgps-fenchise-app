@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState, createContext, useContext } from 'react';
 import CreateSchoolForm from './components/CreateSchoolForm';
 import LoginModule from './components/LoginModule';
+import SetPasswordPage from './components/SetPasswordPage';
+import { ChangePasswordDialog, PasswordLinkDialog } from './components/PasswordDialogs';
 import FeeManagementModule from './components/FeeManagementModule';
 import EnquiryModule from './components/EnquiryModule';
 import AttendanceModule from './components/AttendanceModule';
@@ -180,6 +182,8 @@ export default function App() {
   const [availableModules, setAvailableModules] = useState<string[]>([]);
   const [selectedModule, setSelectedModule] = useState<string>(() => sessionStorage.getItem('mgps-module') ?? 'Dashboard');
   const [linkUser, setLinkUser] = useState<any | null>(null);
+  const [passwordLinkFor, setPasswordLinkFor] = useState<{ user: any; isNew: boolean } | null>(null);
+  const [showChangePassword, setShowChangePassword] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
   const [schoolView, setSchoolView] = useState<'list' | 'create' | 'edit' | 'view'>('list');
   const [selectedSchoolId, setSelectedSchoolId] = useState<string | null>(null);
@@ -423,10 +427,6 @@ export default function App() {
                     <input type="email" value={userForm.email} onChange={e => setUserForm({ ...userForm, email: e.target.value })} required />
                   </label>
                   <label>
-                    Password
-                    <input type="password" value={userForm.password} onChange={e => setUserForm({ ...userForm, password: e.target.value })} required={!editingUserId} disabled={Boolean(editingUserId)} placeholder={editingUserId ? 'Password unchanged' : ''} />
-                  </label>
-                  <label>
                     Role
                     <select value={userForm.role} onChange={e => setUserForm({ ...userForm, role: e.target.value, additionalRoles: userForm.additionalRoles.filter(r => r !== e.target.value) })}>
                       {ASSIGNABLE_ROLES.map(r => <option key={r} value={r}>{formatRole(r)}</option>)}
@@ -488,6 +488,7 @@ export default function App() {
                           <td><span className={`status-pill ${user.status.toLowerCase()}`}>{user.status}</span></td>
                           <td>
                             <button className="secondary small" type="button" onClick={() => handleEditUser(user)}>Edit</button>
+                            <button className="secondary small" type="button" onClick={() => setPasswordLinkFor({ user, isNew: false })}>Password link</button>
                             {rolesOf(user).includes('TEACHER') && <button className="secondary small" type="button" onClick={() => setLinkUser({ ...user, role: 'TEACHER' })}>Classes</button>}
                             {rolesOf(user).includes('PARENT') && <button className="secondary small" type="button" onClick={() => setLinkUser({ ...user, role: 'PARENT' })}>Children</button>}
                             {user.status !== 'ACTIVE' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'ACTIVE')}>Activate</button>}
@@ -503,6 +504,9 @@ export default function App() {
               </div>
             )}
           </>
+        )}
+        {passwordLinkFor && activeUserManagementSchoolId && (
+          <PasswordLinkDialog user={passwordLinkFor.user} schoolId={activeUserManagementSchoolId} isNewUser={passwordLinkFor.isNew} onClose={() => setPasswordLinkFor(null)} />
         )}
         {linkUser && (
           <UserLinksModal
@@ -1112,7 +1116,9 @@ export default function App() {
           additionalRoles: userForm.additionalRoles
         });
       } else {
-        await registerUser({ ...userForm, schoolId: targetSchoolId });
+        // No password is typed in: the new user sets their own from a one-time link.
+        const created = await registerUser({ ...userForm, password: '', schoolId: targetSchoolId });
+        if (created?.userId) setPasswordLinkFor({ user: created, isNew: true });
       }
       setShowUserForm(false);
       resetUserForm();
@@ -1193,6 +1199,10 @@ export default function App() {
     } finally {
       setIsSetupSubmitting(false);
     }
+  }
+
+  if (window.location.pathname === '/set-password') {
+    return <SetPasswordPage />;
   }
 
   if (isSetupRoute) {
@@ -1340,9 +1350,11 @@ export default function App() {
             initials: initials(authProfile.firstName, authProfile.lastName)
           }}
           onLogout={logout}
+          onChangePassword={() => setShowChangePassword(true)}
           onClose={() => setNavOpen(false)}
         />
         <div className="sidebar-backdrop" onClick={() => setNavOpen(false)} />
+        {showChangePassword && <ChangePasswordDialog onClose={() => setShowChangePassword(false)} />}
 
         <div className="main-area">
           <header className="topbar">

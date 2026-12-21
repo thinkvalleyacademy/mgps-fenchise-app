@@ -189,6 +189,7 @@ a { color: var(--accent); }
 .primary.small, .secondary.small { padding: 6px 11px; font-size: 0.84rem; }
 .danger-button { border: 1px solid rgba(180, 35, 36, 0.35); background: var(--surface); color: var(--critical-text); }
 .button-link { text-decoration: none; }
+a.secondary, a.primary { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
 .actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
 
 /* ------------------------------------------------------------- Forms */
