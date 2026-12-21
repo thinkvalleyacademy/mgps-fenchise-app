@@ -97,7 +97,8 @@ public class ParentPortalService {
         double percent = records.isEmpty() ? 0.0 : Math.round(present * 1000.0 / records.size()) / 10.0;
         UUID schoolId = studentRepository.findById(studentId).map(com.mgps.student.entity.Student::getSchoolId).orElse(null);
         List<PortalClosedDay> closed = calendar == null || schoolId == null ? List.of()
-            : calendar.closedDays(schoolId, start, end).values().stream()
+            // Closed days are known ahead, so cover the rest of the month even when attendance stops at today.
+            : calendar.closedDays(schoolId, start, end.withDayOfMonth(end.lengthOfMonth())).values().stream()
                 .map(d -> new PortalClosedDay(d.date(), d.reason(), d.kind() == null ? "WEEKLY_OFF" : d.kind().name()))
                 .toList();
         return new PortalAttendance(start, end, (int) present, (int) absent, (int) leave, percent, days, closed);
