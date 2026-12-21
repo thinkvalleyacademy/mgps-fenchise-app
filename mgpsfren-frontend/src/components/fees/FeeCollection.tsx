@@ -1,4 +1,5 @@
 import MaskedPhone from '../ui/MaskedPhone';
+import { SkeletonRows } from '../ui/States';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Search, HandCoins, Plus, BadgePercent, Users } from 'lucide-react';
 import {
@@ -49,9 +50,11 @@ export default function FeeCollection({ schoolId, yearId, focusStudentId, onFocu
 
   const className = useCallback((classId?: string) => classes.find((c) => c.classId === classId)?.name ?? '—', [classes]);
 
+  // Whether we actually know who owes. Without it, never claim a child is "Paid up".
+  const [duesKnown, setDuesKnown] = useState(false);
   const loadDues = useCallback(() => fetchFeeReport(schoolId, yearId)
-    .then((r) => setDues(new Map(r.dues.map((d) => [d.studentId, d]))))
-    .catch(() => setDues(new Map())), [schoolId, yearId]);
+    .then((r) => { setDues(new Map(r.dues.map((d) => [d.studentId, d]))); setDuesKnown(!r.individualsHidden); })
+    .catch(() => { setDues(new Map()); setDuesKnown(false); }), [schoolId, yearId]);
 
   useEffect(() => {
     setLoading(true);
@@ -94,10 +97,10 @@ export default function FeeCollection({ schoolId, yearId, focusStudentId, onFocu
     const q = search.trim().toLowerCase();
     return students
       .filter((s) => !classFilter || s.classId === classFilter)
-      .filter((s) => filter === 'all' || (filter === 'due' ? dues.has(idOf(s)) : !dues.has(idOf(s))))
+      .filter((s) => filter === 'all' || !duesKnown || (filter === 'due' ? dues.has(idOf(s)) : !dues.has(idOf(s))))
       .filter((s) => !q || nameOf(s).toLowerCase().includes(q) || (s.admissionNumber ?? '').toLowerCase().includes(q) || (s.parentPhone ?? '').includes(q))
       .sort((a, b) => (dues.get(idOf(b))?.outstanding ?? 0) - (dues.get(idOf(a))?.outstanding ?? 0) || nameOf(a).localeCompare(nameOf(b)));
-  }, [students, search, classFilter, filter, dues]);
+  }, [students, search, classFilter, filter, dues, duesKnown]);
 
   async function refreshAfterChange() {
     if (selected) await openStudent(selected);
@@ -123,16 +126,19 @@ export default function FeeCollection({ schoolId, yearId, focusStudentId, onFocu
             <option value="">All classes</option>
             {classes.map((c) => <option key={c.classId} value={c.classId}>{c.name}</option>)}
           </select>
-          <div className="chips" role="radiogroup" aria-label="Show">
+          {duesKnown && <div className="chips" role="radiogroup" aria-label="Show">
             {([['due', 'Owe fees'], ['all', 'Everyone'], ['clear', 'Paid up']] as [Filter, string][]).map(([k, label]) => (
               <button key={k} type="button" role="radio" aria-checked={filter === k} className={`chip ${filter === k ? 'on' : ''}`} onClick={() => setFilter(k)}>{label}</button>
             ))}
-          </div>
+          </div>}
         </div>
-        <div className="pick-list">
-          {loading && <p className="muted" style={{ padding: 10, margin: 0 }}>Loading students…</p>}
-          {!loading && visible.length === 0 && (
-            <p className="muted" style={{ padding: 10, margin: 0 }}>{filter === 'due' && !search && !classFilter ? 'Nobody owes fees.' : 'No students match.'}</p>
+        <div className="pick-list" aria-busy={loading || undefined}>
+          {loading && <div style={{ padding: 10 }}><SkeletonRows rows={7} height={34} label="Loading students" /></div>}
+          {!loading && students.length === 0 && (
+            <p className="muted" style={{ padding: 10, margin: 0 }}>No students admitted yet.</p>
+          )}
+          {!loading && students.length > 0 && visible.length === 0 && (
+            <p className="muted" style={{ padding: 10, margin: 0 }}>{duesKnown && filter === 'due' && !search && !classFilter ? 'Nobody owes fees.' : 'No students match.'}</p>
           )}
           {visible.map((s) => {
             const d = dues.get(idOf(s));
@@ -143,12 +149,12 @@ export default function FeeCollection({ schoolId, yearId, focusStudentId, onFocu
                   <strong>{nameOf(s)}</strong>
                   <span>{className(s.classId)} · {s.admissionNumber}</span>
                 </span>
-                <span className="tail">{d ? <span className="amount-due">{inr(d.outstanding)}</span> : <span className="amount-ok">Paid up</span>}</span>
+                <span className="tail">{d ? <span className="amount-due">{inr(d.outstanding)}</span> : duesKnown ? <span className="amount-ok">Paid up</span> : null}</span>
               </button>
             );
           })}
         </div>
-        <div className="pick-count">{visible.length} of {students.length} students{dues.size ? ` · ${dues.size} owe fees` : ''}</div>
+        <div className="pick-count">{loading ? 'Loading…' : `${visible.length} of ${students.length} students${duesKnown && dues.size ? ` · ${dues.size} owe fees` : ''}`}</div>
       </aside>
 
       {/* ------------------------------------------------ selected student */}
@@ -179,7 +185,7 @@ export default function FeeCollection({ schoolId, yearId, focusStudentId, onFocu
               </button>
             </div>
 
-            {fees === null ? <p className="muted" style={{ margin: 0 }}>Loading fees…</p> : fees.length === 0 ? (
+            {fees === null ? <SkeletonRows rows={4} height={22} label="Loading fees" /> : fees.length === 0 ? (
               <div className="empty-state"><strong>No fees assigned</strong>Use “Add a fee” to give this student a fee from the session’s fee plan.</div>
             ) : (
               <>

@@ -10,5 +10,7 @@ import java.util.UUID;
 @Repository
 public interface FeePaymentRepository extends JpaRepository<FeePayment, UUID> {
     List<FeePayment> findBySchoolId(UUID schoolId);
+    /** Newest first, limited in the database rather than after loading every payment. */
+    List<FeePayment> findTop10BySchoolIdOrderByCreatedAtDesc(UUID schoolId);
     List<FeePayment> findByStudentFeeId(UUID studentFeeId);
 }

@@ -5,6 +5,7 @@ import {
 } from '../../api';
 import { inr } from '../ui/charts';
 import Dialog from '../ui/Dialog';
+import { ErrorState, SkeletonRows } from '../ui/States';
 
 type Row = { key: string; categoryId: string; name: string; monthly: boolean; byClass: Map<string, any>; allClasses?: any };
 
@@ -19,13 +20,15 @@ export default function FeePlans({ schoolId, yearId, yearName }: { schoolId: str
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState<{ structure: any; row: Row; className: string } | null>(null);
 
+  const [loadFailed, setLoadFailed] = useState(false);
   const load = useCallback(async () => {
+    setLoadFailed(false);
     try {
       const [cats, structs, cls] = await Promise.all([fetchFeeCategories(schoolId), fetchFeeStructures(schoolId, yearId), fetchClasses(schoolId)]);
       setCategories(cats); setStructures(structs); setClasses(cls);
     } catch {
-      setError('Could not load the fee plan.');
-      setStructures([]);
+      // Keep "loading" and "failed" apart: never show "no plans yet" when we simply couldn't load them.
+      setLoadFailed(true);
     }
   }, [schoolId, yearId]);
 
@@ -58,7 +61,7 @@ export default function FeePlans({ schoolId, yearId, yearName }: { schoolId: str
           <button type="button" className="primary" onClick={() => setAdding(true)}><Plus size={16} aria-hidden />Add a fee</button>
         </div>
         {error && <p className="error" style={{ margin: 0 }}>{error}</p>}
-        {structures === null ? <p className="muted" style={{ margin: 0 }}>Loading…</p> : rows.length === 0 ? (
+        {loadFailed ? <ErrorState message="Could not load the fee plan." onRetry={() => { setStructures(null); load(); }} /> : structures === null ? <SkeletonRows rows={5} height={22} label="Loading fee plan" /> : rows.length === 0 ? (
           <div className="empty-state">
             <strong>No fees set up for {yearName ?? 'this session'}</strong>
             Start with “Add a fee”: for example Tuition, ₹1,300 a month for every class.

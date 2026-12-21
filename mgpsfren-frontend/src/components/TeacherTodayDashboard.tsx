@@ -3,6 +3,7 @@ import { BookOpenCheck, CalendarCheck, CheckCircle2, Circle, ClipboardCheck, Use
 import { fetchClassAttendance, fetchVisibleClasses, type ClassAttendanceSheet } from '../api';
 import { curriculumApi, type DayDetail } from '../curriculumApi';
 import { Kpi, Meter, SegmentedBar } from './ui/charts';
+import { ErrorState, SkeletonRows } from './ui/States';
 
 function todayIso(): string {
   const now = new Date();
@@ -21,11 +22,13 @@ type ClassToday = {
 export default function TeacherTodayDashboard({ schoolId, onOpen }: { schoolId: string; onOpen: (module: string) => void }) {
   const [classes, setClasses] = useState<ClassToday[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const today = todayIso();
   const weekend = [0, 6].includes(new Date(today + 'T00:00:00').getDay());
 
   useEffect(() => {
     let cancelled = false;
+    setError(null);
     (async () => {
       try {
         const visible = await fetchVisibleClasses(schoolId);
@@ -46,7 +49,7 @@ export default function TeacherTodayDashboard({ schoolId, onOpen }: { schoolId: 
       }
     })();
     return () => { cancelled = true; };
-  }, [schoolId, today]);
+  }, [schoolId, today, attempt]);
 
   const list = classes ?? [];
   const withKids = list.filter((c) => (c.attendance?.rows.length ?? 0) > 0);
@@ -58,8 +61,19 @@ export default function TeacherTodayDashboard({ schoolId, onOpen }: { schoolId: 
 
   return (
     <div className="layout" style={{ gap: 16 }}>
-      {error && <p className="error" style={{ margin: 0 }}>{error}</p>}
-      {!classes && !error && <div className="card muted">Loading your classes…</div>}
+      {error && <ErrorState message={error} onRetry={() => { setClasses(null); setAttempt((n) => n + 1); }} />}
+      {!classes && !error && (
+        <>
+          <div className="kpi-row">
+            <Kpi loading label="Registers taken" icon={<ClipboardCheck size={18} />} value="" />
+            <Kpi loading label="Present today" icon={<Users size={18} />} value="" />
+            <Kpi loading label="Lessons done" icon={<BookOpenCheck size={18} />} value="" />
+          </div>
+          <div className="today-grid">
+            {[0, 1].map((i) => <article key={i} className="card today-card"><SkeletonRows rows={5} label="Loading your classes" /></article>)}
+          </div>
+        </>
+      )}
 
       {classes && classes.length === 0 && (
         <div className="empty-state">

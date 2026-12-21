@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Building2, GraduationCap, Wallet, Inbox, BarChart3, Plus } from 'lucide-react';
 import { fetchEnquiries, fetchFranchiseReport, type FranchiseReport } from '../api';
 import type { Enquiry, SchoolSummary } from '../types';
+import { ErrorState } from './ui/States';
 import {
   BarList, ChartCard, Kpi, Legend, Meter, MeterList, SegmentedBar, SERIES, attendanceStatus, inr, pct, type Segment
 } from './ui/charts';
@@ -26,13 +27,19 @@ export default function FranchiseDashboard({ schools, onOpen }: { schools: Schoo
   const [report, setReport] = useState<FranchiseReport | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [enquiries, setEnquiries] = useState<Enquiry[] | null>(null);
+  const [enquiriesFailed, setEnquiriesFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    setError(null);
+    setEnquiriesFailed(false);
     fetchFranchiseReport()
       .then(setReport)
       .catch((err) => setError(err instanceof Error ? err.message : 'Could not load franchise numbers'));
-    fetchEnquiries().then(setEnquiries).catch(() => setEnquiries([]));
-  }, []);
+    fetchEnquiries().then(setEnquiries).catch(() => setEnquiriesFailed(true));
+  }, [attempt]);
+  const loading = !report && !error;
+  const enquiriesLoading = !enquiries && !enquiriesFailed;
 
   const active = schools.filter((s) => s.status === 'ACTIVE').length;
   const rows = (report?.rows ?? []).filter((r) => !r.error);
@@ -56,7 +63,7 @@ export default function FranchiseDashboard({ schools, onOpen }: { schools: Schoo
         <button type="button" className="secondary small" onClick={() => onOpen('Reports')}><BarChart3 size={16} aria-hidden />Reports</button>
       </div>
 
-      {error && <p className="error">{error}</p>}
+      {error && <ErrorState message={error} onRetry={() => { setReport(null); setAttempt((n) => n + 1); }} />}
       {failing.length > 0 && (
         <p className="error">Couldn't read data for: {failing.map((r) => r.schoolName).join(', ')}. Check those school databases.</p>
       )}
@@ -64,13 +71,13 @@ export default function FranchiseDashboard({ schools, onOpen }: { schools: Schoo
       <div className="kpi-row">
         <Kpi label="Branches" icon={<Building2 size={17} />} value={schools.length}
           sub={`${active} active${schools.length - active ? ` · ${schools.length - active} not active` : ''}`} />
-        <Kpi label="Children enrolled" icon={<GraduationCap size={17} />} value={report ? report.activeStudents.toLocaleString('en-IN') : '…'}
+        <Kpi label="Children enrolled" icon={<GraduationCap size={17} />} loading={loading} value={report ? report.activeStudents.toLocaleString('en-IN') : '—'}
           sub={report && rows.length ? `About ${Math.round(report.activeStudents / rows.length)} per branch` : undefined} />
-        <Kpi label="Fees collected · this year" icon={<Wallet size={17} />} value={report ? inr(report.feeCollected) : '…'}
+        <Kpi label="Fees collected · this year" icon={<Wallet size={17} />} loading={loading} value={report ? inr(report.feeCollected) : '—'}
           sub={report ? `${collectedPct}% collected · ${inr(report.feeOutstanding)} due` : undefined}>
           {report && <Meter value={report.feeCollected} max={expected || 1} label="Share of fees collected" />}
         </Kpi>
-        <Kpi label="Open enquiries" icon={<Inbox size={17} />} value={enquiries ? open : '…'}
+        <Kpi label="Open enquiries" icon={<Inbox size={17} />} loading={enquiriesLoading} value={enquiries ? open : '—'}
           sub={enquiries ? `${newThisWeek} new in the last 7 days` : undefined} />
       </div>
 
@@ -87,7 +94,7 @@ export default function FranchiseDashboard({ schools, onOpen }: { schools: Schoo
           }}
         >
           <BarList
-            empty={report ? 'No fee data yet.' : 'Loading…'}
+            loading={loading} empty={error ? 'Not available.' : 'No fee data yet.'}
             items={byFees.map((r) => ({
               key: r.schoolId, name: branchName(r), parts: [r.feeCollected, r.feeOutstanding],
               label: `${pct(r.feeCollected, r.feeCollected + r.feeOutstanding)}%`,
@@ -107,7 +114,7 @@ export default function FranchiseDashboard({ schools, onOpen }: { schools: Schoo
           }}
         >
           <MeterList
-            empty={report ? 'No attendance marked yet.' : 'Loading…'}
+            loading={loading} empty={error ? 'Not available.' : 'No attendance marked yet.'}
             items={byAttendance.map((r) => ({
               key: r.schoolId, name: branchName(r), value: r.attendancePercent30d ?? null,
               status: attendanceStatus(r.attendancePercent30d),
@@ -123,7 +130,7 @@ export default function FranchiseDashboard({ schools, onOpen }: { schools: Schoo
           table={{ columns: ['Branch', 'Children'], numeric: [false, true], rows: byStudents.map((r) => [branchName(r), r.activeStudents]) }}
         >
           <BarList
-            empty={report ? 'No children enrolled yet.' : 'Loading…'}
+            loading={loading} empty={error ? 'Not available.' : 'No children enrolled yet.'}
             items={byStudents.map((r) => ({ key: r.schoolId, name: branchName(r), parts: [r.activeStudents], tip: `${r.schoolName}: ${r.activeStudents} children` }))}
           />
         </ChartCard>
@@ -131,7 +138,7 @@ export default function FranchiseDashboard({ schools, onOpen }: { schools: Schoo
         <ChartCard
           className="span-7"
           title="Admission enquiries"
-          subtitle={enquiries ? `${enquiries.length} from the website so far` : 'Loading…'}
+          subtitle={enquiries ? `${enquiries.length} from the website so far` : enquiriesFailed ? 'Could not load enquiries' : 'Loading…'}
           legend={<Legend items={STAGES.map((s) => ({ name: s.name, color: s.color }))} />}
           actions={<button type="button" className="link-button" onClick={() => onOpen('Enquiries')}>Open enquiries</button>}
           table={{ columns: ['Stage', 'Enquiries'], numeric: [false, true], rows: stageCounts.map((s) => [s.name, s.value]) }}
