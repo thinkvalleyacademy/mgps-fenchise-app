@@ -17,11 +17,12 @@ const WEEKDAYS: { id: Weekday; short: string }[] = [
   { id: 'THURSDAY', short: 'Thu' }, { id: 'FRIDAY', short: 'Fri' }, { id: 'SATURDAY', short: 'Sat' }, { id: 'SUNDAY', short: 'Sun' }
 ];
 
-const KIND_LABEL: Record<CalendarEventKind, string> = { HOLIDAY: 'Holiday', BREAK: 'Break', TERM: 'Term' };
+const KIND_LABEL: Record<CalendarEventKind, string> = { HOLIDAY: 'Holiday', BREAK: 'Break', TERM: 'Term', EVENT: 'Event' };
 const KIND_HELP: Record<CalendarEventKind, string> = {
   HOLIDAY: 'School closed, e.g. Diwali or Republic Day.',
   BREAK: 'School closed for a stretch, e.g. summer or winter break.',
-  TERM: 'School open. Labels the days, e.g. Term 1.'
+  TERM: 'School open. Labels the days, e.g. Term 1.',
+  EVENT: 'School open. A day parents should know about, e.g. Sports Day, Colour Day or a picnic.'
 };
 
 function iso(d: Date): string {
@@ -85,7 +86,7 @@ export function SchoolCalendarModule({ schoolId, canManage }: { schoolId: string
 
   const byDate = useMemo(() => new Map((view?.days ?? []).map((d) => [d.date, d])), [view]);
   const closedCount = useMemo(() => (view?.days ?? []).filter((d) => !d.open && d.date >= today).length, [view, today]);
-  const upcoming = useMemo(() => (view?.events ?? []).filter((e) => e.endDate >= today && e.closesSchool).slice(0, 3), [view, today]);
+  const upcoming = useMemo(() => (view?.events ?? []).filter((e) => e.endDate >= today && (e.closesSchool || e.kind === 'EVENT')).slice(0, 3), [view, today]);
 
   async function toggleOff(day: Weekday) {
     if (!view) return;
@@ -241,12 +242,13 @@ function MonthGrid({ month, byDate, today, onPick }: {
         const date = `${month}-${String(day).padStart(2, '0')}`;
         const info = byDate.get(date);
         const closed = info && !info.open;
-        const named = closed && info?.kind;
-        const label = closed ? `Closed: ${info?.reason}` : info?.term ? info.term : 'Open';
+        const event = !closed && info?.kind === 'EVENT';
+        const named = (closed && info?.kind) || event;
+        const label = closed ? `Closed: ${info?.reason}` : event ? `Event: ${info?.reason}` : info?.term ? info.term : 'Open';
         const Tag = onPick && !closed ? 'button' : 'span';
         return (
           <Tag key={date} role="gridcell" {...(Tag === 'button' ? { type: 'button', onClick: () => onPick!(date) } : {})}
-            className={`cal-day ${closed ? 'closed' : ''} ${info?.term && !closed ? 'term' : ''} ${date === today ? 'today' : ''}`}
+            className={`cal-day ${closed ? 'closed' : ''} ${event ? 'event' : ''} ${info?.term && !closed ? 'term' : ''} ${date === today ? 'today' : ''}`}
             title={label} aria-label={`${fmt(date, { weekday: 'long', day: 'numeric', month: 'long' })}: ${label}`}>
             <span className="cal-num">{day}</span>
             {named && <span className="school-cal-reason">{info?.reason}</span>}
@@ -302,7 +304,7 @@ function EventDialog({ schoolId, event, defaultDate, onClose, onSaved }: {
         <p className="muted small" style={{ gridColumn: '1 / -1', margin: 0 }}>{KIND_HELP[kind]}</p>
         <label style={{ gridColumn: '1 / -1' }}>Name
           <input value={title} onChange={(e) => setTitle(e.target.value)} required maxLength={150}
-            placeholder={kind === 'BREAK' ? 'Winter break' : kind === 'TERM' ? 'Term 2' : 'Diwali'} />
+            placeholder={kind === 'BREAK' ? 'Winter break' : kind === 'TERM' ? 'Term 2' : kind === 'EVENT' ? 'Sports Day' : 'Diwali'} />
         </label>
         <label>First day
           <input type="date" value={startDate} required onChange={(e) => { setStartDate(e.target.value); if (e.target.value > endDate) setEndDate(e.target.value); }} />

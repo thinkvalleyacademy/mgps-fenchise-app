@@ -15,8 +15,11 @@ import { initials } from './AppNav';
 import { ErrorState, SkeletonRows } from './ui/States';
 import InboxPrompt from './ui/InboxPrompt';
 import { reportCardPdf } from './reportCard';
+import { ChildHomework, ChildToday } from './daily/ChildDayView';
 
-type Tab = 'attendance' | 'fees' | 'progress';
+type Tab = 'today' | 'homework' | 'attendance' | 'fees' | 'progress';
+const TABS: Tab[] = ['today', 'homework', 'attendance', 'fees', 'progress'];
+const TAB_LABEL: Record<Tab, string> = { today: 'Today', homework: 'Homework', attendance: 'Attendance', fees: 'Fees', progress: 'Progress' };
 
 function isoDate(d: Date): string {
   return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -47,7 +50,7 @@ const DAY_STATUS = {
 export default function ParentPortalModule({ schoolName }: { schoolName?: string } = {}) {
   const [children, setChildren] = useState<ChildRef[] | null>(null);
   const [childId, setChildId] = useState('');
-  const [tab, setTab] = useRouteTab<Tab>(['attendance', 'fees', 'progress'], 'attendance');
+  const [tab, setTab] = useRouteTab<Tab>(TABS, 'today');
   const [month, setMonth] = useState(currentMonth());
   const [attendance, setAttendance] = useState<PortalAttendance | null>(null);
   const [fees, setFees] = useState<any[] | null>(null);
@@ -152,14 +155,17 @@ export default function ParentPortalModule({ schoolName }: { schoolName?: string
       </div>
 
       <div className="tabs" role="tablist" style={{ justifySelf: 'start' }}>
-        {(['attendance', 'fees', 'progress'] as Tab[]).map((t) => (
+        {TABS.map((t) => (
           <button key={t} type="button" role="tab" aria-selected={tab === t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>
-            {t === 'attendance' ? 'Attendance' : t === 'fees' ? 'Fees' : 'Progress'}
+            {TAB_LABEL[t]}
           </button>
         ))}
       </div>
 
       {error && tab !== 'attendance' && !attendance && <p className="error" style={{ margin: 0 }}>{error}</p>}
+
+      {tab === 'today' && childId && <ChildToday key={childId} studentId={childId} />}
+      {tab === 'homework' && childId && <ChildHomework key={childId} studentId={childId} />}
 
       {tab === 'attendance' && (
         <section className="card">

@@ -1,12 +1,13 @@
 package com.mgps.calendar;
 
-/** HOLIDAY and BREAK close the school; TERM only labels the days it covers. */
+/** HOLIDAY and BREAK close the school; TERM labels the days it covers; EVENT is a day to note (sports day, PTM). */
 public enum CalendarEventKind {
     HOLIDAY,
     BREAK,
-    TERM;
+    TERM,
+    EVENT;
 
     public boolean closesSchool() {
-        return this != TERM;
+        return this == HOLIDAY || this == BREAK;
     }
 }

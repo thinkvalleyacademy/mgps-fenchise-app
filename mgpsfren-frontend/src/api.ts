@@ -1260,7 +1260,7 @@ export async function updateSubscriptionPlan(planId: string, payload: Subscripti
 
 // ------------------------------------------------------------------ School calendar
 
-export type CalendarEventKind = 'HOLIDAY' | 'BREAK' | 'TERM';
+export type CalendarEventKind = 'HOLIDAY' | 'BREAK' | 'TERM' | 'EVENT';
 export type Weekday = 'MONDAY' | 'TUESDAY' | 'WEDNESDAY' | 'THURSDAY' | 'FRIDAY' | 'SATURDAY' | 'SUNDAY';
 export type CalendarDay = { date: string; open: boolean; kind?: CalendarEventKind | null; reason?: string | null; term?: string | null };
 export type CalendarEvent = { id: string; kind: CalendarEventKind; title: string; startDate: string; endDate: string; days: number; closesSchool: boolean };
@@ -1359,3 +1359,64 @@ export function fetchContactChangeCount(schoolId: string): Promise<{ pending: nu
 export function decideContactChange(id: string, approve: boolean, note?: string): Promise<ContactChange> {
   return request(`/contact-changes/${id}/${approve ? 'approve' : 'reject'}`, { method: 'POST', body: JSON.stringify({ note }) });
 }
+
+// ---------------------------------------------------------------- play-school daily life (#28)
+
+/** Fetches a permission-checked file (photo) as an object URL for an <img>. Revoke it when done. */
+export async function privateObjectUrl(path: string): Promise<string> {
+  const res = await fetch(`${apiBaseUrl}${path}`, { headers: authToken ? { Authorization: `Bearer ${authToken}` } : {} });
+  if (!res.ok) throw new Error('Could not load the photo');
+  return URL.createObjectURL(await res.blob());
+}
+
+export type Mood = 'HAPPY' | 'CALM' | 'TIRED' | 'UPSET' | 'UNWELL';
+export type Meal = 'ALL' | 'MOST' | 'SOME' | 'NONE';
+export type DiaryInput = {
+  studentId: string; mood?: Mood | null; breakfast?: Meal | null; lunch?: Meal | null; snack?: Meal | null;
+  napFrom?: string | null; napTo?: string | null; napNote?: string | null; temperature?: number | null;
+  medicine?: string | null; healthNote?: string | null; teacherNote?: string | null;
+};
+export type DiaryView = DiaryInput & { date: string; hasPhoto: boolean; updatedAt?: string | null };
+export type DiaryRow = { studentId: string; studentName: string; admissionNumber?: string | null; attendance?: string | null; diary?: DiaryView | null };
+export type ClassSheet = { classId: string; className: string; date: string; closedReason?: string | null; written: number; rows: DiaryRow[] };
+export type ClassUpdate = { updateId: string; classId: string; className?: string | null; date: string; title: string; body?: string | null; photoIds: string[]; createdByName: string; createdAt: string; canDelete: boolean };
+export type HomeworkItem = { homeworkId: string; classId: string; className?: string | null; title: string; details?: string | null; assignedOn: string; dueOn?: string | null; attachmentName?: string | null; done?: boolean | null; doneCount: number; classSize: number; canEdit: boolean };
+export type HomeworkInput = { classId: string; title: string; details?: string; assignedOn?: string; dueOn?: string | null; attachment?: FileUpload | null; removeAttachment?: boolean };
+export type PickupLog = { logId: string; studentId: string; studentName: string; className?: string | null; pickedAt: string; collectedBy: string; relation?: string | null; authorised: boolean; note?: string | null; recordedByName?: string | null };
+export type ApprovedPerson = { name: string; relation?: string | null; phone?: string | null; source: 'PARENT' | 'GUARDIAN' | 'LIST' };
+export type PickupCard = { studentId: string; studentName: string; className?: string | null; admissionNumber?: string | null; attendance?: string | null; approved: ApprovedPerson[]; today: PickupLog[] };
+export type ChildHit = { studentId: string; studentName: string; className?: string | null; admissionNumber?: string | null; attendance?: string | null; collected: boolean };
+export type GateDay = { date: string; present: number; collected: number; flagged: number; logs: PickupLog[]; waiting: ChildHit[] };
+export type ChildDay = { studentId: string; studentName: string; className?: string | null; date: string; closed: boolean; dayNote?: string | null; attendance?: string | null; diary?: DiaryView | null; updates: ClassUpdate[]; homework: HomeworkItem[]; pickups: PickupLog[] };
+
+export const dailyApi = {
+  sheet: (classId: string, date: string) => request<ClassSheet>(`/daily/diary?classId=${classId}&date=${date}`),
+  save: (classId: string, date: string, entries: DiaryInput[]) =>
+    request<ClassSheet>('/daily/diary', { method: 'PUT', body: JSON.stringify({ classId, date, entries }) }),
+  setPhoto: (studentId: string, date: string, dataUrl: string) =>
+    request<DiaryView>(`/daily/diary/${studentId}/${date}/photo`, { method: 'POST', body: JSON.stringify({ dataUrl }) }),
+  removePhoto: (studentId: string, date: string) => request<void>(`/daily/diary/${studentId}/${date}/photo`, { method: 'DELETE' }),
+  diaryPhotoPath: (studentId: string, date: string) => `/daily/diary/${studentId}/${date}/photo`,
+  day: (studentId: string, date: string) => request<ChildDay>(`/daily/children/${studentId}/day?date=${date}`),
+  childHomework: (studentId: string) => request<HomeworkItem[]>(`/daily/children/${studentId}/homework`),
+  markDone: (studentId: string, homeworkId: string, done: boolean) =>
+    request<HomeworkItem>(`/daily/children/${studentId}/homework/${homeworkId}/done?done=${done}`, { method: 'POST' }),
+  updates: (classId: string) => request<ClassUpdate[]>(`/daily/updates?classId=${classId}`),
+  postUpdate: (body: { classId: string; date?: string; title: string; body?: string; photos: string[] }) =>
+    request<ClassUpdate>('/daily/updates', { method: 'POST', body: JSON.stringify(body) }),
+  deleteUpdate: (id: string) => request<void>(`/daily/updates/${id}`, { method: 'DELETE' }),
+  updatePhotoPath: (id: string, photoId: string) => `/daily/updates/${id}/photos/${photoId}`,
+  homework: (classId: string) => request<HomeworkItem[]>(`/daily/homework?classId=${classId}`),
+  createHomework: (body: HomeworkInput) => request<HomeworkItem>('/daily/homework', { method: 'POST', body: JSON.stringify(body) }),
+  updateHomework: (id: string, body: HomeworkInput) => request<HomeworkItem>(`/daily/homework/${id}`, { method: 'PUT', body: JSON.stringify(body) }),
+  deleteHomework: (id: string) => request<void>(`/daily/homework/${id}`, { method: 'DELETE' }),
+  homeworkFilePath: (id: string) => `/daily/homework/${id}/attachment`,
+  search: (schoolId: string, q: string) => request<ChildHit[]>(`/daily/pickup/search?schoolId=${schoolId}&q=${encodeURIComponent(q)}`),
+  card: (studentId: string) => request<PickupCard>(`/daily/pickup/${studentId}`),
+  recordPickup: (body: { studentId: string; collectedBy: string; relation?: string; note?: string }) =>
+    request<PickupLog>('/daily/pickup', { method: 'POST', body: JSON.stringify(body) }),
+  gate: (schoolId: string, classId?: string) => request<GateDay>(`/daily/pickup/today?schoolId=${schoolId}${classId ? `&classId=${classId}` : ''}`),
+  options: (schoolId: string) => request<{ showHouses: boolean }>(`/school-options?schoolId=${schoolId}`),
+  saveOptions: (schoolId: string, showHouses: boolean) =>
+    request<{ showHouses: boolean }>(`/school-options?schoolId=${schoolId}`, { method: 'PUT', body: JSON.stringify({ showHouses }) })
+};
