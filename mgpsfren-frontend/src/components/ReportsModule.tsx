@@ -151,12 +151,12 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
         rows: [...r.classes].sort(byClassName).map((c) => [c.className, c.students, plainMoney(c.expected), plainMoney(c.collected), plainMoney(c.discounted), plainMoney(c.fines), plainMoney(c.outstanding)]),
         money: [2, 3, 4, 5, 6], num: [1]
       },
-      {
+      ...(r.individualsHidden ? [] : [{
         title: `Students with dues (${r.dues.length})`,
         head: ['Student', 'Adm. no', 'Class', 'Parent', 'Phone', 'Due', 'Paid', 'Fine', 'Outstanding', 'Oldest due'],
         rows: r.dues.map((d) => [d.studentName, d.admissionNumber ?? '', d.className, d.parentName ?? '', d.parentPhone ?? '', plainMoney(d.totalDue), plainMoney(d.paid), plainMoney(d.fine), plainMoney(d.outstanding), d.oldestDueDate ?? '']),
         money: [5, 6, 7, 8]
-      }
+      }])
     ];
   }
 
@@ -168,12 +168,12 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
         rows: [...r.classes].sort(byClassName).map((c) => [c.className, c.students, c.daysMarked, c.present, c.absent, c.leave, c.attendancePercent]),
         num: [1, 2, 3, 4, 5, 6]
       },
-      {
+      ...(r.individualsHidden ? [] : [{
         title: `Below ${r.threshold}% (${r.lowAttendance.length})`,
         head: ['Student', 'Adm. no', 'Class', 'Parent phone', 'Present', 'Absent', 'Leave', 'Attendance %'],
         rows: r.lowAttendance.map((s) => [s.studentName, s.admissionNumber ?? '', s.className, s.parentPhone ?? '', s.present, s.absent, s.leave, s.attendancePercent]),
         num: [4, 5, 6, 7]
-      }
+      }])
     ];
   }
 
@@ -334,7 +334,7 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
             </Kpi>
             <Kpi label="School days marked" icon={<CalendarCheck size={18} />} value={att.days?.length ?? '—'} sub={`${shortDay(att.from)} – ${shortDay(att.to)}`} />
             <Kpi label="Classes" icon={<Users size={18} />} value={att.classes.length} sub={currentSchoolName} />
-            <Kpi label={`Below ${att.threshold}%`} icon={<UserX size={18} />} value={att.lowAttendance.length} sub="children to follow up" />
+            <Kpi label={`Below ${att.threshold}%`} icon={<UserX size={18} />} value={att.lowAttendanceCount ?? att.lowAttendance.length} sub="children to follow up" />
           </div>
           <div className="dash-grid">
             <ChartCard className="span-8" title="Attendance by day" subtitle={`Share of marked children present · dashed line is ${att.threshold}%`}>

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { jsPDF } from 'jspdf';
 import { Check, CheckCircle2, Download, FilePlus2, Plus, RotateCcw, Save, ChevronRight, Trophy, Users, Sigma, NotebookPen } from 'lucide-react';
 import { printAccentRgb } from '../theme';
@@ -258,11 +258,16 @@ function ProgressReportsTab({ exam, students, onError }: { exam: ExamSummary; st
       .catch((e) => onError(e.message));
   }, [exam.examId]);
 
-  useEffect(() => {
-    if (!studentId && students.length > 0) {
-      setStudentId((students.find((s) => !reports[s.studentId]) ?? students[0]).studentId);
+  // Open on the class list: no child's report is shown until someone picks a child.
+  const formRef = useRef<HTMLElement | null>(null);
+  function pick(id: string) {
+    setStudentId(id);
+    // On phones the form sits below the list; bring it into view.
+    if (window.matchMedia('(max-width: 900px)').matches) {
+      setTimeout(() => formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
     }
-  }, [students, studentId, reports]);
+  }
+  const firstTodo = students.find((s) => !reports[s.studentId]);
 
   useEffect(() => {
     const existing = reports[studentId];
@@ -321,7 +326,7 @@ function ProgressReportsTab({ exam, students, onError }: { exam: ExamSummary; st
             const done = !!reports[s.studentId];
             return (
               <li key={s.studentId}>
-                <button type="button" className={`roster-item ${s.studentId === studentId ? 'on' : ''}`} onClick={() => setStudentId(s.studentId)}>
+                <button type="button" className={`roster-item ${s.studentId === studentId ? 'on' : ''}`} onClick={() => pick(s.studentId)}>
                   <span className={`avatar ${done ? 'done' : ''}`} aria-hidden>{done ? <Check size={15} /> : initials(s.firstName, s.lastName)}</span>
                   <span className="roster-name">{studentName(s)}</span>
                   <span className={done ? 'amount-ok' : 'muted'} style={{ fontSize: '0.78rem' }}>{done ? 'Done' : 'To do'}</span>
@@ -332,7 +337,18 @@ function ProgressReportsTab({ exam, students, onError }: { exam: ExamSummary; st
         </ul>
       </section>
 
-      <section className="card exam-form">
+      <section className="card exam-form" ref={formRef}>
+        {!student && (
+          <div className="empty-state" style={{ margin: 0 }}>
+            <strong>Pick a child from the list</strong>
+            {firstTodo ? 'Their report opens here. Reports still to write are marked “To do”.' : 'Every report for this exam is written. Pick a child to read or change theirs.'}
+            {firstTodo && !locked && (
+              <div style={{ marginTop: 12 }}>
+                <button type="button" className="primary" onClick={() => pick(firstTodo.studentId)}>Start with {studentName(firstTodo)}</button>
+              </div>
+            )}
+          </div>
+        )}
         {student && (
           <>
             <div className="student-head" style={{ marginBottom: 4 }}>

@@ -82,7 +82,15 @@ public class ReportService {
      */
     public FeeReport feeReport(UUID schoolId, UUID academicYearId) {
         tenantGuard.assertSchoolAccessible(schoolId);
-        return inSchool(schoolId, () -> buildFeeReport(schoolId, academicYearId));
+        FeeReport r = inSchool(schoolId, () -> buildFeeReport(schoolId, academicYearId));
+        boolean allowed = com.mgps.privacy.PersonalData.callerMaySeeIndividuals();
+        List<FeeDueRow> dues = allowed
+            ? r.dues().stream().map(d -> new FeeDueRow(d.studentId(), d.studentName(), d.admissionNumber(), d.classId(),
+                d.className(), d.parentName(), com.mgps.privacy.PersonalData.maskPhone(d.parentPhone()), d.totalDue(),
+                d.paid(), d.discount(), d.fine(), d.outstanding(), d.oldestDueDate())).toList()
+            : List.of();
+        return new FeeReport(r.academicYearId(), r.academicYearName(), r.expected(), r.collected(), r.discounted(),
+            r.fines(), r.outstanding(), r.studentsWithDues(), r.classes(), dues, !allowed);
     }
 
     private FeeReport buildFeeReport(UUID schoolId, UUID academicYearId) {
@@ -142,7 +150,7 @@ public class ReportService {
         return new FeeReport(yearId, year != null ? year.getName() : null,
             sum(perStudent, FeeDueRow::totalDue), sum(perStudent, FeeDueRow::paid),
             sum(perStudent, FeeDueRow::discount), sum(perStudent, FeeDueRow::fine),
-            sum(perStudent, FeeDueRow::outstanding), dues.size(), classes, dues);
+            sum(perStudent, FeeDueRow::outstanding), dues.size(), classes, dues, false);
     }
 
     // ------------------------------------------------------------ attendance
@@ -163,7 +171,15 @@ public class ReportService {
             throw new BusinessLogicException("Pick a range of at most one year");
         }
         int limit = threshold == null ? 75 : Math.max(0, Math.min(100, threshold));
-        return inSchool(schoolId, () -> buildAttendanceReport(schoolId, start, end, limit));
+        AttendanceReport r = inSchool(schoolId, () -> buildAttendanceReport(schoolId, start, end, limit));
+        boolean allowed = com.mgps.privacy.PersonalData.callerMaySeeIndividuals();
+        List<StudentAttendanceSummary> low = allowed
+            ? r.lowAttendance().stream().map(s -> new StudentAttendanceSummary(s.studentId(), s.studentName(),
+                s.admissionNumber(), s.className(), com.mgps.privacy.PersonalData.maskPhone(s.parentPhone()),
+                s.present(), s.absent(), s.leave(), s.attendancePercent())).toList()
+            : List.of();
+        return new AttendanceReport(r.from(), r.to(), r.threshold(), r.overallPercent(), r.classes(), low, r.days(),
+            !allowed, r.lowAttendanceCount());
     }
 
     private AttendanceReport buildAttendanceReport(UUID schoolId, LocalDate start, LocalDate end, int limit) {
@@ -213,7 +229,7 @@ public class ReportService {
             .toList();
 
         int present = count(records)[0];
-        return new AttendanceReport(start, end, limit, percent(present, records.size()), classes, low, days);
+        return new AttendanceReport(start, end, limit, percent(present, records.size()), classes, low, days, false, low.size());
     }
 
     // ------------------------------------------------------------- franchise

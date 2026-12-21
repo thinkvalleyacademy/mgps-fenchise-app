@@ -23,7 +23,9 @@ public final class ReportDtos {
 
     public record FeeReport(UUID academicYearId, String academicYearName, BigDecimal expected, BigDecimal collected,
                             BigDecimal discounted, BigDecimal fines, BigDecimal outstanding, int studentsWithDues,
-                            List<ClassFeeRow> classes, List<FeeDueRow> dues) {
+                            List<ClassFeeRow> classes, List<FeeDueRow> dues,
+                            /** True when the caller may not see individual children: {@code dues} is then empty. */
+                            boolean individualsHidden) {
     }
 
     // --- Attendance ---
@@ -44,7 +46,11 @@ public final class ReportDtos {
     public record AttendanceReport(LocalDate from, LocalDate to, int threshold, double overallPercent,
                                    List<ClassAttendanceSummary> classes,
                                    List<StudentAttendanceSummary> lowAttendance,
-                                   List<DayAttendance> days) {
+                                   List<DayAttendance> days,
+                                   /** True when the caller may not see individual children: {@code lowAttendance} is then empty. */
+                                   boolean individualsHidden,
+                                   /** Children below the threshold, also counted when the list itself is hidden. */
+                                   int lowAttendanceCount) {
     }
 
     // --- Franchise ---

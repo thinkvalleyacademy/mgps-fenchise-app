@@ -555,9 +555,9 @@ public class UserService {
 
         try {
             String[] columns = parseCsvLine(line);
-            if (columns.length < 5) {
+            if (columns.length < 6) {
                 rowResult.setSuccess(false);
-                rowResult.setMessage("Expected columns: schoolId,firstName,lastName,email,phone,password,role (password may be left empty)");
+                rowResult.setMessage("Expected at least 6 columns: schoolId,firstName,lastName,email,phone,password,role (password may be left empty)");
                 return rowResult;
             }
 

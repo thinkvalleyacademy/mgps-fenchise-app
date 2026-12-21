@@ -66,11 +66,21 @@ class ReportServiceTest {
     @AfterEach
     void clearTenant() {
         TenantContext.clear();
+        org.springframework.security.core.context.SecurityContextHolder.clearContext();
+    }
+
+    /** Signs in as a school office user, who may see individual children. */
+    private static void signInWith(String... authorities) {
+        org.springframework.security.core.context.SecurityContextHolder.getContext().setAuthentication(
+            new org.springframework.security.authentication.UsernamePasswordAuthenticationToken("office@example.com", null,
+                java.util.Arrays.stream(authorities)
+                    .map(org.springframework.security.core.authority.SimpleGrantedAuthority::new).toList()));
     }
 
     @BeforeEach
     void setUp() {
         TenantContext.setTenant(schoolId.toString());
+        signInWith("FEE_MANAGE", "PERSONAL_DATA_VIEW");
         asha = student("Asha", nursery);
         dev = student("Dev", lkg);
         year = new AcademicYear();
@@ -99,7 +109,9 @@ class ReportServiceTest {
         assertThat(report.outstanding()).isEqualByComparingTo("6700");
         assertThat(report.dues()).extracting(FeeDueRow::studentName).containsExactly("Dev Sharma", "Asha Sharma");
         assertThat(report.dues().get(1).oldestDueDate()).isEqualTo(today.minusDays(20));
-        assertThat(report.dues().get(1).parentPhone()).isEqualTo("9000000000");
+        // Phones leave the server masked; the full number is revealed one child at a time.
+        assertThat(report.dues().get(1).parentPhone()).isEqualTo("••••••0000");
+        assertThat(report.individualsHidden()).isFalse();
         assertThat(report.classes()).extracting(ClassFeeRow::className).containsExactly("LKG", "Nursery");
         verify(tenantGuard).assertSchoolAccessible(schoolId);
     }
@@ -132,6 +144,30 @@ class ReportServiceTest {
         assertThat(report.classes().get(0).attendancePercent()).isEqualTo(50.0);
         assertThat(report.classes().get(1).daysMarked()).isEqualTo(2);
         assertThat(report.lowAttendance()).extracting(StudentAttendanceSummary::studentName).containsExactly("Dev Sharma");
+        assertThat(report.lowAttendanceCount()).isEqualTo(1);
+    }
+
+    @Test
+    void withoutPersonalDataPermissionReportsKeepTotalsButHideChildren() {
+        signInWith("FEE_MANAGE", "ATTENDANCE_VIEW");
+        when(academicYearRepository.findBySchoolIdAndIsActiveTrue(schoolId)).thenReturn(Optional.of(year));
+        when(feeService.getSchoolFeeLines(schoolId, year.getId())).thenReturn(List.of(
+            fee(asha, "5000", "3000", "0", "200", "2200", today.minusDays(20))));
+        when(studentRepository.findAllById(any())).thenReturn(List.of(asha));
+        when(studentRepository.findBySchoolIdAndStatusIn(eq(schoolId), anyCollection())).thenReturn(List.of(asha));
+        when(attendanceRepository.findByStudentIdInAndAttendanceDateBetween(anyCollection(), any(), any())).thenReturn(List.of(
+            mark(asha, today.minusDays(1), AttendanceStatus.ABSENT)));
+
+        FeeReport fees = reportService.feeReport(schoolId, null);
+        assertThat(fees.individualsHidden()).isTrue();
+        assertThat(fees.dues()).isEmpty();
+        assertThat(fees.studentsWithDues()).isEqualTo(1);
+        assertThat(fees.outstanding()).isEqualByComparingTo("2200");
+
+        AttendanceReport attendance = reportService.attendanceReport(schoolId, today.minusDays(7), today, 80);
+        assertThat(attendance.individualsHidden()).isTrue();
+        assertThat(attendance.lowAttendance()).isEmpty();
+        assertThat(attendance.lowAttendanceCount()).isEqualTo(1);
     }
 
     @Test

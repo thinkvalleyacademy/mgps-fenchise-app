@@ -41,7 +41,7 @@ export default function ConfirmDeleteDialog({ title, name, children, confirmLabe
       </>}>
       {children}
       <p style={{ margin: 0 }}>This can’t be undone. The deletion is recorded in the activity log.</p>
-      <label className="field">Type <strong>{name}</strong> to confirm
+      <label className="field"><span>Type <strong>{name}</strong> to confirm</span>
         <input autoFocus value={typed} onChange={(e) => setTyped(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') confirm(); }} autoComplete="off" />
       </label>
       {error && <p className="error" style={{ margin: 0 }}>{error}</p>}

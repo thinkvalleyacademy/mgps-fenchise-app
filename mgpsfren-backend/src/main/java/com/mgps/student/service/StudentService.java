@@ -164,6 +164,20 @@ public class StudentService {
         }
     }
 
+    /** Full contact numbers for one child, for office staff calling the family. Every reveal is logged. */
+    public java.util.Map<String, String> revealContact(UUID studentId) {
+        Student student = getStudentEntity(studentId);
+        if (activityLogService != null) {
+            activityLogService.recordByCurrentUser(student.getSchoolId(), "CONTACT_REVEALED", "STUDENT", studentId,
+                java.util.Map.of("admissionNumber", String.valueOf(student.getAdmissionNumber())));
+        }
+        java.util.Map<String, String> contact = new java.util.HashMap<>();
+        contact.put("parentName", student.getParentName());
+        contact.put("parentPhone", student.getParentPhone());
+        contact.put("phone", student.getPhone());
+        return contact;
+    }
+
     public StudentResponse getStudent(UUID studentId) {
         return map(getStudentEntity(studentId));
     }
@@ -414,10 +428,11 @@ public class StudentService {
         if (request.getDateOfBirth() != null) student.setDateOfBirth(request.getDateOfBirth());
         if (request.getGender() != null) student.setGender(request.getGender());
         if (request.getEmail() != null) student.setEmail(request.getEmail());
-        if (request.getPhone() != null) student.setPhone(request.getPhone());
+        // Phones go out masked; a masked value sent back unchanged must not overwrite the real one.
+        if (request.getPhone() != null && !com.mgps.privacy.PersonalData.isMasked(request.getPhone())) student.setPhone(request.getPhone());
         if (request.getAddress() != null) student.setAddress(request.getAddress());
         if (request.getParentName() != null) student.setParentName(request.getParentName());
-        if (request.getParentPhone() != null) student.setParentPhone(request.getParentPhone());
+        if (request.getParentPhone() != null && !com.mgps.privacy.PersonalData.isMasked(request.getParentPhone())) student.setParentPhone(request.getParentPhone());
         if (request.getMedicalInfo() != null) student.setMedicalInfo(request.getMedicalInfo());
         if (request.getPhotoUrl() != null) student.setPhotoUrl(request.getPhotoUrl());
     }
@@ -432,10 +447,10 @@ public class StudentService {
         response.setDateOfBirth(student.getDateOfBirth());
         response.setGender(student.getGender());
         response.setEmail(student.getEmail());
-        response.setPhone(student.getPhone());
+        response.setPhone(com.mgps.privacy.PersonalData.maskPhone(student.getPhone()));
         response.setAddress(student.getAddress());
         response.setParentName(student.getParentName());
-        response.setParentPhone(student.getParentPhone());
+        response.setParentPhone(com.mgps.privacy.PersonalData.maskPhone(student.getParentPhone()));
         response.setMedicalInfo(student.getMedicalInfo());
         response.setPhotoUrl(student.getPhotoUrl());
         response.setAcademicYearId(student.getAcademicYearId());

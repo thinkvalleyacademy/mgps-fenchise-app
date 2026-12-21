@@ -291,6 +291,15 @@ export async function updateUserStatus(userId: string, payload: { schoolId?: str
   return request(`/users/${userId}/status`, { method: 'PATCH', body: JSON.stringify(payload) });
 }
 
+// Personal data: phones arrive masked. Office roles may reveal one child's contact; each reveal is logged.
+let personalDataAllowed = false;
+export function setPersonalDataAllowed(allowed: boolean) { personalDataAllowed = allowed; }
+export function canSeePersonalData(): boolean { return personalDataAllowed; }
+
+export async function revealStudentContact(studentId: string): Promise<{ parentName?: string | null; parentPhone?: string | null; phone?: string | null }> {
+  return request(`/students/${studentId}/contact`);
+}
+
 // Passwords: people choose their own. Admins share a one-time set-password link.
 export type PasswordLink = { token: string; expiresAt: string; firstName?: string; email?: string };
 
@@ -847,11 +856,15 @@ export type ClassFeeRow = { classId: string; className: string; students: number
 export type FeeReport = {
   academicYearId?: string | null; academicYearName?: string | null; expected: number; collected: number; discounted: number;
   fines: number; outstanding: number; studentsWithDues: number; classes: ClassFeeRow[]; dues: FeeDueRow[];
+  /** The caller may not see individual children; `dues` is empty. */
+  individualsHidden?: boolean;
 };
 export type ClassAttendanceSummary = { classId: string; className: string; students: number; daysMarked: number; present: number; absent: number; leave: number; attendancePercent: number };
 export type StudentAttendanceSummary = { studentId: string; studentName: string; admissionNumber?: string | null; className: string; parentPhone?: string | null; present: number; absent: number; leave: number; attendancePercent: number };
 export type DayAttendance = { date: string; present: number; absent: number; leave: number; attendancePercent: number };
-export type AttendanceReport = { from: string; to: string; threshold: number; overallPercent: number; classes: ClassAttendanceSummary[]; lowAttendance: StudentAttendanceSummary[]; days?: DayAttendance[] };
+export type AttendanceReport = { from: string; to: string; threshold: number; overallPercent: number; classes: ClassAttendanceSummary[]; lowAttendance: StudentAttendanceSummary[]; days?: DayAttendance[];
+  /** The caller may not see individual children; `lowAttendance` is empty. */
+  individualsHidden?: boolean; lowAttendanceCount?: number };
 export type FranchiseSchoolRow = {
   schoolId: string; schoolName: string; city?: string | null; status?: string | null; planName?: string | null; activeStudents: number;
   feeCollected: number; feeOutstanding: number; attendancePercent30d?: number | null; error?: string | null;

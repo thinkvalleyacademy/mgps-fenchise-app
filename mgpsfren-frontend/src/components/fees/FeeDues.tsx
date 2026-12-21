@@ -1,5 +1,6 @@
+import MaskedPhone from '../ui/MaskedPhone';
 import { useEffect, useMemo, useState } from 'react';
-import { Search, Download, Phone, HandCoins } from 'lucide-react';
+import { Search, Download, HandCoins } from 'lucide-react';
 import { fetchFeeReport, type FeeReport } from '../../api';
 import { ChartCard, MeterList, inr, pct, byClassName } from '../ui/charts';
 
@@ -65,7 +66,9 @@ export default function FeeDues({ schoolId, yearId, onCollect }: { schoolId: str
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search name, admission no., phone" aria-label="Search dues" />
         </div>
         {rows.length === 0 ? (
-          <div className="empty-state"><strong>{report ? 'No dues' : 'Loading…'}</strong>{report ? 'Everyone here is paid up.' : ''}</div>
+          report?.individualsHidden
+            ? <div className="empty-state"><strong>{report.studentsWithDues} children have dues</strong>Each child’s dues are shown to the school’s own office only. See the class totals.</div>
+            : <div className="empty-state"><strong>{report ? 'No dues' : 'Loading…'}</strong>{report ? 'Everyone here is paid up.' : ''}</div>
         ) : (
           <div className="table-wrap">
             <table className="module-table">
@@ -76,7 +79,7 @@ export default function FeeDues({ schoolId, yearId, onCollect }: { schoolId: str
                 {rows.map((d) => (
                   <tr key={d.studentId}>
                     <td><strong>{d.studentName}</strong><div className="muted nowrap" style={{ fontSize: '0.78rem' }}>{d.className} · {d.admissionNumber}</div></td>
-                    <td>{d.parentName || '—'}{d.parentPhone && <div style={{ fontSize: '0.8rem' }}><a href={`tel:${d.parentPhone}`}><Phone size={12} aria-hidden style={{ verticalAlign: -1 }} /> {d.parentPhone}</a></div>}</td>
+                    <td>{d.parentName || '—'}{d.parentPhone && <div style={{ fontSize: '0.8rem' }}><MaskedPhone studentId={d.studentId} phone={d.parentPhone} /></div>}</td>
                     <td className="num nowrap">{inr(d.paid)}<div className="muted" style={{ fontSize: '0.76rem' }}>of {inr(d.totalDue + d.fine)}</div></td>
                     <td className="num"><span className="amount-due">{inr(d.outstanding)}</span></td>
                     <td className="nowrap">{d.oldestDueDate ? new Date(d.oldestDueDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '—'}</td>

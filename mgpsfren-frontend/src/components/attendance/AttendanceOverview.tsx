@@ -1,5 +1,6 @@
+import MaskedPhone from '../ui/MaskedPhone';
 import { useEffect, useState } from 'react';
-import { CalendarCheck, CalendarDays, Phone, UserX, TrendingUp } from 'lucide-react';
+import { CalendarCheck, CalendarDays, UserX, TrendingUp } from 'lucide-react';
 import { fetchAttendanceReport, type AttendanceReport } from '../../api';
 import {
   ChartCard, ColumnChart, Kpi, Meter, MeterList, StatusIcon, STATUS_LABEL, attendanceStatus, byClassName
@@ -63,8 +64,8 @@ export default function AttendanceOverview({ schoolId, onOpenRegister }: { schoo
           sub={latest ? `${weekday(latest.date)} · ${latest.present} present, ${latest.absent} absent` : 'Nothing marked in this period'} />
         <Kpi label="School days marked" icon={<CalendarDays size={18} />} value={loading ? '…' : days.length}
           sub={`${RANGES.find((r) => r.days === range)?.label.toLowerCase()}`} />
-        <Kpi label={`Below ${THRESHOLD}%`} icon={<UserX size={18} />} value={loading ? '…' : report?.lowAttendance.length ?? 0}
-          sub={report?.lowAttendance.length ? 'children need a call home' : 'Everyone is above the line'} />
+        <Kpi label={`Below ${THRESHOLD}%`} icon={<UserX size={18} />} value={loading ? '…' : report?.lowAttendanceCount ?? report?.lowAttendance.length ?? 0}
+          sub={(report?.lowAttendanceCount ?? report?.lowAttendance.length) ? 'children need a call home' : 'Everyone is above the line'} />
       </div>
 
       <div className="dash-grid">
@@ -100,7 +101,9 @@ export default function AttendanceOverview({ schoolId, onOpenRegister }: { schoo
         <ChartCard className="span-12" title={`Children below ${THRESHOLD}%`} subtitle="Lowest first · tap a number to call the parent"
           actions={onOpenRegister && <button type="button" className="link-button" onClick={onOpenRegister}>Open register</button>}>
           {!report ? <p className="muted" style={{ margin: 0 }}>{loading ? 'Loading…' : ''}</p>
-            : report.lowAttendance.length === 0 ? (
+            : report.individualsHidden ? (
+              <div className="empty-state"><strong>{report.lowAttendanceCount ?? 0} children below {THRESHOLD}%</strong>Names and parents’ numbers are shown to the school’s own office only.</div>
+            ) : report.lowAttendance.length === 0 ? (
               <div className="empty-state"><strong>No one is below {THRESHOLD}%.</strong>Every child with a mark in this period is attending well.</div>
             ) : (
               <div className="table-wrap">
@@ -110,7 +113,7 @@ export default function AttendanceOverview({ schoolId, onOpenRegister }: { schoo
                     {report.lowAttendance.map((s) => (
                       <tr key={s.studentId}>
                         <td><strong>{s.studentName}</strong><div className="muted nowrap" style={{ fontSize: '0.78rem' }}>{[s.className, s.admissionNumber].filter(Boolean).join(' · ')}</div></td>
-                        <td>{s.parentPhone ? <a className="nowrap" href={`tel:${s.parentPhone}`}><Phone size={12} aria-hidden style={{ verticalAlign: -1 }} /> {s.parentPhone}</a> : <span className="muted">—</span>}</td>
+                        <td>{s.parentPhone ? <MaskedPhone studentId={s.studentId} phone={s.parentPhone} /> : <span className="muted">—</span>}</td>
                         <td className="num">{s.present}</td>
                         <td className="num">{s.absent}</td>
                         <td className="num">{s.leave}</td>

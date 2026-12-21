@@ -40,6 +40,12 @@ public class StudentController {
             .body(ApiResponse.success(studentService.admitStudent(request), "Student admitted successfully"));
     }
 
+    @GetMapping("/{studentId}/contact")
+    @PreAuthorize("hasAuthority('PERSONAL_DATA_VIEW')")
+    public ResponseEntity<ApiResponse<?>> revealContact(@PathVariable UUID studentId) {
+        return ResponseEntity.ok(ApiResponse.success(studentService.revealContact(studentId), "Contact retrieved"));
+    }
+
     @GetMapping("/{studentId}")
     @PreAuthorize("hasAnyAuthority('STUDENT_MANAGE','STUDENT_VIEW')")
     public ResponseEntity<ApiResponse<?>> getStudent(@PathVariable UUID studentId) {

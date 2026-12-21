@@ -35,5 +35,7 @@ public enum UserPermission {
     CURRICULUM_MANAGE,
     AUTH_REFRESH_TOKEN,
     AUTH_LOGOUT,
-    PERMISSION_VIEW
+    PERMISSION_VIEW,
+    /** Lists of individual children (dues, low attendance) and revealing a parent's full phone number. */
+    PERSONAL_DATA_VIEW
 }
