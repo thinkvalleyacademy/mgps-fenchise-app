@@ -33,10 +33,10 @@ const VIEWS: { id: AnnouncementView; label: string }[] = [
 ];
 
 /** The school's notices: pinned first, in the reader's language, with read counts for whoever posted them. */
-export default function NoticeBoard({ schoolId, canPost, schoolWide, lang, classes, composeOpen, onCloseCompose }: {
+export default function NoticeBoard({ schoolId, canPost, schoolWide, lang, classes, composeOpen, onCloseCompose, onRead }: {
   schoolId: string; canPost: boolean; schoolWide: boolean; lang: 'en' | 'hi';
   classes: { classId: string; name: string }[];
-  composeOpen: boolean; onCloseCompose: () => void;
+  composeOpen: boolean; onCloseCompose: () => void; onRead?: () => void;
 }) {
   const [view, setView] = useState<AnnouncementView>('current');
   const [list, setList] = useState<Announcement[] | null>(null);
@@ -56,7 +56,7 @@ export default function NoticeBoard({ schoolId, canPost, schoolWide, lang, class
       if (unread.length > 0) {
         setFresh((prev) => new Set([...prev, ...unread.map((a) => a.announcementId)]));
         // Seeing the board counts as reading them.
-        Promise.all(unread.map((a) => markAnnouncementRead(a.announcementId).catch(() => undefined))).then(() => refreshUnread());
+        Promise.all(unread.map((a) => markAnnouncementRead(a.announcementId).catch(() => undefined))).then(() => { refreshUnread(); onRead?.(); });
       }
     }).catch((e) => setError(e instanceof Error ? e.message : 'Could not load notices'));
   }

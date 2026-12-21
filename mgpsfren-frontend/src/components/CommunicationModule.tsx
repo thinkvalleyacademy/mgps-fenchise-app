@@ -123,7 +123,7 @@ export default function CommunicationModule({ schoolId, canPost, canRunAlerts = 
 
       {tab === 'board' && (
         <NoticeBoard schoolId={schoolId} canPost={canPost} schoolWide={schoolWide} lang={lang} classes={classes}
-          composeOpen={composeOpen} onCloseCompose={() => setComposeOpen(false)} />
+          composeOpen={composeOpen} onCloseCompose={() => setComposeOpen(false)} onRead={loadInbox} />
       )}
 
       {tab === 'inbox' && (
