@@ -202,7 +202,8 @@ public class SchoolCalendarService {
                 if (date.isBefore(from) || date.isAfter(to)) {
                     continue;
                 }
-                boolean already = existing.stream().anyMatch(e -> e.getKind().closesSchool() && e.covers(date));
+                // Added even inside a break, so the day carries the holiday's name; skipped if a holiday is already there.
+                boolean already = existing.stream().anyMatch(e -> e.getKind() == CalendarEventKind.HOLIDAY && e.covers(date));
                 if (already) {
                     skipped++;
                     continue;
