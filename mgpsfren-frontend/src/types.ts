@@ -57,6 +57,9 @@ export interface AuthResponse {
   tokenType: string;
   expiresIn: number;
   profile: AuthProfile;
+  /** Password was right; an authenticator code is still needed (then POST /auth/login/2fa). */
+  twoFactorRequired?: boolean;
+  challengeToken?: string;
 }
 
 export interface AuthProfile {

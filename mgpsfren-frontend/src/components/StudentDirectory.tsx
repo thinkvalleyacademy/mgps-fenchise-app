@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Download, ArrowRightLeft } from 'lucide-react';
-import { assignStudentClass, fetchSections } from '../api';
-import Dialog from './ui/Dialog';
+import { Download, ArrowRightLeft, ArrowUpCircle, LogOut } from 'lucide-react';
+import type { BulkAction } from '../api';
+import BulkStudentsDialog from './students/BulkStudentsDialog';
 import { ErrorState, SkeletonRows } from './ui/States';
 import { DirectoryToolbar, Pager, SearchBox, SortHeader, digits, usePaged, useSorted, type SortState } from './ui/Directory';
 import MaskedPhone from './ui/MaskedPhone';
@@ -20,7 +20,8 @@ const nameOf = (s: any) => `${s.firstName ?? ''} ${s.lastName ?? ''}`.trim();
  * filter by class, section and status; sort any column; page through; select several
  * children to move class or download a CSV.
  */
-export default function StudentDirectory({ students, loading, error, classes, onRetry, onProfile, onEdit, onDelete, onChanged }: {
+export default function StudentDirectory({ schoolId, students, loading, error, classes, onRetry, onProfile, onEdit, onDelete, onChanged }: {
+  schoolId: string;
   students: any[];
   loading: boolean;
   error?: string | null;
@@ -29,7 +30,7 @@ export default function StudentDirectory({ students, loading, error, classes, on
   onProfile: (s: any) => void;
   onEdit: (s: any) => void;
   onDelete: (s: any) => void;
-  onChanged: () => void;
+  onChanged: (message?: string) => void;
 }) {
   const [search, setSearch] = useState('');
   const [classId, setClassId] = useState('');
@@ -38,7 +39,7 @@ export default function StudentDirectory({ students, loading, error, classes, on
   const [sort, setSort] = useState<SortState<SortKey>>({ key: 'name', dir: 'asc' });
   const [pageSize, setPageSize] = useState(25);
   const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [moving, setMoving] = useState(false);
+  const [bulk, setBulk] = useState<BulkAction | null>(null);
 
   const sectionsInClass = useMemo(() => Array.from(new Set(
     students.filter((s) => s.classId === classId && s.sectionName).map((s) => s.sectionName as string))).sort(), [students, classId]);
@@ -118,7 +119,9 @@ export default function StudentDirectory({ students, loading, error, classes, on
       {selected.size > 0 && (
         <div className="bulk-bar" role="region" aria-label="Selected students">
           <strong>{selected.size} selected</strong>
-          <button type="button" className="secondary small" onClick={() => setMoving(true)}><ArrowRightLeft size={14} aria-hidden /> Move to class</button>
+          <button type="button" className="secondary small" onClick={() => setBulk('PROMOTE')}><ArrowUpCircle size={14} aria-hidden /> Move up a class</button>
+          <button type="button" className="secondary small" onClick={() => setBulk('MOVE')}><ArrowRightLeft size={14} aria-hidden /> Move to class</button>
+          <button type="button" className="secondary small" onClick={() => setBulk('MARK_LEFT')}><LogOut size={14} aria-hidden /> Mark as left</button>
           <button type="button" className="secondary small" onClick={() => downloadCsv(chosen)}><Download size={14} aria-hidden /> Download CSV</button>
           <button type="button" className="link-button" onClick={() => setSelected(new Set())}>Clear selection</button>
         </div>
@@ -171,72 +174,10 @@ export default function StudentDirectory({ students, loading, error, classes, on
         </>
       )}
 
-      {moving && (
-        <MoveClassDialog students={chosen} classes={classes} onClose={() => setMoving(false)}
-          onDone={() => { setMoving(false); setSelected(new Set()); onChanged(); }} />
+      {bulk && (
+        <BulkStudentsDialog schoolId={schoolId} action={bulk} students={chosen} onClose={() => setBulk(null)}
+          onDone={(message) => { setBulk(null); setSelected(new Set()); onChanged(message); }} />
       )}
     </div>
-  );
-}
-
-function MoveClassDialog({ students, classes, onClose, onDone }: { students: any[]; classes: any[]; onClose: () => void; onDone: () => void }) {
-  const [classId, setClassId] = useState('');
-  const [sections, setSections] = useState<any[]>([]);
-  const [sectionId, setSectionId] = useState('');
-  const [progress, setProgress] = useState<{ done: number; failed: string[] } | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    setSectionId('');
-    setSections([]);
-    if (!classId) return;
-    fetchSections(classId).then((list) => { setSections(list); if (list.length === 1) setSectionId(list[0].id); }).catch(() => setError('Could not load sections for that class.'));
-  }, [classId]);
-
-  async function move() {
-    if (!classId || !sectionId) { setError('Choose the class and section.'); return; }
-    setError(null);
-    const failed: string[] = [];
-    setProgress({ done: 0, failed });
-    for (let i = 0; i < students.length; i++) {
-      try {
-        await assignStudentClass(students[i].studentId, { classId, sectionId });
-      } catch {
-        failed.push(nameOf(students[i]));
-      }
-      setProgress({ done: i + 1, failed: [...failed] });
-    }
-    if (failed.length === 0) onDone();
-  }
-
-  const running = progress !== null && progress.done < students.length;
-  const finished = progress !== null && progress.done === students.length;
-
-  return (
-    <Dialog title={`Move ${students.length} ${students.length === 1 ? 'child' : 'children'} to another class`} size="sm" onClose={running ? () => {} : onClose}
-      footer={finished ? <button type="button" className="primary" onClick={onDone}>Done</button> : <>
-        <button type="button" className="secondary" onClick={onClose} disabled={running}>Cancel</button>
-        <button type="button" className="primary" onClick={move} disabled={running || !sectionId}>{running ? `Moving ${progress!.done} of ${students.length}…` : 'Move'}</button>
-      </>}>
-      <p style={{ margin: 0 }}>{students.slice(0, 5).map(nameOf).join(', ')}{students.length > 5 ? ` and ${students.length - 5} more` : ''}</p>
-      <label className="field">Class
-        <select value={classId} onChange={(e) => setClassId(e.target.value)} disabled={running}>
-          <option value="">Choose a class</option>
-          {classes.map((c) => <option key={c.classId} value={c.classId}>{c.name}</option>)}
-        </select>
-      </label>
-      {classId && (
-        <label className="field">Section
-          <select value={sectionId} onChange={(e) => setSectionId(e.target.value)} disabled={running}>
-            <option value="">{sections.length ? 'Choose a section' : 'No sections in this class'}</option>
-            {sections.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-          </select>
-        </label>
-      )}
-      {finished && progress!.failed.length > 0 && (
-        <p className="error" style={{ margin: 0 }}>Moved {students.length - progress!.failed.length}. Could not move: {progress!.failed.join(', ')}.</p>
-      )}
-      {error && <p className="error" style={{ margin: 0 }}>{error}</p>}
-    </Dialog>
   );
 }

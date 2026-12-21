@@ -307,8 +307,17 @@ export function passwordLinkUrl(token: string): string {
   return `${window.location.origin}/set-password?token=${encodeURIComponent(token)}`;
 }
 
-export async function createPasswordLink(userId: string, schoolId: string): Promise<PasswordLink> {
-  return request(`/users/${userId}/password-link?schoolId=${schoolId}`, { method: 'POST' });
+export async function createPasswordLink(userId: string, schoolId?: string | null): Promise<PasswordLink> {
+  // Head-office logins belong to no school: the link is made without one.
+  return request(schoolId ? `/users/${userId}/password-link?schoolId=${schoolId}` : `/users/${userId}/password-link`, { method: 'POST' });
+}
+
+export async function fetchRegionalBranches(userId: string): Promise<string[]> {
+  return request(`/head-office/users/${userId}/branches`);
+}
+
+export async function saveRegionalBranches(userId: string, schoolIds: string[]): Promise<string[]> {
+  return request(`/head-office/users/${userId}/branches`, { method: 'PUT', body: JSON.stringify({ schoolIds }) });
 }
 
 export async function checkPasswordLink(token: string): Promise<{ valid: boolean; firstName?: string | null; reason?: string | null }> {
@@ -679,12 +688,60 @@ export async function fetchChildProgress(studentId: string): Promise<PortalProgr
   return request(`/portal/children/${studentId}/progress`);
 }
 
+export type StudentDetails = {
+  parentRelation?: string | null; guardian2Name?: string | null; guardian2Phone?: string | null; guardian2Relation?: string | null;
+  emergencyName?: string | null; emergencyPhone?: string | null; emergencyRelation?: string | null; pickupPeople?: string | null;
+  bloodGroup?: string | null; allergies?: string | null; immunisationStatus?: string | null; immunisationNotes?: string | null;
+  previousSchool?: string | null; transportMode?: string | null; transportRoute?: string | null;
+};
+export type Sibling = { studentId: string; name: string; className?: string; admissionNumber?: string; status?: string };
+
+/** One child with the full record (details and siblings). */
+export async function fetchStudent(studentId: string): Promise<any> {
+  return request(`/students/${studentId}`);
+}
+
 export async function updateStudent(studentId: string, payload: any): Promise<any> {
   return request(`/students/${studentId}`, { method: 'PUT', body: JSON.stringify(payload) });
 }
 
 export async function deleteStudent(studentId: string): Promise<void> {
   return request(`/students/${studentId}`, { method: 'DELETE' });
+}
+
+export type BulkAction = 'PROMOTE' | 'MOVE' | 'MARK_LEFT';
+export type BulkRequest = {
+  schoolId: string; action: BulkAction; studentIds: string[];
+  targetYearId?: string; classId?: string; sectionId?: string;
+  leftStatus?: 'TRANSFERRED' | 'DROPPED_OUT' | 'GRADUATED'; leftDate?: string;
+};
+export type BulkRow = { studentId: string; name: string; admissionNumber?: string; from?: string; to?: string; ok: boolean; problem?: string };
+export type BulkPreview = { action: BulkAction; rows: BulkRow[]; ready: number; blocked: number; targetYearName?: string };
+
+/** What would change for each child, without changing anything. */
+export async function previewBulkStudents(body: BulkRequest): Promise<BulkPreview> {
+  return request('/students/bulk/preview', { method: 'POST', body: JSON.stringify(body) });
+}
+export async function applyBulkStudents(body: BulkRequest): Promise<BulkPreview> {
+  return request('/students/bulk/apply', { method: 'POST', body: JSON.stringify(body) });
+}
+
+export type ImportRow = {
+  firstName?: string; lastName?: string; dateOfBirth?: string; gender?: string; className?: string; sectionName?: string;
+  parentName?: string; parentPhone?: string; email?: string; address?: string; medicalInfo?: string;
+  parentRelation?: string; guardian2Name?: string; guardian2Phone?: string; guardian2Relation?: string;
+  emergencyName?: string; emergencyPhone?: string; bloodGroup?: string; allergies?: string; previousSchool?: string; transportMode?: string;
+  [extra: string]: string | undefined;
+};
+export type ImportCheck = { row: number; name: string; ok: boolean; errors: string[]; duplicateOf?: string };
+export type ImportPreview = { rows: ImportCheck[]; ready: number; blocked: number };
+export type ImportResult = { created: number; skipped: number; rows: ImportCheck[] };
+
+export async function previewStudentImport(schoolId: string, rows: ImportRow[]): Promise<ImportPreview> {
+  return request('/students/import/preview', { method: 'POST', body: JSON.stringify({ schoolId, rows }) });
+}
+export async function importStudents(schoolId: string, rows: ImportRow[]): Promise<ImportResult> {
+  return request('/students/import', { method: 'POST', body: JSON.stringify({ schoolId, rows }) });
 }
 
 export async function assignStudentClass(studentId: string, payload: { classId: string; sectionId: string }): Promise<any> {
@@ -700,6 +757,46 @@ export async function fetchStaff(schoolId: string): Promise<any[]> {
   const response = await request<{ content?: any[] } | any[]>(`/staff?schoolId=${schoolId}&size=1000`);
   if (Array.isArray(response)) return response;
   return response.content ?? [];
+}
+
+export type StaffRecordDetails = {
+  gender?: string | null; bloodGroup?: string | null; emergencyName?: string | null; emergencyPhone?: string | null;
+  emergencyRelation?: string | null; idType?: string | null; idNumber?: string | null;
+};
+export type StaffRecord = {
+  staffId: string;
+  details?: StaffRecordDetails | null;
+  login?: { userId: string; email: string; name?: string; roles: string[]; linked: boolean } | null;
+  classes: { classId: string; className: string }[];
+  subjects: { subjectId: string; name: string; className?: string }[];
+  canAssignClasses: boolean;
+};
+export type StaffDocumentView = { documentId: string; documentType: string; fileName?: string; remarks?: string; uploadedAt: string };
+
+export async function fetchStaffRecord(staffId: string): Promise<StaffRecord> {
+  return request(`/staff/${staffId}/record`);
+}
+export async function saveStaffRecord(staffId: string, body: { details?: StaffRecordDetails; subjectIds?: string[]; classIds?: string[]; userId?: string; unlinkLogin?: boolean }): Promise<StaffRecord> {
+  return request(`/staff/${staffId}/record`, { method: 'PUT', body: JSON.stringify(body) });
+}
+export async function fetchStaffDocuments(staffId: string): Promise<StaffDocumentView[]> {
+  return request(`/staff/${staffId}/documents`);
+}
+export async function uploadStaffDocument(staffId: string, body: { documentType: string; fileName: string; fileUrl: string; remarks?: string }): Promise<StaffDocumentView> {
+  return request(`/staff/${staffId}/documents`, { method: 'POST', body: JSON.stringify(body) });
+}
+export async function deleteStaffDocument(staffId: string, documentId: string): Promise<void> {
+  await request(`/staff/${staffId}/documents/${documentId}`, { method: 'DELETE' });
+}
+export async function openStaffDocument(staffId: string, documentId: string): Promise<void> {
+  const win = window.open('', '_blank');
+  const res = await fetch(`${apiBaseUrl}/staff/${staffId}/documents/${documentId}/file`, {
+    headers: authToken ? { Authorization: `Bearer ${authToken}` } : {}
+  });
+  if (!res.ok) { win?.close(); throw new Error('Could not open the document'); }
+  const url = URL.createObjectURL(await res.blob());
+  if (win) win.location.href = url; else window.open(url, '_blank');
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
 export async function updateStaff(staffId: string, payload: any): Promise<any> {
@@ -1001,6 +1098,15 @@ export async function uploadStudentDocument(studentId: string, payload: { docume
 }
 
 /** Student documents are private: fetched with the login token and opened as a blob URL. */
+/** A document's file as a local object URL (for showing the child's photo). Revoke it when done. */
+export async function studentDocumentUrl(studentId: string, documentId: string): Promise<string> {
+  const res = await fetch(`${apiBaseUrl}/students/${studentId}/documents/${documentId}/file`, {
+    headers: authToken ? { Authorization: `Bearer ${authToken}` } : {}
+  });
+  if (!res.ok) throw new Error('Could not load the file');
+  return URL.createObjectURL(await res.blob());
+}
+
 export async function openStudentDocument(studentId: string, documentId: string): Promise<void> {
   const win = window.open('', '_blank');
   const res = await fetch(`${apiBaseUrl}/students/${studentId}/documents/${documentId}/file`, {
@@ -1063,3 +1169,36 @@ export const calendarApi = {
   addNationalHolidays: (schoolId: string, from: string, to: string) =>
     request<{ added: number; skipped: number }>(`/calendar/national-holidays?schoolId=${schoolId}&from=${from}&to=${to}`, { method: 'POST' })
 };
+
+export type SetupStep = {
+  key: string; title: string; why: string; done: boolean; complete: number; total: number;
+  missing: string[]; module: string; feeds: string[]; blocked: boolean;
+};
+export type SetupStatus = {
+  schoolId: string; sessionName?: string; percent: number; stepsDone: number; stepsTotal: number;
+  nextStep?: string; steps: SetupStep[];
+};
+export async function fetchSetupStatus(schoolId: string): Promise<SetupStatus> {
+  return request<SetupStatus>(`/school-setup?schoolId=${encodeURIComponent(schoolId)}`);
+}
+
+// Two-step sign-in (authenticator app).
+export type TwoFactorStatus = { enabled: boolean; backupCodesLeft: number; enabledAt?: string };
+export async function fetchTwoFactorStatus(): Promise<TwoFactorStatus> {
+  return request('/auth/2fa');
+}
+export async function beginTwoFactorSetup(): Promise<{ secret: string; otpauthUrl: string }> {
+  return request('/auth/2fa/setup', { method: 'POST' });
+}
+export async function enableTwoFactor(code: string): Promise<string[]> {
+  return request('/auth/2fa/enable', { method: 'POST', body: JSON.stringify({ code }) });
+}
+export async function disableTwoFactor(password: string, code: string): Promise<void> {
+  return request('/auth/2fa/disable', { method: 'POST', body: JSON.stringify({ password, code }) });
+}
+export async function resetUserTwoFactor(userId: string, schoolId?: string | null): Promise<void> {
+  return request(schoolId ? `/users/${userId}/2fa/reset?schoolId=${schoolId}` : `/users/${userId}/2fa/reset`, { method: 'POST' });
+}
+export async function loginWithCode(challengeToken: string, code: string): Promise<AuthResponse> {
+  return request('/auth/login/2fa', { method: 'POST', body: JSON.stringify({ challengeToken, code }) });
+}

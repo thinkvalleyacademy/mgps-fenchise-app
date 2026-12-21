@@ -14,6 +14,14 @@ public final class StudentDtos {
     }
 
     public static class StudentAdmissionRequest {
+        /** Guardians, health, pickup and transport. Optional at admission. */
+        private com.mgps.student.dto.StudentDetailsDto details;
+        /** Admit even though the child's age does not suit the class. Recorded in the audit log. */
+        private Boolean ageOverride;
+        public com.mgps.student.dto.StudentDetailsDto getDetails() { return details; }
+        public void setDetails(com.mgps.student.dto.StudentDetailsDto details) { this.details = details; }
+        public Boolean getAgeOverride() { return ageOverride; }
+        public void setAgeOverride(Boolean ageOverride) { this.ageOverride = ageOverride; }
         private UUID schoolId;
         private UUID academicYearId;
         private UUID classId;
@@ -66,6 +74,9 @@ public final class StudentDtos {
     }
 
     public static class StudentUpdateRequest {
+        private com.mgps.student.dto.StudentDetailsDto details;
+        public com.mgps.student.dto.StudentDetailsDto getDetails() { return details; }
+        public void setDetails(com.mgps.student.dto.StudentDetailsDto details) { this.details = details; }
         private String firstName;
         private String lastName;
         private LocalDate dateOfBirth;
@@ -273,6 +284,13 @@ public final class StudentDtos {
     }
 
     public static class StudentResponse {
+        /** Only on the single-child endpoint. */
+        private com.mgps.student.dto.StudentDetailsDto details;
+        private java.util.List<Sibling> siblings;
+        public com.mgps.student.dto.StudentDetailsDto getDetails() { return details; }
+        public void setDetails(com.mgps.student.dto.StudentDetailsDto details) { this.details = details; }
+        public java.util.List<Sibling> getSiblings() { return siblings; }
+        public void setSiblings(java.util.List<Sibling> siblings) { this.siblings = siblings; }
         private UUID studentId;
         private UUID schoolId;
         private String admissionNumber;
@@ -434,4 +452,7 @@ public final class StudentDtos {
         public int getUnmarkedCount() { return unmarkedCount; }
         public void setUnmarkedCount(int unmarkedCount) { this.unmarkedCount = unmarkedCount; }
     }
+
+    /** Another child in the school sharing a guardian's phone number. */
+    public record Sibling(UUID studentId, String name, String className, String admissionNumber, String status) {}
 }

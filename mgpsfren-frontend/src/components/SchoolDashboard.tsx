@@ -12,10 +12,11 @@ import {
 type Loaded<T> = { data?: T; error?: string };
 
 /** School admin / principal home: headline numbers, fee collection and attendance at a glance. */
-export default function SchoolDashboard({ schoolId, counts, onOpen, children }: {
+export default function SchoolDashboard({ schoolId, counts, onOpen, banner, children }: {
   schoolId: string;
   counts?: TenantSchoolOverview['dashboard'];
   onOpen: (module: string) => void;
+  banner?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   const [fees, setFees] = useState<Loaded<FeeReport>>({});
@@ -50,6 +51,7 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, children }: 
 
   return (
     <div className="layout">
+      {banner}
       <div className="quick-actions">
         <button type="button" className="primary small" onClick={() => onOpen('Fees')}><HandCoins size={16} aria-hidden />Collect fee</button>
         <button type="button" className="secondary small" onClick={() => onOpen('Student Management')}><UserPlus size={16} aria-hidden />Admit student</button>

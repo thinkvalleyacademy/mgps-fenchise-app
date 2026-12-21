@@ -297,7 +297,7 @@ public class StaffService {
         return department;
     }
 
-    private StaffMember getStaffEntity(UUID staffId) {
+    public StaffMember getStaffEntity(UUID staffId) {
         return staffMemberRepository.findById(staffId)
             .orElseThrow(() -> new ResourceNotFoundException("Staff member not found"));
     }

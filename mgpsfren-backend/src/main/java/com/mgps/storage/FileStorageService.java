@@ -155,6 +155,7 @@ public class FileStorageService {
 
     /** Category for files that must never be served by the public /files endpoint. */
     public static final String PRIVATE_STUDENT_DOCUMENTS = "student-documents";
+    public static final String PRIVATE_STAFF_DOCUMENTS = "staff-documents";
 
     /** Opens a stored {@code /files/...} reference (for authenticated download endpoints). */
     public Resource openReference(String reference) {

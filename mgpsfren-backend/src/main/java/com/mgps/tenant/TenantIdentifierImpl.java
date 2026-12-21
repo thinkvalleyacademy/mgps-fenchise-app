@@ -44,6 +44,7 @@ public class TenantIdentifierImpl implements TenantIdentifier {
 
     /** Sentinel meaning "this principal is global, stay on master". */
     private static final String MASTER = "MASTER";
+    private static final String HEAD_OFFICE = "HEAD_OFFICE";
 
     /**
      * Endpoints reachable without a token that still need tenant context.
@@ -129,6 +130,12 @@ public class TenantIdentifierImpl implements TenantIdentifier {
             return null;
         }
 
+        if (HEAD_OFFICE.equals(tenantFromToken)) {
+            // Head-office staff work on master and may not pick a tenant with the header:
+            // a regional manager is limited to their branches, checked per request by TenantGuard.
+            return null;
+        }
+
         if (MASTER.equals(tenantFromToken)) {
             // Superadmins are global. They may explicitly target a tenant, and
             // only they may do so, because only they are authorised platform-wide.
@@ -154,6 +161,7 @@ public class TenantIdentifierImpl implements TenantIdentifier {
 
     private boolean isMasterEndpoint(String path) {
         return path.endsWith("/auth/login")
+            || path.endsWith("/auth/login/2fa")
             || path.endsWith("/auth/refresh")
             || path.endsWith("/auth/password/link-status")
             || path.endsWith("/auth/password/set")
@@ -203,6 +211,9 @@ public class TenantIdentifierImpl implements TenantIdentifier {
             if (UserRole.SUPER_ADMIN.name().equals(role)) {
                 return MASTER;
             }
+            if (isHeadOfficeRole(role)) {
+                return HEAD_OFFICE;
+            }
 
             String tenantId = jwtService.extractTenantId(token);
             if (tenantId != null && !tenantId.isBlank()) {
@@ -248,5 +259,17 @@ public class TenantIdentifierImpl implements TenantIdentifier {
 
     private boolean isIpAddress(String serverName) {
         return serverName.matches("\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}");
+    }
+
+    /** Head-office staff below the super admin also work in the master database. */
+    private static boolean isHeadOfficeRole(String role) {
+        if (role == null) {
+            return false;
+        }
+        try {
+            return UserRole.valueOf(role).isHeadOffice();
+        } catch (IllegalArgumentException ex) {
+            return false;
+        }
     }
 }

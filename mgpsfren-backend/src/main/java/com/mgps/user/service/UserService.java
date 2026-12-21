@@ -106,8 +106,11 @@ public class UserService {
         log.info("registerUser request | schoolId={} email={} role={} passwordLength={}",
             request.getSchoolId(), PiiMasking.maskEmail(request.getEmail()), request.getRole(),
             request.getPassword() == null ? 0 : request.getPassword().length());
-        if (request.getAdditionalRoles() != null && request.getAdditionalRoles().contains(UserRole.SUPER_ADMIN)) {
-            throw new BusinessLogicException("SUPER_ADMIN cannot be an additional role");
+        if (request.getAdditionalRoles() != null && request.getAdditionalRoles().stream().anyMatch(UserRole::isHeadOffice)) {
+            throw new BusinessLogicException("Head-office roles cannot be additional roles");
+        }
+        if (request.getRole() != null && request.getRole().isHeadOffice() && request.getSchoolId() != null) {
+            throw new BusinessLogicException("Head-office logins do not belong to a school");
         }
         assertCallerMayAssign(request.getSchoolId(), request.getRole(), request.getAdditionalRoles());
         if (request.getSchoolId() == null) {
@@ -253,9 +256,50 @@ public class UserService {
             throw new ResourceNotFoundException("Invalid email or password");
         }
 
+        if (twoFactorService != null && twoFactorService.isEnabled(user.getId())) {
+            // Password right; the authenticator code still has to be shown before any token is issued.
+            UUID schoolForLogin = isPartnerLogin(request) ? resolveSchool(request.getSchoolCode()).getId() : null;
+            AuthResponse challenge = new AuthResponse();
+            challenge.setTwoFactorRequired(true);
+            challenge.setChallengeToken(twoFactorService.createChallenge(user.getId(), schoolForLogin));
+            challenge.setTokenType(null);
+            return challenge;
+        }
+
         user.setLastLoginAt(LocalDateTime.now());
         appUserRepository.save(user);
         return buildAuthResponse(user);
+    }
+
+    /** Second step of a two-step sign-in: the challenge from the password step plus a code. */
+    public AuthResponse completeTwoFactorLogin(String challengeToken, String code) {
+        if (twoFactorService == null) {
+            throw new BusinessLogicException("Two-step sign-in is not available");
+        }
+        com.mgps.user.twofactor.TwoFactorService.Challenge c = twoFactorService.completeChallenge(challengeToken, code);
+        java.util.function.Supplier<AuthResponse> finish = () -> {
+            AppUser user = appUserRepository.findById(c.userId())
+                .orElseThrow(() -> new ResourceNotFoundException("Invalid email or password"));
+            if (user.getStatus() != UserStatus.ACTIVE) {
+                throw new ResourceNotFoundException("User account is not active");
+            }
+            user.setLastLoginAt(LocalDateTime.now());
+            appUserRepository.save(user);
+            return buildAuthResponse(user);
+        };
+        if (c.schoolId() != null) {
+            School school = tenantExecutionService.inMaster(() -> schoolRepository.findById(c.schoolId()))
+                .orElseThrow(() -> new ResourceNotFoundException("School not found"));
+            return tenantExecutionService.inTenant(school, finish);
+        }
+        return tenantExecutionService.inMaster(finish);
+    }
+
+    private com.mgps.user.twofactor.TwoFactorService twoFactorService;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    public void setTwoFactorService(com.mgps.user.twofactor.TwoFactorService twoFactorService) {
+        this.twoFactorService = twoFactorService;
     }
 
     private boolean isPartnerLogin(LoginRequest request) {
@@ -400,10 +444,13 @@ public class UserService {
     }
 
     public UserProfile updateUser(UUID userId, UserUpdateRequest request) {
-        if (request.getAdditionalRoles() != null && request.getAdditionalRoles().contains(UserRole.SUPER_ADMIN)) {
-            throw new BusinessLogicException("SUPER_ADMIN cannot be an additional role");
+        if (request.getAdditionalRoles() != null && request.getAdditionalRoles().stream().anyMatch(UserRole::isHeadOffice)) {
+            throw new BusinessLogicException("Head-office roles cannot be additional roles");
         }
-        if (request.getRole() == UserRole.SUPER_ADMIN) {
+        if (request.getRole() != null && request.getRole().isHeadOffice() && request.getSchoolId() != null) {
+            throw new BusinessLogicException("Head-office roles are for head-office logins, not school logins");
+        }
+        if (request.getRole() != null && request.getRole().isHeadOffice()) {
             // schoolId is irrelevant here: promoting anyone needs a super admin caller.
             assertCallerMayAssign(UUID.randomUUID(), request.getRole(), request.getAdditionalRoles());
         }
@@ -441,7 +488,13 @@ public class UserService {
             throw new BusinessLogicException("You can't delete your own account");
         }
         if (schoolId == null) {
+            AppUser removed = appUserRepository.findById(userId)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
             deleteCurrentDataSourceUser(userId);
+            if (activityLogService != null) {
+                activityLogService.recordByCurrentUser(removed.getSchoolId(), "USER_DELETED", "APP_USER", userId, Map.of(
+                    "email", PiiMasking.maskEmail(removed.getEmail()), "role", removed.getRole().name()));
+            }
             return;
         }
 
@@ -526,7 +579,7 @@ public class UserService {
             return null;
         }
 
-        if (user.getRole() == UserRole.SUPER_ADMIN) {
+        if (user.getRole() != null && user.getRole().isHeadOffice()) {
             return null;
         }
 
@@ -649,10 +702,10 @@ public class UserService {
         if (caller.hasRole(UserRole.SUPER_ADMIN)) {
             return;
         }
-        boolean grantsSuperAdmin = role == UserRole.SUPER_ADMIN
-            || (additionalRoles != null && additionalRoles.contains(UserRole.SUPER_ADMIN));
-        if (grantsSuperAdmin) {
-            throw new org.springframework.security.access.AccessDeniedException("Only a super admin can assign the SUPER_ADMIN role");
+        boolean grantsHeadOffice = (role != null && role.isHeadOffice())
+            || (additionalRoles != null && additionalRoles.stream().anyMatch(UserRole::isHeadOffice));
+        if (grantsHeadOffice) {
+            throw new org.springframework.security.access.AccessDeniedException("Only a super admin can give out head-office roles");
         }
         if (schoolId == null) {
             throw new org.springframework.security.access.AccessDeniedException("School users must belong to a school");

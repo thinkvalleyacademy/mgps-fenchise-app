@@ -19,6 +19,19 @@ import java.util.stream.Collectors;
 @Service
 @Transactional
 public class ClassScheduleService {
+    /** Every delete lands in the audit log (who, what, when). Optional so plain unit tests can build the service. */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.audit.ActivityLogService auditLog;
+
+    private void auditDelete(java.util.UUID schoolId, String action, String entityType, java.util.UUID id, java.util.Map<String, ?> details) {
+        if (auditLog == null) return;
+        try {
+            auditLog.recordByCurrentUser(schoolId, action, entityType, id, details);
+        } catch (RuntimeException ignored) {
+            // The delete itself has happened; a logging failure must not undo it.
+        }
+    }
+
 
     private final ClassScheduleRepository repository;
     private final ClassSchedulePeriodRepository periodRepository;
@@ -62,6 +75,7 @@ public class ClassScheduleService {
 
     public void deleteSchedule(UUID id) {
         repository.deleteById(id);
+        auditDelete(null, "SCHEDULE_DELETED", "CLASS_SCHEDULE", id, java.util.Map.of());
     }
 
     public void duplicateSchedule(DuplicateScheduleRequest request) {
@@ -183,6 +197,7 @@ public class ClassScheduleService {
 
     public void deletePeriod(UUID id) {
         periodRepository.deleteById(id);
+        auditDelete(null, "SCHEDULE_PERIOD_DELETED", "CLASS_SCHEDULE_PERIOD", id, java.util.Map.of());
     }
 
     private ClassSchedulePeriod resolvePeriod(String className, String academicSession, String periodName) {

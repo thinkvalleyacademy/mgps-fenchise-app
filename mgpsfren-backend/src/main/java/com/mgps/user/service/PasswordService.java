@@ -103,12 +103,23 @@ public class PasswordService {
     // ---------------------------------------------------------------- admin-created links
 
     public SetPasswordLink createLink(UUID userId, UUID schoolId) {
-        tenantGuard.assertSchoolAccessible(schoolId);
-        School school = schoolOf(schoolId).orElseThrow(() -> new ResourceNotFoundException("School not found"));
-        AppUser user = tenantExecutionService.inTenant(school, () -> appUserRepository.findById(userId))
-            .orElseThrow(() -> new ResourceNotFoundException("User not found in this school"));
-        if (!schoolId.equals(user.getSchoolId())) {
-            throw new ResourceNotFoundException("User not found in this school");
+        AppUser user;
+        if (schoolId == null) {
+            // Head-office logins live only in master; only the super admin manages them.
+            if (!tenantGuard.isSuperAdmin()) {
+                throw new org.springframework.security.access.AccessDeniedException("Only a super admin can send links to head-office logins");
+            }
+            user = tenantExecutionService.inMaster(() -> appUserRepository.findById(userId))
+                .filter(u -> u.getSchoolId() == null && u.getRole() != null && u.getRole().isHeadOffice())
+                .orElseThrow(() -> new ResourceNotFoundException("Head-office login not found"));
+        } else {
+            tenantGuard.assertSchoolAccessible(schoolId);
+            School school = schoolOf(schoolId).orElseThrow(() -> new ResourceNotFoundException("School not found"));
+            user = tenantExecutionService.inTenant(school, () -> appUserRepository.findById(userId))
+                .orElseThrow(() -> new ResourceNotFoundException("User not found in this school"));
+            if (!schoolId.equals(user.getSchoolId())) {
+                throw new ResourceNotFoundException("User not found in this school");
+            }
         }
         if (user.getRoles().contains(UserRole.SUPER_ADMIN) && !tenantGuard.isSuperAdmin()) {
             throw new BusinessLogicException("Only a super admin can reset a super admin's password");

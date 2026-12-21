@@ -18,21 +18,31 @@ import ParentPortalModule from './components/ParentPortalModule';
 import ReportsModule from './components/ReportsModule';
 import FranchiseDashboard from './components/FranchiseDashboard';
 import TeacherTodayDashboard from './components/TeacherTodayDashboard';
+import ImportStudentsDialog from './components/students/ImportStudentsDialog';
+import StudentForm from './components/students/StudentForm';
+import StaffDrawer from './components/staff/StaffDrawer';
 import { ClassScheduleModule } from './components/ClassScheduleModule';
 import TimetableUploadsModule from './components/TimetableUploadsModule';
 import SchoolThemeCard from './components/SchoolThemeCard';
 import SchoolDashboard from './components/SchoolDashboard';
+import SetupGuide, { SetupBanner } from './components/SetupGuide';
+import HeadOfficeUsers from './components/HeadOfficeUsers';
+import TwoFactorDialog, { ResetTwoFactorDialog } from './components/TwoFactorDialog';
 import StudentProfilePanel from './components/StudentProfilePanel';
 import HousesDepartmentsModule from './components/HousesDepartmentsModule';
 import { StaffAttendanceRegister, StaffLeavePanel } from './components/StaffAttendanceLeave';
 import { applySchoolTheme } from './theme';
 import { Bell, Menu } from 'lucide-react';
+import { ROLE_HELP } from './roles';
 import { openInbox, resetUnread, useUnreadCount } from './inbox';
 import { Sidebar, MODULE_SUBTITLES, initials } from './components/AppNav';
 
 // The period-by-period timetable builder is kept for later; schools upload a timetable file for now.
 const ADVANCED_TIMETABLE = import.meta.env.VITE_ENABLE_ADVANCED_TIMETABLE === 'true';
 const ASSIGNABLE_ROLES = ['SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER', 'ACCOUNTANT', 'STAFF', 'PARENT', 'STUDENT'];
+
+/** Head office: the super admin and the read-only head-office roles. */
+const HEAD_OFFICE_ROLES = ['SUPER_ADMIN', 'HO_READONLY', 'HO_FINANCE', 'HO_REGIONAL'];
 
 function rolesOf(profile: { role?: string; roles?: string[] } | null | undefined): string[] {
   if (!profile) return [];
@@ -46,13 +56,20 @@ function greeting(): string {
   return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
 }
 
+const ROLE_LABELS: Record<string, string> = {
+  HO_READONLY: 'Head office (read only)',
+  HO_FINANCE: 'Head office finance',
+  HO_REGIONAL: 'Regional manager',
+};
+
 function formatRole(role: string): string {
+  if (ROLE_LABELS[role]) return ROLE_LABELS[role];
   return role.split('_').map((w) => w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
 }
 import { CurriculumModule } from './components/CurriculumModule';
 import { HeadOfficeCurriculum } from './components/HeadOfficeCurriculum';
 import { SchoolCalendarModule } from './components/SchoolCalendarModule';
-import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, registerUser, setPersonalDataAllowed, fetchUsers, updateUser, updateUserStatus, deleteUser, saveSession, restoreSession, logoutSession, onSessionChange, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl, updateSubscriptionPlan } from './api';
+import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, loginWithCode, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, registerUser, setPersonalDataAllowed, fetchUsers, updateUser, updateUserStatus, deleteUser, saveSession, restoreSession, logoutSession, onSessionChange, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl, updateSubscriptionPlan } from './api';
 import type {
   AuthProfile,
   SchoolRegistrationPayload,
@@ -108,6 +125,9 @@ function formatDate(value?: string) {
 const moduleDefinitions: Record<string, { description: string }> = {
   Dashboard: {
     description: 'Executive summary and KPI widgets for your role.'
+  },
+  'Setup Guide': {
+    description: 'Guided school setup with a completeness meter.'
   },
   'Academic Session': {
     description: 'Manage academic years and current active session.'
@@ -194,6 +214,9 @@ export default function App() {
   const [linkUser, setLinkUser] = useState<any | null>(null);
   const [passwordLinkFor, setPasswordLinkFor] = useState<{ user: any; isNew: boolean } | null>(null);
   const [showChangePassword, setShowChangePassword] = useState(false);
+  const [showTwoFactor, setShowTwoFactor] = useState(false);
+  const [twoFactorResetFor, setTwoFactorResetFor] = useState<AuthProfile | null>(null);
+  const [twoFactorChallenge, setTwoFactorChallenge] = useState<string | null>(null);
   // Office roles may reveal a child's parent phone; head office and teachers see masked numbers only.
   setPersonalDataAllowed(rolesOf(authProfile).some((r) => ['SCHOOL_ADMIN', 'PRINCIPAL', 'ACCOUNTANT'].includes(r)));
   const [userToDelete, setUserToDelete] = useState<any | null>(null);
@@ -256,7 +279,7 @@ export default function App() {
 
     // The school list and plans are super-admin data: load them once a super admin is
     // signed in (fresh login or a restored session), never on the login page.
-    if (!authProfile || !rolesOf(authProfile).includes('SUPER_ADMIN')) {
+    if (!authProfile || !rolesOf(authProfile).some((r) => HEAD_OFFICE_ROLES.includes(r))) {
       setIsLoadingSchools(false);
       return;
     }
@@ -357,9 +380,12 @@ export default function App() {
   }, [authProfile?.schoolId]);
 
   function getModulesForRoles(roles: string[]) {
-    const schoolAdmin = ['Dashboard', 'Academic Session', 'School Calendar', 'Class Management', 'Section Management', 'Subject Management', 'Houses & Departments', 'User Management', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Curriculum', 'Attendance', 'Examination', 'Communication', 'Reports'];
+    const schoolAdmin = ['Dashboard', 'Setup Guide', 'Academic Session', 'School Calendar', 'Class Management', 'Section Management', 'Subject Management', 'Houses & Departments', 'User Management', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Curriculum', 'Attendance', 'Examination', 'Communication', 'Reports'];
     const moduleMap: Record<string, string[]> = {
       SUPER_ADMIN: ['Dashboard', 'School Management', 'User Management', 'Curriculum', 'Subscription Management', 'Enquiries', 'Audit Logs', 'Reports'],
+      HO_READONLY: ['Dashboard', 'School Management', 'Enquiries', 'Audit Logs', 'Reports'],
+      HO_FINANCE: ['Dashboard', 'School Management', 'Subscription Management', 'Reports'],
+      HO_REGIONAL: ['Dashboard', 'School Management', 'Audit Logs', 'Reports'],
       SCHOOL_ADMIN: schoolAdmin,
       PRINCIPAL: schoolAdmin,
       TEACHER: ['Dashboard', 'Timetable', 'Curriculum', 'Attendance', 'Examination', 'Communication', 'School Calendar'],
@@ -383,6 +409,8 @@ export default function App() {
   }, [schools, selectedSchoolId]);
 
   const activeUserManagementSchoolId = selectedSchoolId ?? authProfile?.schoolId ?? null;
+  // Head-office staff below the super admin read branch data but change nothing.
+  const canChangeHeadOffice = rolesOf(authProfile).includes('SUPER_ADMIN');
 
   function renderUserManagementPanel(options: { embedded?: boolean } = {}) {
     const canSelectSchool = authProfile?.role === 'SUPER_ADMIN' && !options.embedded;
@@ -408,7 +436,7 @@ export default function App() {
                 loadTenantOverview(schoolId);
               }
             }}>
-              <option value="">Select school</option>
+              <option value="">Head office</option>
               {schools.map((school) => (
                 <option key={school.schoolId} value={school.schoolId}>{school.name}</option>
               ))}
@@ -416,7 +444,12 @@ export default function App() {
           </div>
         )}
 
-        {!activeUserManagementSchoolId ? (
+        {!activeUserManagementSchoolId && canSelectSchool ? (
+          <>
+            <p className="hint" style={{ marginTop: 0 }}>Pick a branch above to manage its staff and parent logins.</p>
+            <HeadOfficeUsers schools={schools} currentUserId={authProfile?.userId} />
+          </>
+        ) : !activeUserManagementSchoolId ? (
           <div className="empty-state">
             <strong>Select a school to manage users.</strong>
             <p>Tenant users will appear after a school is selected.</p>
@@ -453,12 +486,18 @@ export default function App() {
                     <select value={userForm.role} onChange={e => setUserForm({ ...userForm, role: e.target.value, additionalRoles: userForm.additionalRoles.filter(r => r !== e.target.value) })}>
                       {ASSIGNABLE_ROLES.map(r => <option key={r} value={r}>{formatRole(r)}</option>)}
                     </select>
+                    {ROLE_HELP[userForm.role] && (
+                      <span className="role-help">
+                        <strong>Can:</strong> {ROLE_HELP[userForm.role].can}
+                        {ROLE_HELP[userForm.role].cannot && <><br /><strong>Cannot:</strong> {ROLE_HELP[userForm.role].cannot}</>}
+                      </span>
+                    )}
                   </label>
                 </div>
                 <fieldset className="role-picker">
                   <legend>Additional roles <span className="hint">(optional, e.g. a principal who also teaches)</span></legend>
                   {ASSIGNABLE_ROLES.filter(r => r !== userForm.role).map(r => (
-                    <label key={r} className="role-option">
+                    <label key={r} className="role-option" title={ROLE_HELP[r]?.can}>
                       <input
                         type="checkbox"
                         checked={userForm.additionalRoles.includes(r)}
@@ -510,6 +549,7 @@ export default function App() {
                 actions={(user) => <>
                   <button className="secondary small" type="button" onClick={() => handleEditUser(user)}>Edit</button>
                   <button className="secondary small" type="button" onClick={() => setPasswordLinkFor({ user, isNew: false })}>Password link</button>
+                  <button className="secondary small" type="button" onClick={() => setTwoFactorResetFor(user)}>Reset two-step</button>
                   {rolesOf(user).includes('TEACHER') && <button className="secondary small" type="button" onClick={() => setLinkUser({ ...user, role: 'TEACHER' })}>Classes</button>}
                   {rolesOf(user).includes('PARENT') && <button className="secondary small" type="button" onClick={() => setLinkUser({ ...user, role: 'PARENT' })}>Children</button>}
                   {user.status !== 'ACTIVE' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'ACTIVE')}>Activate</button>}
@@ -548,6 +588,8 @@ export default function App() {
     const myRoles = rolesOf(authProfile);
 
     switch (selectedModule) {
+      case 'Setup Guide':
+        return <SetupGuide schoolId={schoolId!} onOpen={setSelectedModule} />;
       case 'Academic Session':
         return <AcademicSessionModule schoolId={schoolId!} />;
       case 'Class Management':
@@ -593,9 +635,11 @@ export default function App() {
               <button type="button" className={`secondary ${schoolView === 'list' ? 'active' : ''}`} onClick={() => { setSchoolView('list'); setSelectedSchoolId(null); }}>
                 List
               </button>
-              <button type="button" className={`primary ${schoolView === 'create' ? 'active' : ''}`} onClick={() => { setSchoolView('create'); setSelectedSchoolId(null); }}>
-                Create School
-              </button>
+              {canChangeHeadOffice && (
+                <button type="button" className={`primary ${schoolView === 'create' ? 'active' : ''}`} onClick={() => { setSchoolView('create'); setSelectedSchoolId(null); }}>
+                  Create School
+                </button>
+              )}
             </div>
 
             {schoolView === 'list' && (
@@ -630,6 +674,7 @@ export default function App() {
                           <td>
                             <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
                               <button type="button" className="secondary small" onClick={() => handleViewSchool(school.schoolId)}>View</button>
+                              {canChangeHeadOffice && <>
                               <button type="button" className="secondary small" onClick={() => handleInitiateEditSchool(school.schoolId)}>Edit</button>
                               {school.status !== 'ACTIVE' && (
                                 <button type="button" className="secondary small" onClick={() => handleSchoolStatusChange(school.schoolId, 'ACTIVE')}>Activate</button>
@@ -640,6 +685,7 @@ export default function App() {
                               {school.status !== 'INACTIVE' && (
                                 <button type="button" className="secondary small" onClick={() => handleSchoolStatusChange(school.schoolId, 'INACTIVE')}>Inactive</button>
                               )}
+                              </>}
                             </div>
                           </td>
                         </tr>
@@ -693,7 +739,7 @@ export default function App() {
               <div className="detail-view">
                 <div style={{ display: 'flex', gap: 12, marginBottom: 24, borderBottom: '1px solid var(--border)' }}>
                   <button className={`nav-item ${detailTab === 'overview' ? 'active' : ''}`} onClick={() => setDetailTab('overview')} style={{ border: 'none', background: 'transparent', padding: '12px 0', marginRight: 24, borderBottom: detailTab === 'overview' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Overview</button>
-                  <button className={`nav-item ${detailTab === 'users' ? 'active' : ''}`} onClick={() => setDetailTab('users')} style={{ border: 'none', background: 'transparent', padding: '12px 0', marginRight: 24, borderBottom: detailTab === 'users' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Users</button>
+                  {canChangeHeadOffice && <button className={`nav-item ${detailTab === 'users' ? 'active' : ''}`} onClick={() => setDetailTab('users')} style={{ border: 'none', background: 'transparent', padding: '12px 0', marginRight: 24, borderBottom: detailTab === 'users' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Users</button>}
                   <button className={`nav-item ${detailTab === 'subscription' ? 'active' : ''}`} onClick={() => setDetailTab('subscription')} style={{ border: 'none', background: 'transparent', padding: '12px 0', marginRight: 24, borderBottom: detailTab === 'subscription' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Subscription</button>
                   <button className={`nav-item ${detailTab === 'activity' ? 'active' : ''}`} onClick={() => setDetailTab('activity')} style={{ border: 'none', background: 'transparent', padding: '12px 0', borderBottom: detailTab === 'activity' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Activity Logs</button>
                 </div>
@@ -736,7 +782,7 @@ export default function App() {
                   </>
                 )}
 
-                {detailTab === 'users' && (
+                {detailTab === 'users' && canChangeHeadOffice && (
                   renderUserManagementPanel({ embedded: true })
                 )}
 
@@ -794,6 +840,7 @@ export default function App() {
 
                 <div className="actions" style={{ marginTop: 32 }}>
                   <div style={{ display: 'flex', gap: 8 }}>
+                    {canChangeHeadOffice && <>
                     <button type="button" className="primary" onClick={() => handleInitiateEditSchool(selectedSchool.schoolId)}>
                       Edit School
                     </button>
@@ -807,6 +854,7 @@ export default function App() {
                         Suspend
                       </button>
                     )}
+                    </>}
                     <button type="button" className="secondary" onClick={() => setSchoolView('list')}>
                       Back to List
                     </button>
@@ -824,7 +872,8 @@ export default function App() {
         if (authProfile?.schoolId) {
           const canManage = myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL'].includes(r));
           return (
-            <SchoolDashboard schoolId={authProfile.schoolId} counts={tenantOverview?.dashboard} onOpen={setSelectedModule}>
+            <SchoolDashboard schoolId={authProfile.schoolId} counts={tenantOverview?.dashboard} onOpen={setSelectedModule}
+              banner={canManage ? <SetupBanner schoolId={authProfile.schoolId} onOpen={setSelectedModule} /> : undefined}>
               {canManage && (
                 <SchoolThemeCard
                   schoolId={authProfile.schoolId}
@@ -835,7 +884,7 @@ export default function App() {
             </SchoolDashboard>
           );
         }
-        return <FranchiseDashboard schools={schools} onOpen={setSelectedModule} />;
+        return <FranchiseDashboard schools={schools} onOpen={setSelectedModule} canOpen={(m) => getModulesForRoles(rolesOf(authProfile)).includes(m)} canAddBranch={canChangeHeadOffice} />;
 
       case 'User Management':
         return renderUserManagementPanel();
@@ -850,11 +899,11 @@ export default function App() {
                 <h2>Plan assignment and billing</h2>
               </div>
               <div style={{ display: 'flex', gap: 8 }}>
-                <button type="button" className="primary small" onClick={() => {
+                {canChangeHeadOffice && <button type="button" className="primary small" onClick={() => {
                   setEditingPlanId(null);
                   setPlanForm({ planName: '', description: '', maxStudents: 500, maxStaff: 50, maxUsers: 100, monthlyPrice: '4999', isActive: true });
                   setShowPlanForm((current) => !current || editingPlanId !== null);
-                }}>{showPlanForm && !editingPlanId ? 'Hide form' : 'Create Plan'}</button>
+                }}>{showPlanForm && !editingPlanId ? 'Hide form' : 'Create Plan'}</button>}
                 <span className="badge">Subscriptions</span>
               </div>
             </div>
@@ -914,7 +963,7 @@ export default function App() {
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <strong style={{ fontSize: '1.4rem', color: 'var(--gold)' }}>{plan.monthlyPrice}</strong>
-                    <button className="secondary small" type="button" onClick={() => {
+                    {canChangeHeadOffice && <button className="secondary small" type="button" onClick={() => {
                       setEditingPlanId(plan.planId);
                       setPlanForm({
                         planName: plan.planName,
@@ -927,7 +976,7 @@ export default function App() {
                       });
                       setShowPlanForm(true);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}>Edit</button>
+                    }}>Edit</button>}
                   </div>
                 </article>
               ))}
@@ -939,10 +988,10 @@ export default function App() {
         return <AuditLogModule schools={schools} />;
 
       case 'Reports':
-        return <ReportsModule role={authProfile?.role ?? ''} schoolId={schoolId} schools={schools} schoolName={tenantOverview?.school.schoolName} />;
+        return <ReportsModule role={HEAD_OFFICE_ROLES.includes(authProfile?.role ?? '') ? 'SUPER_ADMIN' : authProfile?.role ?? ''} schoolId={schoolId} schools={schools} schoolName={tenantOverview?.school.schoolName} />;
 
       case 'Enquiries':
-        return <EnquiryModule />;
+        return <EnquiryModule readOnly={!canChangeHeadOffice} />;
 
       case 'Attendance':
         return <AttendanceModule schoolId={schoolId!} canMark={myRoles.includes('TEACHER')} canSeeOverview={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL', 'SUPER_ADMIN'].includes(r))} />;
@@ -970,11 +1019,36 @@ export default function App() {
 
     try {
       const response = await login(loginForm);
+      if (response.twoFactorRequired && response.challengeToken) {
+        setTwoFactorChallenge(response.challengeToken);
+        setLoginForm((f) => ({ ...f, password: '' }));
+        return;
+      }
       saveSession(response);
       setAuthProfile(response.profile);
       setAccessToken(response.accessToken);
     } catch (err) {
       setLoginError(err instanceof Error ? err.message : 'Unable to login');
+    } finally {
+      setIsLoggingIn(false);
+    }
+  }
+
+  async function handleLoginCode(code: string) {
+    if (!twoFactorChallenge) return;
+    setLoginError(null);
+    setIsLoggingIn(true);
+    try {
+      const response = await loginWithCode(twoFactorChallenge, code);
+      setTwoFactorChallenge(null);
+      saveSession(response);
+      setAuthProfile(response.profile);
+      setAccessToken(response.accessToken);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Unable to sign in';
+      setLoginError(message);
+      // The server ends the challenge after a timeout or too many wrong codes.
+      if (/password again/i.test(message)) setTwoFactorChallenge(null);
     } finally {
       setIsLoggingIn(false);
     }
@@ -1338,6 +1412,9 @@ export default function App() {
             handleLoginSubmit={handleLoginSubmit}
             isLoggingIn={isLoggingIn}
             loginError={loginError}
+            twoFactorPending={!!twoFactorChallenge}
+            onSubmitCode={handleLoginCode}
+            onCancelCode={() => { setTwoFactorChallenge(null); setLoginError(null); }}
           />
         </main>
       </div>
@@ -1364,10 +1441,13 @@ export default function App() {
           }}
           onLogout={logout}
           onChangePassword={() => setShowChangePassword(true)}
+          onTwoFactor={() => setShowTwoFactor(true)}
           onClose={() => setNavOpen(false)}
         />
         <div className="sidebar-backdrop" onClick={() => setNavOpen(false)} />
         {showChangePassword && <ChangePasswordDialog onClose={() => setShowChangePassword(false)} />}
+        {showTwoFactor && <TwoFactorDialog onClose={() => setShowTwoFactor(false)} />}
+        {twoFactorResetFor && <ResetTwoFactorDialog user={twoFactorResetFor} schoolId={twoFactorResetFor.schoolId ?? activeUserManagementSchoolId} onClose={() => setTwoFactorResetFor(null)} />}
 
         <div className="main-area">
           <header className="topbar">
@@ -1454,126 +1534,42 @@ function TenantDashboardCards({ dashboard }: { dashboard?: TenantSchoolOverview[
 }
 
 function StudentManagementModule({ schoolId, school }: { schoolId: string; school?: TenantSchoolOverview['school'] | null }) {
-  const [studentToDelete, setStudentToDelete] = useState<any | null>(null);
+  const [students, setStudents] = useState<any[]>([]);
+  const [classes, setClasses] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
   const [studentsError, setStudentsError] = useState<string | null>(null);
+  const [studentToDelete, setStudentToDelete] = useState<any | null>(null);
+  const [profileStudent, setProfileStudent] = useState<any | null>(null);
+  // null = closed, '' = new admission, an id = editing that child
+  const [formFor, setFormFor] = useState<string | null>(null);
+  const [importing, setImporting] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+
   function loadStudents() {
     setLoading(true);
     setStudentsError(null);
-    fetchStudents(schoolId)
-      .then(setStudents)
-      .catch((e) => setStudentsError(e instanceof Error ? e.message : 'Could not load students'))
+    return fetchStudents(schoolId)
+      .then((list) => { setStudents(list); return list; })
+      .catch((e) => { setStudentsError(e instanceof Error ? e.message : 'Could not load students'); return [] as any[]; })
       .finally(() => setLoading(false));
   }
-  const [profileStudent, setProfileStudent] = useState<any | null>(null);
-  const [students, setStudents] = useState<any[]>([]);
-  const [classes, setClasses] = useState<any[]>([]);
-  const [sections, setSections] = useState<any[]>([]);
-  const [availableFees, setAvailableFees] = useState<any[]>([]);
-  const [selectedFeeIds, setSelectedFeeIds] = useState<string[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [showForm, setShowForm] = useState(false);
-  const [editingStudentId, setEditingStudentId] = useState<string | null>(null);
-  const [form, setForm] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    phone: '',
-    classId: '',
-    sectionId: ''
-  });
 
   useEffect(() => {
     loadStudents();
-    fetchClasses(schoolId).then(setClasses);
+    fetchClasses(schoolId).then(setClasses).catch(() => setClasses([]));
   }, [schoolId]);
-
-  useEffect(() => {
-    if (form.classId) {
-      fetchSections(form.classId).then(setSections);
-      fetchAcademicYears(schoolId).then(years => {
-        const activeYear = years.find(y => y.isActive);
-        if (activeYear) {
-          fetchFeeStructures(schoolId, activeYear.yearId).then(structures => {
-            const classFees = structures.filter((s: any) => s.classId === null || s.classId === form.classId);
-            setAvailableFees(classFees);
-            setSelectedFeeIds(classFees.filter((s: any) => s.isDefault).map((s: any) => s.id));
-          });
-        } else {
-          setAvailableFees([]);
-          setSelectedFeeIds([]);
-        }
-      });
-    } else {
-      setSections([]);
-      setAvailableFees([]);
-      setSelectedFeeIds([]);
-    }
-  }, [form.classId, schoolId]);
-
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    try {
-      if (editingStudentId) {
-        await updateStudent(editingStudentId, {
-          firstName: form.firstName,
-          lastName: form.lastName,
-          email: form.email,
-          phone: form.phone
-        });
-      } else {
-        await admitStudent({
-          ...form,
-          schoolId,
-          feeStructureIds: selectedFeeIds
-        });
-      }
-
-      setShowForm(false);
-      resetStudentForm();
-      setSelectedFeeIds([]);
-      fetchStudents(schoolId).then(setStudents);
-    } catch (err) {
-      alert(err instanceof Error ? err.message : 'Failed to save student');
-    }
-  }
-
-  function resetStudentForm() {
-    setEditingStudentId(null);
-    setForm({ firstName: '', lastName: '', email: '', phone: '', classId: '', sectionId: '' });
-  }
-
-  function handleEditStudent(student: any) {
-    setEditingStudentId(student.studentId);
-    setShowForm(true);
-    setForm({
-      firstName: student.firstName || '',
-      lastName: student.lastName || '',
-      email: student.email || '',
-      phone: student.phone || '',
-      classId: student.classId || '',
-      sectionId: student.sectionId || ''
-    });
-
-    if (student.classId) {
-      fetchSections(student.classId).then(setSections);
-    }
-  }
 
   async function handleDeleteStudent(studentId: string) {
     await deleteStudent(studentId);
-    fetchStudents(schoolId).then(setStudents);
+    loadStudents();
   }
-
-  const toggleFee = (id: string) => {
-    setSelectedFeeIds(prev => prev.includes(id) ? prev.filter(fid => fid !== id) : [...prev, id]);
-  };
 
   return (
     <section className="module-panel">
       {studentToDelete && (
         <ConfirmDeleteDialog title="Delete this child’s record?" name={`${studentToDelete.firstName} ${studentToDelete.lastName ?? ''}`.trim()}
           onConfirm={() => handleDeleteStudent(studentToDelete.studentId)} onClose={() => setStudentToDelete(null)}>
-          <p style={{ margin: 0 }}>All of <strong>{studentToDelete.firstName} {studentToDelete.lastName}</strong>’s details will be removed. If the child has left the school, use <strong>Profile → Transfer / TC</strong> instead so their history is kept.</p>
+          <p style={{ margin: 0 }}>All of <strong>{studentToDelete.firstName} {studentToDelete.lastName}</strong>’s details will be removed. If the child has left the school, select them and use <strong>Mark as left</strong> instead so their history is kept.</p>
         </ConfirmDeleteDialog>
       )}
       <div className="module-header">
@@ -1581,90 +1577,40 @@ function StudentManagementModule({ schoolId, school }: { schoolId: string; schoo
           <p className="section-label">Student Management</p>
           <h2>Student Directory</h2>
         </div>
-        <button className="primary small" onClick={() => {
-          if (showForm) {
-            resetStudentForm();
-            setShowForm(false);
-          } else {
-            setShowForm(true);
-          }
-        }}>{showForm ? 'Cancel' : 'New Admission'}</button>
+        <div className="actions" style={{ margin: 0 }}>
+          <button className="secondary small" type="button" onClick={() => setImporting(true)}>Import from spreadsheet</button>
+          <button className="primary small" type="button" onClick={() => setFormFor('')}>New Admission</button>
+        </div>
       </div>
-
-      {showForm && (
-        <form onSubmit={handleSubmit} className="card-form-wrap" style={{ marginBottom: 20 }}>
-          <div className="form-grid">
-            <label>First Name <input value={form.firstName} onChange={e => setForm({ ...form, firstName: e.target.value })} required /></label>
-            <label>Last Name <input value={form.lastName} onChange={e => setForm({ ...form, lastName: e.target.value })} required /></label>
-            <label>Email (optional) <input type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} /></label>
-            <label>Phone <input value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} /></label>
-            {!editingStudentId && (
-              <label>Class
-                <select value={form.classId} onChange={e => setForm({ ...form, classId: e.target.value })} required>
-                  <option value="">Select Class</option>
-                  {classes.map(c => <option key={c.classId} value={c.classId}>{c.name}</option>)}
-                </select>
-              </label>
-            )}
-            {!editingStudentId && (
-              <label>Section
-                <select value={form.sectionId} onChange={e => setForm({ ...form, sectionId: e.target.value })} required>
-                  <option value="">Select Section</option>
-                  {sections.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
-                </select>
-              </label>
-            )}
-            {editingStudentId && (
-              <div style={{ gridColumn: '1 / -1', padding: '12px 14px', background: 'var(--surface-2)', borderRadius: 8 }}>
-                <p className="hint">Admission number and class/section cannot be changed from this quick edit form.</p>
-              </div>
-            )}
-          </div>
-
-          {form.classId && availableFees.length > 0 && !editingStudentId && (
-            <div style={{ marginTop: 16 }}>
-              <p className="section-label">Applicable Fees</p>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 10, marginTop: 8 }}>
-                {availableFees.map(fee => (
-                  <label key={fee.id} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: 8, background: 'var(--surface-2)', borderRadius: 4, cursor: 'pointer' }}>
-                    <input type="checkbox" checked={selectedFeeIds.includes(fee.id)} onChange={() => toggleFee(fee.id)} />
-                    <div>
-                      <strong style={{ display: 'block', fontSize: '0.9rem' }}>{fee.feeCategoryName}</strong>
-                      <span className="hint">₹{fee.amount.toLocaleString()}</span>
-                    </div>
-                  </label>
-                ))}
-              </div>
-              <p className="hint" style={{ marginTop: 8 }}>Selected fees will be assigned to the student upon admission. Default fees are pre-selected.</p>
-            </div>
-          )}
-
-          {form.classId && availableFees.length === 0 && (
-              <div style={{ marginTop: 16, padding: 12, background: 'rgba(255,165,0,0.1)', borderRadius: 4, border: '1px solid rgba(255,165,0,0.2)' }}>
-                  <p className="hint" style={{ color: 'var(--gold)' }}>
-                      <strong>Note:</strong> No fee structures found for the selected class in the current active session. 
-                      Please ensure a session is <strong>Activated</strong> in the 'Academic Session' module and fees are defined in 'Fees' &rarr; 'Structure'.
-                  </p>
-              </div>
-          )}
-
-          <button type="submit" className="primary" style={{ marginTop: 24 }}>
-            {editingStudentId ? 'Update Student' : 'Confirm Admission'}
-          </button>
-        </form>
+      {notice && <p className="notice" role="status" style={{ marginBottom: 12 }}>{notice} <button type="button" className="link-button" onClick={() => setNotice(null)}>Dismiss</button></p>}
+      {importing && (
+        <ImportStudentsDialog schoolId={schoolId} onClose={() => setImporting(false)}
+          onDone={(message) => { setImporting(false); setNotice(message); loadStudents(); }} />
+      )}
+      {formFor !== null && (
+        <StudentForm schoolId={schoolId} classes={classes} studentId={formFor || undefined} onClose={() => setFormFor(null)}
+          onSaved={(message) => {
+            const edited = formFor;
+            setFormFor(null);
+            setNotice(message);
+            loadStudents().then((list) => {
+              if (edited && profileStudent?.studentId === edited) setProfileStudent(list.find((x: any) => x.studentId === edited) ?? null);
+            });
+          }} />
       )}
 
-      <StudentDirectory students={students} loading={loading} error={studentsError} classes={classes}
-        onRetry={loadStudents} onProfile={setProfileStudent} onEdit={handleEditStudent} onDelete={setStudentToDelete}
-        onChanged={() => fetchStudents(schoolId).then(setStudents)} />
+      <StudentDirectory schoolId={schoolId} students={students} loading={loading} error={studentsError} classes={classes}
+        onRetry={loadStudents} onProfile={setProfileStudent} onEdit={(s) => setFormFor(s.studentId)} onDelete={setStudentToDelete}
+        onChanged={(message) => { if (message) setNotice(message); loadStudents(); }} />
       {profileStudent && (
         <StudentProfilePanel
           schoolId={schoolId}
           student={profileStudent}
           school={school}
           onClose={() => setProfileStudent(null)}
-          onChanged={() => fetchStudents(schoolId).then((list) => {
-            setStudents(list);
+          onEdit={() => setFormFor(profileStudent.studentId)}
+          onOpenStudent={(id) => { const s = students.find((x) => x.studentId === id); if (s) setProfileStudent(s); }}
+          onChanged={() => loadStudents().then((list) => {
             const fresh = list.find((x: any) => x.studentId === profileStudent.studentId);
             if (fresh) setProfileStudent(fresh);
           })}
@@ -1704,17 +1650,9 @@ function StaffManagementModule({ schoolId }: { schoolId: string }) {
   const [staffToDelete, setStaffToDelete] = useState<any | null>(null);
   const [staff, setStaff] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [showForm, setShowForm] = useState(false);
-  const [editingStaffId, setEditingStaffId] = useState<string | null>(null);
-  const [form, setForm] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    phone: '',
-    payrollEmployeeId: '',
-    designation: 'TEACHER',
-    joiningDate: new Date().toISOString().split('T')[0]
-  });
+  // null = closed, {} = add new, a staff row = open that person
+  const [drawerFor, setDrawerFor] = useState<any | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
   const [staffError, setStaffError] = useState<string | null>(null);
   function loadStaff() {
@@ -1726,51 +1664,6 @@ function StaffManagementModule({ schoolId }: { schoolId: string }) {
       .finally(() => setLoading(false));
   }
   useEffect(loadStaff, [schoolId]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    try {
-      if (editingStaffId) {
-        await updateStaff(editingStaffId, {
-          firstName: form.firstName,
-          lastName: form.lastName,
-          email: form.email,
-          phone: form.phone,
-          designation: form.designation,
-          payrollEmployeeId: form.payrollEmployeeId
-        });
-      } else {
-        await onboardStaff({
-          ...form,
-          schoolId
-        });
-      }
-      setShowForm(false);
-      resetStaffForm();
-      fetchStaff(schoolId).then(setStaff);
-    } catch (err) {
-      alert(err instanceof Error ? err.message : 'Failed to save staff');
-    }
-  }
-
-  function resetStaffForm() {
-    setEditingStaffId(null);
-    setForm({ firstName: '', lastName: '', email: '', phone: '', payrollEmployeeId: '', designation: 'TEACHER', joiningDate: new Date().toISOString().split('T')[0] });
-  }
-
-  function handleEditStaff(member: any) {
-    setEditingStaffId(member.staffId);
-    setShowForm(true);
-    setForm({
-      firstName: member.firstName || '',
-      lastName: member.lastName || '',
-      email: member.email || '',
-      phone: member.phone || '',
-      payrollEmployeeId: member.payrollEmployeeId || '',
-      designation: member.designation || 'TEACHER',
-      joiningDate: member.joiningDate ? new Date(member.joiningDate).toISOString().split('T')[0] : new Date().toISOString().split('T')[0]
-    });
-  }
 
   async function handleDeleteStaff(staffId: string) {
     await deleteStaff(staffId);
@@ -1785,49 +1678,18 @@ function StaffManagementModule({ schoolId }: { schoolId: string }) {
           <p style={{ margin: 0 }}>The staff record for <strong>{staffToDelete.firstName} {staffToDelete.lastName}</strong> will be removed. Their login, if they have one, stays until you delete it in User Management.</p>
         </ConfirmDeleteDialog>
       )}
+      {drawerFor && (
+        <StaffDrawer schoolId={schoolId} member={drawerFor.staffId ? drawerFor : undefined} onClose={() => { setDrawerFor(null); loadStaff(); }}
+          onSaved={(message) => setNotice(message)} />
+      )}
       <div className="module-header">
         <div>
           <p className="section-label">Staff Management</p>
           <h2>Staff Directory</h2>
         </div>
-        <button className="primary small" onClick={() => {
-          if (showForm) {
-            resetStaffForm();
-            setShowForm(false);
-          } else {
-            setShowForm(true);
-          }
-        }}>{showForm ? 'Cancel' : 'Onboard Staff'}</button>
+        <button className="primary small" type="button" onClick={() => setDrawerFor({})}>Add staff</button>
       </div>
-
-      {showForm && (
-        <form onSubmit={handleSubmit} className="card-form-wrap" style={{ marginBottom: 20 }}>
-          <div className="form-grid">
-            <label>First Name <input value={form.firstName} onChange={e => setForm({ ...form, firstName: e.target.value })} required /></label>
-            <label>Last Name <input value={form.lastName} onChange={e => setForm({ ...form, lastName: e.target.value })} required /></label>
-            <label>Email <input type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} required /></label>
-            <label>Phone <input value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} /></label>
-            <label>Payroll ID (optional) <input value={form.payrollEmployeeId} onChange={e => setForm({ ...form, payrollEmployeeId: e.target.value })} /></label>
-            <label>Designation
-              <select value={form.designation} onChange={e => setForm({ ...form, designation: e.target.value })} required>
-                <option value="TEACHER">TEACHER</option>
-                <option value="PRINCIPAL">PRINCIPAL</option>
-                <option value="STAFF">STAFF</option>
-                <option value="ACCOUNTANT">ACCOUNTANT</option>
-              </select>
-            </label>
-            <label>Joining Date <input type="date" value={form.joiningDate} onChange={e => setForm({ ...form, joiningDate: e.target.value })} required /></label>
-          </div>
-          {editingStaffId && (
-            <div style={{ marginTop: 12, padding: 12, background: 'var(--surface-2)', borderRadius: 8 }}>
-              <p className="hint">Employee code is generated automatically by the backend and cannot be changed here.</p>
-            </div>
-          )}
-          <button type="submit" className="primary" style={{ marginTop: 12 }}>
-            {editingStaffId ? 'Update Staff' : 'Complete Onboarding'}
-          </button>
-        </form>
-      )}
+      {notice && <p className="notice" role="status" style={{ marginBottom: 12 }}>{notice} <button type="button" className="link-button" onClick={() => setNotice(null)}>Dismiss</button></p>}
 
       <DataDirectory
         rows={staff}
@@ -1847,7 +1709,7 @@ function StaffManagementModule({ schoolId }: { schoolId: string }) {
             test: (s: any, v) => v === 'current' ? !['INACTIVE', 'RESIGNED'].includes(s.status) : ['INACTIVE', 'RESIGNED'].includes(s.status) }
         ]}
         columns={[
-          { key: 'name', label: 'Name', sortValue: (s: any) => `${s.firstName ?? ''} ${s.lastName ?? ''}`, render: (s: any) => <strong>{s.firstName} {s.lastName}</strong> },
+          { key: 'name', label: 'Name', sortValue: (s: any) => `${s.firstName ?? ''} ${s.lastName ?? ''}`, render: (s: any) => <button type="button" className="cur-link" onClick={() => setDrawerFor(s)}><strong>{s.firstName} {s.lastName}</strong></button> },
           { key: 'code', label: 'Emp ID', sortValue: (s: any) => s.employeeCode, render: (s: any) => s.employeeCode || '—' },
           { key: 'designation', label: 'Designation', sortValue: (s: any) => s.designation, render: (s: any) => <span className="badge">{s.designation || 'Staff'}</span> },
           { key: 'email', label: 'Email', render: (s: any) => s.email || '—' },
@@ -1855,7 +1717,7 @@ function StaffManagementModule({ schoolId }: { schoolId: string }) {
           { key: 'status', label: 'Status', sortValue: (s: any) => s.status, render: (s: any) => <span className={`status-pill ${['INACTIVE', 'RESIGNED'].includes(s.status) ? 'inactive' : 'active'}`}>{(s.status || 'ACTIVE').replace('_', ' ').toLowerCase()}</span> }
         ]}
         actions={(s: any) => <>
-          <button className="secondary small" type="button" onClick={() => handleEditStaff(s)}>Edit</button>
+          <button className="secondary small" type="button" onClick={() => setDrawerFor(s)}>Open</button>
           <button className="secondary small error-text" type="button" onClick={() => setStaffToDelete(s)}>Delete</button>
         </>}
       />

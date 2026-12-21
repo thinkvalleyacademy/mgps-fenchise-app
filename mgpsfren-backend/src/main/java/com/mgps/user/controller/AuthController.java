@@ -40,6 +40,14 @@ public class AuthController {
         return ResponseEntity.ok(ApiResponse.success(response, "Login successful"));
     }
 
+    public record TwoFactorLoginRequest(String challengeToken, String code) {}
+
+    @PostMapping("/login/2fa")
+    public ResponseEntity<ApiResponse<?>> loginTwoFactor(@RequestBody TwoFactorLoginRequest request) {
+        AuthResponse response = userService.completeTwoFactorLogin(request.challengeToken(), request.code());
+        return ResponseEntity.ok(ApiResponse.success(response, "Login successful"));
+    }
+
     @PostMapping("/refresh")
     public ResponseEntity<ApiResponse<?>> refresh(@RequestBody RefreshRequest request) {
         AuthResponse response = userService.refreshToken(request);

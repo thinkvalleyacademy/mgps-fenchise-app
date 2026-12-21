@@ -6,6 +6,10 @@ interface LoginModuleProps {
   handleLoginSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
   isLoggingIn: boolean;
   loginError: string | null;
+  /** Set after a right password when the account uses two-step sign-in. */
+  twoFactorPending?: boolean;
+  onSubmitCode?: (code: string) => void;
+  onCancelCode?: () => void;
 }
 
 export default function LoginModule({
@@ -13,9 +17,38 @@ export default function LoginModule({
   updateLoginField,
   handleLoginSubmit,
   isLoggingIn,
-  loginError
+  loginError,
+  twoFactorPending = false,
+  onSubmitCode,
+  onCancelCode
 }: LoginModuleProps) {
   const [view, setView] = useState<'login' | 'forgot-password'>('login');
+  const [code, setCode] = useState('');
+
+  if (twoFactorPending) {
+    return (
+      <section className="card form-panel">
+        <div className="card-header">
+          <div>
+            <h2>Enter your sign-in code</h2>
+            <p className="hint" style={{ marginTop: 4 }}>Open your authenticator app and type the 6-digit code for MGPS. No phone? Use one of your backup codes.</p>
+          </div>
+        </div>
+        <form onSubmit={(e) => { e.preventDefault(); onSubmitCode?.(code); }}>
+          <label className="login-code" style={{ display: 'grid', gap: 6 }}>
+            Code
+            <input inputMode="text" autoComplete="one-time-code" autoFocus value={code} maxLength={9}
+              onChange={(e) => setCode(e.target.value)} placeholder="123456" required />
+          </label>
+          {loginError ? <p className="error">{loginError}</p> : null}
+          <div className="actions">
+            <button type="submit" className="primary" disabled={isLoggingIn || code.trim().length < 6}>{isLoggingIn ? 'Checking…' : 'Sign in'}</button>
+            <button type="button" className="secondary" onClick={() => { setCode(''); onCancelCode?.(); }}>Back</button>
+          </div>
+        </form>
+      </section>
+    );
+  }
   const [loginMode, setLoginMode] = useState<'client' | 'partner'>('partner');
 
   if (view === 'forgot-password') {

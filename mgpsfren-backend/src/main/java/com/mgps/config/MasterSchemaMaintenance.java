@@ -34,5 +34,9 @@ public class MasterSchemaMaintenance {
         masterJdbcTemplate.execute("ALTER TABLE IF EXISTS schools ALTER COLUMN admin_phone TYPE TEXT");
         masterJdbcTemplate.execute("ALTER TABLE IF EXISTS app_users ALTER COLUMN phone TYPE TEXT");
         log.info("Verified master schema supports encrypted contact-detail values");
+
+        // Hibernate wrote a CHECK listing the roles that existed when app_users was first
+        // created; the enum is validated in Java, so drop it to allow the head-office roles.
+        masterJdbcTemplate.execute("ALTER TABLE IF EXISTS app_users DROP CONSTRAINT IF EXISTS app_users_role_check");
     }
 }

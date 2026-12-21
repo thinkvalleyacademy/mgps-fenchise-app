@@ -72,6 +72,13 @@ public class RolePermissionService {
         permissionMap.put(UserRole.PARENT, with(CURRICULUM_VIEW, TIMETABLE_VIEW));
 
         permissionMap.put(UserRole.STUDENT, with(TIMETABLE_VIEW));
+
+        // Head office below the super admin: read-only. What each may read is decided per
+        // endpoint by role (see ReportController, SchoolController, AuditLogController);
+        // none holds a *_MANAGE permission, so no change anywhere is possible.
+        permissionMap.put(UserRole.HO_READONLY, with(PERMISSION_VIEW));
+        permissionMap.put(UserRole.HO_FINANCE, with(PERMISSION_VIEW));
+        permissionMap.put(UserRole.HO_REGIONAL, with(PERMISSION_VIEW));
     }
 
     private static Set<UserPermission> with(UserPermission... extra) {

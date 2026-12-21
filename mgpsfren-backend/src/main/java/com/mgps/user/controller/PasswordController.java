@@ -33,7 +33,7 @@ public class PasswordController {
 
     @PostMapping("/users/{userId}/password-link")
     @PreAuthorize("hasAuthority('USER_UPDATE')")
-    public ResponseEntity<ApiResponse<?>> createLink(@PathVariable UUID userId, @RequestParam UUID schoolId) {
+    public ResponseEntity<ApiResponse<?>> createLink(@PathVariable UUID userId, @RequestParam(required = false) UUID schoolId) {
         return ResponseEntity.ok(ApiResponse.success(passwordService.createLink(userId, schoolId), "Set-password link created"));
     }
 

@@ -13,6 +13,19 @@ import java.util.UUID;
 
 @Service
 public class EnquiryService {
+    /** Every delete lands in the audit log (who, what, when). Optional so plain unit tests can build the service. */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.audit.ActivityLogService auditLog;
+
+    private void auditDelete(java.util.UUID schoolId, String action, String entityType, java.util.UUID id, java.util.Map<String, ?> details) {
+        if (auditLog == null) return;
+        try {
+            auditLog.recordByCurrentUser(schoolId, action, entityType, id, details);
+        } catch (RuntimeException ignored) {
+            // The delete itself has happened; a logging failure must not undo it.
+        }
+    }
+
 
     private final EnquiryRepository enquiryRepository;
 
@@ -69,6 +82,7 @@ public class EnquiryService {
             throw new com.mgps.common.exception.ResourceNotFoundException("Enquiry not found");
         }
         enquiryRepository.deleteById(id);
+        auditDelete(null, "ENQUIRY_DELETED", "ENQUIRY", id, java.util.Map.of());
     }
 
     private EnquiryDTO mapToDTO(Enquiry enquiry) {

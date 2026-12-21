@@ -3,6 +3,10 @@ import { useEffect, useState } from 'react';
 import {
   fetchAcademicYears,
   fetchClasses,
+  fetchStudent,
+  studentDocumentUrl,
+  type Sibling,
+  type StudentDetails,
   fetchSections,
   fetchStudentAttendanceTotals,
   fetchStudentDocuments,
@@ -34,13 +38,29 @@ function escapeHtml(value: unknown): string {
  * Everything about one student beyond the basic form: attendance totals,
  * promotion to the next class, transfer / leaving with a printable TC, and documents.
  */
-export default function StudentProfilePanel({ schoolId, student, school, onClose, onChanged }: {
+const IMMUNISATION_LABEL: Record<string, string> = { UP_TO_DATE: 'Up to date', PARTIAL: 'Partly done', NOT_KNOWN: 'Not known' };
+const TRANSPORT_LABEL: Record<string, string> = { PARENT: 'Parent drops and collects', SCHOOL_VAN: 'School van', WALK: 'Walks', OTHER: 'Other' };
+const GENDER_LABEL: Record<string, string> = { FEMALE: 'Girl', MALE: 'Boy', OTHER: 'Other' };
+
+function ageText(dob?: string) {
+  if (!dob) return '';
+  const a = new Date(`${dob}T00:00:00`), b = new Date();
+  let m = (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth());
+  if (b.getDate() < a.getDate()) m -= 1;
+  return ` (${Math.floor(m / 12)}y ${m % 12}m)`;
+}
+
+export default function StudentProfilePanel({ schoolId, student, school, onClose, onChanged, onEdit, onOpenStudent }: {
   schoolId: string;
   student: any;
   school?: { schoolName?: string; logoUrl?: string; city?: string; state?: string; themeColor?: string | null } | null;
   onClose: () => void;
   onChanged: () => void;
+  onEdit?: () => void;
+  onOpenStudent?: (studentId: string) => void;
 }) {
+  const [full, setFull] = useState<{ details?: StudentDetails | null; siblings?: Sibling[] | null } | null>(null);
+  const [photo, setPhoto] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>('overview');
   const [totals, setTotals] = useState<StudentAttendanceTotals | null>(null);
   const [docs, setDocs] = useState<StudentDocument[]>([]);
@@ -56,10 +76,20 @@ export default function StudentProfilePanel({ schoolId, student, school, onClose
   const [error, setError] = useState<string | null>(null);
   const studentId = student.studentId;
   const name = `${student.firstName ?? ''} ${student.lastName ?? ''}`.trim();
+  // Show the latest uploaded "Photo" document as the child's picture.
+  useEffect(() => {
+    const p = [...docs].reverse().find((d) => (d.documentType ?? '').toLowerCase() === 'photo' && /\.(png|jpe?g|webp)$/i.test(d.fileName ?? ''));
+    if (!p) { setPhoto(null); return; }
+    let url: string | null = null;
+    studentDocumentUrl(studentId, p.documentId).then((u) => { url = u; setPhoto(u); }).catch(() => setPhoto(null));
+    return () => { if (url) URL.revokeObjectURL(url); };
+  }, [docs, studentId]);
   const isLeaver = ['TRANSFERRED', 'DROPPED_OUT', 'GRADUATED'].includes(student.status);
 
   useEffect(() => {
     fetchStudentAttendanceTotals(studentId).then(setTotals).catch(() => setTotals(null));
+    setFull(null);
+    fetchStudent(studentId).then(setFull).catch(() => setFull({}));
     fetchStudentDocuments(studentId).then(setDocs).catch(() => setDocs([]));
     fetchAcademicYears(schoolId).then((list) => {
       setYears(list);
@@ -162,11 +192,19 @@ ${row('Conduct', 'Good')}
       <div className="card links-dialog student-panel">
         <div className="module-header">
           <div>
-            <p className="section-label">Student · {student.admissionNumber}</p>
-            <h2>{name}</h2>
+            <div className="student-head">
+              {photo ? <img src={photo} alt="" className="student-photo" /> : <span className="avatar lg" aria-hidden>{(student.firstName?.[0] ?? '') + (student.lastName?.[0] ?? '')}</span>}
+              <div>
+                <p className="section-label">Student · {student.admissionNumber}</p>
+                <h2>{name}</h2>
+              </div>
+            </div>
             <p className="hint">{student.className || 'No class'}{student.sectionName ? ` - ${student.sectionName}` : ''} · {student.status ?? 'ACTIVE'}</p>
           </div>
-          <button type="button" className="secondary small" onClick={onClose}>Close</button>
+          <div className="actions" style={{ margin: 0 }}>
+            {onEdit && <button type="button" className="secondary small" onClick={onEdit}>Edit record</button>}
+            <button type="button" className="secondary small" onClick={onClose}>Close</button>
+          </div>
         </div>
 
         <div className="cur-tabs" role="tablist" style={{ marginBottom: 16 }}>
@@ -187,16 +225,17 @@ ${row('Conduct', 'Good')}
               <div className="stat"><span>Absent</span><strong className="stat-value">{totals?.absentDays ?? 0}</strong></div>
               <div className="stat"><span>Leave</span><strong className="stat-value">{totals?.leaveDays ?? 0}</strong></div>
             </div>
-            <table className="module-table">
-              <tbody>
-                <tr><th>Date of birth</th><td>{student.dateOfBirth ?? '-'}</td></tr>
-                <tr><th>Gender</th><td>{student.gender ?? '-'}</td></tr>
-                <tr><th>Parent</th><td>{student.parentName ?? '-'} {student.parentPhone && <>· <MaskedPhone studentId={studentId} phone={student.parentPhone} /></>}</td></tr>
-                <tr><th>Email</th><td>{student.email ?? '-'}</td></tr>
-                <tr><th>Address</th><td>{student.address ?? '-'}</td></tr>
-                <tr><th>Medical notes</th><td>{student.medicalInfo ?? '-'}</td></tr>
-              </tbody>
-            </table>
+            <StudentRecord student={student} details={full?.details ?? null} loading={!full} />
+            {(full?.siblings?.length ?? 0) > 0 && (
+              <div className="sibling-list">
+                <p className="section-label" style={{ margin: '16px 0 6px' }}>Brothers and sisters here</p>
+                {full!.siblings!.map((s) => (
+                  <button key={s.studentId} type="button" className="chip" onClick={() => onOpenStudent?.(s.studentId)}>
+                    {s.name}{s.className ? ` · ${s.className}` : ''}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         )}
 
@@ -295,5 +334,50 @@ ${row('Conduct', 'Good')}
         )}
       </div>
     </div>
+  );
+}
+
+/** The child's full record, grouped the way the admission form is. */
+function StudentRecord({ student, details, loading }: { student: any; details: StudentDetails | null; loading: boolean }) {
+  const d = details ?? {};
+  const rows: [string, React.ReactNode][][] = [
+    [
+      ['Date of birth', student.dateOfBirth ? `${student.dateOfBirth}${ageText(student.dateOfBirth)}` : null],
+      ['Gender', GENDER_LABEL[student.gender] ?? null],
+      ['Blood group', d.bloodGroup]
+    ],
+    [
+      [`Main contact${d.parentRelation ? ` (${d.parentRelation})` : ''}`, student.parentName || student.parentPhone
+        ? <>{student.parentName ?? ''} {student.parentPhone && <>· <MaskedPhone studentId={student.studentId} phone={student.parentPhone} /></>}</> : null],
+      [`Second guardian${d.guardian2Relation ? ` (${d.guardian2Relation})` : ''}`, d.guardian2Name || d.guardian2Phone ? `${d.guardian2Name ?? ''}${d.guardian2Phone ? ` · ${d.guardian2Phone}` : ''}` : null],
+      ['Email', student.email],
+      ['Address', student.address]
+    ],
+    [
+      [`Emergency contact${d.emergencyRelation ? ` (${d.emergencyRelation})` : ''}`, d.emergencyName || d.emergencyPhone ? `${d.emergencyName ?? ''}${d.emergencyPhone ? ` · ${d.emergencyPhone}` : ''}` : null],
+      ['May also collect', d.pickupPeople ? <span style={{ whiteSpace: 'pre-line' }}>{d.pickupPeople}</span> : null]
+    ],
+    [
+      ['Allergies', d.allergies],
+      ['Vaccinations', d.immunisationStatus ? `${IMMUNISATION_LABEL[d.immunisationStatus] ?? d.immunisationStatus}${d.immunisationNotes ? ` · ${d.immunisationNotes}` : ''}` : null],
+      ['Medical notes', student.medicalInfo]
+    ],
+    [
+      ['Previous school', d.previousSchool],
+      ['Transport', d.transportMode ? `${TRANSPORT_LABEL[d.transportMode] ?? d.transportMode}${d.transportRoute ? ` · ${d.transportRoute}` : ''}` : null],
+      ['Admitted on', student.admissionDate]
+    ]
+  ];
+  return (
+    <table className="module-table record-table">
+      <tbody>
+        {rows.map((group, gi) => group.map(([label, value], i) => (
+          <tr key={`${gi}-${i}`} className={i === 0 && gi > 0 ? 'group-start' : undefined}>
+            <th>{label}</th>
+            <td>{value ?? <span className="muted">{loading ? '…' : 'Not recorded'}</span>}</td>
+          </tr>
+        )))}
+      </tbody>
+    </table>
   );
 }

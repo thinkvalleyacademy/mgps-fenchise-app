@@ -607,6 +607,7 @@ function TemplatePeriodDialog({ track, weekNo, day, periodNo, period, onClose, o
   }
 
   async function remove() {
+    if (!window.confirm(`Delete P${periodNo} from the master template? Branches get the change with the next release.`)) return;
     try {
       onSaved(await api.deletePeriod(track, weekNo, day.day, periodNo));
     } catch (err) {

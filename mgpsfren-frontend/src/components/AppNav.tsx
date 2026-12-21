@@ -2,7 +2,8 @@ import type { LucideIcon } from 'lucide-react';
 import {
   LayoutDashboard, Building2, Users, CreditCard, Inbox, ScrollText, BarChart3, CalendarRange, Layers, Rows3,
   BookOpen, Flag, GraduationCap, BriefcaseBusiness, Wallet, Clock, NotebookPen, CalendarCheck, ClipboardList,
-  Megaphone, Baby, LogOut, X, KeyRound, CalendarDays
+  Megaphone, Baby, LogOut, X, KeyRound, CalendarDays, ShieldCheck,
+  ListChecks
 } from 'lucide-react';
 
 export const MODULE_ICONS: Record<string, LucideIcon> = {
@@ -18,6 +19,7 @@ export const MODULE_ICONS: Record<string, LucideIcon> = {
   'User Management': Users,
   Attendance: CalendarCheck,
   Fees: Wallet,
+  'Setup Guide': ListChecks,
   'Academic Session': CalendarRange,
   'School Calendar': CalendarDays,
   'Class Management': Layers,
@@ -37,7 +39,7 @@ const NAV_GROUPS: { label: string; modules: string[] }[] = [
   { label: 'Daily work', modules: ['Attendance', 'Fees', 'Examination', 'Communication'] },
   { label: 'People', modules: ['Student Management', 'Staff Management', 'User Management'] },
   { label: 'Teaching', modules: ['Curriculum', 'Timetable', 'School Calendar'] },
-  { label: 'School setup', modules: ['Academic Session', 'Class Management', 'Section Management', 'Subject Management', 'Houses & Departments'] }
+  { label: 'School setup', modules: ['Setup Guide', 'Academic Session', 'Class Management', 'Section Management', 'Subject Management', 'Houses & Departments'] }
 ];
 
 /** Short, friendly page subtitles shown under the page title. */
@@ -52,6 +54,7 @@ export const MODULE_SUBTITLES: Record<string, string> = {
   'User Management': 'Logins and roles for staff and parents.',
   Attendance: 'Mark and review daily class attendance.',
   Fees: 'Fee plans, collection, receipts and dues.',
+  'Setup Guide': 'Set up the school step by step. Everything else uses this.',
   'Academic Session': 'Academic years and the active session.',
   'School Calendar': 'Weekly days off, holidays, breaks and terms. Attendance and lesson plans follow it.',
   'Class Management': 'Classes offered in this school.',
@@ -69,7 +72,7 @@ export function initials(first?: string, last?: string) {
   return `${(first ?? '').trim()[0] ?? ''}${(last ?? '').trim()[0] ?? ''}`.toUpperCase() || 'U';
 }
 
-export function Sidebar({ modules, badges, selected, onSelect, brand, user, onLogout, onChangePassword, onClose }: {
+export function Sidebar({ modules, badges, selected, onSelect, brand, user, onLogout, onChangePassword, onTwoFactor, onClose }: {
   modules: string[];
   /** Unread or waiting items per module, shown as a count beside its name. */
   badges?: Record<string, number>;
@@ -79,6 +82,7 @@ export function Sidebar({ modules, badges, selected, onSelect, brand, user, onLo
   user: { name: string; roleLabel: string; initials: string };
   onLogout: () => void;
   onChangePassword?: () => void;
+  onTwoFactor?: () => void;
   onClose: () => void;
 }) {
   const allowed = new Set(modules);
@@ -121,6 +125,7 @@ export function Sidebar({ modules, badges, selected, onSelect, brand, user, onLo
         <span className="avatar" aria-hidden>{user.initials}</span>
         <div className="who"><strong>{user.name}</strong><span>{user.roleLabel}</span></div>
         {onChangePassword && <button type="button" className="icon-button" onClick={onChangePassword} aria-label="Change password" title="Change password"><KeyRound size={17} /></button>}
+        {onTwoFactor && <button type="button" className="icon-button" onClick={onTwoFactor} aria-label="Two-step sign-in" title="Two-step sign-in"><ShieldCheck size={17} /></button>}
         <button type="button" className="icon-button" onClick={onLogout} aria-label="Log out" title="Log out"><LogOut size={17} /></button>
       </div>
     </aside>

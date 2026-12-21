@@ -144,6 +144,14 @@ public class UserDtos {
         private String tokenType = "Bearer";
         private long expiresIn;
         private UserProfile profile;
+        /** Set instead of tokens when the password was right and an authenticator code is still needed. */
+        private Boolean twoFactorRequired;
+        private String challengeToken;
+
+        public Boolean getTwoFactorRequired() { return twoFactorRequired; }
+        public void setTwoFactorRequired(Boolean twoFactorRequired) { this.twoFactorRequired = twoFactorRequired; }
+        public String getChallengeToken() { return challengeToken; }
+        public void setChallengeToken(String challengeToken) { this.challengeToken = challengeToken; }
 
         public String getAccessToken() { return accessToken; }
         public void setAccessToken(String accessToken) { this.accessToken = accessToken; }
