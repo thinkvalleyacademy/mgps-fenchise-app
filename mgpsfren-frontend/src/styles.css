@@ -1189,3 +1189,6 @@ kbd { font: inherit; font-size: 0.78em; padding: 1px 5px; border: 1px solid var(
   .chart-card { break-inside: avoid-page; }
   .module-table th, .module-table td { font-size: 9pt; padding: 4px 6px; }
 }
+.row-more { display: none; }
+.table-more { display: block; margin: 10px auto 2px; }
+@media print { .row-more { display: table-row; } .table-more { display: none; } }

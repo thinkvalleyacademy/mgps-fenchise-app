@@ -23,6 +23,8 @@ type Table = { id: string; title: string; head: string[]; rows: (string | number
 type Sort = { col: number; desc: boolean };
 /** Matches ReportDtos.AttendanceReport.STREAK_DAYS on the server. */
 const STREAK_DAYS = 3;
+/** Long tables show this many rows until opened; print and exports always carry every row. */
+const ROW_LIMIT = 15;
 
 /** Numbers sort as numbers, blanks last, the rest by name. */
 function sortRows(rows: (string | number)[][], sort?: Sort): (string | number)[][] {
@@ -129,6 +131,7 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
   const [classId, setClassId] = useState('');
   const [terms, setTerms] = useState<{ title: string; startDate: string; endDate: string }[]>([]);
   const [sorts, setSorts] = useState<Record<string, Sort>>({});
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [collectTarget, setCollectTarget] = useState(() => readTarget('mgps-target-collect', 90));
   const [attendTarget, setAttendTarget] = useState(() => readTarget('mgps-target-attend', 90));
   const [loading, setLoading] = useState(false);
@@ -265,13 +268,13 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
     return [{
       id: 'fr-schools',
       title: 'Branches',
-      head: ['Branch', 'City', 'Status', 'Children', 'Received in period', 'Fees collected', 'Fees outstanding', 'Collected %', 'Attendance %', 'On target', 'Note'],
+      head: ['Branch', 'Status', 'Children', 'Received in period', 'Fees collected', 'Fees outstanding', 'Collected %', 'Attendance %', 'On target', 'Note'],
       rows: r.rows.map((s) => {
         const share = collectedShare(s.feeCollected, s.feeOutstanding);
-        return [s.schoolName, s.city ?? '', s.status ?? '', s.activeStudents, plainMoney(s.collectedInRange ?? 0), plainMoney(s.feeCollected), plainMoney(s.feeOutstanding),
+        return [s.city || s.schoolName.replace(/^.*?[–-]\s*/, ''), s.status ?? '', s.activeStudents, plainMoney(s.collectedInRange ?? 0), plainMoney(s.feeCollected), plainMoney(s.feeOutstanding),
           share, s.attendancePercent30d ?? '', s.error ? '' : onTarget(share, s.attendancePercent30d), s.error ?? ''];
       }),
-      money: [4, 5, 6], num: [3, 7, 8]
+      money: [3, 4, 5], num: [2, 6, 7]
     }];
   }
 
@@ -569,7 +572,7 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
                 })}</tr></thead>
                 <tbody>
                   {t.rows.map((r, i) => (
-                    <tr key={i}>
+                    <tr key={i} className={i >= ROW_LIMIT && !expanded[t.id] ? 'row-more' : undefined}>
                       {r.map((cell, j) => {
                         const isMoney = t.money?.includes(j);
                         const isNum = isMoney || t.num?.includes(j);
@@ -579,6 +582,11 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
                   ))}
                 </tbody>
               </table>
+              {t.rows.length > ROW_LIMIT && (
+                <button type="button" className="link-button table-more" onClick={() => setExpanded((e) => ({ ...e, [t.id]: !e[t.id] }))}>
+                  {expanded[t.id] ? `Show the first ${ROW_LIMIT}` : `Show all ${t.rows.length} rows`}
+                </button>
+              )}
             </div>
           )}
         </section>
