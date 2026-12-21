@@ -575,7 +575,11 @@ public class CurriculumService {
         int classesWithPlan = (int) classWeeks.stream().map(CurriculumClassWeek::getClassId).distinct().count();
         List<CurriculumDayPlan> days = classWeeks.isEmpty() ? List.of()
             : dayPlanRepository.findByClassWeekIdInOrderByPlanDate(classWeeks.stream().map(CurriculumClassWeek::getId).toList());
-        List<CurriculumDayPlan> due = days.stream().filter(d -> !d.getPlanDate().isAfter(today)).toList();
+        // Days the school calendar marks closed (holidays, breaks, weekly off) are not lesson days that were due.
+        Set<LocalDate> closed = calendar == null || days.isEmpty() ? Set.of()
+            : calendar.closedDays(schoolId, days.get(0).getPlanDate(), today).keySet();
+        List<CurriculumDayPlan> due = days.stream()
+            .filter(d -> !d.getPlanDate().isAfter(today) && !closed.contains(d.getPlanDate())).toList();
         int completed = (int) due.stream().filter(d -> d.getStatus() == DayPlanStatus.COMPLETED).count();
         LocalDateTime lastCompleted = days.stream().map(CurriculumDayPlan::getCompletedAt).filter(Objects::nonNull)
             .max(Comparator.naturalOrder()).orElse(null);
