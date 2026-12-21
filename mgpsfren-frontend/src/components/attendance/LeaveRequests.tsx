@@ -106,7 +106,7 @@ export function ParentLeaveCard({ studentId, childName, onChanged }: { studentId
               {view.requests.map((r) => (
                 <div key={r.requestId}>
                   <div>
-                    <strong>{span(r.fromDate, r.toDate)}</strong>{r.kind === 'LEAVE' && <span className="muted small"> · {r.schoolDays} school day{r.schoolDays === 1 ? '' : 's'}</span>}
+                    <div><strong>{span(r.fromDate, r.toDate)}</strong>{r.kind === 'LEAVE' && <span className="muted small"> · {r.schoolDays} school day{r.schoolDays === 1 ? '' : 's'}</span>}</div>
                     <div className="sub">
                       {r.kind === 'EXPLANATION' ? 'Reason for absence: ' : ''}{r.reasonLabel || reasonLabel(r.reason)}{r.note ? ` · “${r.note}”` : ''}
                     </div>
@@ -296,7 +296,7 @@ export function StaffLeaveList({ schoolId, onChanged }: { schoolId: string; onCh
           {list.map((r) => (
             <div key={r.requestId}>
               <div>
-                <strong>{r.studentName}</strong>{r.className && <span className="muted small"> · {r.className}</span>}
+                <div><strong>{r.studentName}</strong>{r.className && <span className="muted small"> · {r.className}</span>}</div>
                 <div>{span(r.fromDate, r.toDate)} <span className="muted small">· {r.schoolDays} school day{r.schoolDays === 1 ? '' : 's'}</span></div>
                 <div className="sub">{r.reasonLabel || reasonLabel(r.reason)}{r.note ? ` · “${r.note}”` : ''}{r.parentName ? ` · ${r.parentName}` : ''}</div>
                 {r.decisionNote && <div className="sub">{r.decidedByName}: “{r.decisionNote}”</div>}
