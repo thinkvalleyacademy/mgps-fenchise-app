@@ -5,7 +5,7 @@ import { fetchAttendanceReport, type AttendanceReport } from '../../api';
 import {
   ChartCard, ColumnChart, Kpi, Meter, MeterList, StatusIcon, STATUS_LABEL, attendanceStatus, byClassName
 } from '../ui/charts';
-import { todayIso } from './AttendanceRegister';
+import { LOW_ATTENDANCE_PERCENT, lastDays } from '../../metrics';
 import { ErrorState, SkeletonRows } from '../ui/States';
 
 const RANGES = [
@@ -13,13 +13,8 @@ const RANGES = [
   { days: 30, label: 'Last 30 days' },
   { days: 90, label: 'Last 3 months' }
 ];
-const THRESHOLD = 75;
+const THRESHOLD = LOW_ATTENDANCE_PERCENT;
 
-function daysAgo(n: number): string {
-  const d = new Date();
-  d.setDate(d.getDate() - n);
-  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-}
 const shortDate = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
 const weekday = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
 
@@ -35,7 +30,8 @@ export default function AttendanceOverview({ schoolId, onOpenRegister }: { schoo
   useEffect(() => {
     setReport(null);
     setError(null);
-    fetchAttendanceReport(schoolId, daysAgo(range - 1), todayIso(), THRESHOLD)
+    const win = lastDays(range);
+    fetchAttendanceReport(schoolId, win.from, win.to, THRESHOLD)
       .then(setReport)
       .catch((e) => setError(e.message || 'Could not load attendance.'));
   }, [schoolId, range, attempt]);

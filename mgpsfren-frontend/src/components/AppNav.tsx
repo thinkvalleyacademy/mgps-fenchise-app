@@ -69,8 +69,10 @@ export function initials(first?: string, last?: string) {
   return `${(first ?? '').trim()[0] ?? ''}${(last ?? '').trim()[0] ?? ''}`.toUpperCase() || 'U';
 }
 
-export function Sidebar({ modules, selected, onSelect, brand, user, onLogout, onChangePassword, onClose }: {
+export function Sidebar({ modules, badges, selected, onSelect, brand, user, onLogout, onChangePassword, onClose }: {
   modules: string[];
+  /** Unread or waiting items per module, shown as a count beside its name. */
+  badges?: Record<string, number>;
   selected: string;
   onSelect: (m: string) => void;
   brand: { name: string; sub: string; logo?: string };
@@ -107,6 +109,7 @@ export function Sidebar({ modules, selected, onSelect, brand, user, onLogout, on
                     aria-current={m === selected ? 'page' : undefined} onClick={() => onSelect(m)}>
                     <Icon size={18} aria-hidden />
                     <span>{m}</span>
+                    {!!badges?.[m] && <span className="count-badge" aria-label={`${badges[m]} unread`}>{badges[m] > 99 ? '99+' : badges[m]}</span>}
                   </button>
                 );
               })}

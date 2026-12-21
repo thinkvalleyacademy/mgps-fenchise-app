@@ -30,6 +30,39 @@ public class ExamService {
     @org.springframework.beans.factory.annotation.Autowired(required = false)
     private com.mgps.audit.ActivityLogService activityLogService;
 
+    @Autowired(required = false)
+    private com.mgps.examination.repository.ExamScheduleRepository scheduleRepository;
+    @Autowired(required = false)
+    private com.mgps.examination.repository.ExamMarkRepository markRepository;
+    @Autowired(required = false)
+    private com.mgps.examination.repository.ExamProgressReportRepository reportRepository;
+    @Autowired(required = false)
+    private com.mgps.student.repository.StudentRepository studentRepository;
+
+    /** Marks and reports counted against the children now in the exam's class. */
+    record Coverage(int students, int papers, int marksEntered, int marksExpected, int reportsWritten) {
+        int marksMissing() { return Math.max(0, marksExpected - marksEntered); }
+    }
+
+    Coverage coverage(Exam exam) {
+        if (scheduleRepository == null || markRepository == null || reportRepository == null
+            || studentRepository == null || exam.getClassId() == null) {
+            return null;
+        }
+        java.util.Set<UUID> kids = studentRepository.findBySchoolIdAndClassId(exam.getSchoolId(), exam.getClassId()).stream()
+            .map(com.mgps.student.entity.Student::getId).collect(Collectors.toSet());
+        java.util.Set<UUID> papers = scheduleRepository.findByExamId(exam.getId()).stream()
+            .map(com.mgps.examination.entity.ExamSchedule::getId).collect(Collectors.toSet());
+        // A child counts once per paper: a mark or "absent" both mean the teacher has dealt with them.
+        long entered = markRepository.findByExamId(exam.getId()).stream()
+            .filter(m -> kids.contains(m.getStudentId()) && papers.contains(m.getExamScheduleId())
+                && (m.isAbsent() || m.getMarksObtained() != null))
+            .map(m -> m.getExamScheduleId() + ":" + m.getStudentId()).distinct().count();
+        long reports = reportRepository.findByExamId(exam.getId()).stream()
+            .map(com.mgps.examination.entity.ExamProgressReport::getStudentId).filter(kids::contains).distinct().count();
+        return new Coverage(kids.size(), papers.size(), (int) entered, kids.size() * papers.size(), (int) reports);
+    }
+
     /**
      * Marks and progress reports can change only while an exam is scheduled. Once it is
      * completed (or cancelled) they are locked for everyone until a school admin reopens it.
@@ -101,6 +134,13 @@ public class ExamService {
         }
         Exam exam = getExamEntity(examId);
         ExamStatus previous = exam.getStatus();
+        if (request.getStatus() == ExamStatus.COMPLETED && previous != ExamStatus.COMPLETED) {
+            Coverage c = coverage(exam);
+            if (c != null && c.marksMissing() > 0) {
+                throw new BusinessLogicException(c.marksMissing() + " of " + c.marksExpected()
+                    + " marks are still to enter. Enter a mark or tick absent for every child in every paper, then complete the exam.");
+            }
+        }
         exam.setStatus(request.getStatus());
         Exam saved = examRepository.save(exam);
         if (previous != request.getStatus()) {
@@ -152,6 +192,14 @@ public class ExamService {
         response.setStatus(exam.getStatus());
         response.setCreatedAt(exam.getCreatedAt());
         response.setUpdatedAt(exam.getUpdatedAt());
+        Coverage c = coverage(exam);
+        if (c != null) {
+            response.setStudents(c.students());
+            response.setPapers(c.papers());
+            response.setMarksEntered(c.marksEntered());
+            response.setMarksExpected(c.marksExpected());
+            response.setReportsWritten(c.reportsWritten());
+        }
         return response;
     }
 }

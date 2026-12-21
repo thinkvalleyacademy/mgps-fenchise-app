@@ -10,6 +10,7 @@ import {
   type Announcement,
   type InboxNotification
 } from '../api';
+import { countUnread, publishInbox } from '../inbox';
 
 const AUDIENCES: { value: string; label: string }[] = [
   { value: '', label: 'Everyone in the school' },
@@ -54,7 +55,16 @@ export default function CommunicationModule({ schoolId, canPost, canRunAlerts = 
       setRunningAlerts(false);
     }
   }
-  const [tab, setTab] = useState<'board' | 'inbox'>('board');
+  const [tab, setTab] = useState<'board' | 'inbox'>(() => {
+    const wanted = sessionStorage.getItem('mgps-comm-tab');
+    sessionStorage.removeItem('mgps-comm-tab');
+    return wanted === 'inbox' ? 'inbox' : 'board';
+  });
+  useEffect(() => {
+    const open = () => { sessionStorage.removeItem('mgps-comm-tab'); setTab('inbox'); };
+    window.addEventListener('mgps-open-inbox', open);
+    return () => window.removeEventListener('mgps-open-inbox', open);
+  }, []);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [inbox, setInbox] = useState<InboxNotification[]>([]);
   const [classes, setClasses] = useState<any[]>([]);
@@ -65,7 +75,7 @@ export default function CommunicationModule({ schoolId, canPost, canRunAlerts = 
 
   useEffect(() => {
     fetchAnnouncements(schoolId).then(setAnnouncements).catch((e) => setError(e.message));
-    fetchMyNotifications().then(setInbox).catch(() => setInbox([]));
+    fetchMyNotifications().then((list) => { setInbox(list); publishInbox(list); }).catch(() => setInbox([]));
     if (canPost) fetchVisibleClasses(schoolId).then((list) => {
       setClasses(list);
       if (!schoolWide) setForm((f) => (f.classId ? f : { ...f, audienceRole: 'PARENT', classId: list[0]?.classId ?? '' }));
@@ -78,7 +88,7 @@ export default function CommunicationModule({ schoolId, canPost, canRunAlerts = 
     const cls = className(a.classId);
     return cls ? `${role} · ${cls}` : role;
   };
-  const unread = inbox.filter((n) => !n.read).length;
+  const unread = countUnread(inbox);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -116,7 +126,11 @@ export default function CommunicationModule({ schoolId, canPost, canRunAlerts = 
     if (n.read) return;
     try {
       const updated = await markNotificationRead(n.notificationId);
-      setInbox((list) => list.map((x) => (x.notificationId === updated.notificationId ? updated : x)));
+      setInbox((list) => {
+        const next = list.map((x) => (x.notificationId === updated.notificationId ? updated : x));
+        publishInbox(next);
+        return next;
+      });
     } catch (err: any) {
       setError(err.message);
     }

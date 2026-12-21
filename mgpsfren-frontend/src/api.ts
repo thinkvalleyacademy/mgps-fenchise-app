@@ -441,6 +441,12 @@ export type ExamSummary = {
   startDate?: string | null;
   endDate?: string | null;
   status: 'SCHEDULED' | 'COMPLETED' | 'CANCELLED';
+  /** Progress, counted by the server against the children now in the class. */
+  students?: number;
+  papers?: number;
+  marksEntered?: number;
+  marksExpected?: number;
+  reportsWritten?: number;
 };
 
 export type ExamPaper = {

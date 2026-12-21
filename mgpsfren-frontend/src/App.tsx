@@ -26,7 +26,8 @@ import StudentProfilePanel from './components/StudentProfilePanel';
 import HousesDepartmentsModule from './components/HousesDepartmentsModule';
 import { StaffAttendanceRegister, StaffLeavePanel } from './components/StaffAttendanceLeave';
 import { applySchoolTheme } from './theme';
-import { Menu } from 'lucide-react';
+import { Bell, Menu } from 'lucide-react';
+import { openInbox, resetUnread, useUnreadCount } from './inbox';
 import { Sidebar, MODULE_SUBTITLES, initials } from './components/AppNav';
 
 // The period-by-period timetable builder is kept for later; schools upload a timetable file for now.
@@ -197,6 +198,13 @@ export default function App() {
   setPersonalDataAllowed(rolesOf(authProfile).some((r) => ['SCHOOL_ADMIN', 'PRINCIPAL', 'ACCOUNTANT'].includes(r)));
   const [userToDelete, setUserToDelete] = useState<any | null>(null);
   const [navOpen, setNavOpen] = useState(false);
+  // Unread inbox items: one count for the nav badge, the topbar bell and the home screens.
+  const unreadCount = useUnreadCount(!!authProfile && availableModules.includes('Communication'));
+  useEffect(() => {
+    const go = () => { setSelectedModule('Communication'); setNavOpen(false); };
+    window.addEventListener('mgps-open-inbox', go);
+    return () => window.removeEventListener('mgps-open-inbox', go);
+  }, []);
   const [schoolView, setSchoolView] = useState<'list' | 'create' | 'edit' | 'view'>('list');
   const [selectedSchoolId, setSelectedSchoolId] = useState<string | null>(null);
   const [detailTab, setDetailTab] = useState<'overview' | 'users' | 'subscription' | 'activity'>('overview');
@@ -973,6 +981,7 @@ export default function App() {
   }
 
   function resetToLogin() {
+    resetUnread();
     applySchoolTheme(null);
     localStorage.removeItem('mgps-theme');
     sessionStorage.removeItem('mgps-module');
@@ -1340,6 +1349,7 @@ export default function App() {
       <div className={`app-shell ${navOpen ? 'nav-open' : ''}`}>
         <Sidebar
           modules={availableModules}
+          badges={unreadCount ? { Communication: unreadCount } : undefined}
           selected={selectedModule}
           onSelect={(m) => { setSelectedModule(m); setNavOpen(false); window.scrollTo({ top: 0 }); }}
           brand={{
@@ -1373,6 +1383,13 @@ export default function App() {
               </div>
             </div>
             <div className="topbar-meta">
+              {availableModules.includes('Communication') && (
+                <button type="button" className="icon-button inbox-bell" onClick={openInbox}
+                  aria-label={unreadCount ? `Inbox, ${unreadCount} unread` : 'Inbox'} title={unreadCount ? `${unreadCount} unread in your inbox` : 'Inbox'}>
+                  <Bell size={19} aria-hidden />
+                  {!!unreadCount && <span className="count-badge" aria-hidden>{unreadCount > 99 ? '99+' : unreadCount}</span>}
+                </button>
+              )}
               <span className="badge hide-sm">{rolesOf(authProfile).map(formatRole).join(' · ')}</span>
             </div>
           </header>

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { deleteEnquiry, fetchEnquiries, updateEnquiry } from '../api';
 import type { Enquiry, EnquiryStatus } from '../types';
+import { enquiryCounts, enquiryStatus, isOpenEnquiry } from '../metrics';
 
 const STATUSES: { value: EnquiryStatus; label: string; pill: string }[] = [
   { value: 'NEW', label: 'New', pill: 'pending' },
@@ -45,18 +46,15 @@ export default function EnquiryModule() {
 
   const classes = useMemo(() => Array.from(new Set(enquiries.map((e) => e.studentClass).filter(Boolean))).sort(), [enquiries]);
 
-  const counts = useMemo(() => {
-    const c: Record<string, number> = {};
-    enquiries.forEach((e) => { const k = e.status ?? 'NEW'; c[k] = (c[k] ?? 0) + 1; });
-    return c;
-  }, [enquiries]);
+  const counts = useMemo(() => enquiryCounts(enquiries), [enquiries]);
 
   const visible = useMemo(() => {
     const q = search.trim().toLowerCase();
     return enquiries.filter((e) => {
-      const status = e.status ?? 'NEW';
-      if (statusFilter === 'OPEN' && (status === 'ADMITTED' || status === 'CLOSED')) return false;
-      if (statusFilter !== 'OPEN' && statusFilter && status !== statusFilter) return false;
+      const status = enquiryStatus(e);
+      if (statusFilter === 'OPEN' && !isOpenEnquiry(e)) return false;
+      if (statusFilter === 'FOLLOW_UP' && status !== 'CONTACTED' && status !== 'VISIT_SCHEDULED') return false;
+      if (statusFilter !== 'OPEN' && statusFilter !== 'FOLLOW_UP' && statusFilter && status !== statusFilter) return false;
       if (classFilter && e.studentClass !== classFilter) return false;
       if (!q) return true;
       return [e.fullName, e.email, e.mobileNumber, e.query].some((v) => (v ?? '').toLowerCase().includes(q));
@@ -103,11 +101,13 @@ export default function EnquiryModule() {
         <button type="button" className="secondary small" onClick={load} disabled={loading}>{loading ? 'Refreshing…' : 'Refresh'}</button>
       </div>
 
+      {/* The four tiles always add up to the total: every enquiry is in exactly one of them. */}
+      <p className="muted" style={{ margin: '0 0 8px' }}>{loading && enquiries.length === 0 ? 'Loading…' : `${counts.total} enquiries in all · ${counts.open} open`}</p>
       <div className="stats-grid attendance-stats" style={{ marginBottom: 20 }}>
-        <div className="stat"><span>New</span><strong className="stat-value">{counts.NEW ?? 0}</strong></div>
-        <div className="stat"><span>In follow-up</span><strong className="stat-value">{(counts.CONTACTED ?? 0) + (counts.VISIT_SCHEDULED ?? 0)}</strong></div>
-        <div className="stat"><span>Admitted</span><strong className="stat-value">{counts.ADMITTED ?? 0}</strong></div>
-        <div className="stat"><span>Total</span><strong className="stat-value">{enquiries.length}</strong></div>
+        <button type="button" className="stat stat-button" onClick={() => setStatusFilter('NEW')}><span>New</span><strong className="stat-value">{counts.new}</strong></button>
+        <button type="button" className="stat stat-button" onClick={() => setStatusFilter('FOLLOW_UP')}><span>In follow-up</span><strong className="stat-value">{counts.followUp}</strong></button>
+        <button type="button" className="stat stat-button" onClick={() => setStatusFilter('ADMITTED')}><span>Admitted</span><strong className="stat-value">{counts.admitted}</strong></button>
+        <button type="button" className="stat stat-button" onClick={() => setStatusFilter('CLOSED')}><span>Closed</span><strong className="stat-value">{counts.closed}</strong></button>
       </div>
 
       <div className="form-grid enquiry-filters" style={{ marginBottom: 16 }}>
@@ -117,6 +117,7 @@ export default function EnquiryModule() {
         <label>Status
           <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
             <option value="OPEN">Open (new + follow-up)</option>
+            <option value="FOLLOW_UP">In follow-up (contacted + visit)</option>
             {STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
             <option value="">All</option>
           </select>
