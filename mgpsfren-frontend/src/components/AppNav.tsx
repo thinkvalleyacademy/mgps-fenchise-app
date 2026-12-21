@@ -3,7 +3,7 @@ import {
   LayoutDashboard, Building2, Users, CreditCard, Inbox, ScrollText, BarChart3, CalendarRange, Layers, Rows3,
   BookOpen, Flag, GraduationCap, BriefcaseBusiness, Wallet, Clock, NotebookPen, CalendarCheck, ClipboardList,
   Megaphone, Baby, LogOut, X, KeyRound, CalendarDays, ShieldCheck,
-  ListChecks
+  ListChecks, Sun
 } from 'lucide-react';
 
 export const MODULE_ICONS: Record<string, LucideIcon> = {
@@ -18,6 +18,7 @@ export const MODULE_ICONS: Record<string, LucideIcon> = {
   'Staff Management': BriefcaseBusiness,
   'User Management': Users,
   Attendance: CalendarCheck,
+  'Daily Diary': Sun,
   Fees: Wallet,
   'Setup Guide': ListChecks,
   'Academic Session': CalendarRange,
@@ -36,7 +37,7 @@ export const MODULE_ICONS: Record<string, LucideIcon> = {
 const NAV_GROUPS: { label: string; modules: string[] }[] = [
   { label: 'Overview', modules: ['Dashboard', 'My Child', 'Reports'] },
   { label: 'Franchise', modules: ['School Management', 'Enquiries', 'Subscription Management', 'Audit Logs'] },
-  { label: 'Daily work', modules: ['Attendance', 'Fees', 'Examination', 'Communication'] },
+  { label: 'Daily work', modules: ['Attendance', 'Daily Diary', 'Fees', 'Examination', 'Communication'] },
   { label: 'People', modules: ['Student Management', 'Staff Management', 'User Management'] },
   { label: 'Teaching', modules: ['Curriculum', 'Timetable', 'School Calendar'] },
   { label: 'School setup', modules: ['Setup Guide', 'Academic Session', 'Class Management', 'Section Management', 'Subject Management', 'Houses & Departments'] }
@@ -54,6 +55,7 @@ export const MODULE_SUBTITLES: Record<string, string> = {
   'Staff Management': 'Staff profiles, attendance and leave.',
   'User Management': 'Logins and roles for staff and parents.',
   Attendance: 'Mark and review daily class attendance.',
+  'Daily Diary': 'Each child\'s day for parents: mood, meals, nap, health, photos, homework and pickup.',
   Fees: 'Fee plans, collection, receipts and dues.',
   'Setup Guide': 'Set up the school step by step. Everything else uses this.',
   'Academic Session': 'Academic years and the active session.',

@@ -27,6 +27,7 @@ import TimetableUploadsModule from './components/TimetableUploadsModule';
 import SchoolThemeCard from './components/SchoolThemeCard';
 import SchoolDashboard from './components/SchoolDashboard';
 import SetupGuide, { SetupBanner } from './components/SetupGuide';
+import DailyDiaryModule from './components/daily/DailyDiaryModule';
 import HeadOfficeUsers from './components/HeadOfficeUsers';
 import TwoFactorDialog, { ResetTwoFactorDialog } from './components/TwoFactorDialog';
 import StudentProfilePanel from './components/StudentProfilePanel';
@@ -73,7 +74,7 @@ function formatRole(role: string): string {
 import { CurriculumModule } from './components/CurriculumModule';
 import { HeadOfficeCurriculum } from './components/HeadOfficeCurriculum';
 import { SchoolCalendarModule } from './components/SchoolCalendarModule';
-import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, loginWithCode, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, registerUser, setPersonalDataAllowed, fetchUsers, updateUser, updateUserStatus, deleteUser, saveSession, restoreSession, logoutSession, onSessionChange, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl, updateSubscriptionPlan, fetchContactChangeCount } from './api';
+import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, loginWithCode, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, registerUser, setPersonalDataAllowed, fetchUsers, updateUser, updateUserStatus, deleteUser, saveSession, restoreSession, logoutSession, onSessionChange, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl, updateSubscriptionPlan, fetchContactChangeCount, dailyApi } from './api';
 import type {
   AuthProfile,
   SchoolRegistrationPayload,
@@ -184,6 +185,9 @@ const moduleDefinitions: Record<string, { description: string }> = {
   Attendance: {
     description: 'Track attendance and review daily attendance reports.'
   },
+  'Daily Diary': {
+    description: 'Each child\'s day: mood, meals, nap and health, class photos, homework and pickup at the gate.'
+  },
   Examination: {
     description: 'Exams, marks, progress reports and report cards.'
   },
@@ -214,6 +218,7 @@ export default function App() {
   const [loginError, setLoginError] = useState<string | null>(null);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   // Known at once for a restored session, so a reload lands straight on the linked screen.
+  const [showHouses, setShowHouses] = useState(true);
   const [availableModules, setAvailableModules] = useState<string[]>(() => (authProfile ? getModulesForRoles(rolesOf(authProfile)) : []));
   // The open screen comes from the address (/fees, /student-management/<id>, ...); see routes.ts.
   const path = usePath();
@@ -347,9 +352,16 @@ export default function App() {
   useEffect(() => {
     if (authProfile) {
       const modules = getModulesForRoles(rolesOf(authProfile));
-      setAvailableModules(modules);
+      // Play schools can switch Houses & Departments off (Setup Guide); it then leaves the menu.
+      setAvailableModules(showHouses ? modules : modules.filter((m) => m !== 'Houses & Departments'));
     }
-  }, [authProfile]);
+  }, [authProfile, showHouses]);
+
+  useEffect(() => {
+    const id = authProfile?.schoolId;
+    if (!id) return;
+    dailyApi.options(id).then((o) => setShowHouses(o.showHouses)).catch(() => setShowHouses(true));
+  }, [authProfile?.schoolId]);
 
   // Signed in on an address that names no screen this login has (/login, /, an old link):
   // show the right screen and put its address in the bar, without adding a history entry.
@@ -419,7 +431,7 @@ export default function App() {
   }, [authProfile?.schoolId]);
 
   function getModulesForRoles(roles: string[]) {
-    const schoolAdmin = ['Dashboard', 'Setup Guide', 'Academic Session', 'School Calendar', 'Class Management', 'Section Management', 'Subject Management', 'Houses & Departments', 'User Management', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Curriculum', 'Attendance', 'Examination', 'Communication', 'Reports'];
+    const schoolAdmin = ['Dashboard', 'Setup Guide', 'Academic Session', 'School Calendar', 'Class Management', 'Section Management', 'Subject Management', 'Houses & Departments', 'User Management', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Curriculum', 'Attendance', 'Daily Diary', 'Examination', 'Communication', 'Reports'];
     const moduleMap: Record<string, string[]> = {
       SUPER_ADMIN: ['Dashboard', 'School Management', 'User Management', 'Curriculum', 'Subscription Management', 'Enquiries', 'Audit Logs', 'Reports'],
       HO_READONLY: ['Dashboard', 'School Management', 'Enquiries', 'Audit Logs', 'Reports'],
@@ -427,9 +439,9 @@ export default function App() {
       HO_REGIONAL: ['Dashboard', 'School Management', 'Audit Logs', 'Reports'],
       SCHOOL_ADMIN: schoolAdmin,
       PRINCIPAL: schoolAdmin,
-      TEACHER: ['Dashboard', 'Timetable', 'Curriculum', 'Attendance', 'Examination', 'Communication', 'School Calendar'],
+      TEACHER: ['Dashboard', 'Timetable', 'Curriculum', 'Attendance', 'Daily Diary', 'Examination', 'Communication', 'School Calendar'],
       ACCOUNTANT: ['Dashboard', 'Fees', 'Reports'],
-      STAFF: ['Dashboard', 'Timetable', 'Communication'],
+      STAFF: ['Dashboard', 'Daily Diary', 'Timetable', 'Communication'],
       PARENT: ['My Child', 'Timetable', 'Curriculum', 'Communication', 'School Calendar'],
       STUDENT: ['My Child', 'Timetable', 'Communication']
     };
@@ -631,7 +643,7 @@ export default function App() {
       case 'My Account':
         return <AccountPage onChangePassword={() => setShowChangePassword(true)} onTwoFactor={() => setShowTwoFactor(true)} />;
       case 'Setup Guide':
-        return <SetupGuide schoolId={schoolId!} onOpen={setSelectedModule} />;
+        return <SetupGuide schoolId={schoolId!} onOpen={setSelectedModule} showHouses={showHouses} onShowHouses={setShowHouses} />;
       case 'Academic Session':
         return <AcademicSessionModule schoolId={schoolId!} />;
       case 'Class Management':
@@ -1037,6 +1049,11 @@ export default function App() {
 
       case 'Attendance':
         return <AttendanceModule schoolId={schoolId!} canMark={myRoles.includes('TEACHER')} canSeeOverview={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL', 'SUPER_ADMIN'].includes(r))} />;
+
+      case 'Daily Diary': {
+        const writes = myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER'].includes(r));
+        return <DailyDiaryModule schoolId={schoolId!} canWrite={writes} gateOnly={!writes} />;
+      }
 
       case 'My Child':
         return <ParentPortalModule schoolName={tenantOverview?.school.schoolName} />;

@@ -231,6 +231,12 @@ public class SchoolCalendarService {
         if (weeklyOff.contains(date.getDayOfWeek())) {
             return new DayInfo(date, false, null, date.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.ENGLISH), term);
         }
+        // An event (sports day, PTM) leaves the school open but names the day.
+        for (SchoolCalendarEvent e : events) {
+            if (e.getKind() == CalendarEventKind.EVENT && e.covers(date)) {
+                return new DayInfo(date, true, CalendarEventKind.EVENT, e.getTitle(), term);
+            }
+        }
         return new DayInfo(date, true, null, null, term);
     }
 

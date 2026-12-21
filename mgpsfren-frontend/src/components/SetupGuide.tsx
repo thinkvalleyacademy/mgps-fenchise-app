@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, CircleDashed, Lock } from 'lucide-react';
-import { fetchSetupStatus, type SetupStatus, type SetupStep } from '../api';
+import { dailyApi, fetchSetupStatus, type SetupStatus, type SetupStep } from '../api';
 import { Meter } from './ui/charts';
 import { ErrorState, SkeletonRows } from './ui/States';
 
@@ -26,7 +26,9 @@ function progressText(step: SetupStep) {
 }
 
 /** The ordered setup checklist: session → classes → sections → subjects → fee plans → teachers. */
-export default function SetupGuide({ schoolId, onOpen }: { schoolId: string; onOpen: (module: string) => void }) {
+export default function SetupGuide({ schoolId, onOpen, showHouses, onShowHouses }: {
+  schoolId: string; onOpen: (module: string) => void; showHouses?: boolean; onShowHouses?: (on: boolean) => void;
+}) {
   const { status, error, retry } = useSetupStatus(schoolId);
   if (error) return <section className="module-panel"><ErrorState message={error} onRetry={retry} /></section>;
   if (!status) return <section className="module-panel"><SkeletonRows rows={6} height={44} /></section>;
@@ -81,7 +83,37 @@ export default function SetupGuide({ schoolId, onOpen }: { schoolId: string; onO
           );
         })}
       </ol>
+      {onShowHouses && <SchoolOptions schoolId={schoolId} showHouses={showHouses ?? true} onChange={onShowHouses} />}
     </section>
+  );
+}
+
+/** Per-school switches. A play school usually has no houses or departments, so they can be hidden. */
+function SchoolOptions({ schoolId, showHouses, onChange }: { schoolId: string; showHouses: boolean; onChange: (on: boolean) => void }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  async function toggle(on: boolean) {
+    setBusy(true);
+    setError('');
+    try {
+      onChange((await dailyApi.saveOptions(schoolId, on)).showHouses);
+    } catch (e: any) {
+      setError(e.message || 'Could not save');
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <div className="card school-options">
+      <h3 style={{ margin: 0 }}>Options for this school</h3>
+      <label className="switch-row">
+        <input type="checkbox" checked={showHouses} disabled={busy} onChange={(e) => toggle(e.target.checked)} />
+        <span><strong>Use Houses & Departments</strong><br />
+          <span className="muted small">Student houses for sports day and staff departments. Most play schools don’t need them; switch off to hide the page from the menu. Nothing is deleted.</span>
+        </span>
+      </label>
+      {error && <p className="error" style={{ margin: 0 }}>{error}</p>}
+    </div>
   );
 }
 
