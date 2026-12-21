@@ -1,3 +1,4 @@
+import { SkeletonRows } from './ui/States';
 import { useEffect, useMemo, useState } from 'react';
 import {
   applyStaffLeave,
@@ -235,7 +236,7 @@ export function StaffLeavePanel({ schoolId, approverName }: { schoolId: string; 
       )}
 
       {error && <p className="error-text">{error}</p>}
-      {loading ? <p className="hint">Loading…</p> : rows.length === 0 ? (
+      {loading ? <SkeletonRows rows={4} /> : rows.length === 0 ? (
         <div className="empty-state"><strong>No {filter ? filter.toLowerCase() : ''} leave requests.</strong></div>
       ) : (
         <div className="table-wrap">

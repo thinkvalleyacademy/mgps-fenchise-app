@@ -11,6 +11,7 @@ import {
 } from '../api';
 import { Kpi, Meter, StatusIcon, STATUS_LABEL, attendanceStatus, inr, pct } from './ui/charts';
 import { initials } from './AppNav';
+import { ErrorState, SkeletonRows } from './ui/States';
 
 type Tab = 'attendance' | 'fees' | 'progress';
 
@@ -49,6 +50,11 @@ export default function ParentPortalModule() {
   const [fees, setFees] = useState<any[] | null>(null);
   const [progress, setProgress] = useState<PortalProgress[] | null>(null);
   const [loadingAtt, setLoadingAtt] = useState(false);
+  // A failed load is not the same as "nothing to show": keep them apart.
+  const [feesFailed, setFeesFailed] = useState(false);
+  const [progressFailed, setProgressFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const retry = () => setAttempt((n) => n + 1);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -62,22 +68,25 @@ export default function ParentPortalModule() {
     if (!childId) return;
     setFees(null);
     setProgress(null);
-    fetchChildFees(childId).then(setFees).catch(() => setFees([]));
-    fetchChildProgress(childId).then(setProgress).catch(() => setProgress([]));
-  }, [childId]);
+    setFeesFailed(false);
+    setProgressFailed(false);
+    fetchChildFees(childId).then(setFees).catch(() => setFeesFailed(true));
+    fetchChildProgress(childId).then(setProgress).catch(() => setProgressFailed(true));
+  }, [childId, attempt]);
 
   useEffect(() => {
     if (!childId) return;
     setLoadingAtt(true);
+    setAttendance(null);
     setError('');
     const { from, to } = monthRange(month);
     fetchChildAttendance(childId, from, to)
       .then(setAttendance)
       .catch((err) => setError(err instanceof Error ? err.message : 'Could not load attendance'))
       .finally(() => setLoadingAtt(false));
-  }, [childId, month]);
+  }, [childId, month, attempt]);
 
-  if (children === null) return <div className="card muted">Loading…</div>;
+  if (children === null) return <div className="card"><SkeletonRows rows={4} label="Loading your child’s details" /></div>;
 
   if (children.length === 0) {
     return (
@@ -123,18 +132,19 @@ export default function ParentPortalModule() {
 
       <div className="kpi-row">
         <Kpi label={`Attendance · ${monthLabel(month).split(' ')[0]}`} icon={<CalendarCheck size={18} />}
+          loading={loadingAtt || (!attendance && !error)}
           value={marked ? `${attendance!.attendancePercent}%` : '—'}
           sub={attSt ? <span className="status-inline"><StatusIcon status={attSt} size={14} /> {STATUS_LABEL[attSt]} · {attendance!.presentDays} of {marked} days</span> : 'Not marked yet'}>
           {attSt && <Meter value={attendance!.attendancePercent} status={attSt} label="Attendance" />}
         </Kpi>
-        <Kpi label="Fees" icon={<Wallet size={18} />}
-          value={fees === null ? '…' : feeTotals.balance > 0 ? <span className="amount-due">{inr(feeTotals.balance)}</span> : <span className="amount-ok">Paid up</span>}
-          sub={fees === null ? '' : feeTotals.balance > 0 ? `still due · ${inr(feeTotals.paid)} paid` : `${inr(feeTotals.paid)} paid this session`}>
+        <Kpi label="Fees" icon={<Wallet size={18} />} loading={fees === null && !feesFailed}
+          value={feesFailed ? '—' : fees === null ? '' : feeTotals.balance > 0 ? <span className="amount-due">{inr(feeTotals.balance)}</span> : <span className="amount-ok">Paid up</span>}
+          sub={feesFailed ? 'Could not load' : fees === null ? '' : feeTotals.balance > 0 ? `still due · ${inr(feeTotals.paid)} paid` : `${inr(feeTotals.paid)} paid this session`}>
           {fees !== null && feeTotals.due > 0 && <Meter value={pct(feeTotals.paid, feeTotals.due)} status={feeTotals.balance > 0 ? undefined : 'good'} label="Fees paid" />}
         </Kpi>
-        <Kpi label="Latest result" icon={<GraduationCap size={18} />}
+        <Kpi label="Latest result" icon={<GraduationCap size={18} />} loading={progress === null && !progressFailed}
           value={latest?.marksObtained != null && latest.maxMarks ? `${pct(latest.marksObtained, latest.maxMarks)}%` : latest ? 'Report ready' : '—'}
-          sub={latest ? `${latest.examName}${latest.grade ? ` · Grade ${latest.grade}` : ''}` : progress === null ? '' : 'Nothing published yet'} />
+          sub={latest ? `${latest.examName}${latest.grade ? ` · Grade ${latest.grade}` : ''}` : progressFailed ? 'Could not load' : progress === null ? '' : 'Nothing published yet'} />
       </div>
 
       <div className="tabs" role="tablist" style={{ justifySelf: 'start' }}>
@@ -145,7 +155,7 @@ export default function ParentPortalModule() {
         ))}
       </div>
 
-      {error && <p className="error" style={{ margin: 0 }}>{error}</p>}
+      {error && tab !== 'attendance' && !attendance && <p className="error" style={{ margin: 0 }}>{error}</p>}
 
       {tab === 'attendance' && (
         <section className="card">
@@ -154,7 +164,7 @@ export default function ParentPortalModule() {
             <strong>{monthLabel(month)}</strong>
             <button type="button" className="icon-button" aria-label="Next month" disabled={month >= currentMonth()} onClick={() => setMonth((m) => shiftMonth(m, 1))}><ChevronRight size={18} /></button>
           </div>
-          {loadingAtt || !attendance ? <p className="muted">Loading…</p> : (
+          {error && !attendance ? <ErrorState message={error} onRetry={retry} /> : loadingAtt || !attendance ? <SkeletonRows rows={5} height={28} label="Loading attendance" /> : (
             <>
               <AttendanceCalendar month={month} days={attendance.days} />
               <div className="legend" style={{ marginTop: 12 }}>
@@ -179,7 +189,7 @@ export default function ParentPortalModule() {
 
       {tab === 'fees' && (
         <section className="card layout" style={{ gap: 14 }}>
-          {fees === null ? <p className="muted">Loading…</p> : fees.length === 0 ? <p className="muted">No fees assigned yet.</p> : (
+          {feesFailed ? <ErrorState message="Could not load fees." onRetry={retry} /> : fees === null ? <SkeletonRows rows={4} height={22} label="Loading fees" /> : fees.length === 0 ? <p className="muted">No fees assigned yet.</p> : (
             <>
               <div className="summary-strip">
                 <div><span>Due so far</span><strong>{inr(feeTotals.due)}</strong></div>
@@ -213,7 +223,7 @@ export default function ParentPortalModule() {
 
       {tab === 'progress' && (
         <div className="layout" style={{ gap: 12 }}>
-          {progress === null ? <div className="card muted">Loading…</div>
+          {progressFailed ? <ErrorState message="Could not load progress reports." onRetry={retry} /> : progress === null ? <div className="card"><SkeletonRows rows={4} label="Loading reports" /></div>
             : progress.length === 0 ? <div className="empty-state"><strong>No reports yet</strong>Progress reports and results appear here once the teacher publishes them.</div>
             : progress.map((p) => {
               const score = p.marksObtained != null && p.maxMarks ? pct(p.marksObtained, p.maxMarks) : null;

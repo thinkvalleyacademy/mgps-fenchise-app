@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { AlertTriangle, CheckCircle2, XCircle } from 'lucide-react';
+import { SkeletonRows } from './States';
 
 /*
  * Small, dependency-free dashboard charts.
@@ -57,15 +58,17 @@ export function StatusIcon({ status, size = 15 }: { status?: Status; size?: numb
 }
 
 /* ------------------------------------------------------------------ KPI tile */
-export function Kpi({ label, value, sub, icon, children }: {
+export function Kpi({ label, value, sub, icon, children, loading = false }: {
   label: string; value: ReactNode; sub?: ReactNode; icon?: ReactNode; children?: ReactNode;
+  /** While loading, show placeholders instead of a misleading 0. */
+  loading?: boolean;
 }) {
   return (
-    <div className="kpi">
+    <div className="kpi" aria-busy={loading || undefined}>
       <div className="kpi-head"><span>{label}</span>{icon && <span className="kpi-icon" aria-hidden>{icon}</span>}</div>
-      <div className="kpi-value">{value}</div>
-      {sub && <div className="kpi-sub">{sub}</div>}
-      {children}
+      <div className="kpi-value">{loading ? <span className="skeleton skeleton-inline" style={{ width: '3.5em', height: '0.9em' }} aria-label="Loading" /> : value}</div>
+      {loading ? <div className="kpi-sub"><span className="skeleton skeleton-inline" style={{ width: '8em', height: '0.8em' }} aria-hidden /></div> : sub && <div className="kpi-sub">{sub}</div>}
+      {!loading && children}
     </div>
   );
 }
@@ -85,7 +88,8 @@ export function Meter({ value, max = 100, status, size, label }: {
 export type MeterItem = { key: string; name: string; value: number | null; max?: number; figure?: string; tip?: string; status?: Status };
 
 /** Several ratios, one per named row (e.g. attendance % by class). */
-export function MeterList({ items, empty = 'No data yet.' }: { items: MeterItem[]; empty?: string }) {
+export function MeterList({ items, empty = 'No data yet.', loading = false }: { items: MeterItem[]; empty?: string; loading?: boolean }) {
+  if (loading) return <SkeletonRows rows={4} height={14} />;
   if (items.length === 0) return <p className="muted" style={{ margin: 0 }}>{empty}</p>;
   return (
     <div className="meter-list">
@@ -109,9 +113,10 @@ export type BarItem = { key: string; name: string; parts: number[]; label?: stri
  * segments (2px gap) in series order. The value at the tip is one number (the total
  * unless `label` says otherwise).
  */
-export function BarList({ items, colors = SERIES, format = (n: number) => n.toLocaleString('en-IN'), empty = 'No data yet.' }: {
-  items: BarItem[]; colors?: string[]; format?: (n: number) => string; empty?: string;
+export function BarList({ items, colors = SERIES, format = (n: number) => n.toLocaleString('en-IN'), empty = 'No data yet.', loading = false }: {
+  items: BarItem[]; colors?: string[]; format?: (n: number) => string; empty?: string; loading?: boolean;
 }) {
+  if (loading) return <SkeletonRows rows={4} height={14} />;
   if (items.length === 0) return <p className="muted" style={{ margin: 0 }}>{empty}</p>;
   const max = Math.max(1, ...items.map((i) => i.parts.reduce((a, b) => a + b, 0)));
   return (
@@ -143,10 +148,11 @@ export type ColumnItem = { key: string; label: string; value: number; tip?: stri
  * Vertical columns over time, one series, one axis (0–max). Optional dashed reference
  * line (e.g. an attendance threshold). Only every n-th x label is printed so they never collide.
  */
-export function ColumnChart({ items, max = 100, unit = '%', reference, color = SERIES[0], height = 170, empty = 'No data yet.' }: {
+export function ColumnChart({ items, max = 100, unit = '%', reference, color = SERIES[0], height = 170, empty = 'No data yet.', loading = false }: {
   items: ColumnItem[]; max?: number; unit?: string; reference?: { value: number; label: string };
-  color?: string; height?: number; empty?: string;
+  color?: string; height?: number; empty?: string; loading?: boolean;
 }) {
+  if (loading) return <div className="skeleton" style={{ height }} aria-label="Loading" role="status" />;
   if (items.length === 0) return <p className="muted" style={{ margin: 0 }}>{empty}</p>;
   const every = Math.max(1, Math.ceil(items.length / 8));
   const ticks = [0, max / 2, max];

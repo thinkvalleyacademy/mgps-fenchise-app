@@ -4,6 +4,9 @@ import LoginModule from './components/LoginModule';
 import SetPasswordPage from './components/SetPasswordPage';
 import { ChangePasswordDialog, PasswordLinkDialog } from './components/PasswordDialogs';
 import ConfirmDeleteDialog from './components/ui/ConfirmDeleteDialog';
+import StudentDirectory from './components/StudentDirectory';
+import DataDirectory from './components/ui/DataDirectory';
+import { SkeletonRows } from './components/ui/States';
 import FeeManagementModule from './components/FeeManagementModule';
 import EnquiryModule from './components/EnquiryModule';
 import AttendanceModule from './components/AttendanceModule';
@@ -194,7 +197,9 @@ export default function App() {
   const [detailTab, setDetailTab] = useState<'overview' | 'users' | 'subscription' | 'activity'>('overview');
   const [tenantOverview, setTenantOverview] = useState<TenantSchoolOverview | null>(null);
   const [schoolUsers, setSchoolUsers] = useState<AuthProfile[]>([]);
-  const [isUsersLoading, setIsUsersLoading] = useState(false);
+  // Start as loading so "no users" never flashes before the first load.
+  const [isUsersLoading, setIsUsersLoading] = useState(true);
+  const [usersError, setUsersError] = useState<string | null>(null);
   const [showUserForm, setShowUserForm] = useState(false);
   const [editingUserId, setEditingUserId] = useState<string | null>(null);
   const [userForm, setUserForm] = useState({
@@ -467,45 +472,39 @@ export default function App() {
                 </div>
               </form>
             ) : (
-              <div className="table-wrap">
-                <table className="module-table">
-                  <thead>
-                    <tr>
-                      <th>Name</th>
-                      <th>Email</th>
-                      <th>Role</th>
-                      <th>Status</th>
-                      <th>Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {isUsersLoading ? (
-                      <tr><td colSpan={5}>Loading users...</td></tr>
-                    ) : schoolUsers.length === 0 ? (
-                      <tr><td colSpan={5}>No users found for this tenant.</td></tr>
-                    ) : (
-                      schoolUsers.map(user => (
-                        <tr key={user.userId}>
-                          <td>{user.firstName} {user.lastName}</td>
-                          <td>{user.email}</td>
-                          <td>{rolesOf(user).map(r => <span key={r} className="badge" style={{ marginRight: 4 }}>{formatRole(r)}</span>)}</td>
-                          <td><span className={`status-pill ${user.status.toLowerCase()}`}>{user.status}</span></td>
-                          <td>
-                            <button className="secondary small" type="button" onClick={() => handleEditUser(user)}>Edit</button>
-                            <button className="secondary small" type="button" onClick={() => setPasswordLinkFor({ user, isNew: false })}>Password link</button>
-                            {rolesOf(user).includes('TEACHER') && <button className="secondary small" type="button" onClick={() => setLinkUser({ ...user, role: 'TEACHER' })}>Classes</button>}
-                            {rolesOf(user).includes('PARENT') && <button className="secondary small" type="button" onClick={() => setLinkUser({ ...user, role: 'PARENT' })}>Children</button>}
-                            {user.status !== 'ACTIVE' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'ACTIVE')}>Activate</button>}
-                            {user.status === 'ACTIVE' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'INACTIVE')}>Suspend</button>}
-                            {user.status !== 'LOCKED' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'LOCKED')}>Lock</button>}
-                            <button className="secondary small error-text" type="button" onClick={() => setUserToDelete(user)} disabled={user.userId === authProfile?.userId} title={user.userId === authProfile?.userId ? 'You can’t delete your own account' : undefined}>Delete</button>
-                          </td>
-                        </tr>
-                      ))
-                    )}
-                  </tbody>
-                </table>
-              </div>
+              <DataDirectory
+                rows={schoolUsers}
+                rowKey={(u) => u.userId}
+                loading={isUsersLoading}
+                error={usersError}
+                onRetry={() => activeUserManagementSchoolId && loadSchoolUsers(activeUserManagementSchoolId)}
+                noun={['login', 'logins']}
+                emptyText="No logins yet. Use “Add User” to create the first one."
+                searchPlaceholder="Name or email"
+                matches={(u, q) => `${u.firstName ?? ''} ${u.lastName ?? ''} ${u.email ?? ''}`.toLowerCase().includes(q)}
+                defaultSort={{ key: 'name', dir: 'asc' }}
+                filters={[
+                  { label: 'Role', options: [{ value: '', label: 'All roles' }, ...ASSIGNABLE_ROLES.map((r) => ({ value: r, label: formatRole(r) }))], test: (u, v) => rolesOf(u).includes(v) },
+                  { label: 'Status', options: [{ value: '', label: 'Any status' }, { value: 'ACTIVE', label: 'Active' }, { value: 'INACTIVE', label: 'Suspended' }, { value: 'LOCKED', label: 'Locked' }], test: (u, v) => u.status === v }
+                ]}
+                columns={[
+                  { key: 'name', label: 'Name', sortValue: (u) => `${u.firstName ?? ''} ${u.lastName ?? ''}`, render: (u) => <strong>{u.firstName} {u.lastName}</strong> },
+                  { key: 'email', label: 'Email', sortValue: (u) => u.email, render: (u) => u.email },
+                  { key: 'role', label: 'Role', sortValue: (u) => rolesOf(u).map(formatRole).join(', '), render: (u) => rolesOf(u).map(r => <span key={r} className="badge" style={{ marginRight: 4 }}>{formatRole(r)}</span>) },
+                  { key: 'status', label: 'Status', sortValue: (u) => u.status, render: (u) => <span className={`status-pill ${u.status.toLowerCase()}`}>{u.status === 'INACTIVE' ? 'Suspended' : u.status.charAt(0) + u.status.slice(1).toLowerCase()}</span> },
+                  { key: 'last', label: 'Last sign-in', sortValue: (u) => u.lastLoginAt ?? '', render: (u) => u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : <span className="muted">Never</span> }
+                ]}
+                actions={(user) => <>
+                  <button className="secondary small" type="button" onClick={() => handleEditUser(user)}>Edit</button>
+                  <button className="secondary small" type="button" onClick={() => setPasswordLinkFor({ user, isNew: false })}>Password link</button>
+                  {rolesOf(user).includes('TEACHER') && <button className="secondary small" type="button" onClick={() => setLinkUser({ ...user, role: 'TEACHER' })}>Classes</button>}
+                  {rolesOf(user).includes('PARENT') && <button className="secondary small" type="button" onClick={() => setLinkUser({ ...user, role: 'PARENT' })}>Children</button>}
+                  {user.status !== 'ACTIVE' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'ACTIVE')}>Activate</button>}
+                  {user.status === 'ACTIVE' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'INACTIVE')}>Suspend</button>}
+                  {user.status !== 'LOCKED' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'LOCKED')}>Lock</button>}
+                  <button className="secondary small error-text" type="button" onClick={() => setUserToDelete(user)} disabled={user.userId === authProfile?.userId} title={user.userId === authProfile?.userId ? 'You can’t delete your own account' : undefined}>Delete</button>
+                </>}
+              />
             )}
           </>
         )}
@@ -1086,11 +1085,12 @@ export default function App() {
 
   async function loadSchoolUsers(schoolId: string) {
     setIsUsersLoading(true);
+    setUsersError(null);
     try {
       const users = await fetchUsers(schoolId);
       setSchoolUsers(users);
     } catch (err) {
-      console.error('Failed to load school users', err);
+      setUsersError(err instanceof Error ? err.message : 'Could not load users');
     } finally {
       setIsUsersLoading(false);
     }
@@ -1427,6 +1427,15 @@ function TenantDashboardCards({ dashboard }: { dashboard?: TenantSchoolOverview[
 
 function StudentManagementModule({ schoolId, school }: { schoolId: string; school?: TenantSchoolOverview['school'] | null }) {
   const [studentToDelete, setStudentToDelete] = useState<any | null>(null);
+  const [studentsError, setStudentsError] = useState<string | null>(null);
+  function loadStudents() {
+    setLoading(true);
+    setStudentsError(null);
+    fetchStudents(schoolId)
+      .then(setStudents)
+      .catch((e) => setStudentsError(e instanceof Error ? e.message : 'Could not load students'))
+      .finally(() => setLoading(false));
+  }
   const [profileStudent, setProfileStudent] = useState<any | null>(null);
   const [students, setStudents] = useState<any[]>([]);
   const [classes, setClasses] = useState<any[]>([]);
@@ -1446,7 +1455,7 @@ function StudentManagementModule({ schoolId, school }: { schoolId: string; schoo
   });
 
   useEffect(() => {
-    fetchStudents(schoolId).then(setStudents).finally(() => setLoading(false));
+    loadStudents();
     fetchClasses(schoolId).then(setClasses);
   }, [schoolId]);
 
@@ -1617,35 +1626,9 @@ function StudentManagementModule({ schoolId, school }: { schoolId: string; schoo
         </form>
       )}
 
-      <div className="table-wrap">
-        <table className="module-table">
-          <thead>
-            <tr><th>Adm No</th><th>Name</th><th>Class</th><th>Email</th><th>Status</th><th>Actions</th></tr>
-          </thead>
-          <tbody>
-            {loading ? (
-              <tr><td colSpan={6}>Loading...</td></tr>
-            ) : students.length === 0 ? (
-              <tr><td colSpan={6}>No students enrolled.</td></tr>
-            ) : (
-              students.map(s => (
-                <tr key={s.studentId}>
-                  <td>{s.admissionNumber}</td>
-                  <td>{s.firstName} {s.lastName}</td>
-                  <td>{s.className || 'Unassigned'}{s.sectionName ? ` - ${s.sectionName}` : ''}</td>
-                  <td>{s.email}</td>
-                  <td><span className={`status-pill ${['TRANSFERRED', 'DROPPED_OUT', 'GRADUATED'].includes(s.status) ? 'inactive' : 'active'}`}>{(s.status || 'ACTIVE').replace('_', ' ')}</span></td>
-                  <td>
-                    <button className="secondary small" type="button" onClick={() => setProfileStudent(s)} style={{ marginRight: 8 }}>Profile</button>
-                    <button className="secondary small" type="button" onClick={() => handleEditStudent(s)}>Edit</button>
-                    <button className="secondary small error-text" type="button" onClick={() => setStudentToDelete(s)} style={{ marginLeft: 8 }}>Delete</button>
-                  </td>
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
+      <StudentDirectory students={students} loading={loading} error={studentsError} classes={classes}
+        onRetry={loadStudents} onProfile={setProfileStudent} onEdit={handleEditStudent} onDelete={setStudentToDelete}
+        onChanged={() => fetchStudents(schoolId).then(setStudents)} />
       {profileStudent && (
         <StudentProfilePanel
           schoolId={schoolId}
@@ -1705,9 +1688,16 @@ function StaffManagementModule({ schoolId }: { schoolId: string }) {
     joiningDate: new Date().toISOString().split('T')[0]
   });
 
-  useEffect(() => {
-    fetchStaff(schoolId).then(setStaff).finally(() => setLoading(false));
-  }, [schoolId]);
+  const [staffError, setStaffError] = useState<string | null>(null);
+  function loadStaff() {
+    setLoading(true);
+    setStaffError(null);
+    fetchStaff(schoolId)
+      .then(setStaff)
+      .catch((e) => setStaffError(e instanceof Error ? e.message : 'Could not load staff'))
+      .finally(() => setLoading(false));
+  }
+  useEffect(loadStaff, [schoolId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -1811,34 +1801,36 @@ function StaffManagementModule({ schoolId }: { schoolId: string }) {
         </form>
       )}
 
-      <div className="table-wrap">
-        <table className="module-table">
-          <thead>
-            <tr><th>Emp ID</th><th>Name</th><th>Designation</th><th>Email</th><th>Joining Date</th><th>Actions</th></tr>
-          </thead>
-          <tbody>
-            {loading ? (
-              <tr><td colSpan={6}>Loading...</td></tr>
-            ) : staff.length === 0 ? (
-              <tr><td colSpan={6}>No staff onboarded.</td></tr>
-            ) : (
-              staff.map(s => (
-                <tr key={s.staffId}>
-                  <td>{s.employeeCode || s.employeeId}</td>
-                  <td>{s.firstName} {s.lastName}</td>
-                  <td><span className="badge">{s.designation || s.role || 'STAFF'}</span></td>
-                  <td>{s.email}</td>
-                  <td>{formatDate(s.joiningDate)}</td>
-                  <td>
-                    <button className="secondary small" type="button" onClick={() => handleEditStaff(s)}>Edit</button>
-                    <button className="secondary small error-text" type="button" onClick={() => setStaffToDelete(s)} style={{ marginLeft: 8 }}>Delete</button>
-                  </td>
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
+      <DataDirectory
+        rows={staff}
+        rowKey={(s: any) => s.staffId}
+        loading={loading}
+        error={staffError}
+        onRetry={loadStaff}
+        noun={['staff member', 'staff']}
+        emptyText="No staff added yet. Use “Onboard Staff” to add the first person."
+        searchPlaceholder="Name, employee ID, designation or email"
+        matches={(s: any, q) => [`${s.firstName ?? ''} ${s.lastName ?? ''}`, s.employeeCode, s.designation, s.email, s.departmentName]
+          .some((v) => (v ?? '').toLowerCase().includes(q))}
+        defaultSort={{ key: 'name', dir: 'asc' }}
+        filters={[
+          { label: 'Designation', options: [{ value: '', label: 'All designations' }, ...Array.from(new Set(staff.map((s: any) => s.designation).filter(Boolean))).sort().map((d: any) => ({ value: d, label: d }))], test: (s: any, v) => s.designation === v },
+          { label: 'Status', options: [{ value: 'current', label: 'Current staff' }, { value: '', label: 'Everyone' }, { value: 'left', label: 'Inactive or resigned' }],
+            test: (s: any, v) => v === 'current' ? !['INACTIVE', 'RESIGNED'].includes(s.status) : ['INACTIVE', 'RESIGNED'].includes(s.status) }
+        ]}
+        columns={[
+          { key: 'name', label: 'Name', sortValue: (s: any) => `${s.firstName ?? ''} ${s.lastName ?? ''}`, render: (s: any) => <strong>{s.firstName} {s.lastName}</strong> },
+          { key: 'code', label: 'Emp ID', sortValue: (s: any) => s.employeeCode, render: (s: any) => s.employeeCode || '—' },
+          { key: 'designation', label: 'Designation', sortValue: (s: any) => s.designation, render: (s: any) => <span className="badge">{s.designation || 'Staff'}</span> },
+          { key: 'email', label: 'Email', render: (s: any) => s.email || '—' },
+          { key: 'joined', label: 'Joined', sortValue: (s: any) => s.joiningDate, render: (s: any) => s.joiningDate ? formatDate(s.joiningDate) : '—' },
+          { key: 'status', label: 'Status', sortValue: (s: any) => s.status, render: (s: any) => <span className={`status-pill ${['INACTIVE', 'RESIGNED'].includes(s.status) ? 'inactive' : 'active'}`}>{(s.status || 'ACTIVE').replace('_', ' ').toLowerCase()}</span> }
+        ]}
+        actions={(s: any) => <>
+          <button className="secondary small" type="button" onClick={() => handleEditStaff(s)}>Edit</button>
+          <button className="secondary small error-text" type="button" onClick={() => setStaffToDelete(s)}>Delete</button>
+        </>}
+      />
     </section>
   );
 }
@@ -1921,7 +1913,7 @@ function AcademicSessionModule({ schoolId }: { schoolId: string }) {
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan={5}>Loading...</td></tr>
+              <tr><td colSpan={5}><SkeletonRows rows={3} /></td></tr>
             ) : sessions.length === 0 ? (
               <tr><td colSpan={5}>No sessions found.</td></tr>
             ) : (
@@ -2011,7 +2003,7 @@ function ClassManagementModule({ schoolId }: { schoolId: string }) {
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan={3}>Loading...</td></tr>
+              <tr><td colSpan={3}><SkeletonRows rows={3} /></td></tr>
             ) : classes.length === 0 ? (
               <tr><td colSpan={3}>No classes found.</td></tr>
             ) : (

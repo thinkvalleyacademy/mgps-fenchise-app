@@ -1,4 +1,5 @@
 import MaskedPhone from './ui/MaskedPhone';
+import { ErrorState, SkeletonRows } from './ui/States';
 import { useEffect, useState } from 'react';
 import { GraduationCap, BriefcaseBusiness, CalendarCheck, Wallet, UserPlus, HandCoins, Megaphone, BarChart3 } from 'lucide-react';
 import { fetchAttendanceReport, fetchFeeReport, type AttendanceReport, type FeeReport } from '../api';
@@ -23,6 +24,9 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, children }: 
   const [fees, setFees] = useState<Loaded<FeeReport>>({});
   const [attendance, setAttendance] = useState<Loaded<AttendanceReport>>({});
 
+  const [attempt, setAttempt] = useState(0);
+  const retry = () => { setFees({}); setAttendance({}); setAttempt((n) => n + 1); };
+
   useEffect(() => {
     let cancelled = false;
     fetchFeeReport(schoolId)
@@ -32,10 +36,12 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, children }: 
       .then((data) => !cancelled && setAttendance({ data }))
       .catch((e) => !cancelled && setAttendance({ error: e instanceof Error ? e.message : 'Could not load attendance' }));
     return () => { cancelled = true; };
-  }, [schoolId]);
+  }, [schoolId, attempt]);
 
   const f = fees.data;
   const a = attendance.data;
+  const feesLoading = !f && !fees.error;
+  const attLoading = !a && !attendance.error;
   const collectedPct = f ? pct(f.collected, f.expected) : 0;
   const attPct = a?.overallPercent ?? null;
   const attStatus = attendanceStatus(attPct);
@@ -54,17 +60,17 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, children }: 
       </div>
 
       <div className="kpi-row">
-        <Kpi label="Students" icon={<GraduationCap size={17} />} value={counts ? counts.students.toLocaleString('en-IN') : '…'}
+        <Kpi label="Students" icon={<GraduationCap size={17} />} loading={!counts} value={counts ? counts.students.toLocaleString('en-IN') : ''}
           sub={counts ? `${counts.classes} classes` : undefined} />
-        <Kpi label="Staff" icon={<BriefcaseBusiness size={17} />} value={counts ? counts.staff.toLocaleString('en-IN') : '…'}
+        <Kpi label="Staff" icon={<BriefcaseBusiness size={17} />} loading={!counts} value={counts ? counts.staff.toLocaleString('en-IN') : ''}
           sub={counts ? `${counts.users} portal logins` : undefined} />
-        <Kpi label="Attendance · last 30 days" icon={<CalendarCheck size={17} />}
-          value={attPct == null ? (attendance.error ? '—' : '…') : `${attPct}%`}
+        <Kpi label="Attendance · last 30 days" icon={<CalendarCheck size={17} />} loading={attLoading}
+          value={attPct == null ? (attendance.error ? '—' : 'Not marked') : `${attPct}%`}
           sub={attStatus ? <span style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}><StatusIcon status={attStatus} size={14} />{STATUS_LABEL[attStatus]}</span> : attendance.error}>
           {attPct != null && <Meter value={attPct} status={attStatus} label="Attendance, last 30 days" />}
         </Kpi>
-        <Kpi label={`Fees collected${f?.academicYearName ? ` · ${f.academicYearName}` : ''}`} icon={<Wallet size={17} />}
-          value={f ? inr(f.collected) : fees.error ? '—' : '…'}
+        <Kpi label={`Fees collected${f?.academicYearName ? ` · ${f.academicYearName}` : ''}`} icon={<Wallet size={17} />} loading={feesLoading}
+          value={f ? inr(f.collected) : '—'}
           sub={f ? `${collectedPct}% of ${inr(f.expected)}` : fees.error}>
           {f && <Meter value={f.collected} max={f.expected || 1} label="Share of fees collected" />}
         </Kpi>
@@ -74,7 +80,7 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, children }: 
         <ChartCard
           className="span-7"
           title="Fee collection by class"
-          subtitle={f ? `${inr(f.outstanding)} still due from ${f.studentsWithDues} student${f.studentsWithDues === 1 ? '' : 's'}` : fees.error ?? 'Loading…'}
+          subtitle={f ? `${inr(f.outstanding)} still due from ${f.studentsWithDues} student${f.studentsWithDues === 1 ? '' : 's'}` : fees.error ? 'Not available' : 'Loading…'}
           legend={<Legend items={[{ name: 'Collected', color: SERIES[0] }, { name: 'Outstanding', color: SERIES[1] }]} />}
           actions={<button type="button" className="link-button" onClick={() => onOpen('Fees')}>Open fees</button>}
           table={f ? {
@@ -83,14 +89,14 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, children }: 
             rows: classesByFee.map((c) => [c.className, c.students, inr(c.expected), inr(c.collected), inr(c.outstanding), `${pct(c.collected, c.expected)}%`])
           } : undefined}
         >
-          <BarList
-            empty={fees.error ?? 'No fee plans assigned yet.'}
+          {fees.error ? <ErrorState message={fees.error} onRetry={retry} /> : <BarList loading={feesLoading}
+            empty="No fee plans assigned yet."
             items={classesByFee.map((c) => ({
               key: c.classId, name: c.className, parts: [c.collected, c.outstanding],
               label: `${pct(c.collected, c.expected)}%`,
               tip: `${c.className}\nCollected ${inr(c.collected)}\nOutstanding ${inr(c.outstanding)}\nExpected ${inr(c.expected)}`
             }))}
-          />
+          />}
         </ChartCard>
 
         <ChartCard
@@ -104,8 +110,8 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, children }: 
             rows: a.classes.map((c) => [c.className, c.students, c.daysMarked, c.present, c.absent, c.daysMarked ? `${c.attendancePercent}%` : '—'])
           } : undefined}
         >
-          <MeterList
-            empty={attendance.error ?? (a ? 'No attendance marked in the last 30 days.' : 'Loading…')}
+          {attendance.error ? <ErrorState message={attendance.error} onRetry={retry} /> : <MeterList loading={attLoading}
+            empty="No attendance marked in the last 30 days."
             items={[...(a?.classes ?? [])].sort(byClassName).map((c) => {
               const marked = c.daysMarked > 0;
               return {
@@ -114,7 +120,7 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, children }: 
                 tip: marked ? `${c.className}: ${c.attendancePercent}%\n${c.present} present · ${c.absent} absent · ${c.leave} leave\n${c.daysMarked} days marked` : undefined
               };
             })}
-          />
+          />}
           {a && markedClasses.length > 0 && (
             <p className="muted" style={{ margin: 0, fontSize: '0.8rem' }}>
               School average {a.overallPercent}% across {markedClasses.length} class{markedClasses.length === 1 ? '' : 'es'}.
@@ -124,7 +130,7 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, children }: 
 
         <ChartCard className="span-6" title="Highest fee dues" subtitle="Students with the most outstanding"
           actions={<button type="button" className="link-button" onClick={() => onOpen('Reports')}>All dues</button>}>
-          {topDues.length === 0 ? <p className="muted" style={{ margin: 0 }}>{f?.individualsHidden ? 'Children’s individual dues are shown to the school’s own office only.' : f ? 'No outstanding fees.' : fees.error ?? 'Loading…'}</p> : (
+          {feesLoading ? <SkeletonRows rows={5} /> : fees.error ? <ErrorState message={fees.error} onRetry={retry} /> : topDues.length === 0 ? <p className="muted" style={{ margin: 0 }}>{f?.individualsHidden ? 'Children’s individual dues are shown to the school’s own office only.' : 'No outstanding fees.'}</p> : (
             <div className="list-rows">
               {topDues.map((d) => (
                 <div key={d.studentId}>
@@ -141,7 +147,7 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, children }: 
 
         <ChartCard className="span-6" title="Children below 75% attendance" subtitle="Last 30 days — worth a call to the parents"
           actions={<button type="button" className="link-button" onClick={() => onOpen('Reports')}>Full report</button>}>
-          {lowAttendance.length === 0 ? <p className="muted" style={{ margin: 0 }}>{a?.individualsHidden ? `${a.lowAttendanceCount ?? 0} children are below 75%. Names are shown to the school’s own office only.` : a ? 'Every child is at 75% or above.' : attendance.error ?? 'Loading…'}</p> : (
+          {attLoading ? <SkeletonRows rows={5} /> : attendance.error ? <ErrorState message={attendance.error} onRetry={retry} /> : lowAttendance.length === 0 ? <p className="muted" style={{ margin: 0 }}>{a?.individualsHidden ? `${a.lowAttendanceCount ?? 0} children are below 75%. Names are shown to the school’s own office only.` : 'Every child is at 75% or above.'}</p> : (
             <div className="list-rows">
               {lowAttendance.map((s) => (
                 <div key={s.studentId}>

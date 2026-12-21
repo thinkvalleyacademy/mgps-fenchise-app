@@ -564,10 +564,13 @@ public class FeeService {
 
     public List<FeePaymentDTO> getRecentPayments(UUID schoolId) {
         tenantGuard.assertSchoolAccessible(schoolId);
-        return paymentRepository.findBySchoolId(schoolId).stream()
-                .sorted((p1, p2) -> p2.getCreatedAt().compareTo(p1.getCreatedAt()))
-                .limit(10)
-                .map(this::mapToDTO)
+        List<FeePayment> latest = paymentRepository.findTop10BySchoolIdOrderByCreatedAtDesc(schoolId);
+        if (latest.isEmpty()) {
+            return List.of();
+        }
+        SchoolBranding branding = findSchoolBranding(schoolId);
+        return latest.stream()
+                .map(p -> mapToDTO(p, branding))
                 .collect(Collectors.toList());
     }
 
@@ -821,6 +824,10 @@ public class FeeService {
     }
 
     private FeePaymentDTO mapToDTO(FeePayment entity) {
+        return mapToDTO(entity, findSchoolBranding(entity.getSchoolId()));
+    }
+
+    private FeePaymentDTO mapToDTO(FeePayment entity, SchoolBranding branding) {
         FeePaymentDTO dto = new FeePaymentDTO();
         dto.setId(entity.getId());
         dto.setSchoolId(entity.getSchoolId());
@@ -828,7 +835,6 @@ public class FeeService {
         dto.setStudentName(entity.getStudentFee().getStudent().getFirstName() + " " + entity.getStudentFee().getStudent().getLastName());
         dto.setAdmissionNumber(entity.getStudentFee().getStudent().getAdmissionNumber());
         dto.setFeeCategoryName(entity.getStudentFee().getFeeStructure().getCategory().getName());
-        SchoolBranding branding = findSchoolBranding(entity.getSchoolId());
         dto.setSchoolName(branding.schoolName());
         dto.setSchoolLogoUrl(branding.logoUrl());
         dto.setAmountPaid(entity.getAmountPaid());

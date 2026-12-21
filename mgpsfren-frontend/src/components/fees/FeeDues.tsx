@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Search, Download, HandCoins } from 'lucide-react';
 import { fetchFeeReport, type FeeReport } from '../../api';
 import { ChartCard, MeterList, inr, pct, byClassName } from '../ui/charts';
+import { ErrorState, SkeletonRows } from '../ui/States';
 
 function toCsv(rows: (string | number)[][]) {
   return rows.map((r) => r.map((c) => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
@@ -15,10 +16,13 @@ export default function FeeDues({ schoolId, yearId, onCollect }: { schoolId: str
   const [classId, setClassId] = useState('');
   const [search, setSearch] = useState('');
 
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     setReport(null);
+    setError(null);
     fetchFeeReport(schoolId, yearId).then(setReport).catch((e) => setError(e instanceof Error ? e.message : 'Could not load dues'));
-  }, [schoolId, yearId]);
+  }, [schoolId, yearId, attempt]);
+  const loading = !report && !error;
 
   const rows = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -45,7 +49,8 @@ export default function FeeDues({ schoolId, yearId, onCollect }: { schoolId: str
   return (
     <div className="dash-grid dues-grid">
       <ChartCard className="span-4" title="Collected by class" subtitle="Click a class to filter the list">
-        <MeterList empty={report ? 'No fees assigned yet.' : error ?? 'Loading…'}
+        {error && <ErrorState message={error} onRetry={() => setAttempt((n) => n + 1)} />}
+        <MeterList loading={loading} empty={error ? 'Not available.' : 'No fees assigned yet.'}
           items={classes.map((c) => ({
             key: c.classId, name: c.className, value: pct(c.collected, c.expected), figure: `${pct(c.collected, c.expected)}%`,
             tip: `${c.className}\nCollected ${inr(c.collected)} of ${inr(c.expected)}\nStill due ${inr(c.outstanding)}`
@@ -58,17 +63,18 @@ export default function FeeDues({ schoolId, yearId, onCollect }: { schoolId: str
         </div>
       </ChartCard>
 
-      <ChartCard className="span-8" title={`${rows.length} student${rows.length === 1 ? '' : 's'} owe ${inr(total)}`}
+      <ChartCard className="span-8" title={loading ? 'Loading dues…' : error ? 'Dues' : `${rows.length} student${rows.length === 1 ? '' : 's'} owe ${inr(total)}`}
         subtitle={classId ? (report?.classes.find((c) => c.classId === classId)?.className ?? '') : 'All classes, largest dues first'}
         actions={<button type="button" className="link-button" onClick={downloadCsv} disabled={rows.length === 0}><Download size={14} aria-hidden style={{ verticalAlign: -2 }} /> Download CSV</button>}>
         <div className="search-input" style={{ maxWidth: 360 }}>
           <Search size={16} aria-hidden />
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search name, admission no., phone" aria-label="Search dues" />
         </div>
-        {rows.length === 0 ? (
+        {loading ? <SkeletonRows rows={6} height={22} /> : rows.length === 0 ? (
           report?.individualsHidden
             ? <div className="empty-state"><strong>{report.studentsWithDues} children have dues</strong>Each child’s dues are shown to the school’s own office only. See the class totals.</div>
-            : <div className="empty-state"><strong>{report ? 'No dues' : 'Loading…'}</strong>{report ? 'Everyone here is paid up.' : ''}</div>
+            : error ? <ErrorState message={error} onRetry={() => setAttempt((n) => n + 1)} />
+            : <div className="empty-state"><strong>No dues</strong>{search ? 'No one matches that search.' : 'Everyone here is paid up.'}</div>
         ) : (
           <div className="table-wrap">
             <table className="module-table">

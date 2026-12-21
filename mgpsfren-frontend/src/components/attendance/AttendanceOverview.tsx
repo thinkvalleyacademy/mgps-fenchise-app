@@ -6,6 +6,7 @@ import {
   ChartCard, ColumnChart, Kpi, Meter, MeterList, StatusIcon, STATUS_LABEL, attendanceStatus, byClassName
 } from '../ui/charts';
 import { todayIso } from './AttendanceRegister';
+import { ErrorState, SkeletonRows } from '../ui/States';
 
 const RANGES = [
   { days: 7, label: 'Last 7 days' },
@@ -27,6 +28,7 @@ export default function AttendanceOverview({ schoolId, onOpenRegister }: { schoo
   const [range, setRange] = useState(() => Number(sessionStorage.getItem('mgps-att-range')) || 30);
   const [report, setReport] = useState<AttendanceReport | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => { sessionStorage.setItem('mgps-att-range', String(range)); }, [range]);
 
@@ -36,7 +38,8 @@ export default function AttendanceOverview({ schoolId, onOpenRegister }: { schoo
     fetchAttendanceReport(schoolId, daysAgo(range - 1), todayIso(), THRESHOLD)
       .then(setReport)
       .catch((e) => setError(e.message || 'Could not load attendance.'));
-  }, [schoolId, range]);
+  }, [schoolId, range, attempt]);
+  const retry = () => setAttempt((n) => n + 1);
 
   const days = report?.days ?? [];
   const latest = days[days.length - 1];
@@ -53,18 +56,18 @@ export default function AttendanceOverview({ schoolId, onOpenRegister }: { schoo
         ))}
       </div>
 
-      {error && <p className="error" style={{ margin: 0 }}>{error}</p>}
+      {error && <ErrorState message={error} onRetry={retry} />}
 
       <div className="kpi-row">
-        <Kpi label="Attendance" icon={<TrendingUp size={18} />} value={loading ? '…' : days.length ? `${overall}%` : '—'}
+        <Kpi label="Attendance" icon={<TrendingUp size={18} />} loading={loading} value={days.length ? `${overall}%` : '—'}
           sub={st ? <span className="status-inline"><StatusIcon status={st} size={14} /> {STATUS_LABEL[st]}</span> : 'No register taken yet'}>
           {days.length > 0 && <Meter value={overall ?? 0} status={st} label="Attendance" />}
         </Kpi>
         <Kpi label="Latest day" icon={<CalendarCheck size={18} />} value={latest ? `${latest.attendancePercent}%` : '—'}
           sub={latest ? `${weekday(latest.date)} · ${latest.present} present, ${latest.absent} absent` : 'Nothing marked in this period'} />
-        <Kpi label="School days marked" icon={<CalendarDays size={18} />} value={loading ? '…' : days.length}
+        <Kpi label="School days marked" icon={<CalendarDays size={18} />} loading={loading} value={days.length}
           sub={`${RANGES.find((r) => r.days === range)?.label.toLowerCase()}`} />
-        <Kpi label={`Below ${THRESHOLD}%`} icon={<UserX size={18} />} value={loading ? '…' : report?.lowAttendanceCount ?? report?.lowAttendance.length ?? 0}
+        <Kpi label={`Below ${THRESHOLD}%`} icon={<UserX size={18} />} loading={loading} value={report?.lowAttendanceCount ?? report?.lowAttendance.length ?? 0}
           sub={(report?.lowAttendanceCount ?? report?.lowAttendance.length) ? 'children need a call home' : 'Everyone is above the line'} />
       </div>
 
@@ -75,7 +78,7 @@ export default function AttendanceOverview({ schoolId, onOpenRegister }: { schoo
             numeric: [false, true, true, true, true],
             rows: days.map((d) => [weekday(d.date), d.present, d.absent, d.leave, `${d.attendancePercent}%`])
           }}>
-          <ColumnChart empty={loading ? 'Loading…' : 'No register taken in this period.'}
+          <ColumnChart loading={loading} empty={error ? 'Not available.' : 'No register taken in this period.'}
             reference={{ value: THRESHOLD, label: `${THRESHOLD}%` }}
             items={days.map((d) => ({
               key: d.date, label: shortDate(d.date), value: d.attendancePercent,
@@ -88,7 +91,7 @@ export default function AttendanceOverview({ schoolId, onOpenRegister }: { schoo
             columns: ['Class', 'Children', 'Days', 'Attendance'], numeric: [false, true, true, true],
             rows: classes.map((c) => [c.className, c.students, c.daysMarked, c.daysMarked ? `${c.attendancePercent}%` : '—'])
           }}>
-          <MeterList empty={loading ? 'Loading…' : 'No classes yet.'}
+          <MeterList loading={loading} empty={error ? 'Not available.' : 'No classes yet.'}
             items={classes.map((c) => {
               const s = c.daysMarked ? attendanceStatus(c.attendancePercent) : undefined;
               return {
@@ -100,7 +103,7 @@ export default function AttendanceOverview({ schoolId, onOpenRegister }: { schoo
 
         <ChartCard className="span-12" title={`Children below ${THRESHOLD}%`} subtitle="Lowest first · tap a number to call the parent"
           actions={onOpenRegister && <button type="button" className="link-button" onClick={onOpenRegister}>Open register</button>}>
-          {!report ? <p className="muted" style={{ margin: 0 }}>{loading ? 'Loading…' : ''}</p>
+          {!report ? (loading ? <SkeletonRows rows={5} height={22} /> : <p className="muted" style={{ margin: 0 }}>Not available.</p>)
             : report.individualsHidden ? (
               <div className="empty-state"><strong>{report.lowAttendanceCount ?? 0} children below {THRESHOLD}%</strong>Names and parents’ numbers are shown to the school’s own office only.</div>
             ) : report.lowAttendance.length === 0 ? (
