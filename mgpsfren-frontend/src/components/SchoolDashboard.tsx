@@ -1,3 +1,4 @@
+import MaskedPhone from './ui/MaskedPhone';
 import { useEffect, useState } from 'react';
 import { GraduationCap, BriefcaseBusiness, CalendarCheck, Wallet, UserPlus, HandCoins, Megaphone, BarChart3 } from 'lucide-react';
 import { fetchAttendanceReport, fetchFeeReport, type AttendanceReport, type FeeReport } from '../api';
@@ -123,13 +124,13 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, children }: 
 
         <ChartCard className="span-6" title="Highest fee dues" subtitle="Students with the most outstanding"
           actions={<button type="button" className="link-button" onClick={() => onOpen('Reports')}>All dues</button>}>
-          {topDues.length === 0 ? <p className="muted" style={{ margin: 0 }}>{f ? 'No outstanding fees.' : fees.error ?? 'Loading…'}</p> : (
+          {topDues.length === 0 ? <p className="muted" style={{ margin: 0 }}>{f?.individualsHidden ? 'Children’s individual dues are shown to the school’s own office only.' : f ? 'No outstanding fees.' : fees.error ?? 'Loading…'}</p> : (
             <div className="list-rows">
               {topDues.map((d) => (
                 <div key={d.studentId}>
                   <div style={{ minWidth: 0 }}>
                     <div>{d.studentName}</div>
-                    <div className="sub">{d.className}{d.parentPhone ? ` · ${d.parentPhone}` : ''}</div>
+                    <div className="sub">{d.className}{d.parentPhone && <> · <MaskedPhone studentId={d.studentId} phone={d.parentPhone} /></>}</div>
                   </div>
                   <span className="amount" title={`Paid ${inr(d.paid)} of ${inr(d.totalDue)}`}>{inr(d.outstanding)}</span>
                 </div>
@@ -140,13 +141,13 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, children }: 
 
         <ChartCard className="span-6" title="Children below 75% attendance" subtitle="Last 30 days — worth a call to the parents"
           actions={<button type="button" className="link-button" onClick={() => onOpen('Reports')}>Full report</button>}>
-          {lowAttendance.length === 0 ? <p className="muted" style={{ margin: 0 }}>{a ? 'Every child is at 75% or above.' : attendance.error ?? 'Loading…'}</p> : (
+          {lowAttendance.length === 0 ? <p className="muted" style={{ margin: 0 }}>{a?.individualsHidden ? `${a.lowAttendanceCount ?? 0} children are below 75%. Names are shown to the school’s own office only.` : a ? 'Every child is at 75% or above.' : attendance.error ?? 'Loading…'}</p> : (
             <div className="list-rows">
               {lowAttendance.map((s) => (
                 <div key={s.studentId}>
                   <div style={{ minWidth: 0 }}>
                     <div>{s.studentName}</div>
-                    <div className="sub">{s.className}{s.parentPhone ? ` · ${s.parentPhone}` : ''}</div>
+                    <div className="sub">{s.className}{s.parentPhone && <> · <MaskedPhone studentId={s.studentId} phone={s.parentPhone} /></>}</div>
                   </div>
                   <span className="amount" style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}>
                     <StatusIcon status={attendanceStatus(s.attendancePercent)} size={14} />{s.attendancePercent}%

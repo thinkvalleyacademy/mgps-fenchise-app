@@ -1,5 +1,6 @@
+import MaskedPhone from '../ui/MaskedPhone';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Search, HandCoins, Plus, BadgePercent, Phone, Users } from 'lucide-react';
+import { Search, HandCoins, Plus, BadgePercent, Users } from 'lucide-react';
 import {
   applyFeeDiscount, assignFeeToStudent, fetchClasses, fetchFeeReport, fetchFeeStructures, fetchStudentFees, fetchStudents, type FeeDueRow
 } from '../../api';
@@ -167,7 +168,7 @@ export default function FeeCollection({ schoolId, yearId, focusStudentId, onFocu
                 <h3>{nameOf(selected)}</h3>
                 <p>
                   {className(selected.classId)} · {selected.admissionNumber}
-                  {selected.parentPhone && <> · <Phone size={12} aria-hidden style={{ verticalAlign: -1 }} /> <a href={`tel:${selected.parentPhone}`}>{selected.parentPhone}</a></>}
+                  {selected.parentPhone && <> · <MaskedPhone studentId={idOf(selected)} phone={selected.parentPhone} /></>}
                   {selected.parentName && <> · {selected.parentName}</>}
                 </p>
               </div>

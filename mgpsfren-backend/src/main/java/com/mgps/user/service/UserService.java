@@ -98,6 +98,11 @@ public class UserService {
 
     public AuthResponse registerUser(RegisterUserRequest request) {
         AppUser saved;
+        // No password typed in: the account gets an unguessable one and the admin
+        // sends the user a one-time set-password link instead.
+        if (request.getPassword() == null || request.getPassword().isBlank()) {
+            request.setPassword(randomPassword());
+        }
         log.info("registerUser request | schoolId={} email={} role={} passwordLength={}",
             request.getSchoolId(), PiiMasking.maskEmail(request.getEmail()), request.getRole(),
             request.getPassword() == null ? 0 : request.getPassword().length());
@@ -430,6 +435,11 @@ public class UserService {
     }
 
     public void deleteUser(UUID userId, UUID schoolId) {
+        var auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth != null && auth.getPrincipal() instanceof com.mgps.user.security.AuthenticatedUser me
+            && userId.equals(me.getUserId())) {
+            throw new BusinessLogicException("You can't delete your own account");
+        }
         if (schoolId == null) {
             deleteCurrentDataSourceUser(userId);
             return;
@@ -438,8 +448,19 @@ public class UserService {
         tenantGuard.assertSchoolAccessible(schoolId);
         School school = tenantExecutionService.inMaster(() -> schoolRepository.findById(schoolId))
             .orElseThrow(() -> new ResourceNotFoundException("School not found"));
+        AppUser removed = tenantExecutionService.inTenant(school, () -> appUserRepository.findById(userId))
+            .orElseThrow(() -> new ResourceNotFoundException("User not found"));
         tenantExecutionService.inTenant(school, () -> deleteCurrentDataSourceUser(userId));
         tenantExecutionService.inMaster(() -> deleteCurrentDataSourceUser(userId));
+        if (activityLogService != null) {
+            Map<String, Object> details = Map.of(
+                "email", PiiMasking.maskEmail(removed.getEmail()),
+                "role", removed.getRole().name());
+            tenantExecutionService.inMaster(() -> activityLogService.recordByCurrentUser(
+                schoolId, "USER_DELETED", "APP_USER", userId, details));
+            tenantExecutionService.inTenant(school, () -> activityLogService.recordByCurrentUser(
+                schoolId, "USER_DELETED", "APP_USER", userId, details));
+        }
     }
 
     private void deleteCurrentDataSourceUser(UUID userId) {
@@ -536,7 +557,7 @@ public class UserService {
             String[] columns = parseCsvLine(line);
             if (columns.length < 6) {
                 rowResult.setSuccess(false);
-                rowResult.setMessage("Expected at least 6 columns: schoolId,firstName,lastName,email,phone,password,role");
+                rowResult.setMessage("Expected at least 6 columns: schoolId,firstName,lastName,email,phone,password,role (password may be left empty)");
                 return rowResult;
             }
 
@@ -549,12 +570,13 @@ public class UserService {
             String lastName = columns[2].trim();
             String email = columns[3].trim().toLowerCase();
             String phone = columns[4].trim();
-            String password = columns[5].trim();
+            String password = columns.length > 5 ? columns[5].trim() : "";
+            boolean needsLink = password.isBlank();
             String roleValue = columns.length > 6 ? columns[6].trim() : "STAFF";
 
-            if (email.isBlank() || firstName.isBlank() || lastName.isBlank() || password.isBlank()) {
+            if (email.isBlank() || firstName.isBlank() || lastName.isBlank()) {
                 rowResult.setSuccess(false);
-                rowResult.setMessage("First name, last name, email, and password are required");
+                rowResult.setMessage("First name, last name and email are required");
                 rowResult.setEmail(email);
                 return rowResult;
             }
@@ -573,14 +595,14 @@ public class UserService {
                 .lastName(lastName)
                 .email(email)
                 .phone(phone.isBlank() ? null : phone)
-                .passwordHash(passwordEncoder.encode(password))
+                .passwordHash(passwordEncoder.encode(needsLink ? randomPassword() : password))
                 .role(com.mgps.user.entity.UserRole.valueOf(roleValue.toUpperCase()))
                 .status(UserStatus.ACTIVE)
                 .build();
 
             appUserRepository.save(user);
             rowResult.setSuccess(true);
-            rowResult.setMessage("Imported successfully");
+            rowResult.setMessage(needsLink ? "Imported. Send a set-password link from User Management." : "Imported successfully");
             rowResult.setEmail(email);
             return rowResult;
         } catch (Exception ex) {
@@ -635,5 +657,11 @@ public class UserService {
         if (schoolId == null) {
             throw new org.springframework.security.access.AccessDeniedException("School users must belong to a school");
         }
+    }
+
+    private static String randomPassword() {
+        byte[] raw = new byte[24];
+        new java.security.SecureRandom().nextBytes(raw);
+        return java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(raw);
     }
 }

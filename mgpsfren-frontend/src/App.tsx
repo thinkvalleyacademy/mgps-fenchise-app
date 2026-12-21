@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState, createContext, useContext } from 'react';
 import CreateSchoolForm from './components/CreateSchoolForm';
 import LoginModule from './components/LoginModule';
+import SetPasswordPage from './components/SetPasswordPage';
+import { ChangePasswordDialog, PasswordLinkDialog } from './components/PasswordDialogs';
+import ConfirmDeleteDialog from './components/ui/ConfirmDeleteDialog';
 import FeeManagementModule from './components/FeeManagementModule';
 import EnquiryModule from './components/EnquiryModule';
 import AttendanceModule from './components/AttendanceModule';
@@ -43,7 +46,7 @@ function formatRole(role: string): string {
   return role.split('_').map((w) => w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
 }
 import { CurriculumModule } from './components/CurriculumModule';
-import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, deleteSchool, registerUser, fetchUsers, updateUser, updateUserStatus, deleteUser, saveSession, restoreSession, logoutSession, onSessionChange, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl, updateSubscriptionPlan } from './api';
+import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, registerUser, setPersonalDataAllowed, fetchUsers, updateUser, updateUserStatus, deleteUser, saveSession, restoreSession, logoutSession, onSessionChange, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl, updateSubscriptionPlan } from './api';
 import type {
   AuthProfile,
   SchoolRegistrationPayload,
@@ -180,6 +183,11 @@ export default function App() {
   const [availableModules, setAvailableModules] = useState<string[]>([]);
   const [selectedModule, setSelectedModule] = useState<string>(() => sessionStorage.getItem('mgps-module') ?? 'Dashboard');
   const [linkUser, setLinkUser] = useState<any | null>(null);
+  const [passwordLinkFor, setPasswordLinkFor] = useState<{ user: any; isNew: boolean } | null>(null);
+  const [showChangePassword, setShowChangePassword] = useState(false);
+  // Office roles may reveal a child's parent phone; head office and teachers see masked numbers only.
+  setPersonalDataAllowed(rolesOf(authProfile).some((r) => ['SCHOOL_ADMIN', 'PRINCIPAL', 'ACCOUNTANT'].includes(r)));
+  const [userToDelete, setUserToDelete] = useState<any | null>(null);
   const [navOpen, setNavOpen] = useState(false);
   const [schoolView, setSchoolView] = useState<'list' | 'create' | 'edit' | 'view'>('list');
   const [selectedSchoolId, setSelectedSchoolId] = useState<string | null>(null);
@@ -423,10 +431,6 @@ export default function App() {
                     <input type="email" value={userForm.email} onChange={e => setUserForm({ ...userForm, email: e.target.value })} required />
                   </label>
                   <label>
-                    Password
-                    <input type="password" value={userForm.password} onChange={e => setUserForm({ ...userForm, password: e.target.value })} required={!editingUserId} disabled={Boolean(editingUserId)} placeholder={editingUserId ? 'Password unchanged' : ''} />
-                  </label>
-                  <label>
                     Role
                     <select value={userForm.role} onChange={e => setUserForm({ ...userForm, role: e.target.value, additionalRoles: userForm.additionalRoles.filter(r => r !== e.target.value) })}>
                       {ASSIGNABLE_ROLES.map(r => <option key={r} value={r}>{formatRole(r)}</option>)}
@@ -488,12 +492,13 @@ export default function App() {
                           <td><span className={`status-pill ${user.status.toLowerCase()}`}>{user.status}</span></td>
                           <td>
                             <button className="secondary small" type="button" onClick={() => handleEditUser(user)}>Edit</button>
+                            <button className="secondary small" type="button" onClick={() => setPasswordLinkFor({ user, isNew: false })}>Password link</button>
                             {rolesOf(user).includes('TEACHER') && <button className="secondary small" type="button" onClick={() => setLinkUser({ ...user, role: 'TEACHER' })}>Classes</button>}
                             {rolesOf(user).includes('PARENT') && <button className="secondary small" type="button" onClick={() => setLinkUser({ ...user, role: 'PARENT' })}>Children</button>}
                             {user.status !== 'ACTIVE' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'ACTIVE')}>Activate</button>}
                             {user.status === 'ACTIVE' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'INACTIVE')}>Suspend</button>}
                             {user.status !== 'LOCKED' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'LOCKED')}>Lock</button>}
-                            <button className="secondary small error-text" type="button" onClick={() => handleDeleteUser(user.userId)}>Delete</button>
+                            <button className="secondary small error-text" type="button" onClick={() => setUserToDelete(user)} disabled={user.userId === authProfile?.userId} title={user.userId === authProfile?.userId ? 'You can’t delete your own account' : undefined}>Delete</button>
                           </td>
                         </tr>
                       ))
@@ -503,6 +508,16 @@ export default function App() {
               </div>
             )}
           </>
+        )}
+        {userToDelete && (
+          <ConfirmDeleteDialog title="Delete this login?" name={`${userToDelete.firstName} ${userToDelete.lastName}`.trim()}
+            onConfirm={() => handleDeleteUser(userToDelete.userId)} onClose={() => setUserToDelete(null)}>
+            <p style={{ margin: 0 }}><strong>{userToDelete.firstName} {userToDelete.lastName}</strong> ({userToDelete.email}) will no longer be able to sign in.
+              To stop access for a while instead, use <strong>Suspend</strong>.</p>
+          </ConfirmDeleteDialog>
+        )}
+        {passwordLinkFor && activeUserManagementSchoolId && (
+          <PasswordLinkDialog user={passwordLinkFor.user} schoolId={activeUserManagementSchoolId} isNewUser={passwordLinkFor.isNew} onClose={() => setPasswordLinkFor(null)} />
         )}
         {linkUser && (
           <UserLinksModal
@@ -607,7 +622,6 @@ export default function App() {
                               {school.status !== 'INACTIVE' && (
                                 <button type="button" className="secondary small" onClick={() => handleSchoolStatusChange(school.schoolId, 'INACTIVE')}>Inactive</button>
                               )}
-                              <button type="button" className="secondary small error-text" onClick={() => handleDeleteSchool(school.schoolId)}>Delete</button>
                             </div>
                           </td>
                         </tr>
@@ -779,9 +793,6 @@ export default function App() {
                       Back to List
                     </button>
                   </div>
-                  <button type="button" className="secondary error-text" onClick={() => handleDeleteSchool(selectedSchool.schoolId)}>
-                    Delete School
-                  </button>
                 </div>
               </div>
             )}
@@ -922,10 +933,10 @@ export default function App() {
         return <ParentPortalModule />;
 
       case 'Examination':
-        return <ExamModule schoolId={schoolId!} schoolName={tenantOverview?.school.schoolName} />;
+        return <ExamModule schoolId={schoolId!} schoolName={tenantOverview?.school.schoolName} canManage={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL', 'SUPER_ADMIN'].includes(r))} />;
 
       case 'Communication':
-        return <CommunicationModule schoolId={schoolId!} canPost={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER'].includes(r))} canRunAlerts={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL'].includes(r))} />;
+        return <CommunicationModule schoolId={schoolId!} canPost={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER'].includes(r))} canRunAlerts={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL'].includes(r))} schoolWide={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL', 'SUPER_ADMIN'].includes(r))} currentUserId={authProfile?.userId} />;
 
     }
   }
@@ -1000,17 +1011,6 @@ export default function App() {
       setError(err instanceof Error ? err.message : 'Unable to update school');
     } finally {
       setIsSubmitting(false);
-    }
-  }
-
-  async function handleDeleteSchool(schoolId: string) {
-    if (!window.confirm('Are you sure you want to delete this school? This will remove all associated data.')) return;
-    try {
-      await deleteSchool(schoolId);
-      const refreshed = await fetchSchools();
-      setSchools(refreshed);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to delete school');
     }
   }
 
@@ -1112,7 +1112,9 @@ export default function App() {
           additionalRoles: userForm.additionalRoles
         });
       } else {
-        await registerUser({ ...userForm, schoolId: targetSchoolId });
+        // No password is typed in: the new user sets their own from a one-time link.
+        const created = await registerUser({ ...userForm, password: '', schoolId: targetSchoolId });
+        if (created?.userId) setPasswordLinkFor({ user: created, isNew: true });
       }
       setShowUserForm(false);
       resetUserForm();
@@ -1125,17 +1127,13 @@ export default function App() {
     }
   }
 
+  /** Throws on failure so the confirm dialog can show the reason. */
   async function handleDeleteUser(userId: string) {
-    if (!window.confirm('Delete this user account?')) return;
     const targetSchoolId = activeUserManagementSchoolId;
     if (!targetSchoolId) return;
-    try {
-      await deleteUser(userId, targetSchoolId);
-      loadSchoolUsers(targetSchoolId);
-      loadTenantOverview(targetSchoolId);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to delete user');
-    }
+    await deleteUser(userId, targetSchoolId);
+    loadSchoolUsers(targetSchoolId);
+    loadTenantOverview(targetSchoolId);
   }
 
   async function handleUserStatusChange(userId: string, status: string) {
@@ -1193,6 +1191,10 @@ export default function App() {
     } finally {
       setIsSetupSubmitting(false);
     }
+  }
+
+  if (window.location.pathname === '/set-password') {
+    return <SetPasswordPage />;
   }
 
   if (isSetupRoute) {
@@ -1340,9 +1342,11 @@ export default function App() {
             initials: initials(authProfile.firstName, authProfile.lastName)
           }}
           onLogout={logout}
+          onChangePassword={() => setShowChangePassword(true)}
           onClose={() => setNavOpen(false)}
         />
         <div className="sidebar-backdrop" onClick={() => setNavOpen(false)} />
+        {showChangePassword && <ChangePasswordDialog onClose={() => setShowChangePassword(false)} />}
 
         <div className="main-area">
           <header className="topbar">
@@ -1422,6 +1426,7 @@ function TenantDashboardCards({ dashboard }: { dashboard?: TenantSchoolOverview[
 }
 
 function StudentManagementModule({ schoolId, school }: { schoolId: string; school?: TenantSchoolOverview['school'] | null }) {
+  const [studentToDelete, setStudentToDelete] = useState<any | null>(null);
   const [profileStudent, setProfileStudent] = useState<any | null>(null);
   const [students, setStudents] = useState<any[]>([]);
   const [classes, setClasses] = useState<any[]>([]);
@@ -1518,13 +1523,8 @@ function StudentManagementModule({ schoolId, school }: { schoolId: string; schoo
   }
 
   async function handleDeleteStudent(studentId: string) {
-    if (!window.confirm('Delete student record? This cannot be undone.')) return;
-    try {
-      await deleteStudent(studentId);
-      fetchStudents(schoolId).then(setStudents);
-    } catch (err) {
-      alert(err instanceof Error ? err.message : 'Failed to delete student');
-    }
+    await deleteStudent(studentId);
+    fetchStudents(schoolId).then(setStudents);
   }
 
   const toggleFee = (id: string) => {
@@ -1533,6 +1533,12 @@ function StudentManagementModule({ schoolId, school }: { schoolId: string; schoo
 
   return (
     <section className="module-panel">
+      {studentToDelete && (
+        <ConfirmDeleteDialog title="Delete this child’s record?" name={`${studentToDelete.firstName} ${studentToDelete.lastName ?? ''}`.trim()}
+          onConfirm={() => handleDeleteStudent(studentToDelete.studentId)} onClose={() => setStudentToDelete(null)}>
+          <p style={{ margin: 0 }}>All of <strong>{studentToDelete.firstName} {studentToDelete.lastName}</strong>’s details will be removed. If the child has left the school, use <strong>Profile → Transfer / TC</strong> instead so their history is kept.</p>
+        </ConfirmDeleteDialog>
+      )}
       <div className="module-header">
         <div>
           <p className="section-label">Student Management</p>
@@ -1632,7 +1638,7 @@ function StudentManagementModule({ schoolId, school }: { schoolId: string; schoo
                   <td>
                     <button className="secondary small" type="button" onClick={() => setProfileStudent(s)} style={{ marginRight: 8 }}>Profile</button>
                     <button className="secondary small" type="button" onClick={() => handleEditStudent(s)}>Edit</button>
-                    <button className="secondary small error-text" type="button" onClick={() => handleDeleteStudent(s.studentId)} style={{ marginLeft: 8 }}>Delete</button>
+                    <button className="secondary small error-text" type="button" onClick={() => setStudentToDelete(s)} style={{ marginLeft: 8 }}>Delete</button>
                   </td>
                 </tr>
               ))
@@ -1684,6 +1690,7 @@ function StaffWorkspace({ schoolId, approverName }: { schoolId: string; approver
 }
 
 function StaffManagementModule({ schoolId }: { schoolId: string }) {
+  const [staffToDelete, setStaffToDelete] = useState<any | null>(null);
   const [staff, setStaff] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
@@ -1748,17 +1755,18 @@ function StaffManagementModule({ schoolId }: { schoolId: string }) {
   }
 
   async function handleDeleteStaff(staffId: string) {
-    if (!window.confirm('Delete this staff member? This will remove the staff record.')) return;
-    try {
-      await deleteStaff(staffId);
-      fetchStaff(schoolId).then(setStaff);
-    } catch (err) {
-      alert(err instanceof Error ? err.message : 'Failed to delete staff');
-    }
+    await deleteStaff(staffId);
+    fetchStaff(schoolId).then(setStaff);
   }
 
   return (
     <section className="module-panel">
+      {staffToDelete && (
+        <ConfirmDeleteDialog title="Delete this staff record?" name={`${staffToDelete.firstName} ${staffToDelete.lastName ?? ''}`.trim()}
+          onConfirm={() => handleDeleteStaff(staffToDelete.staffId)} onClose={() => setStaffToDelete(null)}>
+          <p style={{ margin: 0 }}>The staff record for <strong>{staffToDelete.firstName} {staffToDelete.lastName}</strong> will be removed. Their login, if they have one, stays until you delete it in User Management.</p>
+        </ConfirmDeleteDialog>
+      )}
       <div className="module-header">
         <div>
           <p className="section-label">Staff Management</p>
@@ -1823,7 +1831,7 @@ function StaffManagementModule({ schoolId }: { schoolId: string }) {
                   <td>{formatDate(s.joiningDate)}</td>
                   <td>
                     <button className="secondary small" type="button" onClick={() => handleEditStaff(s)}>Edit</button>
-                    <button className="secondary small error-text" type="button" onClick={() => handleDeleteStaff(s.staffId)} style={{ marginLeft: 8 }}>Delete</button>
+                    <button className="secondary small error-text" type="button" onClick={() => setStaffToDelete(s)} style={{ marginLeft: 8 }}>Delete</button>
                   </td>
                 </tr>
               ))

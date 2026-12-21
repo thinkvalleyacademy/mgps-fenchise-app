@@ -18,7 +18,11 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/exams")
-@PreAuthorize("hasAuthority('EXAM_MANAGE')")
+/**
+ * Reading exams, entering marks and writing progress reports need EXAM_MARKS (teachers, for their
+ * own classes) or EXAM_MANAGE. Creating exams, adding papers and changing an exam's status need EXAM_MANAGE.
+ */
+@PreAuthorize("hasAnyAuthority('EXAM_MANAGE', 'EXAM_MARKS')")
 public class ExamController {
 
     private final ExamService examService;
@@ -55,6 +59,7 @@ public class ExamController {
         return ResponseEntity.ok(ApiResponse.success(progressReportService.saveReport(examId, studentId, request, currentUserId()), "Progress report saved successfully"));
     }
 
+    @PreAuthorize("hasAuthority('EXAM_MANAGE')")
     @PostMapping
     public ResponseEntity<ApiResponse<?>> createExam(@RequestBody ExamRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED)
@@ -72,17 +77,20 @@ public class ExamController {
         return ResponseEntity.ok(ApiResponse.success(examService.getExam(examId), "Exam retrieved successfully"));
     }
 
+    @PreAuthorize("hasAuthority('EXAM_MANAGE')")
     @PatchMapping("/{examId}/status")
     public ResponseEntity<ApiResponse<?>> updateStatus(@PathVariable UUID examId, @RequestBody ExamStatusUpdateRequest request) {
         return ResponseEntity.ok(ApiResponse.success(examService.updateStatus(examId, request), "Exam status updated successfully"));
     }
 
+    @PreAuthorize("hasAuthority('EXAM_MANAGE')")
     @PostMapping("/schedules")
     public ResponseEntity<ApiResponse<?>> addSchedule(@RequestBody ExamScheduleRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED)
             .body(ApiResponse.success(examScheduleService.addSchedule(request), "Exam schedule created successfully"));
     }
 
+    @PreAuthorize("hasAuthority('EXAM_MANAGE')")
     @PostMapping("/schedules/check-conflict")
     public ResponseEntity<ApiResponse<?>> checkConflict(@RequestBody ExamScheduleRequest request) {
         return ResponseEntity.ok(ApiResponse.success(examScheduleService.checkConflict(request), "Conflict check completed"));

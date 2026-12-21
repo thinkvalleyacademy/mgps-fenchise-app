@@ -34,6 +34,7 @@ public class FileStorageController {
      * accepts a pre-existing fileUrl string) to obtain a real stored reference.
      */
     @PostMapping("/upload")
+    @org.springframework.security.access.prepost.PreAuthorize("hasAnyAuthority('STUDENT_MANAGE', 'STAFF_MANAGE', 'ACADEMIC_MANAGE')")
     public ResponseEntity<ApiResponse<?>> upload(@RequestParam UUID schoolId,
                                                  @RequestParam String category,
                                                  @RequestParam("file") MultipartFile file) {

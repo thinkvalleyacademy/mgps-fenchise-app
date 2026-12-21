@@ -1,3 +1,4 @@
+import MaskedPhone from './ui/MaskedPhone';
 import { useEffect, useState } from 'react';
 import {
   fetchAcademicYears,
@@ -190,7 +191,7 @@ ${row('Conduct', 'Good')}
               <tbody>
                 <tr><th>Date of birth</th><td>{student.dateOfBirth ?? '-'}</td></tr>
                 <tr><th>Gender</th><td>{student.gender ?? '-'}</td></tr>
-                <tr><th>Parent</th><td>{student.parentName ?? '-'} {student.parentPhone ? `· ${student.parentPhone}` : ''}</td></tr>
+                <tr><th>Parent</th><td>{student.parentName ?? '-'} {student.parentPhone && <>· <MaskedPhone studentId={studentId} phone={student.parentPhone} /></>}</td></tr>
                 <tr><th>Email</th><td>{student.email ?? '-'}</td></tr>
                 <tr><th>Address</th><td>{student.address ?? '-'}</td></tr>
                 <tr><th>Medical notes</th><td>{student.medicalInfo ?? '-'}</td></tr>

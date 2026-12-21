@@ -142,8 +142,9 @@ export default function FranchiseDashboard({ schools, onOpen }: { schools: Schoo
               {latest.map((e) => (
                 <div key={e.id}>
                   <div style={{ minWidth: 0 }}>
-                    <div>{e.fullName}</div>
-                    <div className="sub">{e.studentClass} · {e.mobileNumber}</div>
+                    {/* Head office overview: no names or numbers here; they are in Enquiries for follow-up. */}
+                    <div>Enquiry{e.studentClass ? ` for ${e.studentClass}` : ''}</div>
+                    <div className="sub">{(e.status ?? 'NEW').replace('_', ' ').toLowerCase()}</div>
                   </div>
                   <span className="sub">{new Date(e.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>
                 </div>

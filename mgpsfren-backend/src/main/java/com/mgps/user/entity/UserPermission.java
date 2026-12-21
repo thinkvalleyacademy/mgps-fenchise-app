@@ -28,10 +28,14 @@ public enum UserPermission {
     STAFF_MANAGE,
     FEE_MANAGE,
     EXAM_MANAGE,
+    /** Enter marks and write progress reports for exams in the caller's own classes. */
+    EXAM_MARKS,
     COMMUNICATION_MANAGE,
     CURRICULUM_VIEW,
     CURRICULUM_MANAGE,
     AUTH_REFRESH_TOKEN,
     AUTH_LOGOUT,
-    PERMISSION_VIEW
+    PERMISSION_VIEW,
+    /** Lists of individual children (dues, low attendance) and revealing a parent's full phone number. */
+    PERSONAL_DATA_VIEW
 }

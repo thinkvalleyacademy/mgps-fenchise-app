@@ -126,6 +126,17 @@ type ApiResponse<T> = {
   data?: T;
 };
 
+/** The API wraps errors as {"message": "..."}; show that sentence, not the raw JSON. */
+function errorMessage(text: string, status: number): string {
+  try {
+    const body = JSON.parse(text);
+    const message = body?.message || body?.error?.message || (typeof body?.error === 'string' ? body.error : null);
+    if (typeof message === 'string' && message.trim()) return message;
+  } catch { /* not JSON */ }
+  if (status === 403) return 'You don’t have permission to do that.';
+  return text && text.length < 300 ? text : `Something went wrong (error ${status}). Please try again.`;
+}
+
 function unwrapResponse<T>(payload: ApiResponse<T> | T): T {
   if (payload && typeof payload === 'object' && 'data' in payload) {
     return (payload as ApiResponse<T>).data as T;
@@ -163,7 +174,7 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
   if (!response.ok) {
     const text = await response.text();
-    throw new Error(text || `Request failed with status ${response.status}`);
+    throw new Error(errorMessage(text, response.status));
   }
 
   return unwrapResponse<T>(await response.json());
@@ -278,6 +289,38 @@ export async function updateUser(userId: string, payload: any): Promise<AuthProf
 
 export async function updateUserStatus(userId: string, payload: { schoolId?: string; status: string }): Promise<AuthProfile> {
   return request(`/users/${userId}/status`, { method: 'PATCH', body: JSON.stringify(payload) });
+}
+
+// Personal data: phones arrive masked. Office roles may reveal one child's contact; each reveal is logged.
+let personalDataAllowed = false;
+export function setPersonalDataAllowed(allowed: boolean) { personalDataAllowed = allowed; }
+export function canSeePersonalData(): boolean { return personalDataAllowed; }
+
+export async function revealStudentContact(studentId: string): Promise<{ parentName?: string | null; parentPhone?: string | null; phone?: string | null }> {
+  return request(`/students/${studentId}/contact`);
+}
+
+// Passwords: people choose their own. Admins share a one-time set-password link.
+export type PasswordLink = { token: string; expiresAt: string; firstName?: string; email?: string };
+
+export function passwordLinkUrl(token: string): string {
+  return `${window.location.origin}/set-password?token=${encodeURIComponent(token)}`;
+}
+
+export async function createPasswordLink(userId: string, schoolId: string): Promise<PasswordLink> {
+  return request(`/users/${userId}/password-link?schoolId=${schoolId}`, { method: 'POST' });
+}
+
+export async function checkPasswordLink(token: string): Promise<{ valid: boolean; firstName?: string | null; reason?: string | null }> {
+  return request('/auth/password/link-status', { method: 'POST', body: JSON.stringify({ token }) });
+}
+
+export async function setPasswordWithLink(token: string, newPassword: string): Promise<void> {
+  return request('/auth/password/set', { method: 'POST', body: JSON.stringify({ token, newPassword }) });
+}
+
+export async function changeOwnPassword(currentPassword: string, newPassword: string): Promise<void> {
+  return request('/auth/password/change', { method: 'POST', body: JSON.stringify({ currentPassword, newPassword }) });
 }
 
 export async function deleteUser(userId: string, schoolId?: string): Promise<void> {
@@ -813,11 +856,15 @@ export type ClassFeeRow = { classId: string; className: string; students: number
 export type FeeReport = {
   academicYearId?: string | null; academicYearName?: string | null; expected: number; collected: number; discounted: number;
   fines: number; outstanding: number; studentsWithDues: number; classes: ClassFeeRow[]; dues: FeeDueRow[];
+  /** The caller may not see individual children; `dues` is empty. */
+  individualsHidden?: boolean;
 };
 export type ClassAttendanceSummary = { classId: string; className: string; students: number; daysMarked: number; present: number; absent: number; leave: number; attendancePercent: number };
 export type StudentAttendanceSummary = { studentId: string; studentName: string; admissionNumber?: string | null; className: string; parentPhone?: string | null; present: number; absent: number; leave: number; attendancePercent: number };
 export type DayAttendance = { date: string; present: number; absent: number; leave: number; attendancePercent: number };
-export type AttendanceReport = { from: string; to: string; threshold: number; overallPercent: number; classes: ClassAttendanceSummary[]; lowAttendance: StudentAttendanceSummary[]; days?: DayAttendance[] };
+export type AttendanceReport = { from: string; to: string; threshold: number; overallPercent: number; classes: ClassAttendanceSummary[]; lowAttendance: StudentAttendanceSummary[]; days?: DayAttendance[];
+  /** The caller may not see individual children; `lowAttendance` is empty. */
+  individualsHidden?: boolean; lowAttendanceCount?: number };
 export type FranchiseSchoolRow = {
   schoolId: string; schoolName: string; city?: string | null; status?: string | null; planName?: string | null; activeStudents: number;
   feeCollected: number; feeOutstanding: number; attendancePercent30d?: number | null; error?: string | null;

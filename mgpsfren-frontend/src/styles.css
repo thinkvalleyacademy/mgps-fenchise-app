@@ -189,6 +189,7 @@ a { color: var(--accent); }
 .primary.small, .secondary.small { padding: 6px 11px; font-size: 0.84rem; }
 .danger-button { border: 1px solid rgba(180, 35, 36, 0.35); background: var(--surface); color: var(--critical-text); }
 .button-link { text-decoration: none; }
+a.secondary, a.primary { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
 .actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
 
 /* ------------------------------------------------------------- Forms */
@@ -208,6 +209,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--surface-3
 .form-grid label select { padding: 9px 12px; font-size: 0.92rem; }
 .error, .error-text { color: var(--critical-text) !important; }
 .error { border: 1px solid rgba(180, 35, 36, 0.25); background: var(--critical-soft); border-radius: var(--radius-sm); padding: 10px 14px; margin: 12px 0 0; }
+.notice { border: 1px solid rgba(138, 90, 0, 0.25); background: var(--warning-soft); border-radius: var(--radius-sm); padding: 10px 14px; color: var(--text); }
 
 .plan-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .plan-option { border-radius: var(--radius); padding: 14px; text-align: left; background: var(--surface); border: 1px solid var(--border); color: var(--text); display: grid; gap: 4px; min-height: 110px; }
@@ -846,6 +848,9 @@ html { -webkit-text-size-adjust: 100%; }
   table[data-stack] td:first-child::before { content: none; }
   table[data-stack] td:first-child > * { max-width: none; }
   table[data-stack] td:empty { display: none; }
+  /* A cell with several buttons (row actions): label on its own line, buttons wrap below it. */
+  table[data-stack] td:has(> button + button), table[data-stack] td:has(> a + button) { flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
+  table[data-stack] td:has(> button + button)::before, table[data-stack] td:has(> a + button)::before { flex-basis: 100%; }
   table[data-stack] td input:not([type=checkbox]), table[data-stack] td select { max-width: 60%; }
   table[data-stack] .inline-meter { width: 60%; }
   table[data-stack] tfoot tr { background: var(--surface-2); }

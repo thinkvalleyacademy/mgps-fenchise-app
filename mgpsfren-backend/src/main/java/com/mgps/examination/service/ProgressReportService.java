@@ -83,6 +83,7 @@ public class ProgressReportService {
             throw new BusinessLogicException("Report body is required");
         }
         Exam exam = getAccessibleExam(examId);
+        ExamService.assertOpenForMarks(exam);
         Student student = studentRepository.findById(studentId)
             .orElseThrow(() -> new ResourceNotFoundException("Student not found"));
         if (exam.getSchoolId() != null && !exam.getSchoolId().equals(student.getSchoolId())) {

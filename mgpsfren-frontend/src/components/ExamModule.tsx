@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { jsPDF } from 'jspdf';
 import { Check, CheckCircle2, Download, FilePlus2, Plus, RotateCcw, Save, ChevronRight, Trophy, Users, Sigma, NotebookPen } from 'lucide-react';
 import { printAccentRgb } from '../theme';
@@ -49,7 +49,7 @@ function StatusPill({ status }: { status: ExamSummary['status'] }) {
   return <span className={`status-pill ${cls}`}>{label}</span>;
 }
 
-export default function ExamModule({ schoolId, schoolName }: { schoolId: string; schoolName?: string }) {
+export default function ExamModule({ schoolId, schoolName, canManage = false }: { schoolId: string; schoolName?: string; canManage?: boolean }) {
   const [classes, setClasses] = useState<any[]>([]);
   const [classId, setClassId] = useState(() => sessionStorage.getItem('mgps-exam-class') || '');
   const [exams, setExams] = useState<ExamSummary[]>([]);
@@ -110,7 +110,7 @@ export default function ExamModule({ schoolId, schoolName }: { schoolId: string;
               {classes.map((c) => <option key={c.classId} value={c.classId}>{c.name}</option>)}
             </select>
           </label>
-          <button type="button" className="secondary" onClick={() => setShowNewExam(true)} disabled={!classId}><Plus size={16} aria-hidden /> New exam</button>
+          {canManage && <button type="button" className="secondary" onClick={() => setShowNewExam(true)} disabled={!classId}><Plus size={16} aria-hidden /> New exam</button>}
         </div>
         {classExams.length > 0 && (
           <div className="exam-cards" role="listbox" aria-label="Exams">
@@ -140,8 +140,10 @@ export default function ExamModule({ schoolId, schoolName }: { schoolId: string;
       {!exam && classExams.length === 0 && classId && (
         <div className="empty-state">
           <strong>No exams for {className} yet.</strong>
-          Create one to write progress reports and record marks.
-          <div style={{ marginTop: 12 }}><button type="button" className="primary" onClick={() => setShowNewExam(true)}><FilePlus2 size={16} aria-hidden /> New exam</button></div>
+          {canManage ? <>
+            Create one to write progress reports and record marks.
+            <div style={{ marginTop: 12 }}><button type="button" className="primary" onClick={() => setShowNewExam(true)}><FilePlus2 size={16} aria-hidden /> New exam</button></div>
+          </> : 'The school admin sets up exams. Once one is created you can write progress reports and enter marks here.'}
         </div>
       )}
 
@@ -153,16 +155,25 @@ export default function ExamModule({ schoolId, schoolName }: { schoolId: string;
                 <button key={t} type="button" role="tab" aria-selected={tab === t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>{label}</button>
               ))}
             </div>
-            {exam.status === 'SCHEDULED' && <button type="button" className="secondary" onClick={() => changeStatus('COMPLETED')}><CheckCircle2 size={16} aria-hidden /> Mark exam completed</button>}
-            {exam.status === 'COMPLETED' && <button type="button" className="secondary" onClick={() => changeStatus('SCHEDULED')}><RotateCcw size={16} aria-hidden /> Reopen exam</button>}
+            {canManage && exam.status === 'SCHEDULED' && <button type="button" className="secondary" onClick={() => changeStatus('COMPLETED')}><CheckCircle2 size={16} aria-hidden /> Mark exam completed</button>}
+            {canManage && exam.status === 'COMPLETED' && <button type="button" className="secondary" onClick={() => changeStatus('SCHEDULED')}><RotateCcw size={16} aria-hidden /> Reopen exam</button>}
           </div>
+
+          {exam.status !== 'SCHEDULED' && (
+            <p className="notice" role="status" style={{ margin: 0 }}>
+              {exam.status === 'COMPLETED'
+                ? (canManage ? 'This exam is completed, so marks and progress reports are locked. Reopen it to make a correction.'
+                  : 'This exam is completed, so marks and progress reports are locked. Ask the school admin to reopen it if something needs correcting.')
+                : 'This exam was cancelled, so marks and progress reports can’t be changed.'}
+            </p>
+          )}
 
           {students.length === 0 ? (
             <div className="empty-state"><strong>No children in this class.</strong>Put children in this class from Student Management.</div>
           ) : tab === 'progress' ? (
             <ProgressReportsTab exam={exam} students={students} onError={setError} />
           ) : tab === 'marks' ? (
-            <MarksTab exam={exam} classId={classId} students={students} onError={setError} />
+            <MarksTab exam={exam} classId={classId} students={students} canManage={canManage} onError={setError} />
           ) : (
             <ResultsTab exam={exam} classId={classId} className={className} schoolName={schoolName} students={students} onError={setError} />
           )}
@@ -231,6 +242,7 @@ function NewExamDialog({ schoolId, classId, className, onCreated, onClose }: {
 /* ------------------------------------------------------------------ Progress reports */
 
 function ProgressReportsTab({ exam, students, onError }: { exam: ExamSummary; students: any[]; onError: (m: string) => void }) {
+  const locked = exam.status !== 'SCHEDULED';
   const [template, setTemplate] = useState<{ skillAreas: string[]; ratingScale: string[] }>({ skillAreas: [], ratingScale: [] });
   const [reports, setReports] = useState<Record<string, ProgressReport>>({});
   const [studentId, setStudentId] = useState('');
@@ -246,11 +258,16 @@ function ProgressReportsTab({ exam, students, onError }: { exam: ExamSummary; st
       .catch((e) => onError(e.message));
   }, [exam.examId]);
 
-  useEffect(() => {
-    if (!studentId && students.length > 0) {
-      setStudentId((students.find((s) => !reports[s.studentId]) ?? students[0]).studentId);
+  // Open on the class list: no child's report is shown until someone picks a child.
+  const formRef = useRef<HTMLElement | null>(null);
+  function pick(id: string) {
+    setStudentId(id);
+    // On phones the form sits below the list; bring it into view.
+    if (window.matchMedia('(max-width: 900px)').matches) {
+      setTimeout(() => formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
     }
-  }, [students, studentId, reports]);
+  }
+  const firstTodo = students.find((s) => !reports[s.studentId]);
 
   useEffect(() => {
     const existing = reports[studentId];
@@ -309,7 +326,7 @@ function ProgressReportsTab({ exam, students, onError }: { exam: ExamSummary; st
             const done = !!reports[s.studentId];
             return (
               <li key={s.studentId}>
-                <button type="button" className={`roster-item ${s.studentId === studentId ? 'on' : ''}`} onClick={() => setStudentId(s.studentId)}>
+                <button type="button" className={`roster-item ${s.studentId === studentId ? 'on' : ''}`} onClick={() => pick(s.studentId)}>
                   <span className={`avatar ${done ? 'done' : ''}`} aria-hidden>{done ? <Check size={15} /> : initials(s.firstName, s.lastName)}</span>
                   <span className="roster-name">{studentName(s)}</span>
                   <span className={done ? 'amount-ok' : 'muted'} style={{ fontSize: '0.78rem' }}>{done ? 'Done' : 'To do'}</span>
@@ -320,7 +337,18 @@ function ProgressReportsTab({ exam, students, onError }: { exam: ExamSummary; st
         </ul>
       </section>
 
-      <section className="card exam-form">
+      <section className="card exam-form" ref={formRef}>
+        {!student && (
+          <div className="empty-state" style={{ margin: 0 }}>
+            <strong>Pick a child from the list</strong>
+            {firstTodo ? 'Their report opens here. Reports still to write are marked “To do”.' : 'Every report for this exam is written. Pick a child to read or change theirs.'}
+            {firstTodo && !locked && (
+              <div style={{ marginTop: 12 }}>
+                <button type="button" className="primary" onClick={() => pick(firstTodo.studentId)}>Start with {studentName(firstTodo)}</button>
+              </div>
+            )}
+          </div>
+        )}
         {student && (
           <>
             <div className="student-head" style={{ marginBottom: 4 }}>
@@ -336,7 +364,7 @@ function ProgressReportsTab({ exam, students, onError }: { exam: ExamSummary; st
                   <span className="rating-area">{area}</span>
                   <div className="chips" role="radiogroup" aria-label={area}>
                     {template.ratingScale.map((r) => (
-                      <button key={r} type="button" role="radio" aria-checked={ratings[area] === r}
+                      <button key={r} type="button" role="radio" disabled={locked} aria-checked={ratings[area] === r}
                         className={`chip ${ratings[area] === r ? 'on' : ''}`}
                         onClick={() => setRatings((cur) => ({ ...cur, [area]: cur[area] === r ? '' : r }))}>{r}</button>
                     ))}
@@ -345,13 +373,13 @@ function ProgressReportsTab({ exam, students, onError }: { exam: ExamSummary; st
               ))}
             </div>
             <label className="field" style={{ marginTop: 6 }}>Teacher’s remarks
-              <textarea rows={4} value={remarks} placeholder="Strengths, interests and what to work on next" onChange={(e) => setRemarks(e.target.value)} />
+              <textarea rows={4} disabled={locked} value={remarks} placeholder="Strengths, interests and what to work on next" onChange={(e) => setRemarks(e.target.value)} />
             </label>
             <div className="actions" style={{ marginTop: 4, alignItems: 'center', justifyContent: 'flex-start' }}>
-              <button type="button" className="primary" disabled={saving || !studentId} onClick={() => save(true)}>
+              <button type="button" className="primary" disabled={locked || saving || !studentId} onClick={() => save(true)}>
                 {saving ? 'Saving…' : <>Save and next <ChevronRight size={16} aria-hidden /></>}
               </button>
-              <button type="button" className="secondary" disabled={saving || !studentId} onClick={() => save(false)}><Save size={16} aria-hidden /> Save</button>
+              <button type="button" className="secondary" disabled={locked || saving || !studentId} onClick={() => save(false)}><Save size={16} aria-hidden /> Save</button>
               {message && <span className="amount-ok" style={{ fontSize: '0.86rem' }}>{message}</span>}
             </div>
           </>
@@ -365,7 +393,8 @@ function ProgressReportsTab({ exam, students, onError }: { exam: ExamSummary; st
 
 type MarkDraft = { marks: string; absent: boolean; remarks: string };
 
-function MarksTab({ exam, classId, students, onError }: { exam: ExamSummary; classId: string; students: any[]; onError: (m: string) => void }) {
+function MarksTab({ exam, classId, students, canManage, onError }: { exam: ExamSummary; classId: string; students: any[]; canManage: boolean; onError: (m: string) => void }) {
+  const locked = exam.status !== 'SCHEDULED';
   const [papers, setPapers] = useState<ExamPaper[]>([]);
   const [subjects, setSubjects] = useState<any[]>([]);
   const [paperId, setPaperId] = useState('');
@@ -439,7 +468,7 @@ function MarksTab({ exam, classId, students, onError }: { exam: ExamSummary; cla
             <strong>{subjectName(p.subjectId)}</strong><span>{fmt(p.examDate)} · out of {p.maxMarks}</span>
           </button>
         ))}
-        <button type="button" className="chip paper-chip add" onClick={() => setShowPaperForm(true)}><Plus size={14} aria-hidden /> Add a paper</button>
+        {canManage && !locked && <button type="button" className="chip paper-chip add" onClick={() => setShowPaperForm(true)}><Plus size={14} aria-hidden /> Add a paper</button>}
       </div>
 
       {showPaperForm && (
@@ -476,7 +505,7 @@ function MarksTab({ exam, classId, students, onError }: { exam: ExamSummary; cla
                         <td><span className="cell-person"><span className="avatar" aria-hidden>{initials(s.firstName, s.lastName)}</span><strong>{studentName(s)}</strong></span></td>
                         <td>
                           <span className="mark-cell">
-                            <input type="number" inputMode="decimal" min="0" max={max} step="0.5" value={m.absent ? '' : m.marks} disabled={m.absent}
+                            <input type="number" inputMode="decimal" min="0" max={max} step="0.5" value={m.absent ? '' : m.marks} disabled={locked || m.absent}
                               className={bad ? 'invalid' : ''} aria-invalid={bad} aria-label={`Marks for ${studentName(s)}`}
                               onChange={(e) => set({ marks: e.target.value })} />
                             {pctVal != null && <span className="muted">{pctVal}%</span>}
@@ -484,11 +513,11 @@ function MarksTab({ exam, classId, students, onError }: { exam: ExamSummary; cla
                           </span>
                         </td>
                         <td>
-                          <button type="button" className={`chip ${m.absent ? 'on absent-chip' : ''}`} aria-pressed={m.absent} onClick={() => set({ absent: !m.absent })}>
+                          <button type="button" className={`chip ${m.absent ? 'on absent-chip' : ''}`} disabled={locked} aria-pressed={m.absent} onClick={() => set({ absent: !m.absent })}>
                             {m.absent ? 'Absent' : 'Present'}
                           </button>
                         </td>
-                        <td><input value={m.remarks} placeholder="Optional" onChange={(e) => set({ remarks: e.target.value })} aria-label={`Remark for ${studentName(s)}`} /></td>
+                        <td><input disabled={locked} value={m.remarks} placeholder="Optional" onChange={(e) => set({ remarks: e.target.value })} aria-label={`Remark for ${studentName(s)}`} /></td>
                       </tr>
                     );
                   })}
@@ -497,15 +526,15 @@ function MarksTab({ exam, classId, students, onError }: { exam: ExamSummary; cla
             </div>
           </section>
 
-          <div className="save-bar">
+          {!locked && <div className="save-bar">
             <span className="save-bar-msg">
               {message ? <span className="amount-ok">{message}</span>
                 : invalidCount > 0 ? <span className="amount-due">{invalidCount} mark{invalidCount === 1 ? '' : 's'} out of range</span>
                 : changed > 0 ? <><strong>{changed}</strong> unsaved change{changed === 1 ? '' : 's'}</>
                 : <span className="muted">{subjectName(paper.subjectId)} · all saved</span>}
             </span>
-            <button type="button" className="primary" onClick={save} disabled={saving || changed === 0}><Save size={16} aria-hidden /> {saving ? 'Saving…' : 'Save marks'}</button>
-          </div>
+            <button type="button" className="primary" onClick={save} disabled={locked || saving || changed === 0}><Save size={16} aria-hidden /> {saving ? 'Saving…' : 'Save marks'}</button>
+          </div>}
         </>
       )}
     </div>

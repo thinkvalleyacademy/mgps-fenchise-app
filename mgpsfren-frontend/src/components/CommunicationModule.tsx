@@ -26,7 +26,15 @@ function formatDate(iso?: string | null): string {
   return d.toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 }
 
-export default function CommunicationModule({ schoolId, canPost, canRunAlerts = false }: { schoolId: string; canPost: boolean; canRunAlerts?: boolean }) {
+/** Teachers post to the parents of their own classes; admins and principals can post school-wide. */
+const CLASS_AUDIENCES = [
+  { value: 'PARENT', label: 'Parents of the class' },
+  { value: '', label: 'Everyone in the class' }
+];
+
+export default function CommunicationModule({ schoolId, canPost, canRunAlerts = false, schoolWide = false, currentUserId }: {
+  schoolId: string; canPost: boolean; canRunAlerts?: boolean; schoolWide?: boolean; currentUserId?: string;
+}) {
   const [alertSummary, setAlertSummary] = useState<string | null>(null);
   const [runningAlerts, setRunningAlerts] = useState(false);
 
@@ -58,7 +66,10 @@ export default function CommunicationModule({ schoolId, canPost, canRunAlerts = 
   useEffect(() => {
     fetchAnnouncements(schoolId).then(setAnnouncements).catch((e) => setError(e.message));
     fetchMyNotifications().then(setInbox).catch(() => setInbox([]));
-    if (canPost) fetchVisibleClasses(schoolId).then(setClasses).catch(() => setClasses([]));
+    if (canPost) fetchVisibleClasses(schoolId).then((list) => {
+      setClasses(list);
+      if (!schoolWide) setForm((f) => (f.classId ? f : { ...f, audienceRole: 'PARENT', classId: list[0]?.classId ?? '' }));
+    }).catch(() => setClasses([]));
   }, [schoolId, canPost]);
 
   const className = (id?: string | null) => classes.find((c) => c.classId === id)?.name;
@@ -83,7 +94,7 @@ export default function CommunicationModule({ schoolId, canPost, canRunAlerts = 
         expiresAt: form.expiresOn ? `${form.expiresOn}T23:59:59` : undefined
       });
       setAnnouncements((list) => [created, ...list]);
-      setForm({ title: '', body: '', audienceRole: '', classId: '', expiresOn: '' });
+      setForm((f) => ({ title: '', body: '', expiresOn: '', audienceRole: schoolWide ? '' : f.audienceRole, classId: schoolWide ? '' : f.classId }));
       setShowForm(false);
     } catch (err: any) {
       setError(err.message || 'Could not post announcement');
@@ -149,12 +160,13 @@ export default function CommunicationModule({ schoolId, canPost, canRunAlerts = 
             <label className="full">Message <textarea rows={4} value={form.body} onChange={(e) => setForm({ ...form, body: e.target.value })} required /></label>
             <label>Send to
               <select value={form.audienceRole} onChange={(e) => setForm({ ...form, audienceRole: e.target.value })}>
-                {AUDIENCES.map((a) => <option key={a.value} value={a.value}>{a.label}</option>)}
+                {(schoolWide ? AUDIENCES : CLASS_AUDIENCES).map((a) => <option key={a.value} value={a.value}>{a.label}</option>)}
               </select>
             </label>
-            <label>Class (optional)
-              <select value={form.classId} onChange={(e) => setForm({ ...form, classId: e.target.value })}>
-                <option value="">All classes</option>
+            <label>{schoolWide ? 'Class (optional)' : 'Class'}
+              <select value={form.classId} onChange={(e) => setForm({ ...form, classId: e.target.value })} required={!schoolWide}>
+                {schoolWide && <option value="">All classes</option>}
+                {!schoolWide && classes.length === 0 && <option value="">No classes assigned to you</option>}
                 {classes.map((c) => <option key={c.classId} value={c.classId}>{c.name}</option>)}
               </select>
             </label>
@@ -179,7 +191,7 @@ export default function CommunicationModule({ schoolId, canPost, canRunAlerts = 
                 <div className="announcement-foot">
                   <span className="badge">{audienceLabel(a)}</span>
                   {a.expiresAt && <span className="hint">Until {formatDate(a.expiresAt)}</span>}
-                  {canPost && <button className="secondary" onClick={() => remove(a.announcementId)}>Delete</button>}
+                  {canPost && (schoolWide || (currentUserId && a.createdBy === currentUserId)) && <button className="secondary" onClick={() => remove(a.announcementId)}>Delete</button>}
                 </div>
               </article>
             ))}

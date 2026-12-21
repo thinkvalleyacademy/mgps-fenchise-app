@@ -9,6 +9,7 @@ import com.mgps.user.dto.UserDtos.RefreshRequest;
 import com.mgps.user.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -24,7 +25,9 @@ public class AuthController {
         this.userService = userService;
     }
 
+    /** Creating accounts is an admin action, never self-service: same permission as POST /users. */
     @PostMapping("/register")
+    @PreAuthorize("hasAuthority('USER_CREATE')")
     public ResponseEntity<ApiResponse<?>> register(@RequestBody RegisterUserRequest request) {
         AuthResponse response = userService.registerUser(request);
         return ResponseEntity.status(HttpStatus.CREATED)

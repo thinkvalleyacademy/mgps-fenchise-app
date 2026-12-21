@@ -74,6 +74,7 @@ public class MarksService {
             .orElseThrow(() -> new ResourceNotFoundException("Exam not found"));
         tenantGuard.assertSchoolAccessible(exam.getSchoolId());
         assertClassInScope(exam.getClassId());
+        ExamService.assertOpenForMarks(exam);
 
         List<ExamMarkResponse> results = new ArrayList<>();
         for (MarkEntryItem item : request.getEntries()) {
