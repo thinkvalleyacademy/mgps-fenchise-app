@@ -78,19 +78,6 @@ public class ActivityLogService {
      * Recent activity with optional filters, newest first. {@code action} matches as a
      * case-insensitive prefix (e.g. "USER_" for all user events).
      */
-    /** Logs for a fixed set of branches (a regional manager's); none when the set is empty. */
-    public List<ActivityLogRecord> search(java.util.Collection<UUID> schoolIds, String action, int limit) {
-        if (schoolIds.isEmpty()) {
-            return List.of();
-        }
-        List<ActivityLogRecord> all = new java.util.ArrayList<>();
-        for (UUID id : schoolIds) {
-            all.addAll(search(id, action, limit));
-        }
-        all.sort(java.util.Comparator.comparing(ActivityLogRecord::createdAt).reversed());
-        return all.size() > limit ? all.subList(0, Math.max(1, Math.min(limit, 500))) : all;
-    }
-
     public List<ActivityLogRecord> search(UUID schoolId, String action, int limit) {
         ensureTable();
         int safeLimit = Math.max(1, Math.min(limit, 500));
