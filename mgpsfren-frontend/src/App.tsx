@@ -19,6 +19,7 @@ import ReportsModule from './components/ReportsModule';
 import FranchiseDashboard from './components/FranchiseDashboard';
 import TeacherTodayDashboard from './components/TeacherTodayDashboard';
 import ImportStudentsDialog from './components/students/ImportStudentsDialog';
+import StudentForm from './components/students/StudentForm';
 import { ClassScheduleModule } from './components/ClassScheduleModule';
 import TimetableUploadsModule from './components/TimetableUploadsModule';
 import SchoolThemeCard from './components/SchoolThemeCard';
@@ -1455,128 +1456,42 @@ function TenantDashboardCards({ dashboard }: { dashboard?: TenantSchoolOverview[
 }
 
 function StudentManagementModule({ schoolId, school }: { schoolId: string; school?: TenantSchoolOverview['school'] | null }) {
-  const [studentToDelete, setStudentToDelete] = useState<any | null>(null);
+  const [students, setStudents] = useState<any[]>([]);
+  const [classes, setClasses] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
   const [studentsError, setStudentsError] = useState<string | null>(null);
+  const [studentToDelete, setStudentToDelete] = useState<any | null>(null);
+  const [profileStudent, setProfileStudent] = useState<any | null>(null);
+  // null = closed, '' = new admission, an id = editing that child
+  const [formFor, setFormFor] = useState<string | null>(null);
+  const [importing, setImporting] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+
   function loadStudents() {
     setLoading(true);
     setStudentsError(null);
-    fetchStudents(schoolId)
-      .then(setStudents)
-      .catch((e) => setStudentsError(e instanceof Error ? e.message : 'Could not load students'))
+    return fetchStudents(schoolId)
+      .then((list) => { setStudents(list); return list; })
+      .catch((e) => { setStudentsError(e instanceof Error ? e.message : 'Could not load students'); return [] as any[]; })
       .finally(() => setLoading(false));
   }
-  const [profileStudent, setProfileStudent] = useState<any | null>(null);
-  const [students, setStudents] = useState<any[]>([]);
-  const [classes, setClasses] = useState<any[]>([]);
-  const [sections, setSections] = useState<any[]>([]);
-  const [availableFees, setAvailableFees] = useState<any[]>([]);
-  const [selectedFeeIds, setSelectedFeeIds] = useState<string[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [showForm, setShowForm] = useState(false);
-  const [importing, setImporting] = useState(false);
-  const [notice, setNotice] = useState<string | null>(null);
-  const [editingStudentId, setEditingStudentId] = useState<string | null>(null);
-  const [form, setForm] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    phone: '',
-    classId: '',
-    sectionId: ''
-  });
 
   useEffect(() => {
     loadStudents();
-    fetchClasses(schoolId).then(setClasses);
+    fetchClasses(schoolId).then(setClasses).catch(() => setClasses([]));
   }, [schoolId]);
-
-  useEffect(() => {
-    if (form.classId) {
-      fetchSections(form.classId).then(setSections);
-      fetchAcademicYears(schoolId).then(years => {
-        const activeYear = years.find(y => y.isActive);
-        if (activeYear) {
-          fetchFeeStructures(schoolId, activeYear.yearId).then(structures => {
-            const classFees = structures.filter((s: any) => s.classId === null || s.classId === form.classId);
-            setAvailableFees(classFees);
-            setSelectedFeeIds(classFees.filter((s: any) => s.isDefault).map((s: any) => s.id));
-          });
-        } else {
-          setAvailableFees([]);
-          setSelectedFeeIds([]);
-        }
-      });
-    } else {
-      setSections([]);
-      setAvailableFees([]);
-      setSelectedFeeIds([]);
-    }
-  }, [form.classId, schoolId]);
-
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    try {
-      if (editingStudentId) {
-        await updateStudent(editingStudentId, {
-          firstName: form.firstName,
-          lastName: form.lastName,
-          email: form.email,
-          phone: form.phone
-        });
-      } else {
-        await admitStudent({
-          ...form,
-          schoolId,
-          feeStructureIds: selectedFeeIds
-        });
-      }
-
-      setShowForm(false);
-      resetStudentForm();
-      setSelectedFeeIds([]);
-      fetchStudents(schoolId).then(setStudents);
-    } catch (err) {
-      alert(err instanceof Error ? err.message : 'Failed to save student');
-    }
-  }
-
-  function resetStudentForm() {
-    setEditingStudentId(null);
-    setForm({ firstName: '', lastName: '', email: '', phone: '', classId: '', sectionId: '' });
-  }
-
-  function handleEditStudent(student: any) {
-    setEditingStudentId(student.studentId);
-    setShowForm(true);
-    setForm({
-      firstName: student.firstName || '',
-      lastName: student.lastName || '',
-      email: student.email || '',
-      phone: student.phone || '',
-      classId: student.classId || '',
-      sectionId: student.sectionId || ''
-    });
-
-    if (student.classId) {
-      fetchSections(student.classId).then(setSections);
-    }
-  }
 
   async function handleDeleteStudent(studentId: string) {
     await deleteStudent(studentId);
-    fetchStudents(schoolId).then(setStudents);
+    loadStudents();
   }
-
-  const toggleFee = (id: string) => {
-    setSelectedFeeIds(prev => prev.includes(id) ? prev.filter(fid => fid !== id) : [...prev, id]);
-  };
 
   return (
     <section className="module-panel">
       {studentToDelete && (
         <ConfirmDeleteDialog title="Delete this child’s record?" name={`${studentToDelete.firstName} ${studentToDelete.lastName ?? ''}`.trim()}
           onConfirm={() => handleDeleteStudent(studentToDelete.studentId)} onClose={() => setStudentToDelete(null)}>
-          <p style={{ margin: 0 }}>All of <strong>{studentToDelete.firstName} {studentToDelete.lastName}</strong>’s details will be removed. If the child has left the school, use <strong>Profile → Transfer / TC</strong> instead so their history is kept.</p>
+          <p style={{ margin: 0 }}>All of <strong>{studentToDelete.firstName} {studentToDelete.lastName}</strong>’s details will be removed. If the child has left the school, select them and use <strong>Mark as left</strong> instead so their history is kept.</p>
         </ConfirmDeleteDialog>
       )}
       <div className="module-header">
@@ -1586,14 +1501,7 @@ function StudentManagementModule({ schoolId, school }: { schoolId: string; schoo
         </div>
         <div className="actions" style={{ margin: 0 }}>
           <button className="secondary small" type="button" onClick={() => setImporting(true)}>Import from spreadsheet</button>
-          <button className="primary small" onClick={() => {
-            if (showForm) {
-              resetStudentForm();
-              setShowForm(false);
-            } else {
-              setShowForm(true);
-            }
-          }}>{showForm ? 'Cancel' : 'New Admission'}</button>
+          <button className="primary small" type="button" onClick={() => setFormFor('')}>New Admission</button>
         </div>
       </div>
       {notice && <p className="notice" role="status" style={{ marginBottom: 12 }}>{notice} <button type="button" className="link-button" onClick={() => setNotice(null)}>Dismiss</button></p>}
@@ -1601,81 +1509,30 @@ function StudentManagementModule({ schoolId, school }: { schoolId: string; schoo
         <ImportStudentsDialog schoolId={schoolId} onClose={() => setImporting(false)}
           onDone={(message) => { setImporting(false); setNotice(message); loadStudents(); }} />
       )}
-
-      {showForm && (
-        <form onSubmit={handleSubmit} className="card-form-wrap" style={{ marginBottom: 20 }}>
-          <div className="form-grid">
-            <label>First Name <input value={form.firstName} onChange={e => setForm({ ...form, firstName: e.target.value })} required /></label>
-            <label>Last Name <input value={form.lastName} onChange={e => setForm({ ...form, lastName: e.target.value })} required /></label>
-            <label>Email (optional) <input type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} /></label>
-            <label>Phone <input value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} /></label>
-            {!editingStudentId && (
-              <label>Class
-                <select value={form.classId} onChange={e => setForm({ ...form, classId: e.target.value })} required>
-                  <option value="">Select Class</option>
-                  {classes.map(c => <option key={c.classId} value={c.classId}>{c.name}</option>)}
-                </select>
-              </label>
-            )}
-            {!editingStudentId && (
-              <label>Section
-                <select value={form.sectionId} onChange={e => setForm({ ...form, sectionId: e.target.value })} required>
-                  <option value="">Select Section</option>
-                  {sections.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
-                </select>
-              </label>
-            )}
-            {editingStudentId && (
-              <div style={{ gridColumn: '1 / -1', padding: '12px 14px', background: 'var(--surface-2)', borderRadius: 8 }}>
-                <p className="hint">Admission number and class/section cannot be changed from this quick edit form.</p>
-              </div>
-            )}
-          </div>
-
-          {form.classId && availableFees.length > 0 && !editingStudentId && (
-            <div style={{ marginTop: 16 }}>
-              <p className="section-label">Applicable Fees</p>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 10, marginTop: 8 }}>
-                {availableFees.map(fee => (
-                  <label key={fee.id} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: 8, background: 'var(--surface-2)', borderRadius: 4, cursor: 'pointer' }}>
-                    <input type="checkbox" checked={selectedFeeIds.includes(fee.id)} onChange={() => toggleFee(fee.id)} />
-                    <div>
-                      <strong style={{ display: 'block', fontSize: '0.9rem' }}>{fee.feeCategoryName}</strong>
-                      <span className="hint">₹{fee.amount.toLocaleString()}</span>
-                    </div>
-                  </label>
-                ))}
-              </div>
-              <p className="hint" style={{ marginTop: 8 }}>Selected fees will be assigned to the student upon admission. Default fees are pre-selected.</p>
-            </div>
-          )}
-
-          {form.classId && availableFees.length === 0 && (
-              <div style={{ marginTop: 16, padding: 12, background: 'rgba(255,165,0,0.1)', borderRadius: 4, border: '1px solid rgba(255,165,0,0.2)' }}>
-                  <p className="hint" style={{ color: 'var(--gold)' }}>
-                      <strong>Note:</strong> No fee structures found for the selected class in the current active session. 
-                      Please ensure a session is <strong>Activated</strong> in the 'Academic Session' module and fees are defined in 'Fees' &rarr; 'Structure'.
-                  </p>
-              </div>
-          )}
-
-          <button type="submit" className="primary" style={{ marginTop: 24 }}>
-            {editingStudentId ? 'Update Student' : 'Confirm Admission'}
-          </button>
-        </form>
+      {formFor !== null && (
+        <StudentForm schoolId={schoolId} classes={classes} studentId={formFor || undefined} onClose={() => setFormFor(null)}
+          onSaved={(message) => {
+            const edited = formFor;
+            setFormFor(null);
+            setNotice(message);
+            loadStudents().then((list) => {
+              if (edited && profileStudent?.studentId === edited) setProfileStudent(list.find((x: any) => x.studentId === edited) ?? null);
+            });
+          }} />
       )}
 
       <StudentDirectory schoolId={schoolId} students={students} loading={loading} error={studentsError} classes={classes}
-        onRetry={loadStudents} onProfile={setProfileStudent} onEdit={handleEditStudent} onDelete={setStudentToDelete}
-        onChanged={(message) => { if (message) setNotice(message); fetchStudents(schoolId).then(setStudents); }} />
+        onRetry={loadStudents} onProfile={setProfileStudent} onEdit={(s) => setFormFor(s.studentId)} onDelete={setStudentToDelete}
+        onChanged={(message) => { if (message) setNotice(message); loadStudents(); }} />
       {profileStudent && (
         <StudentProfilePanel
           schoolId={schoolId}
           student={profileStudent}
           school={school}
           onClose={() => setProfileStudent(null)}
-          onChanged={() => fetchStudents(schoolId).then((list) => {
-            setStudents(list);
+          onEdit={() => setFormFor(profileStudent.studentId)}
+          onOpenStudent={(id) => { const s = students.find((x) => x.studentId === id); if (s) setProfileStudent(s); }}
+          onChanged={() => loadStudents().then((list) => {
             const fresh = list.find((x: any) => x.studentId === profileStudent.studentId);
             if (fresh) setProfileStudent(fresh);
           })}

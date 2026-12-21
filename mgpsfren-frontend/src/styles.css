@@ -1026,3 +1026,19 @@ html { -webkit-text-size-adjust: 100%; }
 .import-summary { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .import-summary .status-pill { display: inline-flex; gap: 4px; align-items: center; }
 .import-errors { margin: 0; padding-left: 16px; color: var(--warning-ink, #8a5a00); font-size: 0.85rem; }
+
+/* Full child record: admission drawer and profile. */
+.student-form { display: grid; gap: 14px; }
+.student-form fieldset { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px 14px; margin: 0; }
+.student-form legend { padding: 0 6px; font-weight: 650; font-size: 0.9rem; }
+.student-form .full { grid-column: 1 / -1; }
+.student-form .hint { display: block; margin-top: 4px; font-weight: 400; }
+.student-form .check, .fee-picks .check { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.fee-picks { display: grid; gap: 6px; margin-top: 10px; }
+.age-warning { display: grid; gap: 8px; margin: 10px 0 0; }
+.student-head { display: flex; gap: 12px; align-items: center; }
+.student-photo { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.record-table th { width: 38%; font-weight: 600; color: var(--muted); }
+.record-table tr.group-start th, .record-table tr.group-start td { border-top: 2px solid var(--border-strong); }
+.sibling-list { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sibling-list .section-label { flex-basis: 100%; }

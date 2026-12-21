@@ -679,6 +679,19 @@ export async function fetchChildProgress(studentId: string): Promise<PortalProgr
   return request(`/portal/children/${studentId}/progress`);
 }
 
+export type StudentDetails = {
+  parentRelation?: string | null; guardian2Name?: string | null; guardian2Phone?: string | null; guardian2Relation?: string | null;
+  emergencyName?: string | null; emergencyPhone?: string | null; emergencyRelation?: string | null; pickupPeople?: string | null;
+  bloodGroup?: string | null; allergies?: string | null; immunisationStatus?: string | null; immunisationNotes?: string | null;
+  previousSchool?: string | null; transportMode?: string | null; transportRoute?: string | null;
+};
+export type Sibling = { studentId: string; name: string; className?: string; admissionNumber?: string; status?: string };
+
+/** One child with the full record (details and siblings). */
+export async function fetchStudent(studentId: string): Promise<any> {
+  return request(`/students/${studentId}`);
+}
+
 export async function updateStudent(studentId: string, payload: any): Promise<any> {
   return request(`/students/${studentId}`, { method: 'PUT', body: JSON.stringify(payload) });
 }
@@ -707,6 +720,8 @@ export async function applyBulkStudents(body: BulkRequest): Promise<BulkPreview>
 export type ImportRow = {
   firstName?: string; lastName?: string; dateOfBirth?: string; gender?: string; className?: string; sectionName?: string;
   parentName?: string; parentPhone?: string; email?: string; address?: string; medicalInfo?: string;
+  parentRelation?: string; guardian2Name?: string; guardian2Phone?: string; guardian2Relation?: string;
+  emergencyName?: string; emergencyPhone?: string; bloodGroup?: string; allergies?: string; previousSchool?: string; transportMode?: string;
   [extra: string]: string | undefined;
 };
 export type ImportCheck = { row: number; name: string; ok: boolean; errors: string[]; duplicateOf?: string };
@@ -1034,6 +1049,15 @@ export async function uploadStudentDocument(studentId: string, payload: { docume
 }
 
 /** Student documents are private: fetched with the login token and opened as a blob URL. */
+/** A document's file as a local object URL (for showing the child's photo). Revoke it when done. */
+export async function studentDocumentUrl(studentId: string, documentId: string): Promise<string> {
+  const res = await fetch(`${apiBaseUrl}/students/${studentId}/documents/${documentId}/file`, {
+    headers: authToken ? { Authorization: `Bearer ${authToken}` } : {}
+  });
+  if (!res.ok) throw new Error('Could not load the file');
+  return URL.createObjectURL(await res.blob());
+}
+
 export async function openStudentDocument(studentId: string, documentId: string): Promise<void> {
   const win = window.open('', '_blank');
   const res = await fetch(`${apiBaseUrl}/students/${studentId}/documents/${documentId}/file`, {

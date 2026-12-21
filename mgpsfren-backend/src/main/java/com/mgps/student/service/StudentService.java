@@ -89,6 +89,81 @@ public class StudentService {
         this.tenantGuard = tenantGuard != null ? tenantGuard : new TenantGuard();
     }
 
+    @Autowired(required = false)
+    private com.mgps.student.repository.StudentDetailsRepository detailsRepository;
+
+    @jakarta.persistence.PersistenceContext
+    private jakarta.persistence.EntityManager entityManager;
+
+    /**
+     * Admission numbers run in order within each session: ADM/2026-27/0001, 0002, ...
+     * The counter row is bumped atomically, so two admissions at once never share a number.
+     */
+    String nextAdmissionNumber(UUID schoolId, AcademicYear year) {
+        if (entityManager == null || year == null || year.getName() == null) {
+            return randomUnusedNumber(schoolId);
+        }
+        String label = year.getName().trim();
+        for (int attempt = 0; attempt < 50; attempt++) {
+            Number n = (Number) entityManager.createNativeQuery(
+                    "INSERT INTO student_admission_counters (school_id, session_label, last_number) VALUES (:s, :l, 1) "
+                        + "ON CONFLICT (school_id, session_label) DO UPDATE SET last_number = student_admission_counters.last_number + 1 "
+                        + "RETURNING last_number")
+                .setParameter("s", schoolId).setParameter("l", label).getSingleResult();
+            String candidate = String.format("ADM/%s/%04d", label, n.intValue());
+            if (!studentRepository.existsByAdmissionNumber(candidate)) {
+                return candidate;
+            }
+        }
+        return randomUnusedNumber(schoolId);
+    }
+
+    private String randomUnusedNumber(UUID schoolId) {
+        String n = generateAdmissionNumber(schoolId);
+        while (studentRepository.existsByAdmissionNumber(n)) n = generateAdmissionNumber(schoolId);
+        return n;
+    }
+
+    /** Normalised to 10 digits where it is an Indian mobile number, so siblings match. */
+    static String cleanPhone(String v) {
+        if (v == null || com.mgps.privacy.PersonalData.isMasked(v)) return v;
+        String d = v.replaceAll("\\D", "");
+        if (d.length() == 12 && d.startsWith("91")) d = d.substring(2);
+        if (d.length() == 11 && d.startsWith("0")) d = d.substring(1);
+        return d.length() == 10 ? d : v.trim();
+    }
+
+    private static com.mgps.student.dto.StudentDetailsDto cleanDetailPhones(com.mgps.student.dto.StudentDetailsDto d) {
+        if (d == null) return null;
+        return new com.mgps.student.dto.StudentDetailsDto(d.parentRelation(), d.guardian2Name(), cleanPhone(d.guardian2Phone()),
+            d.guardian2Relation(), d.emergencyName(), cleanPhone(d.emergencyPhone()), d.emergencyRelation(), d.pickupPeople(),
+            d.bloodGroup(), d.allergies(), d.immunisationStatus(), d.immunisationNotes(), d.previousSchool(), d.transportMode(),
+            d.transportRoute());
+    }
+
+    private void saveDetails(UUID studentId, com.mgps.student.dto.StudentDetailsDto dto) {
+        if (detailsRepository == null || dto == null) return;
+        com.mgps.student.entity.StudentDetails d = detailsRepository.findById(studentId)
+            .orElseGet(() -> new com.mgps.student.entity.StudentDetails(studentId));
+        d.apply(cleanDetailPhones(dto));
+        detailsRepository.save(d);
+    }
+
+    static final java.util.Set<String> BLOOD_GROUPS = java.util.Set.of("A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-");
+
+    private static void validateDetails(com.mgps.student.dto.StudentDetailsDto d) {
+        if (d == null) return;
+        if (d.bloodGroup() != null && !d.bloodGroup().isBlank() && !BLOOD_GROUPS.contains(d.bloodGroup().trim().toUpperCase())) {
+            throw new com.mgps.common.exception.BusinessLogicException("Blood group should be one of A+, A-, B+, B-, AB+, AB-, O+, O-");
+        }
+        for (String phone : new String[] { d.guardian2Phone(), d.emergencyPhone() }) {
+            if (phone != null && !phone.isBlank() && !com.mgps.privacy.PersonalData.isMasked(phone)
+                && cleanPhone(phone).replaceAll("\\D", "").length() < 10) {
+                throw new com.mgps.common.exception.BusinessLogicException("Phone number '" + phone.trim() + "' should have 10 digits");
+            }
+        }
+    }
+
     public StudentResponse admitStudent(StudentAdmissionRequest request) {
         if (request.getSchoolId() == null) {
             throw new com.mgps.common.exception.BusinessLogicException("schoolId is required");
@@ -105,11 +180,22 @@ public class StudentService {
         }
 
         validateAcademicRefs(yearId, request.getClassId(), request.getSectionId(), request.getSchoolId());
-
-        String admissionNumber = generateAdmissionNumber(request.getSchoolId());
-        while (studentRepository.existsByAdmissionNumber(admissionNumber)) {
-            admissionNumber = generateAdmissionNumber(request.getSchoolId());
+        validateDetails(request.getDetails());
+        if (request.getFirstName() == null || request.getFirstName().isBlank()) {
+            throw new com.mgps.common.exception.BusinessLogicException("Enter the child's first name");
         }
+
+        AcademicYear year = academicYearRepository.findById(yearId).orElse(null);
+        AcademicClass joining = academicClassRepository.findById(request.getClassId()).orElse(null);
+        String ageProblem = year == null ? null : ClassLadder.eligibilityProblem(joining, request.getDateOfBirth(), year.getStartDate());
+        if (request.getDateOfBirth() != null && request.getDateOfBirth().isAfter(LocalDate.now())) {
+            throw new com.mgps.common.exception.BusinessLogicException("Date of birth is in the future");
+        }
+        if (ageProblem != null && !Boolean.TRUE.equals(request.getAgeOverride())) {
+            throw new com.mgps.common.exception.BusinessLogicException(ageProblem + ". Check the date of birth, or choose “admit anyway”.");
+        }
+
+        String admissionNumber = nextAdmissionNumber(request.getSchoolId(), year);
 
         Student student = new Student(
             UUID.randomUUID(),
@@ -123,7 +209,7 @@ public class StudentService {
             request.getPhone(),
             request.getAddress(),
             request.getParentName(),
-            request.getParentPhone(),
+            cleanPhone(request.getParentPhone()),
             request.getMedicalInfo(),
             request.getPhotoUrl(),
             yearId,
@@ -137,6 +223,11 @@ public class StudentService {
         );
 
         Student saved = studentRepository.save(student);
+        saveDetails(saved.getId(), request.getDetails());
+        if (ageProblem != null && activityLogService != null) {
+            activityLogService.recordByCurrentUser(saved.getSchoolId(), "ADMISSION_AGE_OVERRIDE", "STUDENT", saved.getId(),
+                java.util.Map.of("admissionNumber", admissionNumber, "reason", ageProblem));
+        }
 
         // --- Automatic Fee Assignment ---
         if (request.getFeeStructureIds() != null && !request.getFeeStructureIds().isEmpty()) {
@@ -155,8 +246,11 @@ public class StudentService {
 
     public StudentResponse updateStudent(UUID studentId, StudentUpdateRequest request) {
         Student student = getStudentEntity(studentId);
+        validateDetails(request.getDetails());
         applyUpdate(student, request);
-        return map(studentRepository.save(student));
+        Student saved = studentRepository.save(student);
+        saveDetails(saved.getId(), request.getDetails());
+        return getStudent(saved.getId());
     }
 
     @org.springframework.beans.factory.annotation.Autowired(required = false)
@@ -186,8 +280,25 @@ public class StudentService {
         return contact;
     }
 
+    /** One child with the full record: details and siblings. */
     public StudentResponse getStudent(UUID studentId) {
-        return map(getStudentEntity(studentId));
+        Student s = getStudentEntity(studentId);
+        StudentResponse r = map(s);
+        if (detailsRepository != null) {
+            com.mgps.student.entity.StudentDetails d = detailsRepository.findById(studentId).orElse(null);
+            r.setDetails(d != null ? d.toDto() : null);
+            java.util.Set<String> phones = new java.util.HashSet<>();
+            if (s.getParentPhone() != null && !s.getParentPhone().isBlank()) phones.add(s.getParentPhone());
+            if (d != null && d.getGuardian2Phone() != null && !d.getGuardian2Phone().isBlank()) phones.add(d.getGuardian2Phone());
+            if (!phones.isEmpty()) {
+                r.setSiblings(studentRepository.findSiblings(s.getSchoolId(), s.getId(), phones).stream()
+                    .map(o -> new Sibling(o.getId(), (o.getFirstName() + " " + (o.getLastName() == null ? "" : o.getLastName())).trim(),
+                        o.getClassId() == null ? null : academicClassRepository.findById(o.getClassId()).map(AcademicClass::getName).orElse(null),
+                        o.getAdmissionNumber(), o.getStatus() == null ? null : o.getStatus().name()))
+                    .toList());
+            }
+        }
+        return r;
     }
 
     public Page<StudentResponse> getStudentsBySchool(UUID schoolId, Pageable pageable) {
@@ -451,7 +562,7 @@ public class StudentService {
         if (request.getPhone() != null && !com.mgps.privacy.PersonalData.isMasked(request.getPhone())) student.setPhone(request.getPhone());
         if (request.getAddress() != null) student.setAddress(request.getAddress());
         if (request.getParentName() != null) student.setParentName(request.getParentName());
-        if (request.getParentPhone() != null && !com.mgps.privacy.PersonalData.isMasked(request.getParentPhone())) student.setParentPhone(request.getParentPhone());
+        if (request.getParentPhone() != null && !com.mgps.privacy.PersonalData.isMasked(request.getParentPhone())) student.setParentPhone(cleanPhone(request.getParentPhone()));
         if (request.getMedicalInfo() != null) student.setMedicalInfo(request.getMedicalInfo());
         if (request.getPhotoUrl() != null) student.setPhotoUrl(request.getPhotoUrl());
     }

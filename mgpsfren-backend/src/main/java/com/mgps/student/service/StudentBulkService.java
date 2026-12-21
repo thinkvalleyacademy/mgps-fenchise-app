@@ -44,7 +44,20 @@ public class StudentBulkService {
 
     public record ImportRow(String firstName, String lastName, String dateOfBirth, String gender, String className,
                             String sectionName, String parentName, String parentPhone, String email,
-                            String address, String medicalInfo) {}
+                            String address, String medicalInfo, String parentRelation, String guardian2Name,
+                            String guardian2Phone, String guardian2Relation, String emergencyName, String emergencyPhone,
+                            String bloodGroup, String allergies, String previousSchool, String transportMode) {
+        /** The core columns only. */
+        public ImportRow(String firstName, String lastName, String dateOfBirth, String gender, String className,
+                         String sectionName, String parentName, String parentPhone, String email, String address, String medicalInfo) {
+            this(firstName, lastName, dateOfBirth, gender, className, sectionName, parentName, parentPhone, email, address,
+                medicalInfo, null, null, null, null, null, null, null, null, null, null);
+        }
+    }
+
+    static final Map<String, String> TRANSPORT = Map.of("parent", "PARENT", "parents", "PARENT", "self", "PARENT",
+        "school van", "SCHOOL_VAN", "van", "SCHOOL_VAN", "school bus", "SCHOOL_VAN", "bus", "SCHOOL_VAN",
+        "walk", "WALK", "walks", "WALK", "other", "OTHER");
 
     public record ImportRequest(UUID schoolId, List<ImportRow> rows) {}
 
@@ -79,20 +92,8 @@ public class StudentBulkService {
 
     /* ------------------------------------------------------------ class ladder */
 
-    /**
-     * Where a class sits in the school ladder: Playgroup, Nursery, LKG, UKG, then Class 1 to 12.
-     * Classes we cannot place sort after the known ones, by name.
-     */
     static int rank(AcademicClass c) {
-        String s = ((c.getName() == null ? "" : c.getName()) + " " + (c.getGradeLevel() == null ? "" : c.getGradeLevel()))
-            .toLowerCase(Locale.ROOT);
-        if (s.contains("pre-nursery") || s.contains("pre nursery") || s.contains("playgroup") || s.contains("play group")) return 0;
-        if (s.contains("nursery")) return 1;
-        if (s.contains("lkg") || s.contains("kg-1") || s.contains("kg 1") || s.contains("junior kg")) return 2;
-        if (s.contains("ukg") || s.contains("kg-2") || s.contains("kg 2") || s.contains("senior kg")) return 3;
-        java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?:class|grade|std)\\s*(\\d{1,2})").matcher(s);
-        if (m.find()) return 3 + Integer.parseInt(m.group(1));
-        return 100;
+        return ClassLadder.rank(c);
     }
 
     /** The class one step up the ladder in the given session, or empty when this is the top class. */
@@ -388,6 +389,23 @@ public class StudentBulkService {
                 }
             }
 
+            if (cls != null && dob != null) {
+                String ageProblem = ClassLadder.eligibilityProblem(cls, dob, active.getStartDate());
+                if (ageProblem != null) errors.add(ageProblem + " (admit this child from New Admission to override)");
+            }
+
+            String g2 = normalisePhone(r.guardian2Phone());
+            if (g2 != null && !g2.isEmpty() && g2.length() != 10) errors.add("Second guardian phone should have 10 digits");
+            String em = normalisePhone(r.emergencyPhone());
+            if (em != null && !em.isEmpty() && em.length() != 10) errors.add("Emergency phone should have 10 digits");
+            String blood = blankToNull(r.bloodGroup());
+            if (blood != null && !StudentService.BLOOD_GROUPS.contains(blood.toUpperCase(Locale.ROOT).replace(" ", ""))) {
+                errors.add("Blood group '" + blood + "' should be like A+, O-, AB+");
+            }
+            String transport = blankToNull(r.transportMode());
+            String transportCode = transport == null ? null : TRANSPORT.get(transport.toLowerCase(Locale.ROOT));
+            if (transport != null && transportCode == null) errors.add("Transport '" + transport + "' should be Parent, School van, Walk or Other");
+
             String phone = normalisePhone(r.parentPhone());
             if (phone == null || phone.isEmpty()) errors.add("Parent phone is missing");
             else if (phone.length() != 10) errors.add("Parent phone should have 10 digits");
@@ -431,6 +449,11 @@ public class StudentBulkService {
                 adm.setEmail(blankToNull(r.email()));
                 adm.setAddress(blankToNull(r.address()));
                 adm.setMedicalInfo(blankToNull(r.medicalInfo()));
+                adm.setDetails(new com.mgps.student.dto.StudentDetailsDto(blankToNull(r.parentRelation()), blankToNull(r.guardian2Name()),
+                    g2 == null || g2.isEmpty() ? null : g2, blankToNull(r.guardian2Relation()), blankToNull(r.emergencyName()),
+                    em == null || em.isEmpty() ? null : em, null, null,
+                    blood == null ? null : blood.toUpperCase(Locale.ROOT).replace(" ", ""), blankToNull(r.allergies()), null, null,
+                    blankToNull(r.previousSchool()), transportCode, null));
             }
             out.add(new Checked(new ImportCheck(rowNo, name.isEmpty() ? "(no name)" : name, errors.isEmpty(), errors, dupOf), adm));
         }

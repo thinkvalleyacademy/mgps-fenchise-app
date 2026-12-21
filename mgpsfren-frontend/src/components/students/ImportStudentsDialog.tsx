@@ -15,7 +15,17 @@ export const IMPORT_COLUMNS: { header: string; field: keyof ImportRow & string; 
   { header: 'Parent phone', field: 'parentPhone', example: '9876543210', required: true },
   { header: 'Email', field: 'email', example: '' },
   { header: 'Address', field: 'address', example: 'Civil Lines, Robertsganj' },
-  { header: 'Medical notes', field: 'medicalInfo', example: '' }
+  { header: 'Medical notes', field: 'medicalInfo', example: '' },
+  { header: 'Relation (Mother/Father/…)', field: 'parentRelation', example: 'Father' },
+  { header: 'Second guardian name', field: 'guardian2Name', example: 'Neha Sharma' },
+  { header: 'Second guardian phone', field: 'guardian2Phone', example: '9876500000' },
+  { header: 'Second guardian relation', field: 'guardian2Relation', example: 'Mother' },
+  { header: 'Emergency contact name', field: 'emergencyName', example: '' },
+  { header: 'Emergency phone', field: 'emergencyPhone', example: '' },
+  { header: 'Blood group', field: 'bloodGroup', example: 'B+' },
+  { header: 'Allergies', field: 'allergies', example: 'None' },
+  { header: 'Previous school', field: 'previousSchool', example: '' },
+  { header: 'Transport (Parent/School van/Walk)', field: 'transportMode', example: 'Parent' }
 ];
 
 /** RFC 4180-style CSV: quoted fields, doubled quotes, commas and newlines inside quotes. */
@@ -51,7 +61,9 @@ const ALIASES: Record<string, string> = {
   birthdate: 'dateOfBirth', gender: 'gender', sex: 'gender', class: 'className', classname: 'className', grade: 'className',
   section: 'sectionName', parentname: 'parentName', fathername: 'parentName', mothername: 'parentName', guardianname: 'parentName',
   parentphone: 'parentPhone', phone: 'parentPhone', mobile: 'parentPhone', parentmobile: 'parentPhone', email: 'email',
-  parentemail: 'email', address: 'address', medicalnotes: 'medicalInfo', medical: 'medicalInfo', allergies: 'medicalInfo'
+  parentemail: 'email', address: 'address', medicalnotes: 'medicalInfo', medical: 'medicalInfo', allergies: 'allergies',
+  bloodgroup: 'bloodGroup', previousschool: 'previousSchool', transport: 'transportMode', emergencyphone: 'emergencyPhone',
+  emergencycontact: 'emergencyName', relation: 'parentRelation'
 };
 
 /** Turns spreadsheet rows into import rows, matching headers loosely ("DOB", "Mobile", "Class"). */
