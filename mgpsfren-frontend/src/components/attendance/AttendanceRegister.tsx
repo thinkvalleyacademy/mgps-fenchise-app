@@ -8,6 +8,7 @@ import {
   type ClassAttendanceRow
 } from '../../api';
 import { SegmentedBar, Legend } from '../ui/charts';
+import { SkeletonRows } from '../ui/States';
 import { initials } from '../AppNav';
 
 const nameInitials = (name: string) => { const p = name.trim().split(/\s+/); return initials(p[0], p.length > 1 ? p[p.length - 1] : ''); };
@@ -39,6 +40,7 @@ type Filter = 'all' | 'unmarked' | 'ABSENT' | 'LEAVE';
 /** The daily register: pick a class and day, tap Present / Absent / Leave per child, save. */
 export default function AttendanceRegister({ schoolId, canMark }: { schoolId: string; canMark: boolean }) {
   const [classes, setClasses] = useState<any[]>([]);
+  const [classesLoaded, setClassesLoaded] = useState(false);
   const [classId, setClassId] = useState(() => sessionStorage.getItem('mgps-att-class') || '');
   const [date, setDate] = useState(todayIso());
   const [rows, setRows] = useState<ClassAttendanceRow[]>([]);
@@ -56,7 +58,8 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
         setClasses(list);
         setClassId((current) => (current && list.some((c: any) => c.classId === current) ? current : list[0]?.classId ?? ''));
       })
-      .catch((err) => setError(err.message || 'Could not load classes'));
+      .catch((err) => setError(err.message || 'Could not load classes'))
+      .finally(() => setClassesLoaded(true));
   }, [schoolId]);
 
   useEffect(() => { if (classId) sessionStorage.setItem('mgps-att-class', classId); }, [classId]);
@@ -167,7 +170,7 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
       <section className="card reg-toolbar">
         <label className="field" style={{ minWidth: 200 }}>Class
           <select value={classId} onChange={(e) => setClassId(e.target.value)}>
-            {classes.length === 0 && <option value="">No classes yet</option>}
+            {classes.length === 0 && <option value="">{classesLoaded ? 'No classes yet' : 'Loading classes…'}</option>}
             {classes.map((c) => <option key={c.classId} value={c.classId}>{c.name}</option>)}
           </select>
         </label>
@@ -186,7 +189,9 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
         </div>
       </section>
 
-      {closed && !loading ? (
+      {!classesLoaded || (loading && rows.length === 0) ? (
+        <section className="card"><SkeletonRows rows={6} label="Loading register" /></section>
+      ) : closed ? (
         <section className="card closed-day" role="status">
           <CalendarOff size={22} aria-hidden />
           <div>

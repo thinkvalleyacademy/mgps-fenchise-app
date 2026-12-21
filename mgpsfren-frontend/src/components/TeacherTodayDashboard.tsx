@@ -116,6 +116,7 @@ export default function TeacherTodayDashboard({ schoolId, onOpen }: { schoolId: 
                   <div className="today-block">
                     <span className="today-label"><CalendarCheck size={15} aria-hidden /> Attendance</span>
                     {c.error ? <p className="error" style={{ margin: 0 }}>{c.error}</p>
+                      : a?.closed ? <p className="muted" style={{ margin: 0 }}>School closed · {a.closedReason || 'Closed'}. No register today.</p>
                       : total === 0 ? <p className="muted" style={{ margin: 0 }}>No children in this class yet.</p>
                       : (
                         <>

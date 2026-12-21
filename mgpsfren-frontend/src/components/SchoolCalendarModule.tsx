@@ -173,7 +173,9 @@ export function SchoolCalendarModule({ schoolId, canManage }: { schoolId: string
               </div>
               <p className="muted small" style={{ marginBottom: 0 }}>
                 {closedCount} closed day{closedCount === 1 ? '' : 's'} left this session.
-                {upcoming[0] && <> Next: <strong>{upcoming[0].title}</strong> ({fmt(upcoming[0].startDate)}).</>}
+                {upcoming[0] && (upcoming[0].startDate <= today
+                  ? <> Now: <strong>{upcoming[0].title}</strong>, until {fmt(upcoming[0].endDate)}.</>
+                  : <> Next: <strong>{upcoming[0].title}</strong> ({fmt(upcoming[0].startDate)}).</>)}
               </p>
             </div>
 
