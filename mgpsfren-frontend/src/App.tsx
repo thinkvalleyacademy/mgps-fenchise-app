@@ -884,7 +884,7 @@ export default function App() {
             </SchoolDashboard>
           );
         }
-        return <FranchiseDashboard schools={schools} onOpen={setSelectedModule} />;
+        return <FranchiseDashboard schools={schools} onOpen={setSelectedModule} canOpen={(m) => getModulesForRoles(rolesOf(authProfile)).includes(m)} canAddBranch={canChangeHeadOffice} />;
 
       case 'User Management':
         return renderUserManagementPanel();

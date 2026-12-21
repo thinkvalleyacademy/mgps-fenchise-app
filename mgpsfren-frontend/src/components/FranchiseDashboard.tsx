@@ -24,12 +24,19 @@ const STAGES: { status: string; name: string; color: string; darkInk?: boolean }
 ];
 
 /** Super admin home: live numbers from every branch database. */
-export default function FranchiseDashboard({ schools, onOpen }: { schools: SchoolSummary[]; onOpen: (module: string) => void }) {
+export default function FranchiseDashboard({ schools, onOpen, canOpen = () => true, canAddBranch = true }: {
+  schools: SchoolSummary[];
+  onOpen: (module: string) => void;
+  /** Whether this login has the module; shortcuts to modules it lacks are hidden. */
+  canOpen?: (module: string) => boolean;
+  canAddBranch?: boolean;
+}) {
   const [report, setReport] = useState<FranchiseReport | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [enquiries, setEnquiries] = useState<Enquiry[] | null>(null);
   const [enquiriesFailed, setEnquiriesFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const showEnquiries = canOpen('Enquiries');
 
   useEffect(() => {
     setError(null);
@@ -37,8 +44,8 @@ export default function FranchiseDashboard({ schools, onOpen }: { schools: Schoo
     fetchFranchiseReport()
       .then(setReport)
       .catch((err) => setError(err instanceof Error ? err.message : 'Could not load franchise numbers'));
-    fetchEnquiries().then(setEnquiries).catch(() => setEnquiriesFailed(true));
-  }, [attempt]);
+    if (showEnquiries) fetchEnquiries().then(setEnquiries).catch(() => setEnquiriesFailed(true));
+  }, [attempt, showEnquiries]);
   const loading = !report && !error;
   const enquiriesLoading = !enquiries && !enquiriesFailed;
 
@@ -59,9 +66,9 @@ export default function FranchiseDashboard({ schools, onOpen }: { schools: Schoo
   return (
     <div className="layout">
       <div className="quick-actions">
-        <button type="button" className="primary small" onClick={() => onOpen('School Management')}><Plus size={16} aria-hidden />Add branch</button>
-        <button type="button" className="secondary small" onClick={() => onOpen('Enquiries')}><Inbox size={16} aria-hidden />Enquiries</button>
-        <button type="button" className="secondary small" onClick={() => onOpen('Reports')}><BarChart3 size={16} aria-hidden />Reports</button>
+        {canAddBranch && <button type="button" className="primary small" onClick={() => onOpen('School Management')}><Plus size={16} aria-hidden />Add branch</button>}
+        {showEnquiries && <button type="button" className="secondary small" onClick={() => onOpen('Enquiries')}><Inbox size={16} aria-hidden />Enquiries</button>}
+        {canOpen('Reports') && <button type="button" className="secondary small" onClick={() => onOpen('Reports')}><BarChart3 size={16} aria-hidden />Reports</button>}
       </div>
 
       {error && <ErrorState message={error} onRetry={() => { setReport(null); setAttempt((n) => n + 1); }} />}
@@ -78,8 +85,8 @@ export default function FranchiseDashboard({ schools, onOpen }: { schools: Schoo
           sub={report ? `${collectedPct}% collected · ${inr(report.feeOutstanding)} due` : undefined}>
           {report && <Meter value={report.feeCollected} max={expected || 1} label="Share of fees collected" />}
         </Kpi>
-        <Kpi label="Open enquiries" icon={<Inbox size={17} />} loading={enquiriesLoading} value={enquiries ? open : '—'}
-          sub={enquiries ? `${newThisWeek} new in the last 7 days` : undefined} />
+        {showEnquiries && <Kpi label="Open enquiries" icon={<Inbox size={17} />} loading={enquiriesLoading} value={enquiries ? open : '—'}
+          sub={enquiries ? `${newThisWeek} new in the last 7 days` : undefined} />}
       </div>
 
       <div className="dash-grid">
@@ -125,7 +132,7 @@ export default function FranchiseDashboard({ schools, onOpen }: { schools: Schoo
         </ChartCard>
 
         <ChartCard
-          className="span-5"
+          className={showEnquiries ? 'span-5' : 'span-12'}
           title="Children by branch"
           subtitle="Active enrolments"
           table={{ columns: ['Branch', 'Children'], numeric: [false, true], rows: byStudents.map((r) => [branchName(r), r.activeStudents]) }}
@@ -136,7 +143,7 @@ export default function FranchiseDashboard({ schools, onOpen }: { schools: Schoo
           />
         </ChartCard>
 
-        <ChartCard
+        {showEnquiries && <ChartCard
           className="span-7"
           title="Admission enquiries"
           subtitle={enquiries ? `${enquiries.length} from the website so far` : enquiriesFailed ? 'Could not load enquiries' : 'Loading…'}
@@ -159,7 +166,7 @@ export default function FranchiseDashboard({ schools, onOpen }: { schools: Schoo
               ))}
             </div>
           )}
-        </ChartCard>
+        </ChartCard>}
       </div>
 
       {report && report.rows.length > 0 && (
