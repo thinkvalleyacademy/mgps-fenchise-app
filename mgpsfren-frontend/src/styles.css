@@ -942,3 +942,28 @@ html { -webkit-text-size-adjust: 100%; }
 }
 .summary-strip > :last-child:nth-child(odd):not(:first-child) { grid-column: 1 / -1; }
 @media (min-width: 561px) { .summary-strip > :last-child:nth-child(odd):not(:first-child) { grid-column: auto; } }
+
+/* Curriculum: head office vs branch content */
+.cur-local-tag { display: inline-block; font-size: 0.68rem; font-weight: 650; letter-spacing: 0.02em; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 999px; padding: 0 7px; white-space: nowrap; align-self: flex-start; }
+.cur-cell.local { border-style: dashed; border-color: var(--accent-line); }
+.ho-cur { display: grid; gap: 16px; }
+.ho-card { display: grid; gap: 10px; padding: 16px; }
+.ho-card h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1rem; }
+.ho-card label { display: grid; gap: 4px; }
+.ho-publish { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+.ho-branch-picks { display: grid; gap: 6px; max-height: 260px; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px; }
+.ho-pick { display: flex !important; align-items: center; gap: 8px; }
+.ho-pick .cur-muted { margin-left: auto; }
+.ho-pick.all { border-bottom: 1px solid var(--border); padding-bottom: 6px; font-weight: 600; }
+.ho-results { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.ho-results .ok { color: var(--good-text); }
+.ho-results .failed { color: var(--critical-text); }
+.ho-release-list { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 10px; }
+.ho-release-list li { border-left: 3px solid var(--accent-line); padding-left: 10px; }
+.ho-release-list p { margin: 4px 0; }
+.ho-days { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin-top: 12px; }
+.ho-day { display: grid; gap: 8px; align-content: start; }
+.ho-day-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ho-day-head h4 { margin: 0; }
+.ho-periods { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.ho-periods .cur-link { display: flex; gap: 6px; align-items: baseline; text-align: left; flex-wrap: wrap; }

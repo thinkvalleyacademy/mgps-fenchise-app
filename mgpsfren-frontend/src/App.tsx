@@ -49,6 +49,7 @@ function formatRole(role: string): string {
   return role.split('_').map((w) => w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
 }
 import { CurriculumModule } from './components/CurriculumModule';
+import { HeadOfficeCurriculum } from './components/HeadOfficeCurriculum';
 import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, registerUser, setPersonalDataAllowed, fetchUsers, updateUser, updateUserStatus, deleteUser, saveSession, restoreSession, logoutSession, onSessionChange, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl, updateSubscriptionPlan } from './api';
 import type {
   AuthProfile,
@@ -346,7 +347,7 @@ export default function App() {
   function getModulesForRoles(roles: string[]) {
     const schoolAdmin = ['Dashboard', 'Academic Session', 'Class Management', 'Section Management', 'Subject Management', 'Houses & Departments', 'User Management', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Curriculum', 'Attendance', 'Examination', 'Communication', 'Reports'];
     const moduleMap: Record<string, string[]> = {
-      SUPER_ADMIN: ['Dashboard', 'School Management', 'User Management', 'Subscription Management', 'Enquiries', 'Audit Logs', 'Reports'],
+      SUPER_ADMIN: ['Dashboard', 'School Management', 'User Management', 'Curriculum', 'Subscription Management', 'Enquiries', 'Audit Logs', 'Reports'],
       SCHOOL_ADMIN: schoolAdmin,
       PRINCIPAL: schoolAdmin,
       TEACHER: ['Dashboard', 'Timetable', 'Curriculum', 'Attendance', 'Examination', 'Communication'],
@@ -557,6 +558,10 @@ export default function App() {
         }
         return <TimetableUploadsModule schoolId={schoolId!} canManage={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL'].includes(r))} />;
       case 'Curriculum':
+        // Head office manages the curriculum for every branch; it has no school of its own here.
+        if (myRoles.includes('SUPER_ADMIN') && !schoolId) {
+          return <HeadOfficeCurriculum />;
+        }
         // Multi-role users get the most capable curriculum view they are entitled to.
         return <CurriculumModule schoolId={schoolId!} role={['SUPER_ADMIN', 'SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER'].find(r => myRoles.includes(r)) ?? authProfile?.role ?? ''} />;
       case 'School Management':

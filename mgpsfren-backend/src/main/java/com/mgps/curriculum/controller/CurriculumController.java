@@ -16,9 +16,11 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Daily class-wise curriculum (Academic Planner).
- * Reads need CURRICULUM_VIEW; editing day plans and marking them done needs CURRICULUM_MANAGE;
- * loading the library and moving weeks is for school admins and principals.
+ * Daily class-wise curriculum (Academic Planner) at a branch.
+ * Reads need CURRICULUM_VIEW; adding the school's own periods, notes and marking days done needs
+ * CURRICULUM_MANAGE; loading head office's curriculum and moving weeks is for school admins and principals.
+ * Head-office content itself is locked here (see {@link CurriculumService}); head office edits it through
+ * {@link HeadOfficeCurriculumController}.
  */
 @RestController
 @RequestMapping("/curriculum")
@@ -34,8 +36,8 @@ public class CurriculumController {
 
     @GetMapping("/library")
     @PreAuthorize("hasAuthority('CURRICULUM_VIEW')")
-    public ResponseEntity<ApiResponse<LibrarySummary>> library() {
-        return ResponseEntity.ok(ApiResponse.success(service.getLibrary(), "Curriculum library retrieved"));
+    public ResponseEntity<ApiResponse<LibrarySummary>> library(@RequestParam(required = false) UUID schoolId) {
+        return ResponseEntity.ok(ApiResponse.success(service.getLibrary(schoolId), "Curriculum library retrieved"));
     }
 
     @PostMapping("/load")
@@ -49,6 +51,13 @@ public class CurriculumController {
     public ResponseEntity<ApiResponse<List<WeekSummary>>> weeks(@RequestParam UUID schoolId,
                                                                 @RequestParam UUID academicYearId) {
         return ResponseEntity.ok(ApiResponse.success(service.getWeeks(schoolId, academicYearId), "Weeks retrieved"));
+    }
+
+    /** Weeks of the school's active session; parents use this so they never pick a session. */
+    @GetMapping("/weeks/current-session")
+    @PreAuthorize("hasAuthority('CURRICULUM_VIEW')")
+    public ResponseEntity<ApiResponse<List<WeekSummary>>> currentSessionWeeks(@RequestParam UUID schoolId) {
+        return ResponseEntity.ok(ApiResponse.success(service.getCurrentYearWeeks(schoolId), "Weeks retrieved"));
     }
 
     @GetMapping("/weeks/{weekId}")
@@ -76,7 +85,7 @@ public class CurriculumController {
     }
 
     @PutMapping("/weeks/{weekId}")
-    @PreAuthorize(ADMIN)
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
     public ResponseEntity<ApiResponse<WeekSummary>> updateWeek(@PathVariable UUID weekId,
                                                                @RequestBody UpdateWeekRequest request) {
         return ResponseEntity.ok(ApiResponse.success(service.updateWeek(weekId, request), "Week updated"));

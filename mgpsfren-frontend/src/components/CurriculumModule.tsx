@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { fetchAcademicYears, fetchClasses, fetchMyAccess } from '../api';
+import { fetchAcademicYears, fetchClasses, fetchMyAccess, ChildRef } from '../api';
+import { SkeletonRows, ErrorState } from './ui/States';
 import {
   curriculumApi,
   ClassWeekView,
@@ -20,7 +21,7 @@ import {
   WeekSummary
 } from '../curriculumApi';
 
-type Tab = 'today' | 'planner' | 'setup' | 'parent';
+type Tab = 'today' | 'planner' | 'setup';
 
 interface SchoolClass {
   classId: string;
@@ -56,44 +57,55 @@ function currentWeek(weeks: WeekSummary[]): WeekSummary | undefined {
 }
 
 export function CurriculumModule({ schoolId, role }: { schoolId: string; role: string }) {
+  if (role === 'PARENT') {
+    return <ParentCurriculum schoolId={schoolId} />;
+  }
+  return <StaffCurriculum schoolId={schoolId} role={role} />;
+}
+
+function StaffCurriculum({ schoolId, role }: { schoolId: string; role: string }) {
   const isAdmin = ADMIN_ROLES.includes(role);
   const canManage = MANAGE_ROLES.includes(role);
-  const isParent = role === 'PARENT';
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+  const [attempt, setAttempt] = useState(0);
 
   const [years, setYears] = useState<AcademicYear[]>([]);
   const [yearId, setYearId] = useState('');
   const [classes, setClasses] = useState<SchoolClass[]>([]);
   const [classId, setClassId] = useState('');
-  const [tab, setTab] = useState<Tab>(isParent ? 'parent' : 'today');
+  const [tab, setTab] = useState<Tab>('today');
   const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
+    setLoading(true);
+    setLoadError('');
     fetchAcademicYears(schoolId).then((list: AcademicYear[]) => {
       setYears(list);
       const active = list.find(y => y.isActive) ?? list[0];
-      if (active) setYearId(active.yearId);
-    }).catch(() => setYears([]));
-  }, [schoolId]);
+      if (active) setYearId(active.yearId); else setLoading(false);
+    }).catch(err => { setYears([]); setLoadError(errorText(err, 'Could not load sessions.')); setLoading(false); });
+  }, [schoolId, attempt]);
 
   useEffect(() => {
     if (!yearId) return;
-    // Teachers see only their assigned classes, parents only their children's classes.
+    setLoading(true);
+    // Teachers see only their assigned classes.
     Promise.all([fetchClasses(schoolId, yearId), fetchMyAccess().catch(() => null)]).then(([all, access]) => {
       const allowed = access && !access.unrestricted ? new Set(access.classes.map(c => c.classId)) : null;
       const list: SchoolClass[] = allowed ? all.filter((c: SchoolClass) => allowed.has(c.classId)) : all;
       setClasses(list);
       setClassId(prev => (list.some(c => c.classId === prev) ? prev : list[0]?.classId ?? ''));
-    }).catch(() => setClasses([]));
-  }, [schoolId, yearId]);
+    }).catch(err => { setClasses([]); setLoadError(errorText(err, 'Could not load classes.')); })
+      .finally(() => setLoading(false));
+  }, [schoolId, yearId, attempt]);
 
   const year = years.find(y => y.yearId === yearId);
-  const tabs: { id: Tab; label: string }[] = isParent
-    ? [{ id: 'parent', label: 'This week' }]
-    : [
-        { id: 'today', label: 'Today' },
-        { id: 'planner', label: 'Week planner' },
-        ...(isAdmin ? [{ id: 'setup' as Tab, label: 'Load curriculum' }] : [])
-      ];
+  const tabs: { id: Tab; label: string }[] = [
+    { id: 'today', label: 'Today' },
+    { id: 'planner', label: 'Week planner' },
+    ...(isAdmin ? [{ id: 'setup' as Tab, label: 'Load curriculum' }] : [])
+  ];
 
   return (
     <section className="module-panel cur-module">
@@ -102,7 +114,7 @@ export function CurriculumModule({ schoolId, role }: { schoolId: string; role: s
           <p className="section-label">Curriculum</p>
           <h2>Daily class-wise lesson plans</h2>
         </div>
-        <span className="badge">Mother Goose curriculum</span>
+        <span className="badge">Set by head office</span>
       </div>
 
       <div className="cur-toolbar">
@@ -131,22 +143,27 @@ export function CurriculumModule({ schoolId, role }: { schoolId: string; role: s
         </div>
       </div>
 
-      {!yearId && <p className="cur-empty">Create an academic session first (Academic Session menu).</p>}
-      {yearId && classes.length === 0 && <p className="cur-empty">No classes in this session yet. Add Playgroup, Nursery, LKG and UKG in Class Management.</p>}
+      {loading && <SkeletonRows rows={4} label="Loading curriculum" />}
+      {!loading && loadError && <ErrorState message={loadError} onRetry={() => setAttempt(a => a + 1)} />}
+      {!loading && !loadError && !yearId && (
+        <p className="cur-empty">{isAdmin ? 'Create an academic session first (Academic Session menu).' : 'The school has not set up this session yet.'}</p>
+      )}
+      {!loading && !loadError && yearId && classes.length === 0 && (
+        <p className="cur-empty">{isAdmin
+          ? 'No classes in this session yet. Add Playgroup, Nursery, LKG and UKG in Class Management.'
+          : 'No classes are assigned to you yet. Ask the school office to assign your classes.'}</p>
+      )}
 
-      {yearId && classes.length > 0 && tab === 'today' && classId && (
-        <TodayView key={`${classId}-${refreshKey}`} schoolId={schoolId} classId={classId} canManage={canManage} />
+      {!loading && yearId && classes.length > 0 && tab === 'today' && classId && (
+        <TodayView key={`${classId}-${refreshKey}`} schoolId={schoolId} classId={classId} canManage={canManage} isAdmin={isAdmin} />
       )}
-      {yearId && classes.length > 0 && tab === 'planner' && (
+      {!loading && yearId && classes.length > 0 && tab === 'planner' && (
         <PlannerView key={`${yearId}-${refreshKey}`} schoolId={schoolId} yearId={yearId} classes={classes}
-          classId={classId} canManage={canManage} isAdmin={isAdmin} />
+          classId={classId} canManage={canManage} isAdmin={isAdmin} canEditTheme={role === 'SUPER_ADMIN'} />
       )}
-      {yearId && classes.length > 0 && tab === 'setup' && year && (
+      {!loading && yearId && classes.length > 0 && tab === 'setup' && year && (
         <SetupView schoolId={schoolId} year={year} classes={classes}
           onLoaded={() => setRefreshKey(k => k + 1)} />
-      )}
-      {yearId && classes.length > 0 && tab === 'parent' && classId && (
-        <ParentView schoolId={schoolId} yearId={yearId} classId={classId} />
       )}
     </section>
   );
@@ -154,7 +171,7 @@ export function CurriculumModule({ schoolId, role }: { schoolId: string; role: s
 
 // ------------------------------------------------------------------ Today
 
-function TodayView({ schoolId, classId, canManage }: { schoolId: string; classId: string; canManage: boolean }) {
+function TodayView({ schoolId, classId, canManage, isAdmin }: { schoolId: string; classId: string; canManage: boolean; isAdmin: boolean }) {
   const [date, setDate] = useState(toIsoDate(new Date()));
   const [detail, setDetail] = useState<DayDetail | null>(null);
   const [error, setError] = useState('');
@@ -195,7 +212,11 @@ function TodayView({ schoolId, classId, canManage }: { schoolId: string; classId
         <button type="button" className="secondary small" onClick={() => setDate(toIsoDate(new Date()))}>Today</button>
       </div>
 
-      {error && <p className="cur-empty">{error} If the curriculum is not loaded yet, an admin can load it from "Load curriculum".</p>}
+      {error && (
+        <p className="cur-empty">{error} {isAdmin
+          ? 'If the curriculum is not loaded yet, load it from "Load curriculum".'
+          : 'Weekends and holidays have no plan. If this is a school day, ask the school office to load the curriculum.'}</p>
+      )}
 
       {detail && (
         <>
@@ -224,6 +245,7 @@ function TodayView({ schoolId, classId, canManage }: { schoolId: string; classId
                     <span className="cur-subject">{p.subject}</span>
                     <span className="cur-topic">{p.topic}</span>
                   </button>
+                  {!p.mandated && <span className="cur-local-tag">Our addition</span>}
                   {p.durationMinutes && <span className="cur-muted">{p.durationMinutes} min</span>}
                 </div>
                 {open === p.periodNo && <PeriodDetails period={p} />}
@@ -278,8 +300,8 @@ function PeriodDetails({ period }: { period: PeriodView }) {
 
 // ------------------------------------------------------------------ Planner
 
-function PlannerView({ schoolId, yearId, classes, classId, canManage, isAdmin }: {
-  schoolId: string; yearId: string; classes: SchoolClass[]; classId: string; canManage: boolean; isAdmin: boolean;
+function PlannerView({ schoolId, yearId, classes, classId, canManage, isAdmin, canEditTheme = false }: {
+  schoolId: string; yearId: string; classes: SchoolClass[]; classId: string; canManage: boolean; isAdmin: boolean; canEditTheme?: boolean;
 }) {
   const [weeks, setWeeks] = useState<WeekSummary[]>([]);
   const [weekId, setWeekId] = useState('');
@@ -339,7 +361,7 @@ function PlannerView({ schoolId, yearId, classes, classId, canManage, isAdmin }:
   }
 
   if (weeks.length === 0) {
-    return <p className="cur-empty">{error || 'The curriculum is not loaded for this session yet.'} {isAdmin && 'Use "Load curriculum" to set it up.'}</p>;
+    return <p className="cur-empty">{error || 'The curriculum is not loaded for this session yet.'} {isAdmin ? 'Use "Load curriculum" to set it up.' : 'Ask the school office to load it.'}</p>;
   }
 
   return (
@@ -368,7 +390,7 @@ function PlannerView({ schoolId, yearId, classes, classId, canManage, isAdmin }:
             <div className="cur-theme-banner">
               <div>
                 <span className="cur-kicker">Week {detail.week.weekNo} · {formatDate(detail.week.startDate)} to {formatDate(detail.week.endDate)}</span>
-                {editingTheme ? (
+                {editingTheme && canEditTheme ? (
                   <div className="cur-inline-edit">
                     <input value={theme} onChange={e => setTheme(e.target.value)} />
                     <button type="button" className="primary small" onClick={saveTheme}>Save</button>
@@ -380,7 +402,7 @@ function PlannerView({ schoolId, yearId, classes, classId, canManage, isAdmin }:
               </div>
               {isAdmin && !editingTheme && (
                 <div className="cur-actions">
-                  <button type="button" className="secondary small" onClick={() => setEditingTheme(true)}>Edit theme</button>
+                  {canEditTheme && <button type="button" className="secondary small" onClick={() => setEditingTheme(true)}>Edit theme</button>}
                   <button type="button" className="secondary small" title="Holiday: move this week and all later weeks one week later" onClick={() => shift(1)}>Holiday: push 1 week</button>
                   <button type="button" className="secondary small" title="Move this week and all later weeks one week earlier" onClick={() => shift(-1)}>Pull back 1 week</button>
                 </div>
@@ -447,12 +469,14 @@ function ClassWeekGrid({ classWeek, className, canManage, onEditPeriod, onEditDa
                   return (
                     <td key={n}>
                       {period ? (
-                        <button type="button" className={period.done ? 'cur-cell done' : 'cur-cell'} onClick={() => onEditPeriod(day, n, period)}>
+                        <button type="button" className={`cur-cell${period.done ? ' done' : ''}${period.mandated ? '' : ' local'}`}
+                          onClick={() => onEditPeriod(day, n, period)} title={period.mandated ? 'Set by head office' : 'Added by your school'}>
                           <span className="cur-subject">{period.subject}</span>
                           <span>{period.topic}</span>
+                          {!period.mandated && <span className="cur-local-tag">Ours</span>}
                         </button>
                       ) : canManage ? (
-                        <button type="button" className="cur-cell empty" onClick={() => onEditPeriod(day, n)} aria-label={`Add P${n}`}>+</button>
+                        <button type="button" className="cur-cell empty" onClick={() => onEditPeriod(day, n)} aria-label={`Add your own activity in P${n}`} title="Add your own activity">+</button>
                       ) : <span className="cur-muted">-</span>}
                     </td>
                   );
@@ -521,10 +545,18 @@ function PeriodDrawer({ day, periodNo, period, canManage, onClose, onSaved }: {
     <div className="cur-drawer-overlay" onClick={onClose}>
       <aside className="cur-drawer" onClick={e => e.stopPropagation()}>
         <div className="cur-drawer-head">
-          <h3>P{periodNo} · {DAY_SHORT[day.dayOfWeek]} {formatDate(day.planDate)}</h3>
+          <h3>{period ? '' : 'Add your own activity · '}P{periodNo} · {DAY_SHORT[day.dayOfWeek]} {formatDate(day.planDate)}</h3>
           <button type="button" className="secondary small" onClick={onClose}>Close</button>
         </div>
-        {!canManage && period ? <PeriodDetails period={period} /> : (
+        {period && (period.mandated || !canManage) ? (
+          <>
+            {period.mandated && (
+              <p className="notice">Set by head office. You can tick it done on the Today screen and write notes on the day, but not change it. Add your own activity in a free period.</p>
+            )}
+            <p><strong>{period.subject}</strong>: {period.topic}</p>
+            <PeriodDetails period={period} />
+          </>
+        ) : (
           <form onSubmit={save} className="cur-form">
             <label>Subject<input value={form.subject} onChange={set('subject')} required placeholder="English" /></label>
             <label>Topic<input value={form.topic} onChange={set('topic')} required placeholder="Phonics /s/" /></label>
@@ -553,11 +585,20 @@ function DayDrawer({ day, onClose, onSaved }: { day: DayPlanView; onClose: () =>
   const [title, setTitle] = useState(day.title ?? '');
   const [homeConnection, setHomeConnection] = useState(day.homeConnection ?? '');
   const [teacherNote, setTeacherNote] = useState(day.teacherNote ?? '');
+  const [error, setError] = useState('');
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
-    await curriculumApi.updateDay(day.id, { title, homeConnection, teacherNote });
-    onSaved();
+    try {
+      await curriculumApi.updateDay(day.id, {
+        ...(day.title ? {} : { title }),
+        ...(day.homeConnection ? {} : { homeConnection }),
+        teacherNote
+      });
+      onSaved();
+    } catch (err) {
+      setError(errorText(err, 'Could not save the day'));
+    }
   }
 
   return (
@@ -568,9 +609,14 @@ function DayDrawer({ day, onClose, onSaved }: { day: DayPlanView; onClose: () =>
           <button type="button" className="secondary small" onClick={onClose}>Close</button>
         </div>
         <form onSubmit={save} className="cur-form">
-          <label>Day title<input value={title} onChange={e => setTitle(e.target.value)} /></label>
-          <label>Home connection (shown to parents)<textarea rows={3} value={homeConnection} onChange={e => setHomeConnection(e.target.value)} /></label>
+          {day.title
+            ? <p><strong>Day title</strong> (head office): {day.title}</p>
+            : <label>Day title<input value={title} onChange={e => setTitle(e.target.value)} /></label>}
+          {day.homeConnection
+            ? <p><strong>Home connection</strong> (head office, shown to parents): {day.homeConnection}</p>
+            : <label>Home connection (shown to parents)<textarea rows={3} value={homeConnection} onChange={e => setHomeConnection(e.target.value)} /></label>}
           <label>Teacher note (staff only)<textarea rows={3} value={teacherNote} onChange={e => setTeacherNote(e.target.value)} /></label>
+          {error && <p className="alert alert-error">{error}</p>}
           <div className="cur-drawer-foot"><button type="submit" className="primary">Save day</button></div>
         </form>
       </aside>
@@ -599,7 +645,7 @@ function SetupView({ schoolId, year, classes, onLoaded }: {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
-  useEffect(() => { curriculumApi.library().then(setLibrary).catch(() => setLibrary(null)); }, []);
+  useEffect(() => { curriculumApi.library(schoolId).then(setLibrary).catch(() => setLibrary(null)); }, [schoolId]);
   useEffect(() => { setFirstMonday(firstMondayOnOrAfter(year.startDate)); }, [year.startDate]);
 
   const mapped = classes.filter(c => tracks[c.classId]);
@@ -631,12 +677,13 @@ function SetupView({ schoolId, year, classes, onLoaded }: {
   return (
     <div className="cur-setup">
       <p>
-        Copy the Mother Goose curriculum into <strong>{year.name}</strong>. Every week and day is created with real dates.
-        Running this again later is safe: it adds newly released weeks and never overwrites days your teachers have edited or completed.
+        Copy head office's curriculum into <strong>{year.name}</strong>. Every week and day is created with real dates.
+        Running this again later is safe: days already marked complete and activities your school added are kept.
       </p>
       {library && (
         <p className="cur-muted">
-          Library: {library.calendar.length} teaching weeks. Written so far: {Object.entries(library.contentWeeks)
+          {library.releaseVersion > 0 ? `Head office release v${library.releaseVersion}: ${library.releaseTitle}.` : `${library.releaseTitle}.`}{' '}
+          {library.calendar.length} teaching weeks. Written so far: {Object.entries(library.contentWeeks)
             .map(([t, w]) => `${TRACK_LABELS[t as CurriculumTrack]} ${w.length}`).join(', ')}.
         </p>
       )}
@@ -666,8 +713,8 @@ function SetupView({ schoolId, year, classes, onLoaded }: {
       {error && <p className="alert alert-error">{error}</p>}
       {result && (
         <p className="cur-success">
-          Done: {result.weeksCreated} weeks and {result.dayPlansCreated} day plans created, {result.dayPlansFilled} days filled with lesson plans
-          {result.dayPlansSkippedCustomized > 0 && `, ${result.dayPlansSkippedCustomized} edited days kept as they were`}.
+          Done{result.releaseVersion > 0 ? ` (release v${result.releaseVersion})` : ''}: {result.weeksCreated} weeks and {result.dayPlansCreated} day plans created, {result.dayPlansFilled} days filled with lesson plans
+          {result.dayPlansKept > 0 && `, ${result.dayPlansKept} completed days kept as taught`}.
         </p>
       )}
       <button type="button" className="primary" disabled={busy || mapped.length === 0} onClick={load}>
@@ -679,24 +726,76 @@ function SetupView({ schoolId, year, classes, onLoaded }: {
 
 // ------------------------------------------------------------------ Parent
 
-function ParentView({ schoolId, yearId, classId }: { schoolId: string; yearId: string; classId: string }) {
-  const [weeks, setWeeks] = useState<WeekSummary[]>([]);
-  const [weekId, setWeekId] = useState('');
-  const [summary, setSummary] = useState<ParentWeekSummary | null>(null);
+function ParentCurriculum({ schoolId }: { schoolId: string }) {
+  const [children, setChildren] = useState<ChildRef[] | null>(null);
+  const [studentId, setStudentId] = useState('');
+  const [weeks, setWeeks] = useState<WeekSummary[] | null>(null);
   const [error, setError] = useState('');
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    curriculumApi.weeks(schoolId, yearId).then(list => {
-      setWeeks(list);
-      setWeekId(currentWeek(list)?.id ?? '');
-    }).catch(err => setError(errorText(err, 'Could not load weeks')));
-  }, [schoolId, yearId]);
+    setError('');
+    setChildren(null);
+    setWeeks(null);
+    Promise.all([fetchMyAccess(attempt > 0), curriculumApi.currentSessionWeeks(schoolId)])
+      .then(([access, list]) => {
+        const placed = (access.children ?? []).filter(c => c.classId);
+        setChildren(placed);
+        setStudentId(prev => (placed.some(c => c.studentId === prev) ? prev : placed[0]?.studentId ?? ''));
+        setWeeks(list);
+      })
+      .catch(err => setError(errorText(err, 'Could not load the lesson plans.')));
+  }, [schoolId, attempt]);
+
+  const child = children?.find(c => c.studentId === studentId);
+
+  return (
+    <section className="module-panel cur-module">
+      <div className="module-header">
+        <div>
+          <p className="section-label">Curriculum</p>
+          <h2>What {child ? child.studentName.split(' ')[0] : 'your child'} is learning</h2>
+        </div>
+        {child?.className && <span className="badge">{child.className}</span>}
+      </div>
+
+      {error && <ErrorState message={error} onRetry={() => setAttempt(a => a + 1)} />}
+      {!error && (children === null || weeks === null) && <SkeletonRows rows={4} label="Loading lesson plans" />}
+      {!error && children && children.length === 0 && (
+        <p className="cur-empty">Your child isn't placed in a class yet. Lesson plans appear here once the school assigns a class.</p>
+      )}
+      {!error && children && children.length > 1 && (
+        <div className="cur-filters">
+          <label>Child
+            <select value={studentId} onChange={e => setStudentId(e.target.value)}>
+              {children.map(c => <option key={c.studentId} value={c.studentId}>{c.studentName}{c.className ? ` (${c.className})` : ''}</option>)}
+            </select>
+          </label>
+        </div>
+      )}
+      {!error && child?.classId && weeks && weeks.length === 0 && (
+        <p className="cur-empty">The school hasn't published lesson plans for this session yet. They will appear here week by week.</p>
+      )}
+      {!error && child?.classId && weeks && weeks.length > 0 && (
+        <ParentView key={child.classId} weeks={weeks} classId={child.classId} />
+      )}
+    </section>
+  );
+}
+
+function ParentView({ weeks, classId }: { weeks: WeekSummary[]; classId: string }) {
+  const [weekId, setWeekId] = useState(() => currentWeek(weeks)?.id ?? '');
+  const [summary, setSummary] = useState<ParentWeekSummary | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [missing, setMissing] = useState(false);
 
   useEffect(() => {
     if (!weekId) return;
-    setError('');
+    setLoading(true);
+    setMissing(false);
     curriculumApi.parentWeek(weekId, classId).then(setSummary)
-      .catch(err => { setSummary(null); setError(errorText(err, 'No plan for this week')); });
+      .catch(() => { setSummary(null); setMissing(true); })
+      .finally(() => setLoading(false));
   }, [weekId, classId]);
 
   return (
@@ -706,8 +805,9 @@ function ParentView({ schoolId, yearId, classId }: { schoolId: string; yearId: s
           {weeks.map(w => <option key={w.id} value={w.id}>W{w.weekNo} · {formatDate(w.startDate)} · {w.title ?? w.theme}</option>)}
         </select>
       </label>
-      {error && <p className="cur-empty">{error}</p>}
-      {summary && (
+      {loading && <SkeletonRows rows={3} label="Loading the week" />}
+      {!loading && missing && <p className="cur-empty">There's no plan for your child's class this week (it may be a holiday week).</p>}
+      {!loading && summary && (
         <>
           <div className="cur-theme-banner">
             <div>
@@ -721,7 +821,7 @@ function ParentView({ schoolId, yearId, classId }: { schoolId: string; yearId: s
               <article key={d.planDate} className="cur-parent-day">
                 <h4>{DAY_SHORT[d.dayOfWeek]} {formatDate(d.planDate)} {d.status === 'COMPLETED' && <span className="cur-status done">Done</span>}</h4>
                 {d.title && <p><strong>{d.title}</strong></p>}
-                <ul>{d.topics.map(t => <li key={t}>{t}</li>)}</ul>
+                {d.topics.length > 0 ? <ul>{d.topics.map(t => <li key={t}>{t}</li>)}</ul> : <p className="cur-muted">No lessons planned.</p>}
                 {d.homeConnection && <p className="cur-home"><strong>At home:</strong> {d.homeConnection}</p>}
               </article>
             ))}

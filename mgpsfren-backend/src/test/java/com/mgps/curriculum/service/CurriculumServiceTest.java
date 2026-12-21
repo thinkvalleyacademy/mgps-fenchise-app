@@ -154,21 +154,63 @@ class CurriculumServiceTest {
     }
 
     @Test
-    void reloadKeepsSchoolEdits() {
+    void reloadKeepsLocalPeriodsAndCompletedDaysButRestoresHeadOfficeContent() {
         load();
         DayPlanView monday = service.getDay(SCHOOL, NURSERY, FIRST_MONDAY).day();
-        service.savePeriod(monday.id(), 1, new PeriodRequest("Language", null, "Our own name song", "Say name",
-            null, List.of("Sing"), "Observe", null, 25));
+        int headOfficePeriods = monday.periods().size();
+        // The school adds its own period in the first free slot.
+        int free = headOfficePeriods + 1;
+        PeriodView own = service.savePeriod(monday.id(), free, new PeriodRequest("Language", null, "Our own name song",
+            "Say name", null, List.of("Sing"), "Observe", null, 25));
+        assertThat(own.mandated()).isFalse();
+        DayPlanView tuesday = service.getDay(SCHOOL, NURSERY, FIRST_MONDAY.plusDays(1)).day();
+        service.completeDay(tuesday.id(), new CompleteDayRequest(true, null), UUID.randomUUID());
 
         LoadLibraryResult again = load();
 
         assertThat(again.weeksCreated()).isZero();
         assertThat(again.dayPlansCreated()).isZero();
-        assertThat(again.dayPlansSkippedCustomized()).isEqualTo(1);
+        assertThat(again.dayPlansKept()).isEqualTo(1);
         DayPlanView after = service.getDay(SCHOOL, NURSERY, FIRST_MONDAY).day();
-        assertThat(after.customized()).isTrue();
-        assertThat(after.periods().get(0).topic()).isEqualTo("Our own name song");
-        assertThat(after.periods()).hasSize(4);
+        assertThat(after.periods()).hasSize(headOfficePeriods + 1);
+        assertThat(after.periods()).filteredOn(p -> !p.mandated()).extracting(PeriodView::topic).containsExactly("Our own name song");
+    }
+
+    @Test
+    void headOfficeContentIsLockedAtTheBranch() {
+        load();
+        DayPlanView monday = service.getDay(SCHOOL, LKG, FIRST_MONDAY).day();
+        assertThat(monday.periods()).allMatch(PeriodView::mandated);
+
+        assertThatThrownBy(() -> service.savePeriod(monday.id(), 1, new PeriodRequest("Art", null, "Changed", null,
+            null, List.of(), null, null, 20))).hasMessageContaining("head office");
+        assertThatThrownBy(() -> service.deletePeriod(monday.id(), 1)).hasMessageContaining("head office");
+        assertThatThrownBy(() -> service.updateDayPlan(monday.id(), new UpdateDayPlanRequest("New title", null, null)))
+            .hasMessageContaining("head office");
+        assertThatThrownBy(() -> service.updateWeek(service.getWeeks(SCHOOL, YEAR).get(0).id(), new UpdateWeekRequest("X", null)))
+            .hasMessageContaining("head office");
+
+        // Teacher notes and marking done stay open.
+        DayPlanView noted = service.updateDayPlan(monday.id(), new UpdateDayPlanRequest(null, null, "Children loved it"));
+        assertThat(noted.teacherNote()).isEqualTo("Children loved it");
+        PeriodView done = service.setPeriodDone(monday.periods().get(0).id(), true);
+        assertThat(done.done()).isTrue();
+
+        // A school period can be added, changed and removed.
+        int free = monday.periods().size() + 1;
+        service.savePeriod(monday.id(), free, new PeriodRequest("Music", null, "Rhymes", null, null, List.of(), null, null, 15));
+        service.savePeriod(monday.id(), free, new PeriodRequest("Music", null, "More rhymes", null, null, List.of(), null, null, 15));
+        service.deletePeriod(monday.id(), free);
+        assertThat(service.getDay(SCHOOL, LKG, FIRST_MONDAY).day().periods()).hasSize(monday.periods().size());
+    }
+
+    @Test
+    void guessesTracksFromClassNames() {
+        assertThat(CurriculumService.guessTrack("Playgroup", null)).isEqualTo(CurriculumTrack.PLAY_NURSERY);
+        assertThat(CurriculumService.guessTrack("Nursery", "NUR")).isEqualTo(CurriculumTrack.PLAY_NURSERY);
+        assertThat(CurriculumService.guessTrack("LKG", null)).isEqualTo(CurriculumTrack.LKG);
+        assertThat(CurriculumService.guessTrack("Upper KG", null)).isEqualTo(CurriculumTrack.UKG);
+        assertThat(CurriculumService.guessTrack("Class 1", null)).isNull();
     }
 
     @Test

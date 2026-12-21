@@ -55,6 +55,17 @@ public class CurriculumPeriod {
     @Column(nullable = false)
     private boolean done;
 
+    /** HO = set by head office (locked at the branch), LOCAL = added by the school or a teacher. */
+    @Column(nullable = false, length = 10)
+    private String source = SOURCE_HO;
+
+    public static final String SOURCE_HO = "HO";
+    public static final String SOURCE_LOCAL = "LOCAL";
+
+    public String getSource() { return source; }
+    public void setSource(String source) { this.source = source; }
+    public boolean isMandated() { return !SOURCE_LOCAL.equals(source); }
+
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
