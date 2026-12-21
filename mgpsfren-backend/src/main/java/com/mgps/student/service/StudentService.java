@@ -93,7 +93,8 @@ public class StudentService {
     @Autowired(required = false)
     private com.mgps.student.repository.StudentDetailsRepository detailsRepository;
 
-    @jakarta.persistence.PersistenceContext
+    // Optional so the service still starts in slices without JPA; the checks that use it skip when it is absent.
+    @Autowired(required = false)
     private jakarta.persistence.EntityManager entityManager;
 
     /**
