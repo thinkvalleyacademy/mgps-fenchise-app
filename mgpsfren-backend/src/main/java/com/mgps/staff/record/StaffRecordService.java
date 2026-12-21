@@ -174,8 +174,11 @@ public class StaffRecordService {
             d.setUserId(null);
         } else if (req.userId() != null) {
             AppUser u = users.findById(req.userId()).orElseThrow(() -> new BusinessLogicException("That login does not exist"));
-            if (u.getSchoolId() != null && !u.getSchoolId().equals(m.getSchoolId())) {
-                throw new BusinessLogicException("That login belongs to another school");
+            if (u.getSchoolId() == null || !u.getSchoolId().equals(m.getSchoolId())) {
+                throw new BusinessLogicException("That login does not belong to this school");
+            }
+            if (detailsRepository.existsByUserIdAndStaffIdNot(u.getId(), staffId)) {
+                throw new BusinessLogicException("That login is already linked to another staff member");
             }
             d.setUserId(u.getId());
             if (activityLog != null) {
