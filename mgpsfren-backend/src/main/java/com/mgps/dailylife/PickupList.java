@@ -42,7 +42,9 @@ final class PickupList {
 
     private static void add(Map<String, ApprovedPerson> byName, ApprovedPerson p) {
         if (p == null || p.name() == null || p.name().isBlank()) return;
-        byName.putIfAbsent(key(p.name()), p);
+        // The same person listed twice (a parent login and the admission form): keep the first, fill its gaps.
+        byName.merge(key(p.name()), p, (a, b) -> new ApprovedPerson(a.name(), a.relation() != null ? a.relation() : b.relation(),
+            a.phone() != null ? a.phone() : b.phone(), a.source()));
     }
 
     /** Names match ignoring case, spacing and titles like Mr / Mrs / Smt / Shri. */

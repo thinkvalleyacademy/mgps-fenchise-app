@@ -50,6 +50,12 @@ class DailyLifeRulesTest {
             new ApprovedPerson("Priya Sharma", "Mother", null, "GUARDIAN"),
             "Mr. Rajesh Sharma\nSita Devi (Grandmother) 98765 00000\n\n");
         assertThat(list).extracting(ApprovedPerson::name).containsExactly("Rajesh Sharma", "Priya Sharma", "Sita Devi");
+        List<ApprovedPerson> filled = PickupList.merge(List.of(new ApprovedPerson("Rajesh Sharma", "Father", null, "PARENT"),
+            new ApprovedPerson("rajesh sharma", "Parent", "98xxxxx210", "PARENT")), null, null);
+        assertThat(filled).singleElement().satisfies(p -> {
+            assertThat(p.relation()).isEqualTo("Father");
+            assertThat(p.phone()).isEqualTo("98xxxxx210");
+        });
     }
 
     @Test
