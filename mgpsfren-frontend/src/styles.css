@@ -1364,3 +1364,11 @@ details > summary { cursor: pointer; font-weight: 600; margin-bottom: 6px; }
 .gate-layout .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .gate-layout .summary-strip > :last-child:nth-child(odd):not(:first-child) { grid-column: 1 / -1; }
 .gate-summary-head label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+@media (max-width: 640px) {
+  .diary-meals { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .diary-meals > label { grid-column: span 2; }
+  .diary-meals > label:nth-child(n + 4) { grid-column: span 3; }
+  .tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; justify-self: stretch !important; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { flex: none; }
+}
