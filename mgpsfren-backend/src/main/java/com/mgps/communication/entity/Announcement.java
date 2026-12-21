@@ -43,6 +43,37 @@ public class Announcement {
     @Column(name = "expires_at")
     private LocalDateTime expiresAt;
 
+    /** Optional Hindi version, shown to people who chose Hindi in My Account. */
+    @Column(name = "title_hi", length = 255)
+    private String titleHi;
+
+    @Column(name = "body_hi", columnDefinition = "TEXT")
+    private String bodyHi;
+
+    @Column(nullable = false)
+    private boolean pinned = false;
+
+    /** Taken off the board by its author or the school; kept for the record. */
+    @Column(nullable = false)
+    private boolean archived = false;
+
+    /** When it goes out; null means at posting. Until then {@code published} is false and nobody is notified. */
+    @Column(name = "publish_at")
+    private LocalDateTime publishAt;
+
+    @Column(nullable = false)
+    private boolean published = true;
+
+    /** A stored /files/ reference in the private message-files category. */
+    @Column(name = "attachment_ref", length = 255)
+    private String attachmentRef;
+
+    @Column(name = "attachment_name", length = 255)
+    private String attachmentName;
+
+    @Column(name = "edited_at")
+    private LocalDateTime editedAt;
+
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -82,6 +113,28 @@ public class Announcement {
     public void setCreatedBy(UUID createdBy) { this.createdBy = createdBy; }
     public LocalDateTime getExpiresAt() { return expiresAt; }
     public void setExpiresAt(LocalDateTime expiresAt) { this.expiresAt = expiresAt; }
+    public String getTitleHi() { return titleHi; }
+    public void setTitleHi(String titleHi) { this.titleHi = titleHi; }
+    public String getBodyHi() { return bodyHi; }
+    public void setBodyHi(String bodyHi) { this.bodyHi = bodyHi; }
+    public boolean isPinned() { return pinned; }
+    public void setPinned(boolean pinned) { this.pinned = pinned; }
+    public boolean isArchived() { return archived; }
+    public void setArchived(boolean archived) { this.archived = archived; }
+    public LocalDateTime getPublishAt() { return publishAt; }
+    public void setPublishAt(LocalDateTime publishAt) { this.publishAt = publishAt; }
+    public boolean isPublished() { return published; }
+    public void setPublished(boolean published) { this.published = published; }
+    public String getAttachmentRef() { return attachmentRef; }
+    public void setAttachmentRef(String attachmentRef) { this.attachmentRef = attachmentRef; }
+    public String getAttachmentName() { return attachmentName; }
+    public void setAttachmentName(String attachmentName) { this.attachmentName = attachmentName; }
+    public LocalDateTime getEditedAt() { return editedAt; }
+    public void setEditedAt(LocalDateTime editedAt) { this.editedAt = editedAt; }
+    /** Hindi when asked for and written, English otherwise. */
+    public String titleFor(String language) { return "hi".equals(language) && hasText(titleHi) ? titleHi : title; }
+    public String bodyFor(String language) { return "hi".equals(language) && hasText(bodyHi) ? bodyHi : body; }
+    private static boolean hasText(String s) { return s != null && !s.isBlank(); }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public LocalDateTime getUpdatedAt() { return updatedAt; }
 }

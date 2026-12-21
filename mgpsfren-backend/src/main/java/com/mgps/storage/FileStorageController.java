@@ -58,7 +58,10 @@ public class FileStorageController {
     public ResponseEntity<Resource> download(@PathVariable UUID schoolId,
                                              @PathVariable String category,
                                              @PathVariable String filename) {
-        if (FileStorageService.PRIVATE_STUDENT_DOCUMENTS.equalsIgnoreCase(category)) {
+        if (FileStorageService.PRIVATE_STUDENT_DOCUMENTS.equalsIgnoreCase(category)
+            || FileStorageService.PRIVATE_STAFF_DOCUMENTS.equalsIgnoreCase(category)
+            || com.mgps.communication.service.AnnouncementService.FILE_CATEGORY.equalsIgnoreCase(category)) {
+            // Notice and question files are served only through their permission-checked endpoints.
             // Student documents are only served through the authenticated /students/{id}/documents endpoint.
             return ResponseEntity.notFound().build();
         }

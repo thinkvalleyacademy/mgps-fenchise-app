@@ -43,6 +43,9 @@ public class ParentAlertService {
 
     public static final String CATEGORY_ATTENDANCE = "ATTENDANCE";
     public static final String CATEGORY_FEES = "FEES";
+    /** Where the parent acts on each alert in the app. */
+    static final String LINK_FEES = "/my-child/fees";
+    static final String LINK_ATTENDANCE = "/my-child/attendance";
 
     private static final Set<StudentStatus> CURRENT = EnumSet.of(StudentStatus.ADMITTED, StudentStatus.ACTIVE);
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH);
@@ -107,7 +110,7 @@ public class ParentAlertService {
             String body = firstName(child) + " was marked absent today (" + today.format(DAY) + ")."
                 + (absence.getRemarks() != null && !absence.getRemarks().isBlank() ? " Teacher's note: " + absence.getRemarks().trim() + "." : "")
                 + " If this is a mistake or your child is unwell, please let the school know.";
-            if (send(schoolId, key, child, parents, "Absent today: " + fullName(child), body, CATEGORY_ATTENDANCE, counter)) {
+            if (send(schoolId, key, child, parents, "Absent today: " + fullName(child), body, CATEGORY_ATTENDANCE, LINK_ATTENDANCE, counter)) {
                 counter.absence++;
             }
         }
@@ -133,9 +136,11 @@ public class ParentAlertService {
                 if (positive(fee.getOutstandingBalance()) && due != null && !due.isBefore(today) && !due.isAfter(dueSoonLimit)) {
                     String key = "FEE_DUE_SOON:" + fee.getId() + ":" + due;
                     String body = fee.getFeeCategoryName() + " fee of " + rupees(fee.getOutstandingBalance()) + " for "
-                        + firstName(child) + " is due on " + due.format(DAY) + ".";
-                    if (send(schoolId, key, child, parents, "Fee due " + (due.equals(today) ? "today" : "on " + due.format(DAY)),
-                        body, CATEGORY_FEES, counter)) {
+                        + firstName(child) + " is due on " + due.format(DAY) + "."
+                        + "\nOpen Fees in the app to see the details and how to pay.";
+                    if (send(schoolId, key, child, parents, "Fee due " + (due.equals(today) ? "today" : "on " + due.format(DAY))
+                            + ": " + rupees(fee.getOutstandingBalance()),
+                        body, CATEGORY_FEES, LINK_FEES, counter)) {
                         counter.dueSoon++;
                     }
                 }
@@ -149,12 +154,13 @@ public class ParentAlertService {
                 BigDecimal total = overdue.stream().map(StudentFeeDTO::getOutstandingBalance).reduce(BigDecimal.ZERO, BigDecimal::add);
                 String lines = overdue.stream()
                     .map(f -> "• " + f.getFeeCategoryName() + ": " + rupees(f.getOutstandingBalance())
+                        + (f.getDueDate() != null ? ", was due " + f.getDueDate().format(DAY) : "")
                         + (positive(f.getFineAccrued()) ? " (includes late fine " + rupees(f.getFineAccrued()) + ")" : ""))
                     .collect(Collectors.joining("\n"));
                 String key = "FEE_REMINDER:" + studentId + ":" + bucket;
                 String body = "Fees pending for " + firstName(child) + ": " + rupees(total) + "\n" + lines
-                    + "\nPlease pay at the school office. Ignore this if you have paid in the last few days.";
-                if (send(schoolId, key, child, parents, "Fees pending: " + fullName(child), body, CATEGORY_FEES, counter)) {
+                    + "\nOpen Fees in the app to see the details and how to pay. Ignore this if you have paid in the last few days.";
+                if (send(schoolId, key, child, parents, "Fees pending: " + rupees(total) + " for " + fullName(child), body, CATEGORY_FEES, LINK_FEES, counter)) {
                     counter.reminder++;
                 }
             }
@@ -167,7 +173,7 @@ public class ParentAlertService {
      * counted so the admin can see who will never get notices.
      */
     private boolean send(UUID schoolId, String key, Student child, Map<UUID, Set<UUID>> parents,
-                         String title, String body, String category, Counter counter) {
+                         String title, String body, String category, String link, Counter counter) {
         Set<UUID> recipients = parents.getOrDefault(child.getId(), Set.of());
         if (recipients.isEmpty()) {
             counter.unlinked.add(child.getId());
@@ -178,7 +184,7 @@ public class ParentAlertService {
         }
         alertLogRepository.save(new ParentAlertLog(key, schoolId, recipients.size()));
         for (UUID parentUserId : recipients) {
-            notificationService.notify(new NotificationMessage(schoolId, parentUserId, title, body, category));
+            notificationService.notify(new NotificationMessage(schoolId, parentUserId, title, body, category, link));
         }
         return true;
     }

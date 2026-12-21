@@ -1045,7 +1045,13 @@ export default function App() {
         return <ExamModule schoolId={schoolId!} schoolName={tenantOverview?.school.schoolName} canManage={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL', 'SUPER_ADMIN'].includes(r))} />;
 
       case 'Communication':
-        return <CommunicationModule schoolId={schoolId!} canPost={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER'].includes(r))} canRunAlerts={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL'].includes(r))} schoolWide={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL', 'SUPER_ADMIN'].includes(r))} currentUserId={authProfile?.userId} />;
+        {
+        const staffRoles = ['SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER', 'ACCOUNTANT', 'STAFF'];
+        const isStaff = myRoles.some(r => staffRoles.includes(r));
+        const isParent = !isStaff && myRoles.includes('PARENT');
+        return <CommunicationModule schoolId={schoolId!} canPost={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER'].includes(r))} canRunAlerts={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL'].includes(r))} schoolWide={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL', 'SUPER_ADMIN'].includes(r))} currentUserId={authProfile?.userId}
+          isParent={isParent} canQueries={isStaff || isParent} />;
+      }
 
     }
   }

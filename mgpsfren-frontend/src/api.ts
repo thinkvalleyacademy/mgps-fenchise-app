@@ -554,11 +554,26 @@ export type Announcement = {
   schoolId: string;
   title: string;
   body: string;
+  titleHi?: string | null;
+  bodyHi?: string | null;
   audienceRole?: string | null;
   classId?: string | null;
   createdBy?: string | null;
+  createdByName?: string | null;
   expiresAt?: string | null;
   createdAt: string;
+  pinned?: boolean;
+  archived?: boolean;
+  publishAt?: string | null;
+  published?: boolean;
+  attachmentName?: string | null;
+  editedAt?: string | null;
+  /** Your own copy: null when it was not sent to you (e.g. you wrote it). */
+  read?: boolean | null;
+  /** For its author and school-wide staff. */
+  recipients?: number | null;
+  readCount?: number | null;
+  canManage?: boolean;
 };
 
 export type InboxNotification = {
@@ -568,16 +583,40 @@ export type InboxNotification = {
   category: string;
   read: boolean;
   createdAt: string;
+  /** Where in the app to act on it, e.g. /my-child/fees. */
+  link?: string | null;
 };
 
-export async function fetchAnnouncements(schoolId: string): Promise<Announcement[]> {
-  return request(`/announcements?schoolId=${schoolId}`);
+export type FileUpload = { name: string; dataUrl: string };
+export type AnnouncementInput = {
+  schoolId: string; title: string; body: string; titleHi?: string; bodyHi?: string; audienceRole?: string; classId?: string;
+  expiresAt?: string; publishAt?: string; pinned?: boolean; attachment?: FileUpload; removeAttachment?: boolean;
+};
+export type AnnouncementView = 'current' | 'scheduled' | 'archived';
+
+export async function fetchAnnouncements(schoolId: string, view: AnnouncementView = 'current'): Promise<Announcement[]> {
+  return request(`/announcements?schoolId=${schoolId}${view === 'current' ? '' : `&view=${view}`}`);
 }
 
-export async function postAnnouncement(payload: {
-  schoolId: string; title: string; body: string; audienceRole?: string; classId?: string; expiresAt?: string;
-}): Promise<Announcement> {
+export async function postAnnouncement(payload: AnnouncementInput): Promise<Announcement> {
   return request('/announcements', { method: 'POST', body: JSON.stringify(payload) });
+}
+
+export async function updateAnnouncement(id: string, payload: AnnouncementInput): Promise<Announcement> {
+  return request(`/announcements/${id}`, { method: 'PUT', body: JSON.stringify(payload) });
+}
+
+export async function setAnnouncementStatus(id: string, change: { pinned?: boolean; archived?: boolean }): Promise<Announcement> {
+  return request(`/announcements/${id}`, { method: 'PATCH', body: JSON.stringify(change) });
+}
+
+export async function markAnnouncementRead(id: string): Promise<void> {
+  await request(`/announcements/${id}/read`, { method: 'POST' });
+}
+
+export type NoticeReader = { userId: string; name: string; role?: string | null; read: boolean };
+export async function fetchAnnouncementReaders(id: string): Promise<NoticeReader[]> {
+  return request(`/announcements/${id}/readers`);
 }
 
 export async function deleteAnnouncement(announcementId: string): Promise<void> {
@@ -591,6 +630,58 @@ export async function fetchMyNotifications(): Promise<InboxNotification[]> {
 export async function markNotificationRead(notificationId: string): Promise<InboxNotification> {
   return request(`/notifications/${notificationId}/read`, { method: 'PATCH' });
 }
+
+export async function markAllNotificationsRead(): Promise<{ updated: number }> {
+  return request('/notifications/read-all', { method: 'POST' });
+}
+
+/** Opens a private file (notice or question attachment) with the login token, in a new tab. */
+export async function openPrivateFile(path: string): Promise<void> {
+  const win = window.open('', '_blank');
+  const res = await fetch(`${apiBaseUrl}${path}`, { headers: authToken ? { Authorization: `Bearer ${authToken}` } : {} });
+  if (!res.ok) {
+    win?.close();
+    throw new Error('Could not open the file');
+  }
+  const url = URL.createObjectURL(await res.blob());
+  if (win) win.location.href = url; else window.location.href = url;
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
+export type MessageTemplate = { templateId: string; name: string; title: string; body: string; titleHi?: string | null; bodyHi?: string | null; updatedAt?: string };
+export type TemplateInput = { schoolId: string; name: string; title: string; body: string; titleHi?: string; bodyHi?: string };
+export const templateApi = {
+  list: (schoolId: string) => request<MessageTemplate[]>(`/message-templates?schoolId=${schoolId}`),
+  create: (body: TemplateInput) => request<MessageTemplate>('/message-templates', { method: 'POST', body: JSON.stringify(body) }),
+  update: (id: string, body: TemplateInput) => request<MessageTemplate>(`/message-templates/${id}`, { method: 'PUT', body: JSON.stringify(body) }),
+  remove: (id: string) => request<void>(`/message-templates/${id}`, { method: 'DELETE' })
+};
+
+export type QueryCategory = 'FEES' | 'ATTENDANCE' | 'ACADEMIC' | 'TRANSPORT' | 'HEALTH' | 'OTHER';
+export type QueryStatus = 'OPEN' | 'IN_PROGRESS' | 'RESOLVED';
+export type ParentQuery = {
+  queryId: string; studentId: string; studentName: string; className?: string | null; parentName: string;
+  category: QueryCategory; subject: string; status: QueryStatus; assignedTo?: string | null; assignedToName?: string | null;
+  unread: boolean; messages: number; lastMessage?: string | null; lastFromSchool: boolean;
+  lastMessageAt: string; createdAt: string; resolvedAt?: string | null;
+};
+export type QueryMessage = { messageId: string; authorName: string; fromSchool: boolean; mine: boolean; body: string; attachmentName?: string | null; createdAt: string };
+export type QueryThread = { query: ParentQuery; messages: QueryMessage[]; canAssign: boolean; canReply: boolean };
+export type QueryFilter = 'open' | 'mine' | 'unassigned' | 'resolved' | 'all';
+export const queryApi = {
+  list: (schoolId: string | undefined, filter: QueryFilter) =>
+    request<ParentQuery[]>(`/queries?filter=${filter}${schoolId ? `&schoolId=${schoolId}` : ''}`),
+  counts: (schoolId?: string) => request<{ open: number; unread: number }>(`/queries/count${schoolId ? `?schoolId=${schoolId}` : ''}`),
+  assignees: (schoolId: string) => request<{ userId: string; name: string; role?: string | null }[]>(`/queries/assignees?schoolId=${schoolId}`),
+  ask: (body: { studentId: string; category: QueryCategory; subject: string; body: string; attachment?: FileUpload }) =>
+    request<QueryThread>('/queries', { method: 'POST', body: JSON.stringify(body) }),
+  open: (id: string) => request<QueryThread>(`/queries/${id}`),
+  reply: (id: string, body: string, attachment?: FileUpload) =>
+    request<QueryThread>(`/queries/${id}/messages`, { method: 'POST', body: JSON.stringify({ body, attachment }) }),
+  assign: (id: string, userId: string) => request<QueryThread>(`/queries/${id}/assign`, { method: 'POST', body: JSON.stringify({ userId }) }),
+  resolve: (id: string, note?: string) => request<QueryThread>(`/queries/${id}/resolve`, { method: 'POST', body: JSON.stringify({ note }) }),
+  attachmentPath: (id: string, messageId: string) => `/queries/${id}/messages/${messageId}/attachment`
+};
 
 // Audit (super admin)
 export type AuditLogEntry = {
