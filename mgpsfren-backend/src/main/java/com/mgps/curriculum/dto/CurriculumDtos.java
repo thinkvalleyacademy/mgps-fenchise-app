@@ -54,7 +54,8 @@ public final class CurriculumDtos {
 
     public record DayPlanView(UUID id, UUID classId, DayOfWeek dayOfWeek, LocalDate planDate, String title,
                               String homeConnection, String teacherNote, DayPlanStatus status, boolean customized,
-                              UUID completedBy, LocalDateTime completedAt, List<PeriodView> periods) {
+                              UUID completedBy, LocalDateTime completedAt, List<PeriodView> periods,
+                              String closedReason) {
     }
 
     public record ClassWeekView(UUID id, UUID classId, CurriculumTrack track, String learningOutcome,
@@ -71,7 +72,7 @@ public final class CurriculumDtos {
 
     /** Read-only view for parents: no teacher notes, no internal assessment detail. */
     public record ParentDay(DayOfWeek dayOfWeek, LocalDate planDate, String title, List<String> topics,
-                            String homeConnection, DayPlanStatus status) {
+                            String homeConnection, DayPlanStatus status, String closedReason) {
     }
 
     public record ParentWeekSummary(int weekNo, String monthName, LocalDate startDate, String theme, String title,

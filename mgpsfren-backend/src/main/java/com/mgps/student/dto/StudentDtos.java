@@ -411,7 +411,14 @@ public final class StudentDtos {
         private int absentCount;
         private int leaveCount;
         private int unmarkedCount;
+        /** True when the school calendar says the school is closed that day (weekly off, holiday or break). */
+        private boolean closed;
+        private String closedReason;
 
+        public boolean isClosed() { return closed; }
+        public void setClosed(boolean closed) { this.closed = closed; }
+        public String getClosedReason() { return closedReason; }
+        public void setClosedReason(String closedReason) { this.closedReason = closedReason; }
         public UUID getClassId() { return classId; }
         public void setClassId(UUID classId) { this.classId = classId; }
         public LocalDate getAttendanceDate() { return attendanceDate; }

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Check, ChevronLeft, ChevronRight, Clock, Search, X, CheckCheck, Save } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, Clock, Search, X, CheckCheck, Save, CalendarOff } from 'lucide-react';
 import {
   fetchVisibleClasses,
   fetchClassAttendance,
@@ -8,6 +8,7 @@ import {
   type ClassAttendanceRow
 } from '../../api';
 import { SegmentedBar, Legend } from '../ui/charts';
+import { SkeletonRows } from '../ui/States';
 import { initials } from '../AppNav';
 
 const nameInitials = (name: string) => { const p = name.trim().split(/\s+/); return initials(p[0], p.length > 1 ? p[p.length - 1] : ''); };
@@ -39,6 +40,7 @@ type Filter = 'all' | 'unmarked' | 'ABSENT' | 'LEAVE';
 /** The daily register: pick a class and day, tap Present / Absent / Leave per child, save. */
 export default function AttendanceRegister({ schoolId, canMark }: { schoolId: string; canMark: boolean }) {
   const [classes, setClasses] = useState<any[]>([]);
+  const [classesLoaded, setClassesLoaded] = useState(false);
   const [classId, setClassId] = useState(() => sessionStorage.getItem('mgps-att-class') || '');
   const [date, setDate] = useState(todayIso());
   const [rows, setRows] = useState<ClassAttendanceRow[]>([]);
@@ -56,10 +58,13 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
         setClasses(list);
         setClassId((current) => (current && list.some((c: any) => c.classId === current) ? current : list[0]?.classId ?? ''));
       })
-      .catch((err) => setError(err.message || 'Could not load classes'));
+      .catch((err) => setError(err.message || 'Could not load classes'))
+      .finally(() => setClassesLoaded(true));
   }, [schoolId]);
 
   useEffect(() => { if (classId) sessionStorage.setItem('mgps-att-class', classId); }, [classId]);
+
+  const [closedReason, setClosedReason] = useState<string | null>(null);
 
   function loadSheet(sheetRows: ClassAttendanceRow[]) {
     setRows(sheetRows);
@@ -74,7 +79,7 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
     setMessage(null);
     setError(null);
     fetchClassAttendance(schoolId, classId, date)
-      .then((sheet) => loadSheet(sheet.rows))
+      .then((sheet) => { setClosedReason(sheet.closed ? (sheet.closedReason || 'Closed') : null); loadSheet(sheet.rows); })
       .catch((err) => setError(err.message || 'Could not load attendance'))
       .finally(() => setLoading(false));
   }, [schoolId, classId, date]);
@@ -97,7 +102,8 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
 
   const today = todayIso();
   const isFuture = date > today;
-  const locked = isFuture || !canMark;
+  const closed = closedReason != null;
+  const locked = isFuture || !canMark || closed;
   const savedBefore = rows.some((r) => r.status);
 
   const visible = rows.filter((r) => {
@@ -164,7 +170,7 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
       <section className="card reg-toolbar">
         <label className="field" style={{ minWidth: 200 }}>Class
           <select value={classId} onChange={(e) => setClassId(e.target.value)}>
-            {classes.length === 0 && <option value="">No classes yet</option>}
+            {classes.length === 0 && <option value="">{classesLoaded ? 'No classes yet' : 'Loading classes…'}</option>}
             {classes.map((c) => <option key={c.classId} value={c.classId}>{c.name}</option>)}
           </select>
         </label>
@@ -179,10 +185,21 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
         </div>
         <div className="reg-day">
           <strong>{longDate(date)}</strong>
-          <span className="muted">{loading ? 'Loading…' : savedBefore ? 'Register already taken — you can correct it' : 'Not taken yet'}</span>
+          <span className="muted">{loading ? 'Loading…' : closed ? `School closed · ${closedReason}` : savedBefore ? 'Register already taken — you can correct it' : 'Not taken yet'}</span>
         </div>
       </section>
 
+      {!classesLoaded || (loading && rows.length === 0) ? (
+        <section className="card"><SkeletonRows rows={6} label="Loading register" /></section>
+      ) : closed ? (
+        <section className="card closed-day" role="status">
+          <CalendarOff size={22} aria-hidden />
+          <div>
+            <strong>School closed · {closedReason}</strong>
+            <span className="muted">No register is taken on {longDate(date)}. The school calendar sets weekly days off, holidays and breaks.</span>
+          </div>
+        </section>
+      ) : (<>
       <section className="card reg-progress">
         <div className="reg-progress-head">
           <div>
@@ -270,7 +287,9 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
         )}
       </section>
 
-      {canMark && rows.length > 0 && !isFuture && (
+      </>)}
+
+      {canMark && rows.length > 0 && !isFuture && !closed && (
         <div className="save-bar">
           <span className="save-bar-msg">
             {message ? <span className="amount-ok">{message}</span>

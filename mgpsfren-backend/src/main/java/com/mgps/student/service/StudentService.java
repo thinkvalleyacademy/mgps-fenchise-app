@@ -40,6 +40,14 @@ public class StudentService {
     private final FeeService feeService;
     private final TenantGuard tenantGuard;
 
+    /** Holiday/term calendar; optional so plain unit tests can build the service without it. */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.calendar.SchoolCalendarService calendar;
+
+    public void setCalendar(com.mgps.calendar.SchoolCalendarService calendar) {
+        this.calendar = calendar;
+    }
+
 
     /** Optional so plain unit tests can build the service without it; always present at runtime. */
     @org.springframework.beans.factory.annotation.Autowired(required = false)
@@ -223,6 +231,9 @@ public class StudentService {
     public StudentAttendanceResponse markAttendance(UUID studentId, StudentAttendanceRequest request) {
         Student student = getStudentEntity(studentId);
         LocalDate attendanceDate = request.getAttendanceDate() != null ? request.getAttendanceDate() : LocalDate.now();
+        if (calendar != null) {
+            calendar.assertOpen(student.getSchoolId(), attendanceDate, "Attendance isn't taken on closed days.");
+        }
         StudentAttendance attendance = attendanceRepository.findByStudentIdAndAttendanceDate(studentId, attendanceDate)
             .orElseGet(() -> new StudentAttendance(UUID.randomUUID(), studentId, attendanceDate, request.getStatus(), request.getRemarks(), null, null));
         attendance.setStatus(request.getStatus());
@@ -258,6 +269,11 @@ public class StudentService {
         ClassAttendanceSheet sheet = new ClassAttendanceSheet();
         sheet.setClassId(classId);
         sheet.setAttendanceDate(attendanceDate);
+        if (calendar != null) {
+            com.mgps.calendar.SchoolCalendarService.DayInfo day = calendar.day(schoolId, attendanceDate);
+            sheet.setClosed(!day.open());
+            sheet.setClosedReason(day.reason());
+        }
         java.util.Map<UUID, String> sectionNames = new java.util.HashMap<>();
         List<UUID> sectionIds = students.stream().map(Student::getSectionId)
             .filter(java.util.Objects::nonNull).distinct().collect(Collectors.toList());
@@ -301,6 +317,9 @@ public class StudentService {
         LocalDate attendanceDate = request.getAttendanceDate() != null ? request.getAttendanceDate() : LocalDate.now();
         if (attendanceDate.isAfter(LocalDate.now())) {
             throw new com.mgps.common.exception.BusinessLogicException("Attendance cannot be marked for a future date");
+        }
+        if (calendar != null) {
+            calendar.assertOpen(request.getSchoolId(), attendanceDate, "Attendance isn't taken on closed days.");
         }
         List<ClassAttendanceEntry> entries = request.getEntries() != null ? request.getEntries() : List.of();
 
