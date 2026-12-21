@@ -1467,10 +1467,10 @@ details > summary { cursor: pointer; font-weight: 600; margin-bottom: 6px; }
 .month-toolbar { align-items: center; }
 .month-grid-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
 .month-grid { border-collapse: collapse; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
-.month-grid th, .month-grid td { border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); padding: 0; min-width: 26px; height: 30px; text-align: center; }
+.month-grid th, .month-grid td { border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); padding: 0; min-width: 23px; height: 30px; text-align: center; }
 .month-grid thead th { background: var(--surface-2); color: var(--muted); font-weight: 650; padding: 4px 2px; line-height: 1.1; }
 .month-grid thead th span { display: block; font-size: 0.66rem; font-weight: 500; }
-.month-grid .mg-name { position: sticky; left: 0; z-index: 1; background: var(--surface); text-align: left; padding: 0 10px; min-width: 150px; max-width: 190px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 550; }
+.month-grid .mg-name { position: sticky; left: 0; z-index: 1; background: var(--surface); text-align: left; padding: 0 10px; min-width: 130px; max-width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 550; }
 .month-grid thead .mg-name { background: var(--surface-2); }
 .month-grid .mg-name .link-button { font-weight: 550; color: var(--text); }
 .month-grid td.present { color: var(--good-text); }
@@ -1481,6 +1481,8 @@ details > summary { cursor: pointer; font-weight: 600; margin-bottom: 6px; }
 .month-grid .off { background: repeating-linear-gradient(135deg, #eef0f3 0 3px, #f8f9fb 3px 6px); }
 .month-grid td.num, .month-grid th.num { padding: 0 8px; min-width: 34px; }
 .month-grid .mg-pct { font-weight: 650; }
+.month-grid .mg-sum { background: var(--surface-2); }
+.month-grid .mg-last { border-right: 2px solid var(--border-strong); }
 .month-grid .mg-pct.good { color: var(--good-text); }
 .month-grid .mg-pct.low { color: var(--critical-text); }
 /* The register's save bar floats over the list: leave room so the last child is never hidden under it. */

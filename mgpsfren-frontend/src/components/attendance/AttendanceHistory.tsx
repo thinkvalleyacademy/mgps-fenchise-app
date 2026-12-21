@@ -172,21 +172,21 @@ export function ClassMonthView({ schoolId }: { schoolId: string }) {
               <thead>
                 <tr>
                   <th className="mg-name">Child</th>
+                  <th className="num mg-sum" title="Attendance this month">%</th><th className="num mg-sum" title="Days absent">A</th><th className="num mg-sum mg-last" title="Days late">LT</th>
                   {days.map((d) => <th key={d.date} className={d.open ? '' : 'off'} title={d.closedReason ?? undefined}>{Number(d.date.slice(8))}<span>{new Date(`${d.date}T00:00:00`).toLocaleDateString('en-IN', { weekday: 'narrow' })}</span></th>)}
-                  <th className="num">%</th><th className="num" title="Absent">A</th><th className="num" title="Late">LT</th>
                 </tr>
               </thead>
               <tbody>
                 {data.rows.map((r) => (
                   <tr key={r.studentId}>
                     <th className="mg-name"><button type="button" className="link-button" onClick={() => setHistoryFor({ id: r.studentId, name: r.name })}>{r.name}</button></th>
+                    <td className={`num mg-pct mg-sum ${pctClass(r.percent, r.marked)}`}>{r.marked ? r.percent : '—'}</td>
+                    <td className="num mg-sum">{r.absent || ''}</td>
+                    <td className="num mg-sum mg-last">{r.late || ''}</td>
                     {days.map((d) => {
                       const m = r.marks[d.date];
                       return <td key={d.date} className={!d.open ? 'off' : m ? ATT[m].cls : 'none'} title={m ? ATT[m].label : d.open ? 'Not marked' : d.closedReason ?? 'Closed'}>{m ? ATT[m].short : ''}</td>;
                     })}
-                    <td className={`num mg-pct ${pctClass(r.percent, r.marked)}`}>{r.marked ? r.percent : '—'}</td>
-                    <td className="num">{r.absent || ''}</td>
-                    <td className="num">{r.late || ''}</td>
                   </tr>
                 ))}
               </tbody>
