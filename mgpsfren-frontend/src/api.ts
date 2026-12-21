@@ -1181,3 +1181,24 @@ export type SetupStatus = {
 export async function fetchSetupStatus(schoolId: string): Promise<SetupStatus> {
   return request<SetupStatus>(`/school-setup?schoolId=${encodeURIComponent(schoolId)}`);
 }
+
+// Two-step sign-in (authenticator app).
+export type TwoFactorStatus = { enabled: boolean; backupCodesLeft: number; enabledAt?: string };
+export async function fetchTwoFactorStatus(): Promise<TwoFactorStatus> {
+  return request('/auth/2fa');
+}
+export async function beginTwoFactorSetup(): Promise<{ secret: string; otpauthUrl: string }> {
+  return request('/auth/2fa/setup', { method: 'POST' });
+}
+export async function enableTwoFactor(code: string): Promise<string[]> {
+  return request('/auth/2fa/enable', { method: 'POST', body: JSON.stringify({ code }) });
+}
+export async function disableTwoFactor(password: string, code: string): Promise<void> {
+  return request('/auth/2fa/disable', { method: 'POST', body: JSON.stringify({ password, code }) });
+}
+export async function resetUserTwoFactor(userId: string, schoolId?: string | null): Promise<void> {
+  return request(schoolId ? `/users/${userId}/2fa/reset?schoolId=${schoolId}` : `/users/${userId}/2fa/reset`, { method: 'POST' });
+}
+export async function loginWithCode(challengeToken: string, code: string): Promise<AuthResponse> {
+  return request('/auth/login/2fa', { method: 'POST', body: JSON.stringify({ challengeToken, code }) });
+}

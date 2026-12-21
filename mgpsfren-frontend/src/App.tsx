@@ -27,6 +27,7 @@ import SchoolThemeCard from './components/SchoolThemeCard';
 import SchoolDashboard from './components/SchoolDashboard';
 import SetupGuide, { SetupBanner } from './components/SetupGuide';
 import HeadOfficeUsers from './components/HeadOfficeUsers';
+import TwoFactorDialog, { ResetTwoFactorDialog } from './components/TwoFactorDialog';
 import StudentProfilePanel from './components/StudentProfilePanel';
 import HousesDepartmentsModule from './components/HousesDepartmentsModule';
 import { StaffAttendanceRegister, StaffLeavePanel } from './components/StaffAttendanceLeave';
@@ -61,7 +62,7 @@ function formatRole(role: string): string {
 import { CurriculumModule } from './components/CurriculumModule';
 import { HeadOfficeCurriculum } from './components/HeadOfficeCurriculum';
 import { SchoolCalendarModule } from './components/SchoolCalendarModule';
-import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, registerUser, setPersonalDataAllowed, fetchUsers, updateUser, updateUserStatus, deleteUser, saveSession, restoreSession, logoutSession, onSessionChange, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl, updateSubscriptionPlan } from './api';
+import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, loginWithCode, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, registerUser, setPersonalDataAllowed, fetchUsers, updateUser, updateUserStatus, deleteUser, saveSession, restoreSession, logoutSession, onSessionChange, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl, updateSubscriptionPlan } from './api';
 import type {
   AuthProfile,
   SchoolRegistrationPayload,
@@ -206,6 +207,9 @@ export default function App() {
   const [linkUser, setLinkUser] = useState<any | null>(null);
   const [passwordLinkFor, setPasswordLinkFor] = useState<{ user: any; isNew: boolean } | null>(null);
   const [showChangePassword, setShowChangePassword] = useState(false);
+  const [showTwoFactor, setShowTwoFactor] = useState(false);
+  const [twoFactorResetFor, setTwoFactorResetFor] = useState<AuthProfile | null>(null);
+  const [twoFactorChallenge, setTwoFactorChallenge] = useState<string | null>(null);
   // Office roles may reveal a child's parent phone; head office and teachers see masked numbers only.
   setPersonalDataAllowed(rolesOf(authProfile).some((r) => ['SCHOOL_ADMIN', 'PRINCIPAL', 'ACCOUNTANT'].includes(r)));
   const [userToDelete, setUserToDelete] = useState<any | null>(null);
@@ -538,6 +542,7 @@ export default function App() {
                 actions={(user) => <>
                   <button className="secondary small" type="button" onClick={() => handleEditUser(user)}>Edit</button>
                   <button className="secondary small" type="button" onClick={() => setPasswordLinkFor({ user, isNew: false })}>Password link</button>
+                  <button className="secondary small" type="button" onClick={() => setTwoFactorResetFor(user)}>Reset two-step</button>
                   {rolesOf(user).includes('TEACHER') && <button className="secondary small" type="button" onClick={() => setLinkUser({ ...user, role: 'TEACHER' })}>Classes</button>}
                   {rolesOf(user).includes('PARENT') && <button className="secondary small" type="button" onClick={() => setLinkUser({ ...user, role: 'PARENT' })}>Children</button>}
                   {user.status !== 'ACTIVE' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'ACTIVE')}>Activate</button>}
@@ -1007,11 +1012,36 @@ export default function App() {
 
     try {
       const response = await login(loginForm);
+      if (response.twoFactorRequired && response.challengeToken) {
+        setTwoFactorChallenge(response.challengeToken);
+        setLoginForm((f) => ({ ...f, password: '' }));
+        return;
+      }
       saveSession(response);
       setAuthProfile(response.profile);
       setAccessToken(response.accessToken);
     } catch (err) {
       setLoginError(err instanceof Error ? err.message : 'Unable to login');
+    } finally {
+      setIsLoggingIn(false);
+    }
+  }
+
+  async function handleLoginCode(code: string) {
+    if (!twoFactorChallenge) return;
+    setLoginError(null);
+    setIsLoggingIn(true);
+    try {
+      const response = await loginWithCode(twoFactorChallenge, code);
+      setTwoFactorChallenge(null);
+      saveSession(response);
+      setAuthProfile(response.profile);
+      setAccessToken(response.accessToken);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Unable to sign in';
+      setLoginError(message);
+      // The server ends the challenge after a timeout or too many wrong codes.
+      if (/password again/i.test(message)) setTwoFactorChallenge(null);
     } finally {
       setIsLoggingIn(false);
     }
@@ -1375,6 +1405,9 @@ export default function App() {
             handleLoginSubmit={handleLoginSubmit}
             isLoggingIn={isLoggingIn}
             loginError={loginError}
+            twoFactorPending={!!twoFactorChallenge}
+            onSubmitCode={handleLoginCode}
+            onCancelCode={() => { setTwoFactorChallenge(null); setLoginError(null); }}
           />
         </main>
       </div>
@@ -1401,10 +1434,13 @@ export default function App() {
           }}
           onLogout={logout}
           onChangePassword={() => setShowChangePassword(true)}
+          onTwoFactor={() => setShowTwoFactor(true)}
           onClose={() => setNavOpen(false)}
         />
         <div className="sidebar-backdrop" onClick={() => setNavOpen(false)} />
         {showChangePassword && <ChangePasswordDialog onClose={() => setShowChangePassword(false)} />}
+        {showTwoFactor && <TwoFactorDialog onClose={() => setShowTwoFactor(false)} />}
+        {twoFactorResetFor && <ResetTwoFactorDialog user={twoFactorResetFor} schoolId={twoFactorResetFor.schoolId ?? activeUserManagementSchoolId} onClose={() => setTwoFactorResetFor(null)} />}
 
         <div className="main-area">
           <header className="topbar">

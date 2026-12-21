@@ -1074,3 +1074,12 @@ html { -webkit-text-size-adjust: 100%; }
   .setup-banner { flex-direction: column; align-items: stretch; }
   .setup-feeds { white-space: normal; }
 }
+
+/* Two-step sign-in */
+.twofa label { display: grid; gap: 6px; margin-top: 10px; }
+.twofa-qr { display: block; margin: 8px auto; border: 1px solid var(--border); border-radius: 8px; background: #fff; padding: 6px; }
+.twofa-key { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 4px 0 8px; }
+.twofa-key code { font-size: 0.95rem; letter-spacing: 0.04em; background: var(--surface-3); padding: 4px 8px; border-radius: 6px; word-break: break-all; }
+.twofa-codes { list-style: none; padding: 0; margin: 10px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.twofa-codes code { display: block; text-align: center; font-size: 1rem; letter-spacing: 0.08em; background: var(--surface-3); padding: 6px; border-radius: 6px; }
+.login-code input { font-size: 1.3rem; letter-spacing: 0.2em; text-align: center; }

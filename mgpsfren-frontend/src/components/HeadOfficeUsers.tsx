@@ -4,6 +4,7 @@ import { deleteUser, fetchRegionalBranches, fetchUsers, registerUser, saveRegion
 import { ROLE_HELP } from '../roles';
 import { PasswordLinkDialog } from './PasswordDialogs';
 import ConfirmDeleteDialog from './ui/ConfirmDeleteDialog';
+import { ResetTwoFactorDialog } from './TwoFactorDialog';
 import Dialog from './ui/Dialog';
 import { ErrorState, SkeletonRows } from './ui/States';
 
@@ -22,6 +23,7 @@ export default function HeadOfficeUsers({ schools, currentUserId }: { schools: S
   const [linkFor, setLinkFor] = useState<{ user: AuthProfile; isNew: boolean } | null>(null);
   const [deleting, setDeleting] = useState<AuthProfile | null>(null);
   const [branchCounts, setBranchCounts] = useState<Record<string, number>>({});
+  const [resetFor, setResetFor] = useState<AuthProfile | null>(null);
 
   useEffect(() => {
     setError(null);
@@ -62,6 +64,7 @@ export default function HeadOfficeUsers({ schools, currentUserId }: { schools: S
                       <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
                         {u.role === 'HO_REGIONAL' && <button type="button" className="secondary small" onClick={() => setBranchesFor(u)}>Branches</button>}
                         <button type="button" className="secondary small" onClick={() => setLinkFor({ user: u, isNew: false })}>Reset link</button>
+                        <button type="button" className="secondary small" onClick={() => setResetFor(u)}>Reset two-step</button>
                         <button type="button" className="secondary small" onClick={() =>
                           updateUserStatus(u.userId, { status: u.status === 'ACTIVE' ? 'INACTIVE' : 'ACTIVE' }).then(reload).catch((e) => setError(e.message))}>
                           {u.status === 'ACTIVE' ? 'Deactivate' : 'Activate'}
@@ -79,6 +82,7 @@ export default function HeadOfficeUsers({ schools, currentUserId }: { schools: S
       {adding && <AddHeadOfficeUser schools={schools} onClose={() => setAdding(false)}
         onCreated={(u) => { setAdding(false); reload(); setLinkFor({ user: u, isNew: true }); }} />}
       {branchesFor && <BranchesDialog user={branchesFor} schools={schools} onClose={() => setBranchesFor(null)} onSaved={() => { setBranchesFor(null); reload(); }} />}
+      {resetFor && <ResetTwoFactorDialog user={resetFor} schoolId={null} onClose={() => setResetFor(null)} />}
       {linkFor && <PasswordLinkDialog user={linkFor.user} schoolId={null} isNewUser={linkFor.isNew} onClose={() => setLinkFor(null)} />}
       {deleting && (
         <ConfirmDeleteDialog title="Delete head-office login" name={`${deleting.firstName} ${deleting.lastName}`.trim()}

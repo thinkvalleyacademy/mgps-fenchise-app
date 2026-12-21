@@ -57,6 +57,7 @@ public class SecurityConfig {
                 ).permitAll()
                 .requestMatchers(
                     "/auth/login",
+                    "/auth/login/2fa",
                     "/auth/refresh",
                     "/auth/logout",
                     // One-time set-password links (the token is the credential).

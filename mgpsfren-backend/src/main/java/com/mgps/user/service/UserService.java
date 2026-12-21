@@ -256,9 +256,50 @@ public class UserService {
             throw new ResourceNotFoundException("Invalid email or password");
         }
 
+        if (twoFactorService != null && twoFactorService.isEnabled(user.getId())) {
+            // Password right; the authenticator code still has to be shown before any token is issued.
+            UUID schoolForLogin = isPartnerLogin(request) ? resolveSchool(request.getSchoolCode()).getId() : null;
+            AuthResponse challenge = new AuthResponse();
+            challenge.setTwoFactorRequired(true);
+            challenge.setChallengeToken(twoFactorService.createChallenge(user.getId(), schoolForLogin));
+            challenge.setTokenType(null);
+            return challenge;
+        }
+
         user.setLastLoginAt(LocalDateTime.now());
         appUserRepository.save(user);
         return buildAuthResponse(user);
+    }
+
+    /** Second step of a two-step sign-in: the challenge from the password step plus a code. */
+    public AuthResponse completeTwoFactorLogin(String challengeToken, String code) {
+        if (twoFactorService == null) {
+            throw new BusinessLogicException("Two-step sign-in is not available");
+        }
+        com.mgps.user.twofactor.TwoFactorService.Challenge c = twoFactorService.completeChallenge(challengeToken, code);
+        java.util.function.Supplier<AuthResponse> finish = () -> {
+            AppUser user = appUserRepository.findById(c.userId())
+                .orElseThrow(() -> new ResourceNotFoundException("Invalid email or password"));
+            if (user.getStatus() != UserStatus.ACTIVE) {
+                throw new ResourceNotFoundException("User account is not active");
+            }
+            user.setLastLoginAt(LocalDateTime.now());
+            appUserRepository.save(user);
+            return buildAuthResponse(user);
+        };
+        if (c.schoolId() != null) {
+            School school = tenantExecutionService.inMaster(() -> schoolRepository.findById(c.schoolId()))
+                .orElseThrow(() -> new ResourceNotFoundException("School not found"));
+            return tenantExecutionService.inTenant(school, finish);
+        }
+        return tenantExecutionService.inMaster(finish);
+    }
+
+    private com.mgps.user.twofactor.TwoFactorService twoFactorService;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    public void setTwoFactorService(com.mgps.user.twofactor.TwoFactorService twoFactorService) {
+        this.twoFactorService = twoFactorService;
     }
 
     private boolean isPartnerLogin(LoginRequest request) {
