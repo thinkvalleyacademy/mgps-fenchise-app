@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useRouteTab } from '../routes';
 import AttendanceRegister from './attendance/AttendanceRegister';
 import AttendanceOverview from './attendance/AttendanceOverview';
 
@@ -11,12 +12,8 @@ type Tab = 'register' | 'overview';
 export default function AttendanceModule({ schoolId, canMark = true, canSeeOverview = false }: {
   schoolId: string; canMark?: boolean; canSeeOverview?: boolean;
 }) {
-  const [tab, setTab] = useState<Tab>(() => {
-    const saved = sessionStorage.getItem('mgps-att-tab') as Tab | null;
-    if (saved && (saved === 'register' || canSeeOverview)) return saved;
-    return canMark || !canSeeOverview ? 'register' : 'overview';
-  });
-  useEffect(() => { sessionStorage.setItem('mgps-att-tab', tab); }, [tab]);
+  const [tab, setTab] = useRouteTab<Tab>(canSeeOverview ? ['register', 'overview'] : ['register'],
+    canMark || !canSeeOverview ? 'register' : 'overview', 'mgps-att-tab');
 
   const tabs: { id: Tab; label: string }[] = canSeeOverview
     ? (canMark

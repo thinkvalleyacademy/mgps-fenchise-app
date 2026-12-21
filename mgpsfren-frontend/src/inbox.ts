@@ -1,3 +1,4 @@
+import { navigate, pathFor } from './routes';
 /**
  * The signed-in user's unread inbox count, shared by the nav badge, the topbar bell, the
  * home screens and Communication, so every place shows the same number.
@@ -67,6 +68,6 @@ export function useUnreadCount(enabled = true): number | null {
 
 /** Go to Communication with the inbox tab open, from anywhere in the app. */
 export function openInbox() {
-  sessionStorage.setItem('mgps-comm-tab', 'inbox');
+  navigate(pathFor('Communication', 'inbox'));
   window.dispatchEvent(new Event('mgps-open-inbox'));
 }

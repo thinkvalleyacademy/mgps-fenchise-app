@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useRouteTab } from '../routes';
 import { jsPDF } from 'jspdf';
 import { Check, CheckCircle2, Download, FilePlus2, Plus, RotateCcw, Save, ChevronRight, Trophy, Users, Sigma, NotebookPen } from 'lucide-react';
 import { printAccentRgb } from '../theme';
@@ -55,11 +56,10 @@ export default function ExamModule({ schoolId, schoolName, canManage = false }: 
   const [exams, setExams] = useState<ExamSummary[]>([]);
   const [examId, setExamId] = useState('');
   const [students, setStudents] = useState<any[]>([]);
-  const [tab, setTab] = useState<Tab>(() => (sessionStorage.getItem('mgps-exam-tab') as Tab) || 'progress');
+  const [tab, setTab] = useRouteTab<Tab>(['progress', 'marks', 'results'], 'progress', 'mgps-exam-tab');
   const [showNewExam, setShowNewExam] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => { sessionStorage.setItem('mgps-exam-tab', tab); }, [tab]);
   useEffect(() => { if (classId) sessionStorage.setItem('mgps-exam-class', classId); }, [classId]);
 
   useEffect(() => {

@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState, createContext, useContext } from 'react';
+import { useCallback, useEffect, useMemo, useState, createContext, useContext } from 'react';
+import { moduleFromPath, navigate, pathFor, segments, usePath, useRouteRest, useRouteTab } from './routes';
 import CreateSchoolForm from './components/CreateSchoolForm';
 import LoginModule from './components/LoginModule';
 import SetPasswordPage from './components/SetPasswordPage';
@@ -32,7 +33,10 @@ import StudentProfilePanel from './components/StudentProfilePanel';
 import HousesDepartmentsModule from './components/HousesDepartmentsModule';
 import { StaffAttendanceRegister, StaffLeavePanel } from './components/StaffAttendanceLeave';
 import { applySchoolTheme } from './theme';
-import { Bell, Menu } from 'lucide-react';
+import { Bell, Building2, Menu } from 'lucide-react';
+import { GlobalSearchButton } from './components/GlobalSearch';
+import AccountPage from './components/AccountPage';
+import ContactChangesDialog from './components/students/ContactChangesDialog';
 import { ROLE_HELP } from './roles';
 import { openInbox, resetUnread, useUnreadCount } from './inbox';
 import { Sidebar, MODULE_SUBTITLES, initials } from './components/AppNav';
@@ -69,7 +73,7 @@ function formatRole(role: string): string {
 import { CurriculumModule } from './components/CurriculumModule';
 import { HeadOfficeCurriculum } from './components/HeadOfficeCurriculum';
 import { SchoolCalendarModule } from './components/SchoolCalendarModule';
-import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, loginWithCode, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, registerUser, setPersonalDataAllowed, fetchUsers, updateUser, updateUserStatus, deleteUser, saveSession, restoreSession, logoutSession, onSessionChange, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl, updateSubscriptionPlan } from './api';
+import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, loginWithCode, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, registerUser, setPersonalDataAllowed, fetchUsers, updateUser, updateUserStatus, deleteUser, saveSession, restoreSession, logoutSession, onSessionChange, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl, updateSubscriptionPlan, fetchContactChangeCount } from './api';
 import type {
   AuthProfile,
   SchoolRegistrationPayload,
@@ -209,8 +213,16 @@ export default function App() {
   const [loginForm, setLoginForm] = useState({ schoolCode: '', email: '', password: '' });
   const [loginError, setLoginError] = useState<string | null>(null);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
-  const [availableModules, setAvailableModules] = useState<string[]>([]);
-  const [selectedModule, setSelectedModule] = useState<string>(() => sessionStorage.getItem('mgps-module') ?? 'Dashboard');
+  // Known at once for a restored session, so a reload lands straight on the linked screen.
+  const [availableModules, setAvailableModules] = useState<string[]>(() => (authProfile ? getModulesForRoles(rolesOf(authProfile)) : []));
+  // The open screen comes from the address (/fees, /student-management/<id>, ...); see routes.ts.
+  const path = usePath();
+  const routeModule = moduleFromPath(availableModules, path);
+  const rememberedModule = sessionStorage.getItem('mgps-module');
+  const selectedModule = routeModule
+    ?? (rememberedModule && availableModules.includes(rememberedModule) ? rememberedModule : availableModules[0])
+    ?? 'Dashboard';
+  const setSelectedModule = useCallback((module: string) => navigate(pathFor(module)), []);
   const [linkUser, setLinkUser] = useState<any | null>(null);
   const [passwordLinkFor, setPasswordLinkFor] = useState<{ user: any; isNew: boolean } | null>(null);
   const [showChangePassword, setShowChangePassword] = useState(false);
@@ -221,6 +233,15 @@ export default function App() {
   setPersonalDataAllowed(rolesOf(authProfile).some((r) => ['SCHOOL_ADMIN', 'PRINCIPAL', 'ACCOUNTANT'].includes(r)));
   const [userToDelete, setUserToDelete] = useState<any | null>(null);
   const [navOpen, setNavOpen] = useState(false);
+  // Which session the school is working in, shown in the top bar on every screen.
+  const [activeSession, setActiveSession] = useState<string | null>(null);
+  useEffect(() => {
+    setActiveSession(null);
+    if (!authProfile?.schoolId) return;
+    fetchAcademicYears(authProfile.schoolId)
+      .then((years) => setActiveSession((years ?? []).find((y: any) => y.isActive)?.name ?? null))
+      .catch(() => setActiveSession(null));
+  }, [authProfile?.schoolId]);
   // Unread inbox items: one count for the nav badge, the topbar bell and the home screens.
   const unreadCount = useUnreadCount(!!authProfile && availableModules.includes('Communication'));
   useEffect(() => {
@@ -327,16 +348,34 @@ export default function App() {
     if (authProfile) {
       const modules = getModulesForRoles(rolesOf(authProfile));
       setAvailableModules(modules);
-      setSelectedModule((current) => (modules.includes(current) ? current : modules[0]));
-      if (window.location.pathname !== '/dashboard') {
-        window.history.replaceState({}, '', '/dashboard');
-      }
     }
   }, [authProfile]);
+
+  // Signed in on an address that names no screen this login has (/login, /, an old link):
+  // show the right screen and put its address in the bar, without adding a history entry.
+  useEffect(() => {
+    if (authProfile && availableModules.length && !routeModule) {
+      navigate(pathFor(selectedModule), { replace: true });
+    }
+  }, [authProfile, availableModules, routeModule, selectedModule]);
 
   useEffect(() => {
     sessionStorage.setItem('mgps-module', selectedModule);
   }, [selectedModule]);
+
+  // School Management follows the address: /school-management/<id>/<tab> opens that branch.
+  useEffect(() => {
+    if (selectedModule !== 'School Management') return;
+    const [, id, tab] = segments(path);
+    if (id && schools.some((x) => x.schoolId === id)) {
+      if (selectedSchoolId !== id || schoolView !== 'view') showSchool(id);
+      const tabs = ['users', 'subscription', 'activity'] as const;
+      setDetailTab((tabs as readonly string[]).includes(tab) ? (tab as typeof tabs[number]) : 'overview');
+    } else if (!id && schoolView === 'view') {
+      setSchoolView('list');
+      setSelectedSchoolId(null);
+    }
+  }, [path, selectedModule, schools]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     // Silent token refresh updates the profile/token; a failed refresh logs out.
@@ -399,7 +438,8 @@ export default function App() {
     const order = ['Dashboard', 'My Child', ...moduleMap.SUPER_ADMIN, ...schoolAdmin];
     const granted = new Set(roles.flatMap((role) => moduleMap[role] ?? []));
     const modules = order.filter((m, i) => granted.has(m) && order.indexOf(m) === i);
-    return modules.length > 0 ? modules : ['Dashboard'];
+    // Every login has its own account page (opened from their name in the menu).
+    return [...(modules.length > 0 ? modules : ['Dashboard']), 'My Account'];
   }
 
 
@@ -588,6 +628,8 @@ export default function App() {
     const myRoles = rolesOf(authProfile);
 
     switch (selectedModule) {
+      case 'My Account':
+        return <AccountPage onChangePassword={() => setShowChangePassword(true)} onTwoFactor={() => setShowTwoFactor(true)} />;
       case 'Setup Guide':
         return <SetupGuide schoolId={schoolId!} onOpen={setSelectedModule} />;
       case 'Academic Session':
@@ -632,7 +674,7 @@ export default function App() {
             </div>
 
             <div style={{ display: 'flex', gap: 12, marginBottom: 12 }}>
-              <button type="button" className={`secondary ${schoolView === 'list' ? 'active' : ''}`} onClick={() => { setSchoolView('list'); setSelectedSchoolId(null); }}>
+              <button type="button" className={`secondary ${schoolView === 'list' ? 'active' : ''}`} onClick={() => { setSchoolView('list'); setSelectedSchoolId(null); navigate(pathFor('School Management')); }}>
                 List
               </button>
               {canChangeHeadOffice && (
@@ -738,10 +780,10 @@ export default function App() {
             {schoolView === 'view' && selectedSchool && (
               <div className="detail-view">
                 <div style={{ display: 'flex', gap: 12, marginBottom: 24, borderBottom: '1px solid var(--border)' }}>
-                  <button className={`nav-item ${detailTab === 'overview' ? 'active' : ''}`} onClick={() => setDetailTab('overview')} style={{ border: 'none', background: 'transparent', padding: '12px 0', marginRight: 24, borderBottom: detailTab === 'overview' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Overview</button>
-                  {canChangeHeadOffice && <button className={`nav-item ${detailTab === 'users' ? 'active' : ''}`} onClick={() => setDetailTab('users')} style={{ border: 'none', background: 'transparent', padding: '12px 0', marginRight: 24, borderBottom: detailTab === 'users' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Users</button>}
-                  <button className={`nav-item ${detailTab === 'subscription' ? 'active' : ''}`} onClick={() => setDetailTab('subscription')} style={{ border: 'none', background: 'transparent', padding: '12px 0', marginRight: 24, borderBottom: detailTab === 'subscription' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Subscription</button>
-                  <button className={`nav-item ${detailTab === 'activity' ? 'active' : ''}`} onClick={() => setDetailTab('activity')} style={{ border: 'none', background: 'transparent', padding: '12px 0', borderBottom: detailTab === 'activity' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Activity Logs</button>
+                  <button className={`nav-item ${detailTab === 'overview' ? 'active' : ''}`} onClick={() => openSchoolTab('overview')} style={{ border: 'none', background: 'transparent', padding: '12px 0', marginRight: 24, borderBottom: detailTab === 'overview' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Overview</button>
+                  {canChangeHeadOffice && <button className={`nav-item ${detailTab === 'users' ? 'active' : ''}`} onClick={() => openSchoolTab('users')} style={{ border: 'none', background: 'transparent', padding: '12px 0', marginRight: 24, borderBottom: detailTab === 'users' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Users</button>}
+                  <button className={`nav-item ${detailTab === 'subscription' ? 'active' : ''}`} onClick={() => openSchoolTab('subscription')} style={{ border: 'none', background: 'transparent', padding: '12px 0', marginRight: 24, borderBottom: detailTab === 'subscription' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Subscription</button>
+                  <button className={`nav-item ${detailTab === 'activity' ? 'active' : ''}`} onClick={() => openSchoolTab('activity')} style={{ border: 'none', background: 'transparent', padding: '12px 0', borderBottom: detailTab === 'activity' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Activity Logs</button>
                 </div>
 
                 {detailTab === 'overview' && (
@@ -855,7 +897,7 @@ export default function App() {
                       </button>
                     )}
                     </>}
-                    <button type="button" className="secondary" onClick={() => setSchoolView('list')}>
+                    <button type="button" className="secondary" onClick={() => navigate(pathFor('School Management'))}>
                       Back to List
                     </button>
                   </div>
@@ -1059,7 +1101,6 @@ export default function App() {
     applySchoolTheme(null);
     localStorage.removeItem('mgps-theme');
     sessionStorage.removeItem('mgps-module');
-    setSelectedModule('Dashboard');
     setAuthProfile(null);
     setAccessToken(null);
     setLoginForm({ schoolCode: '', email: '', password: '' });
@@ -1160,7 +1201,16 @@ export default function App() {
     }
   }
 
+  // A branch's page is linkable: /school-management/<schoolId>[/users|subscription|activity].
   function handleViewSchool(schoolId: string) {
+    navigate(pathFor('School Management', schoolId));
+  }
+
+  function openSchoolTab(tab: 'overview' | 'users' | 'subscription' | 'activity') {
+    if (selectedSchoolId) navigate(pathFor('School Management', selectedSchoolId, tab === 'overview' ? undefined : tab));
+  }
+
+  function showSchool(schoolId: string) {
     setSelectedSchoolId(schoolId);
     setSchoolView('view');
     setDetailTab('overview');
@@ -1421,6 +1471,16 @@ export default function App() {
     );
   }
 
+  const describeModule = (m: string) => MODULE_SUBTITLES[m] ?? moduleDefinitions[m]?.description;
+  // Branch + session for school logins; reach for head-office logins. Always shown in the top bar.
+  const branchName = tenantOverview?.school.city || tenantOverview?.school.schoolName || 'This school';
+  const isRegional = rolesOf(authProfile).includes('HO_REGIONAL') && !rolesOf(authProfile).includes('SUPER_ADMIN');
+  const contextLabel = authProfile.schoolId
+    ? `${branchName} · ${activeSession ? `Session ${activeSession}` : 'No active session'}`
+    : isRegional
+      ? `Head office · Your ${schools.length} branch${schools.length === 1 ? '' : 'es'}`
+      : `Head office · All ${schools.length} branches`;
+
   return (
     <AuthContext.Provider value={{ user: authProfile, token: accessToken }}>
       <div className={`app-shell ${navOpen ? 'nav-open' : ''}`}>
@@ -1460,9 +1520,17 @@ export default function App() {
                     ? new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
                     : MODULE_SUBTITLES[selectedModule] ?? moduleDefinitions[selectedModule]?.description}
                 </p>
+                {/* On phones the branch/session replaces the subtitle, so context is never off-screen. */}
+                <p className="page-context">{contextLabel}</p>
               </div>
             </div>
             <div className="topbar-meta">
+              <GlobalSearchButton modules={availableModules} describe={describeModule}
+                schoolId={authProfile.schoolId} schools={schools} />
+              <span className="context-pill" title={contextLabel}>
+                <Building2 size={14} aria-hidden />
+                <span>{contextLabel}</span>
+              </span>
               {availableModules.includes('Communication') && (
                 <button type="button" className="icon-button inbox-bell" onClick={openInbox}
                   aria-label={unreadCount ? `Inbox, ${unreadCount} unread` : 'Inbox'} title={unreadCount ? `${unreadCount} unread in your inbox` : 'Inbox'}>
@@ -1539,11 +1607,18 @@ function StudentManagementModule({ schoolId, school }: { schoolId: string; schoo
   const [loading, setLoading] = useState(true);
   const [studentsError, setStudentsError] = useState<string | null>(null);
   const [studentToDelete, setStudentToDelete] = useState<any | null>(null);
-  const [profileStudent, setProfileStudent] = useState<any | null>(null);
+  // The open child is in the address: /student-management/<studentId>, so it can be linked and the back button closes it.
+  const [route, setRoute] = useRouteRest();
+  const profileStudent = route[0] ? students.find((x) => x.studentId === route[0]) ?? null : null;
+  const setProfileStudent = (s: any | null) => setRoute(s ? [s.studentId] : []);
   // null = closed, '' = new admission, an id = editing that child
   const [formFor, setFormFor] = useState<string | null>(null);
   const [importing, setImporting] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  // Parents' contact change requests waiting for the office.
+  const [pendingContacts, setPendingContacts] = useState(0);
+  const [reviewingContacts, setReviewingContacts] = useState(false);
+  const loadPendingContacts = () => fetchContactChangeCount(schoolId).then((r) => setPendingContacts(r.pending)).catch(() => setPendingContacts(0));
 
   function loadStudents() {
     setLoading(true);
@@ -1557,7 +1632,8 @@ function StudentManagementModule({ schoolId, school }: { schoolId: string; schoo
   useEffect(() => {
     loadStudents();
     fetchClasses(schoolId).then(setClasses).catch(() => setClasses([]));
-  }, [schoolId]);
+    loadPendingContacts();
+  }, [schoolId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function handleDeleteStudent(studentId: string) {
     await deleteStudent(studentId);
@@ -1578,11 +1654,18 @@ function StudentManagementModule({ schoolId, school }: { schoolId: string; schoo
           <h2>Student Directory</h2>
         </div>
         <div className="actions" style={{ margin: 0 }}>
+          <button className={`secondary small ${pendingContacts ? 'has-count' : ''}`} type="button" onClick={() => setReviewingContacts(true)}>
+            Contact changes{pendingContacts ? <span className="count-badge" aria-label={`${pendingContacts} waiting`}>{pendingContacts}</span> : null}
+          </button>
           <button className="secondary small" type="button" onClick={() => setImporting(true)}>Import from spreadsheet</button>
           <button className="primary small" type="button" onClick={() => setFormFor('')}>New Admission</button>
         </div>
       </div>
       {notice && <p className="notice" role="status" style={{ marginBottom: 12 }}>{notice} <button type="button" className="link-button" onClick={() => setNotice(null)}>Dismiss</button></p>}
+      {reviewingContacts && (
+        <ContactChangesDialog schoolId={schoolId} onClose={() => setReviewingContacts(false)}
+          onChanged={() => { loadPendingContacts(); loadStudents(); }} />
+      )}
       {importing && (
         <ImportStudentsDialog schoolId={schoolId} onClose={() => setImporting(false)}
           onDone={(message) => { setImporting(false); setNotice(message); loadStudents(); }} />
@@ -1590,12 +1673,9 @@ function StudentManagementModule({ schoolId, school }: { schoolId: string; schoo
       {formFor !== null && (
         <StudentForm schoolId={schoolId} classes={classes} studentId={formFor || undefined} onClose={() => setFormFor(null)}
           onSaved={(message) => {
-            const edited = formFor;
             setFormFor(null);
             setNotice(message);
-            loadStudents().then((list) => {
-              if (edited && profileStudent?.studentId === edited) setProfileStudent(list.find((x: any) => x.studentId === edited) ?? null);
-            });
+            loadStudents();
           }} />
       )}
 
@@ -1610,10 +1690,7 @@ function StudentManagementModule({ schoolId, school }: { schoolId: string; schoo
           onClose={() => setProfileStudent(null)}
           onEdit={() => setFormFor(profileStudent.studentId)}
           onOpenStudent={(id) => { const s = students.find((x) => x.studentId === id); if (s) setProfileStudent(s); }}
-          onChanged={() => loadStudents().then((list) => {
-            const fresh = list.find((x: any) => x.studentId === profileStudent.studentId);
-            if (fresh) setProfileStudent(fresh);
-          })}
+          onChanged={() => { loadStudents(); }}
         />
       )}
     </section>
@@ -1621,7 +1698,9 @@ function StudentManagementModule({ schoolId, school }: { schoolId: string; schoo
 }
 
 function StaffWorkspace({ schoolId, approverName }: { schoolId: string; approverName: string }) {
-  const [tab, setTab] = useState<'directory' | 'attendance' | 'leave'>('directory');
+  // /staff-management/attendance and /staff-management/leave; anything else is the directory
+  // (where a second segment is an open staff member's id).
+  const [tab, setTab] = useRouteTab(['directory', 'attendance', 'leave'] as const, 'directory');
   return (
     <>
       <div className="cur-tabs" role="tablist" style={{ marginBottom: 16 }}>
@@ -1650,8 +1729,17 @@ function StaffManagementModule({ schoolId }: { schoolId: string }) {
   const [staffToDelete, setStaffToDelete] = useState<any | null>(null);
   const [staff, setStaff] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  // null = closed, {} = add new, a staff row = open that person
-  const [drawerFor, setDrawerFor] = useState<any | null>(null);
+  // Adding someone new stays on this page; an existing person is in the address
+  // (/staff-management/<staffId>) so they can be linked and Back closes the drawer.
+  const [route, setRoute] = useRouteRest();
+  const [adding, setAdding] = useState(false);
+  const openMember = route[0] && route[0] !== 'directory' ? staff.find((s) => s.staffId === route[0]) : undefined;
+  const drawerFor = adding ? {} : openMember ?? null;
+  const setDrawerFor = (m: any | null) => {
+    if (m && !m.staffId) { setAdding(true); return; }
+    setAdding(false);
+    setRoute(m ? [m.staffId] : []);
+  };
   const [notice, setNotice] = useState<string | null>(null);
 
   const [staffError, setStaffError] = useState<string | null>(null);

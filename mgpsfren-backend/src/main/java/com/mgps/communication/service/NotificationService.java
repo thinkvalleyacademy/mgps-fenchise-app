@@ -28,7 +28,16 @@ public class NotificationService {
         this.channels = channels;
     }
 
+    /** Each user's alert preferences; looked up lazily, and absent in plain unit tests. */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private org.springframework.beans.factory.ObjectProvider<com.mgps.account.AccountService> accounts;
+
     public void notify(NotificationMessage message) {
+        com.mgps.account.AccountService prefs = accounts == null ? null : accounts.getIfAvailable();
+        if (prefs != null && prefs.isMuted(message.recipientUserId(), message.category())) {
+            log.debug("{} alert to {} skipped: turned off in their preferences", message.category(), message.recipientUserId());
+            return;
+        }
         for (NotificationChannel channel : channels) {
             try {
                 channel.send(message);

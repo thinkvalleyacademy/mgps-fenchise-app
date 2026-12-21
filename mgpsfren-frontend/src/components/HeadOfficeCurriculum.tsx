@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useRouteTab } from '../routes';
 import { BookOpenCheck, CheckCircle2, GitBranch, Send, Upload } from 'lucide-react';
 import {
   BranchCompliance,
@@ -41,7 +42,7 @@ function pct(done: number, due: number): number {
  * pushing a release to chosen branches, and each branch's adoption and progress.
  */
 export function HeadOfficeCurriculum() {
-  const [tab, setTab] = useState<Tab>('branches');
+  const [tab, setTab] = useRouteTab<Tab>(['template', 'publish', 'branches'], 'branches');
   const [overview, setOverview] = useState<TemplateOverview | null>(null);
   const [overviewError, setOverviewError] = useState('');
   const [attempt, setAttempt] = useState(0);

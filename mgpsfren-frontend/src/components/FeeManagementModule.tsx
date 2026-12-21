@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useRouteTab } from '../routes';
 import { fetchAcademicYears } from '../api';
 import FeeOverview from './fees/FeeOverview';
 import FeeCollection from './fees/FeeCollection';
@@ -16,13 +17,12 @@ const TABS: { id: Tab; label: string }[] = [
 
 /** Fees: overview, collecting from a student, who still owes, and the fee plan for the session. */
 export default function FeeManagementModule({ schoolId }: { schoolId: string }) {
-  const [tab, setTab] = useState<Tab>(() => (sessionStorage.getItem('mgps-fee-tab') as Tab) || 'overview');
+  const [tab, setTab] = useRouteTab<Tab>(['overview', 'collect', 'dues', 'plans'], 'overview', 'mgps-fee-tab');
   const [years, setYears] = useState<any[]>([]);
   const [yearId, setYearId] = useState('');
   const [focusStudentId, setFocusStudentId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => { sessionStorage.setItem('mgps-fee-tab', tab); }, [tab]);
 
   useEffect(() => {
     fetchAcademicYears(schoolId)

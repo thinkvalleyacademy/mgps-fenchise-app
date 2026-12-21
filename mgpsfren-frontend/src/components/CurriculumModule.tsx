@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useRouteTab } from '../routes';
 import { calendarApi, fetchAcademicYears, fetchClasses, fetchMyAccess, ChildRef } from '../api';
 import { SkeletonRows, ErrorState } from './ui/States';
 import {
@@ -74,7 +75,7 @@ function StaffCurriculum({ schoolId, role }: { schoolId: string; role: string })
   const [yearId, setYearId] = useState('');
   const [classes, setClasses] = useState<SchoolClass[]>([]);
   const [classId, setClassId] = useState('');
-  const [tab, setTab] = useState<Tab>('today');
+  const [tab, setTab] = useRouteTab<Tab>(['today', 'planner', 'setup'], 'today');
   const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {

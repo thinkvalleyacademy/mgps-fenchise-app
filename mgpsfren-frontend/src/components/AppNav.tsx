@@ -44,6 +44,7 @@ const NAV_GROUPS: { label: string; modules: string[] }[] = [
 
 /** Short, friendly page subtitles shown under the page title. */
 export const MODULE_SUBTITLES: Record<string, string> = {
+  'My Account': 'Your details, password, alerts and help.',
   Reports: 'Fees, attendance and franchise reports, ready to download.',
   'School Management': 'All franchise branches and their details.',
   Enquiries: 'Admission enquiries from the website. Follow up and track each one.',
@@ -88,7 +89,8 @@ export function Sidebar({ modules, badges, selected, onSelect, brand, user, onLo
   const allowed = new Set(modules);
   const grouped = NAV_GROUPS.map((g) => ({ ...g, modules: g.modules.filter((m) => allowed.has(m)) })).filter((g) => g.modules.length > 0);
   const placed = new Set(grouped.flatMap((g) => g.modules));
-  const rest = modules.filter((m) => !placed.has(m));
+  // My Account is reached from your name at the foot of the menu, not listed with the screens.
+  const rest = modules.filter((m) => !placed.has(m) && m !== 'My Account');
   if (rest.length) grouped.push({ label: 'More', modules: rest });
 
   return (
@@ -122,10 +124,13 @@ export function Sidebar({ modules, badges, selected, onSelect, brand, user, onLo
         ))}
       </nav>
       <div className="sidebar-user">
-        <span className="avatar" aria-hidden>{user.initials}</span>
-        <div className="who"><strong>{user.name}</strong><span>{user.roleLabel}</span></div>
-        {onChangePassword && <button type="button" className="icon-button" onClick={onChangePassword} aria-label="Change password" title="Change password"><KeyRound size={17} /></button>}
-        {onTwoFactor && <button type="button" className="icon-button" onClick={onTwoFactor} aria-label="Two-step sign-in" title="Two-step sign-in"><ShieldCheck size={17} /></button>}
+        <button type="button" className={`sidebar-me ${selected === 'My Account' ? 'active' : ''}`} onClick={() => onSelect('My Account')}
+          aria-current={selected === 'My Account' ? 'page' : undefined} title="My account: details, password, alerts and help">
+          <span className="avatar" aria-hidden>{user.initials}</span>
+          <span className="who"><strong>{user.name}</strong><span>{user.roleLabel}</span></span>
+        </button>
+        {onChangePassword && <button type="button" className="icon-button hide-narrow" onClick={onChangePassword} aria-label="Change password" title="Change password"><KeyRound size={17} /></button>}
+        {onTwoFactor && <button type="button" className="icon-button hide-narrow" onClick={onTwoFactor} aria-label="Two-step sign-in" title="Two-step sign-in"><ShieldCheck size={17} /></button>}
         <button type="button" className="icon-button" onClick={onLogout} aria-label="Log out" title="Log out"><LogOut size={17} /></button>
       </div>
     </aside>
