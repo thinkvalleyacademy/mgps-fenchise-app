@@ -92,7 +92,7 @@ export default function AccountPage({ onChangePassword, onTwoFactor }: { onChang
           </div>
         ))}
         {HOW_TO[mainRole] && <ul className="acct-howto">{HOW_TO[mainRole].map((t) => <li key={t}>{t}</li>)}</ul>}
-        <p className="hint">Tip: press <kbd>Ctrl</kbd> <kbd>K</kbd> (<kbd>⌘</kbd> <kbd>K</kbd> on a Mac) to search for any screen{isParent ? '' : ', child or staff member'}.</p>
+        <p className="hint hide-narrow">Tip: press <kbd>Ctrl</kbd> <kbd>K</kbd> (<kbd>⌘</kbd> <kbd>K</kbd> on a Mac) to search for any screen{isParent ? '' : ', child or staff member'}.</p>
         {account.school ? (
           <div className="acct-contact">
             <Phone size={16} aria-hidden />

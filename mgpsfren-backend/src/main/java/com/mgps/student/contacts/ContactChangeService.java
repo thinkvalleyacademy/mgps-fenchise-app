@@ -49,6 +49,10 @@ public class ContactChangeService {
     private final ActivityLogService activityLog;
     private final NotificationService notifications;
 
+    /** The school's copy of user accounts, for showing who acted by name. */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.user.repository.AppUserRepository users;
+
     public ContactChangeService(ContactChangeRepository requests, StudentRepository students, StudentDetailsRepository details,
                                 AcademicClassRepository classes, AccessScopeService accessScope, TenantGuard tenantGuard,
                                 ActivityLogService activityLog, NotificationService notifications) {
@@ -253,8 +257,13 @@ public class ContactChangeService {
         return ((s.getFirstName() == null ? "" : s.getFirstName()) + " " + (s.getLastName() == null ? "" : s.getLastName())).trim();
     }
 
-    private static String nameOf(AuthenticatedUser u) {
-        return u.getUsername();
+    /** "Rajesh Sharma" for the parent or staff member acting; their email if the name isn't on file. */
+    private String nameOf(AuthenticatedUser u) {
+        if (users == null) return u.getUsername();
+        return users.findById(u.getUserId())
+            .map(x -> ((x.getFirstName() == null ? "" : x.getFirstName()) + " " + (x.getLastName() == null ? "" : x.getLastName())).trim())
+            .filter(n -> !n.isEmpty())
+            .orElse(u.getUsername());
     }
 
     private static AuthenticatedUser me() {
