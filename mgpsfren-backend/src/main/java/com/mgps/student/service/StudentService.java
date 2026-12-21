@@ -151,9 +151,17 @@ public class StudentService {
         return map(studentRepository.save(student));
     }
 
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.audit.ActivityLogService activityLogService;
+
     public void deleteStudent(UUID studentId) {
-        getStudentEntity(studentId);
+        Student student = getStudentEntity(studentId);
         studentRepository.deleteById(studentId);
+        if (activityLogService != null) {
+            java.util.Map<String, Object> details = new java.util.HashMap<>();
+            details.put("admissionNumber", student.getAdmissionNumber());
+            activityLogService.recordByCurrentUser(student.getSchoolId(), "STUDENT_DELETED", "STUDENT", studentId, details);
+        }
     }
 
     public StudentResponse getStudent(UUID studentId) {

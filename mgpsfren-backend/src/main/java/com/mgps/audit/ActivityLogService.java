@@ -34,6 +34,22 @@ public class ActivityLogService {
             entityId != null ? entityId.toString() : null, toJson(details), LocalDateTime.now());
     }
 
+    /**
+     * Records an action by the signed-in user in the current database. Never throws: a
+     * failed audit write is logged and must not undo what the user asked for.
+     */
+    public void recordByCurrentUser(UUID schoolId, String action, String entityType, UUID entityId, Map<String, ?> details) {
+        try {
+            var auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+            UUID actorId = auth != null && auth.getPrincipal() instanceof com.mgps.user.security.AuthenticatedUser user
+                ? user.getUserId() : null;
+            record(schoolId, actorId, auth != null ? auth.getName() : null, action, entityType, entityId, details);
+        } catch (RuntimeException ex) {
+            org.slf4j.LoggerFactory.getLogger(ActivityLogService.class)
+                .warn("Could not record {} for {} {}", action, entityType, entityId, ex);
+        }
+    }
+
     public List<ActivityLogRecord> findRecent(int limit) {
         ensureTable();
         int safeLimit = Math.max(1, Math.min(limit, 200));

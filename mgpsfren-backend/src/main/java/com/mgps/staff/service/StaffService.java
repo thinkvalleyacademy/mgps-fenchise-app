@@ -107,9 +107,17 @@ public class StaffService {
         return map(staffMemberRepository.save(member));
     }
 
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.audit.ActivityLogService activityLogService;
+
     public void deleteStaff(UUID staffId) {
-        getStaffEntity(staffId);
+        StaffMember member = getStaffEntity(staffId);
         staffMemberRepository.deleteById(staffId);
+        if (activityLogService != null) {
+            java.util.Map<String, Object> details = new java.util.HashMap<>();
+            details.put("employeeCode", member.getEmployeeCode());
+            activityLogService.recordByCurrentUser(member.getSchoolId(), "STAFF_DELETED", "STAFF", staffId, details);
+        }
     }
 
     public StaffResponse getStaff(UUID staffId) {

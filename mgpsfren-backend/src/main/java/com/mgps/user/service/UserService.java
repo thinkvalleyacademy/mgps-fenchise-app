@@ -435,6 +435,11 @@ public class UserService {
     }
 
     public void deleteUser(UUID userId, UUID schoolId) {
+        var auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth != null && auth.getPrincipal() instanceof com.mgps.user.security.AuthenticatedUser me
+            && userId.equals(me.getUserId())) {
+            throw new BusinessLogicException("You can't delete your own account");
+        }
         if (schoolId == null) {
             deleteCurrentDataSourceUser(userId);
             return;
@@ -443,8 +448,19 @@ public class UserService {
         tenantGuard.assertSchoolAccessible(schoolId);
         School school = tenantExecutionService.inMaster(() -> schoolRepository.findById(schoolId))
             .orElseThrow(() -> new ResourceNotFoundException("School not found"));
+        AppUser removed = tenantExecutionService.inTenant(school, () -> appUserRepository.findById(userId))
+            .orElseThrow(() -> new ResourceNotFoundException("User not found"));
         tenantExecutionService.inTenant(school, () -> deleteCurrentDataSourceUser(userId));
         tenantExecutionService.inMaster(() -> deleteCurrentDataSourceUser(userId));
+        if (activityLogService != null) {
+            Map<String, Object> details = Map.of(
+                "email", PiiMasking.maskEmail(removed.getEmail()),
+                "role", removed.getRole().name());
+            tenantExecutionService.inMaster(() -> activityLogService.recordByCurrentUser(
+                schoolId, "USER_DELETED", "APP_USER", userId, details));
+            tenantExecutionService.inTenant(school, () -> activityLogService.recordByCurrentUser(
+                schoolId, "USER_DELETED", "APP_USER", userId, details));
+        }
     }
 
     private void deleteCurrentDataSourceUser(UUID userId) {
