@@ -62,7 +62,8 @@ public class FileStorageController {
             || FileStorageService.PRIVATE_STAFF_DOCUMENTS.equalsIgnoreCase(category)
             || com.mgps.communication.service.AnnouncementService.FILE_CATEGORY.equalsIgnoreCase(category)
             || "daily-photos".equalsIgnoreCase(category)
-            || "fee-private".equalsIgnoreCase(category)) {
+            || "fee-private".equalsIgnoreCase(category)
+            || "leave-private".equalsIgnoreCase(category)) {
             // Notice and question files are served only through their permission-checked endpoints.
             // Student documents are only served through the authenticated /students/{id}/documents endpoint.
             return ResponseEntity.notFound().build();

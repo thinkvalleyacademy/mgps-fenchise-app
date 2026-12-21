@@ -18,6 +18,7 @@ import InboxPrompt from './ui/InboxPrompt';
 import { reportCardPdf } from './reportCard';
 import { ChildHomework, ChildToday } from './daily/ChildDayView';
 import ParentFees from './fees/ParentFees';
+import { ParentLeaveCard } from './attendance/LeaveRequests';
 
 type Tab = 'today' | 'homework' | 'attendance' | 'fees' | 'progress';
 const TABS: Tab[] = ['today', 'homework', 'attendance', 'fees', 'progress'];
@@ -167,6 +168,8 @@ export default function ParentPortalModule({ schoolName }: { schoolName?: string
       {tab === 'homework' && childId && <ChildHomework key={childId} studentId={childId} />}
 
       {tab === 'attendance' && (
+        <div className="layout" style={{ gap: 14 }}>
+        {childId && <ParentLeaveCard key={childId} studentId={childId} childName={child?.studentName ?? ''} onChanged={retry} />}
         <section className="card">
           <div className="month-nav">
             <button type="button" className="icon-button" aria-label="Previous month" onClick={() => setMonth((m) => shiftMonth(m, -1))}><ChevronLeft size={18} /></button>
@@ -198,6 +201,7 @@ export default function ParentPortalModule({ schoolName }: { schoolName?: string
             </>
           )}
         </section>
+        </div>
       )}
 
       {tab === 'fees' && childId && <ParentFees key={childId} studentId={childId} />}

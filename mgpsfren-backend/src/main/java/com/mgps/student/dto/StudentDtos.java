@@ -443,6 +443,10 @@ public final class StudentDtos {
         private boolean parentNotified;
         /** The mark was changed after it was first saved (see the child's history). */
         private boolean changed;
+        /** Leave the parent asked for on this day, pending or approved (#84). */
+        private com.mgps.student.leave.LeaveService.LeaveBrief leave;
+        public com.mgps.student.leave.LeaveService.LeaveBrief getLeave() { return leave; }
+        public void setLeave(com.mgps.student.leave.LeaveService.LeaveBrief leave) { this.leave = leave; }
         public String getMarkedByName() { return markedByName; }
         public void setMarkedByName(String markedByName) { this.markedByName = markedByName; }
         public java.time.LocalDateTime getMarkedAt() { return markedAt; }
