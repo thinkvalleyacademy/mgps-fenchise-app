@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useRouteTab } from '../routes';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { printAccentRgb, printTableHeadStyles } from '../theme';
@@ -90,7 +91,7 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
     return ['fees', 'attendance'];
   }, [isSuperAdmin, role]);
 
-  const [tab, setTab] = useState<Tab>(tabs[0]);
+  const [tab, setTab] = useRouteTab<Tab>(tabs, tabs[0]);
   const [targetSchool, setTargetSchool] = useState<string>(schoolId ?? '');
   const [years, setYears] = useState<any[]>([]);
   const [yearId, setYearId] = useState('');

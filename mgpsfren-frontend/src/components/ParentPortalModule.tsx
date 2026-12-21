@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useRouteTab } from '../routes';
 import { CalendarCheck, ChevronLeft, ChevronRight, GraduationCap, Wallet, Check, X, Clock, Quote } from 'lucide-react';
 import {
   fetchMyChildren,
@@ -45,7 +46,7 @@ const DAY_STATUS = {
 export default function ParentPortalModule() {
   const [children, setChildren] = useState<ChildRef[] | null>(null);
   const [childId, setChildId] = useState('');
-  const [tab, setTab] = useState<Tab>('attendance');
+  const [tab, setTab] = useRouteTab<Tab>(['attendance', 'fees', 'progress'], 'attendance');
   const [month, setMonth] = useState(currentMonth());
   const [attendance, setAttendance] = useState<PortalAttendance | null>(null);
   const [fees, setFees] = useState<any[] | null>(null);

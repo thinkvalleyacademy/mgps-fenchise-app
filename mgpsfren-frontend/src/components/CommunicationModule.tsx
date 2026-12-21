@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useRouteTab } from '../routes';
 import {
   deleteAnnouncement,
   fetchAnnouncements,
@@ -55,16 +56,8 @@ export default function CommunicationModule({ schoolId, canPost, canRunAlerts = 
       setRunningAlerts(false);
     }
   }
-  const [tab, setTab] = useState<'board' | 'inbox'>(() => {
-    const wanted = sessionStorage.getItem('mgps-comm-tab');
-    sessionStorage.removeItem('mgps-comm-tab');
-    return wanted === 'inbox' ? 'inbox' : 'board';
-  });
-  useEffect(() => {
-    const open = () => { sessionStorage.removeItem('mgps-comm-tab'); setTab('inbox'); };
-    window.addEventListener('mgps-open-inbox', open);
-    return () => window.removeEventListener('mgps-open-inbox', open);
-  }, []);
+  // /communication/inbox opens the inbox (the bell links there); otherwise the notice board.
+  const [tab, setTab] = useRouteTab(['board', 'inbox'] as const, 'board');
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [inbox, setInbox] = useState<InboxNotification[]>([]);
   const [classes, setClasses] = useState<any[]>([]);
