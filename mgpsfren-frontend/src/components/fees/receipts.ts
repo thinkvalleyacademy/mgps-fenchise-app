@@ -1,4 +1,6 @@
 import { jsPDF } from 'jspdf';
+import autoTable from 'jspdf-autotable';
+import type { ReceiptView } from '../../api';
 import { printAccentRgb } from '../../theme';
 
 export const PAYMENT_MODE_LABEL: Record<string, string> = {
@@ -68,3 +70,75 @@ export function downloadPaymentReceipt(p: any) {
 }
 
 export { save as saveReceiptPdf };
+
+// ---------------------------------------------------------------- numbered receipts (#25)
+
+const inrText = (n: number) => `INR ${Number(n).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+
+/** One receipt as a PDF: fee lines with the months they cover, mode and reference, and CANCELLED / REFUNDED when reversed. */
+export function receiptDoc(r: ReceiptView, school: { name?: string | null; logo?: string | null }): jsPDF {
+  const doc = new jsPDF();
+  drawReceiptHeader(doc, school.name ?? undefined, school.logo ?? undefined);
+  doc.setFontSize(10);
+  doc.text(`Receipt No: ${r.receiptNumber}`, 20, 48);
+  doc.text(`Date: ${new Date(r.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`, 190, 48, { align: 'right' });
+  doc.text(`Student: ${r.studentName}`, 20, 56);
+  doc.text(`Admission No: ${r.admissionNumber || '-'}`, 20, 61);
+  if (r.className) doc.text(`Class: ${r.className}`, 190, 56, { align: 'right' });
+  autoTable(doc, {
+    startY: 68,
+    head: [['Fee', 'Period', 'Amount']],
+    body: r.lines.map((l) => [l.category + (l.discount > 0 ? ` (discount ${inrText(l.discount)})` : ''), l.period || '-', inrText(l.amount)]),
+    foot: [['Total received', '', inrText(r.total)]],
+    theme: 'grid',
+    headStyles: { fillColor: printAccentRgb() as [number, number, number] },
+    footStyles: { fillColor: [245, 245, 245], textColor: [0, 0, 0], fontStyle: 'bold' },
+    columnStyles: { 2: { halign: 'right' } },
+    styles: { fontSize: 9 }
+  });
+  let y = ((doc as any).lastAutoTable?.finalY ?? 100) + 10;
+  doc.text(`Paid by: ${modeLabel(r.paymentMode)}${r.source === 'PARENT_UPI' ? ' (reported by parent, checked by the school)' : ''}`, 20, y);
+  if (r.transactionId) { y += 6; doc.text(`Transaction reference: ${r.transactionId}`, 20, y); }
+  if (r.remarks) { y += 6; doc.text(`Note: ${r.remarks}`.slice(0, 110), 20, y); }
+  if (r.collectedBy) { y += 6; doc.text(`Received by: ${r.collectedBy}`, 20, y); }
+  if (r.status === 'REVERSED') {
+    doc.setTextColor(200, 30, 30);
+    doc.setFontSize(40);
+    doc.text(r.refundMode ? 'REFUNDED' : 'CANCELLED', 105, 150, { align: 'center', angle: 20 });
+    doc.setFontSize(10);
+    y += 10;
+    doc.text(`${r.refundMode ? `Refunded by ${modeLabel(r.refundMode)}` : 'Cancelled'} on ${new Date(r.reversedAt!).toLocaleDateString('en-IN')}: ${r.reversalReason ?? ''}`.slice(0, 110), 20, y);
+    doc.setTextColor(0, 0, 0);
+  }
+  doc.setFont('helvetica', 'italic');
+  doc.text('This is a computer-generated receipt.', 105, 285, { align: 'center' });
+  return doc;
+}
+
+const fileNameOf = (r: ReceiptView) => `Receipt_${r.receiptNumber.replace(/[^A-Za-z0-9-]+/g, '_')}.pdf`;
+
+export function downloadReceipt(r: ReceiptView, school: { name?: string | null; logo?: string | null }) {
+  save(receiptDoc(r, school), r.receiptNumber.replace(/[^A-Za-z0-9-]+/g, '_'));
+}
+
+/** Opens the PDF in a new tab to look at before sharing or printing. */
+export function previewReceipt(r: ReceiptView, school: { name?: string | null; logo?: string | null }) {
+  const url = URL.createObjectURL(receiptDoc(r, school).output('blob'));
+  const w = window.open(url, '_blank');
+  if (!w) window.location.href = url;
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
+/** Shares the PDF through the phone's share sheet (WhatsApp, email…); falls back to download. */
+export async function shareReceipt(r: ReceiptView, school: { name?: string | null; logo?: string | null }): Promise<'shared' | 'downloaded'> {
+  const file = new File([receiptDoc(r, school).output('blob')], fileNameOf(r), { type: 'application/pdf' });
+  const nav = navigator as Navigator & { canShare?: (d: unknown) => boolean };
+  if (nav.share && nav.canShare?.({ files: [file] })) {
+    try {
+      await nav.share({ files: [file], title: `Fee receipt ${r.receiptNumber}`, text: `Fee receipt ${r.receiptNumber} for ${r.studentName}` });
+      return 'shared';
+    } catch { /* cancelled: fall through to download */ }
+  }
+  downloadReceipt(r, school);
+  return 'downloaded';
+}

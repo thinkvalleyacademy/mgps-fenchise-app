@@ -1,10 +1,12 @@
 import MaskedPhone from '../ui/MaskedPhone';
 import { SkeletonRows } from '../ui/States';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Search, HandCoins, Plus, BadgePercent, Users } from 'lucide-react';
+import { Search, HandCoins, Plus, BadgePercent, Users, Coins } from 'lucide-react';
 import {
-  applyFeeDiscount, assignFeeToStudent, fetchClasses, fetchFeeReport, fetchFeeStructures, fetchStudentFees, fetchStudents, type FeeDueRow
+  applyFeeDiscount, assignFeeToStudent, fetchClasses, fetchFeeReport, fetchFeeStructures, fetchStudentFees, fetchStudents, ledgerApi, type FeeDueRow, type FeeLedger, type ReceiptView
 } from '../../api';
+import { ReceiptList } from './ParentFees';
+import { PAYMENT_MODE_LABEL } from './receipts';
 import { Meter, inr, pct } from '../ui/charts';
 import Dialog from '../ui/Dialog';
 import BulkFeeCollectionModal from '../BulkFeeCollectionModal';
@@ -30,9 +32,15 @@ export function lineMoney(sf: any) {
 const STATUS_TEXT: Record<string, string> = { PAID: 'Paid', PARTIAL: 'Part paid', PENDING: 'Due', OVERDUE: 'Overdue', UNPAID: 'Due', DUE: 'Due', WAIVED: 'Waived' };
 const statusClass = (s?: string) => (s === 'PAID' || s === 'WAIVED' ? 'paid' : s === 'PARTIAL' ? 'partial' : 'due');
 
-export default function FeeCollection({ schoolId, yearId, focusStudentId, onFocused }: {
-  schoolId: string; yearId: string; focusStudentId: string | null; onFocused: () => void;
+export default function FeeCollection({ schoolId, schoolName, yearId, focusStudentId, onFocused }: {
+  schoolId: string; schoolName?: string; yearId: string; focusStudentId: string | null; onFocused: () => void;
 }) {
+  const [ledger, setLedger] = useState<FeeLedger | null>(null);
+  const [canReverse, setCanReverse] = useState(false);
+  const [reversing, setReversing] = useState<ReceiptView | null>(null);
+  const [showPart, setShowPart] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  useEffect(() => { ledgerApi.settings(schoolId).then((x) => setCanReverse(x.canEdit)).catch(() => setCanReverse(false)); }, [schoolId]);
   const [students, setStudents] = useState<any[]>([]);
   const [classes, setClasses] = useState<any[]>([]);
   const [dues, setDues] = useState<Map<string, FeeDueRow>>(new Map());
@@ -71,6 +79,9 @@ export default function FeeCollection({ schoolId, yearId, focusStudentId, onFocu
       requestAnimationFrame(() => panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     }
     setFees(null);
+    setLedger(null);
+    setNotice(null);
+    ledgerApi.ledger(idOf(s), yearId).then(setLedger).catch(() => setLedger(null));
     try {
       const list = await fetchStudentFees(idOf(s), yearId);
       // Stable order: monthly fees first, then by name, so lines don't jump after a save.
@@ -180,6 +191,11 @@ export default function FeeCollection({ schoolId, yearId, focusStudentId, onFocu
               </div>
               <span className="spacer" />
               <button type="button" className="secondary" onClick={() => setShowAddFee(true)}><Plus size={16} aria-hidden />Add a fee</button>
+              {ledger && ledger.totals.maxPayable > 0 && (
+                <button type="button" className="secondary" onClick={() => setShowPart(true)} title="Take any amount: it settles what’s due first, oldest first">
+                  <Coins size={16} aria-hidden />Any amount
+                </button>
+              )}
               <button type="button" className="primary" disabled={!fees || totals.balance <= 0} onClick={() => setShowCollect(true)}>
                 <HandCoins size={16} aria-hidden />{totals.balance > 0 ? `Collect payment · ${inr(totals.balance)} due` : 'Nothing due'}
               </button>
@@ -237,9 +253,29 @@ export default function FeeCollection({ schoolId, yearId, focusStudentId, onFocu
                 </div>
               </>
             )}
+            {notice && <p className="success" role="status" style={{ margin: '10px 0 0' }}>{notice}</p>}
+            {ledger && ledger.claims.some((c) => c.status === 'SUBMITTED') && (
+              <p className="note info" style={{ margin: '10px 0 0' }}>The parent reported a UPI payment that hasn’t been checked yet: see <strong>UPI payments</strong>.</p>
+            )}
+            {ledger && ledger.receipts.length > 0 && (
+              <div className="collect-receipts">
+                <ReceiptList receipts={ledger.receipts} school={{ name: ledger.schoolName ?? schoolName, logo: ledger.schoolLogo }} onReverse={canReverse ? setReversing : undefined} />
+              </div>
+            )}
           </div>
         )}
       </section>
+      {reversing && (
+        <ReverseDialog receipt={reversing} onClose={() => setReversing(null)} onDone={async (r) => {
+          setReversing(null);
+          setNotice(`Receipt ${r.receiptNumber} ${r.refundMode ? 'refunded' : 'cancelled'}. The balance is back on the student’s fees.`);
+          await refreshAfterChange();
+        }} />
+      )}
+      {showPart && selected && ledger && (
+        <PartPayDialog schoolId={schoolId} yearId={yearId} studentName={nameOf(selected)} studentId={idOf(selected)} ledger={ledger} onClose={() => setShowPart(false)}
+          onDone={async (r) => { setShowPart(false); setNotice(`Receipt ${r.receiptNumber} issued for ${inr(r.total)}.`); await refreshAfterChange(); }} />
+      )}
 
       {discountFor && selected && (
         <DiscountDialog fee={discountFor} studentName={nameOf(selected)} onClose={() => setDiscountFor(null)}
@@ -367,6 +403,98 @@ function AddFeeDialog({ schoolId, yearId, student, assigned, className, onClose,
           ))}
         </div>
       )}
+      {error && <p className="error" style={{ margin: 0 }}>{error}</p>}
+    </Dialog>
+  );
+}
+
+/* ====================================================================== any amount (part payment) */
+const MODES = ['CASH', 'UPI', 'BANK_TRANSFER', 'CHEQUE', 'CARD'];
+
+function PartPayDialog({ schoolId, yearId, studentId, studentName, ledger, onClose, onDone }: {
+  schoolId: string; yearId: string; studentId: string; studentName: string; ledger: FeeLedger; onClose: () => void; onDone: (r: ReceiptView) => void;
+}) {
+  const dueNow = ledger.totals.dueNow;
+  const [amount, setAmount] = useState(dueNow > 0 ? String(dueNow) : '');
+  const [mode, setMode] = useState('CASH');
+  const [txn, setTxn] = useState('');
+  const [remarks, setRemarks] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const value = Number(amount || 0);
+  const over = value > ledger.totals.maxPayable;
+
+  async function save() {
+    setBusy(true);
+    setError(null);
+    try {
+      onDone(await ledgerApi.collect({ schoolId, studentId, academicYearId: yearId, amount: value, paymentMode: mode, transactionId: txn.trim() || undefined, remarks: remarks.trim() || undefined }));
+    } catch (e: any) {
+      setError(e.message || 'Could not record the payment');
+      setBusy(false);
+    }
+  }
+  return (
+    <Dialog size="sm" title="Take a payment" subtitle={`${studentName} · ${inr(dueNow)} due now`} onClose={onClose}
+      footer={<>
+        <button type="button" className="secondary" onClick={onClose}>Cancel</button>
+        <button type="button" className="primary" disabled={busy || value <= 0 || over || (mode !== 'CASH' && !txn.trim())} onClick={save}>{busy ? 'Saving…' : `Record ${inr(value)}`}</button>
+      </>}>
+      <label className="field">Amount received (₹)
+        <input type="number" min={1} step="0.01" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} autoFocus />
+        {over ? <span className="error-text small">At most {inr(ledger.totals.maxPayable)} (the rest of the session).</span>
+          : value > 0 && <span className="help">Settles what’s due first, oldest first.{value < dueNow ? ` ${inr(dueNow - value)} will still be due.` : value > dueNow ? ` ${inr(value - dueNow)} paid ahead.` : ' Clears all that’s due now.'}</span>}
+      </label>
+      <div className="form-row-2">
+        <label className="field">Paid by
+          <select value={mode} onChange={(e) => setMode(e.target.value)}>{MODES.map((m) => <option key={m} value={m}>{PAYMENT_MODE_LABEL[m]}</option>)}</select>
+        </label>
+        <label className="field">{mode === 'CHEQUE' ? 'Cheque no.' : 'Reference'}{mode === 'CASH' ? ' (optional)' : ''}
+          <input value={txn} onChange={(e) => setTxn(e.target.value)} maxLength={60} required={mode !== 'CASH'} />
+        </label>
+      </div>
+      <label className="field">Remarks (optional)<input value={remarks} onChange={(e) => setRemarks(e.target.value)} maxLength={200} /></label>
+      {error && <p className="error" style={{ margin: 0 }}>{error}</p>}
+    </Dialog>
+  );
+}
+
+/* ====================================================================== cancel / refund a receipt */
+function ReverseDialog({ receipt, onClose, onDone }: { receipt: ReceiptView; onClose: () => void; onDone: (r: ReceiptView) => void }) {
+  const [kind, setKind] = useState<'cancel' | 'refund'>('cancel');
+  const [refundMode, setRefundMode] = useState('CASH');
+  const [reason, setReason] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  async function save() {
+    setBusy(true);
+    setError(null);
+    try {
+      onDone(await ledgerApi.reverse(receipt.receiptId, reason.trim(), kind === 'refund' ? refundMode : null));
+    } catch (e: any) {
+      setError(e.message || 'Could not save');
+      setBusy(false);
+    }
+  }
+  return (
+    <Dialog size="sm" title={`Cancel or refund ${receipt.receiptNumber}`} subtitle={`${receipt.studentName} · ${inr(receipt.total)}`} onClose={onClose}
+      footer={<>
+        <button type="button" className="secondary" onClick={onClose}>Keep receipt</button>
+        <button type="button" className="danger-button" disabled={busy || reason.trim().length < 5} onClick={save}>{busy ? 'Saving…' : kind === 'refund' ? `Refund ${inr(receipt.total)}` : 'Cancel receipt'}</button>
+      </>}>
+      <div className="chips" role="radiogroup" aria-label="What happened">
+        <button type="button" role="radio" aria-checked={kind === 'cancel'} className={`chip ${kind === 'cancel' ? 'on' : ''}`} onClick={() => setKind('cancel')}>Entered by mistake</button>
+        <button type="button" role="radio" aria-checked={kind === 'refund'} className={`chip ${kind === 'refund' ? 'on' : ''}`} onClick={() => setKind('refund')}>Money given back</button>
+      </div>
+      {kind === 'refund' && (
+        <label className="field">Refunded by
+          <select value={refundMode} onChange={(e) => setRefundMode(e.target.value)}>{['CASH', 'UPI', 'BANK_TRANSFER', 'CHEQUE'].map((m) => <option key={m} value={m}>{PAYMENT_MODE_LABEL[m]}</option>)}</select>
+        </label>
+      )}
+      <label className="field">Reason (kept in the record and shown to the parent)
+        <textarea rows={2} maxLength={300} value={reason} onChange={(e) => setReason(e.target.value)} placeholder={kind === 'refund' ? 'e.g. Child withdrawn; transport fee returned' : 'e.g. Wrong student selected'} />
+      </label>
+      <p className="muted small" style={{ margin: 0 }}>The receipt stays in the records marked {kind === 'refund' ? 'REFUNDED' : 'CANCELLED'}, and the amount goes back on the student’s balance. The parent is told.</p>
       {error && <p className="error" style={{ margin: 0 }}>{error}</p>}
     </Dialog>
   );

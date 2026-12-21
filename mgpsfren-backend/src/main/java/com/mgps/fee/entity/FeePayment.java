@@ -38,11 +38,22 @@ public class FeePayment {
     @Column(name = "transaction_id", length = 100)
     private String transactionId;
 
-    @Column(name = "receipt_number", unique = true, length = 50)
+    @Column(name = "receipt_number", length = 50)
     private String receiptNumber;
 
     @Column(columnDefinition = "TEXT")
     private String remarks;
+
+    /** The receipt this line was collected on; several lines share one receipt. */
+    @Column(name = "receipt_id")
+    private UUID receiptId;
+
+    /** Set when the receipt is cancelled or refunded: the amount no longer counts. */
+    @Column(nullable = false)
+    private boolean reversed = false;
+
+    @Column(name = "discount_given", nullable = false, precision = 12, scale = 2)
+    private BigDecimal discountGiven = BigDecimal.ZERO;
 
     @Column(name = "processed_by")
     private UUID processedBy;
@@ -159,4 +170,11 @@ public class FeePayment {
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
+
+    public UUID getReceiptId() { return receiptId; }
+    public void setReceiptId(UUID receiptId) { this.receiptId = receiptId; }
+    public boolean isReversed() { return reversed; }
+    public void setReversed(boolean reversed) { this.reversed = reversed; }
+    public BigDecimal getDiscountGiven() { return discountGiven == null ? BigDecimal.ZERO : discountGiven; }
+    public void setDiscountGiven(BigDecimal discountGiven) { this.discountGiven = discountGiven; }
 }
