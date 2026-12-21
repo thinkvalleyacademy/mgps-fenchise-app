@@ -631,7 +631,7 @@ public class FeeLedgerService {
             return new ReceiptView(r.getId(), r.getReceiptNumber(), r.getReceiptDate(), r.getStudentId(), s == null ? "Student" : name(s),
                 s == null ? null : s.getAdmissionNumber(), s == null ? null : className(s.getClassId()), r.getTotal(), r.getPaymentMode(),
                 r.getTransactionId(), r.getRemarks(), r.getSource(), r.getStatus(), r.getReversedAt(), r.getReversalReason(), r.getRefundMode(),
-                who.get(r.getCreatedBy()), ls);
+                r.getCreatedBy() == null ? null : who.get(r.getCreatedBy()), ls);
         }).toList();
     }
 
@@ -660,7 +660,7 @@ public class FeeLedgerService {
             return new ClaimView(c.getId(), c.getStudentId(), s == null ? "Student" : name(s), s == null ? null : className(s.getClassId()),
                 parents.getOrDefault(c.getParentUserId(), "Parent"), c.getAmount(), c.getTransactionRef(), c.getPaidOn(), c.getNote(),
                 c.getProofRef() != null, c.getStatus(), c.getReviewNote(), c.getCreatedAt(), c.getReviewedAt(),
-                numbers.get(c.getReceiptId()), c.getReceiptId(), due);
+                c.getReceiptId() == null ? null : numbers.get(c.getReceiptId()), c.getReceiptId(), due);
         }).toList();
     }
 
@@ -728,9 +728,11 @@ public class FeeLedgerService {
         return amount.setScale(2, RoundingMode.HALF_UP);
     }
 
+    /** Display names by user id. A plain HashMap: lookups with a null id (old receipts have no collector) just miss. */
     private Map<UUID, String> names(Set<UUID> ids) {
-        if (ids.isEmpty()) return Map.of();
-        return users.findAllById(ids).stream().collect(Collectors.toMap(AppUser::getId, AppUser::getDisplayName, (a, b) -> a));
+        Map<UUID, String> out = new HashMap<>();
+        if (!ids.isEmpty()) users.findAllById(ids).forEach(u -> out.putIfAbsent(u.getId(), u.getDisplayName()));
+        return out;
     }
 
     private String nameOfUser(UUID id) {
