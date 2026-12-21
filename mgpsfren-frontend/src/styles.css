@@ -376,6 +376,7 @@ input:disabled, select:disabled, textarea:disabled { background: var(--surface-3
 .sort-spacer { display: inline-block; width: 14px; }
 .directory-table tr.row-selected td { background: var(--accent-soft); }
 .directory-table td .secondary.small + .secondary.small { margin-left: 6px; }
+@media (min-width: 601px) { .directory-table td:last-child { white-space: nowrap; } }
 .pager-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
 .pager { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .pager-buttons { display: inline-flex; align-items: center; gap: 8px; }
