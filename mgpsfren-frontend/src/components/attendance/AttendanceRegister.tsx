@@ -295,7 +295,7 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
               const st = current?.status ?? null;
               const meta = [row.admissionNumber, row.sectionName].filter(Boolean).join(' · ');
               return (
-                <li key={row.studentId} className={`reg-row ${st ? ATT[st].cls : 'unmarked'}`}>
+                <li key={row.studentId} className={`reg-row ${st ? ATT[st].cls : 'unmarked'} ${locked && canCorrect ? 'with-correct' : ''}`}>
                   <span className="avatar" aria-hidden>{nameInitials(row.studentName)}</span>
                   <div className="reg-who">
                     <button type="button" className="reg-name" onClick={() => setHistoryFor(row)} title="Attendance history">
@@ -321,7 +321,12 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
                   {locked && canCorrect && (
                     <button type="button" className="link-button small reg-correct" onClick={() => setCorrecting(row)}><Pencil size={13} aria-hidden /> Correct</button>
                   )}
-                  {st && (needsReason(st) || st === 'LATE' || current?.remarks) && (
+                  {st && locked && (current.reason || current.remarks || (st === 'LATE' && current.arrivedAt)) && (
+                    <p className="reg-detail muted small" style={{ margin: 0 }}>
+                      {[st === 'LATE' && current.arrivedAt ? `Arrived ${timeLabel(current.arrivedAt)}` : null, reasonLabel(current.reason), current.remarks].filter(Boolean).join(' · ')}
+                    </p>
+                  )}
+                  {st && !locked && (needsReason(st) || st === 'LATE' || current?.remarks) && (
                     <div className="reg-detail">
                       {needsReason(st) && (
                         <div className="chips reason-chips" role="radiogroup" aria-label={`Reason for ${row.studentName}`}>
