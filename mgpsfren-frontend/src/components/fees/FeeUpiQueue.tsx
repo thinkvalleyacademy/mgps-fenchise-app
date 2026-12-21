@@ -43,9 +43,9 @@ export default function FeeUpiQueue({ schoolId, onChanged }: { schoolId: string;
                 {list.map((c) => (
                   <tr key={c.claimId}>
                     <td><strong>{c.studentName}</strong><div className="fee-line-sub">{c.className}{c.balanceDue != null ? ` · ${inr(c.balanceDue)} due` : ''}</div></td>
-                    <td>{c.parentName}{c.note && <div className="fee-line-sub">{c.note}</div>}</td>
+                    <td><div>{c.parentName}{c.note && <div className="fee-line-sub">{c.note}</div>}</div></td>
                     <td className="num"><strong>{inr(c.amount)}</strong></td>
-                    <td><code>{c.transactionRef}</code>{c.hasProof && <div><button type="button" className="link-button small" onClick={() => openPrivateFile(ledgerApi.proofPath(c.claimId)).catch((e) => setError(e.message))}><Paperclip size={13} aria-hidden /> Screenshot</button></div>}</td>
+                    <td><div><code>{c.transactionRef}</code>{c.hasProof && <div><button type="button" className="link-button small" onClick={() => openPrivateFile(ledgerApi.proofPath(c.claimId)).catch((e) => setError(e.message))}><Paperclip size={13} aria-hidden /> Screenshot</button></div>}</div></td>
                     <td className="nowrap">{fmt(c.paidOn)}</td>
                     <td>
                       {c.status === 'SUBMITTED' ? (
@@ -53,8 +53,8 @@ export default function FeeUpiQueue({ schoolId, onChanged }: { schoolId: string;
                           <button type="button" className="primary small" onClick={() => setActing({ claim: c, kind: 'verify' })}><CheckCircle2 size={14} aria-hidden /> Confirm</button>
                           <button type="button" className="secondary small" onClick={() => setActing({ claim: c, kind: 'reject' })}><XCircle size={14} aria-hidden /> Not found</button>
                         </span>
-                      ) : c.status === 'VERIFIED' ? <><span className="status-pill paid">Confirmed</span><div className="fee-line-sub">{c.receiptNumber}{c.reviewNote ? ` · ${c.reviewNote}` : ''}</div></>
-                        : <><span className="status-pill due">Sent back</span><div className="fee-line-sub">{c.reviewNote}</div></>}
+                      ) : c.status === 'VERIFIED' ? <div><span className="status-pill paid">Confirmed</span><div className="fee-line-sub">{c.receiptNumber}{c.reviewNote ? ` · ${c.reviewNote}` : ''}</div></div>
+                        : <div><span className="status-pill due">Sent back</span><div className="fee-line-sub">{c.reviewNote}</div></div>}
                     </td>
                   </tr>
                 ))}

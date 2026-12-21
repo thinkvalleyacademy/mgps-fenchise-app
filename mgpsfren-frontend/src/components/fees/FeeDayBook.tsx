@@ -78,9 +78,9 @@ export default function FeeDayBook({ schoolId, schoolName }: { schoolId: string;
                 {book.receipts.map((r) => (
                   <tr key={r.receiptId} className={r.status === 'REVERSED' ? 'row-reversed' : ''}>
                     <td className="nowrap">{time(r.date)}</td>
-                    <td className="nowrap">{r.receiptNumber}{r.status === 'REVERSED' && <div className="fee-line-sub">{r.refundMode ? 'Refunded' : 'Cancelled'}</div>}</td>
-                    <td>{r.studentName}<div className="fee-line-sub">{r.className}</div></td>
-                    <td>{modeLabel(r.paymentMode)}{r.transactionId && <div className="fee-line-sub">{r.transactionId}</div>}{r.source === 'PARENT_UPI' && <div className="fee-line-sub">Reported by parent</div>}</td>
+                    <td className="nowrap"><div>{r.receiptNumber}{r.status === 'REVERSED' && <div className="fee-line-sub">{r.refundMode ? 'Refunded' : 'Cancelled'}</div>}</div></td>
+                    <td><div>{r.studentName}<div className="fee-line-sub">{r.className}</div></div></td>
+                    <td><div>{modeLabel(r.paymentMode)}{r.transactionId && <div className="fee-line-sub">{r.transactionId}</div>}{r.source === 'PARENT_UPI' && <div className="fee-line-sub">Reported by parent</div>}</div></td>
                     <td className="num">{inr(r.total)}</td>
                     <td><button type="button" className="icon-button" aria-label={`Preview ${r.receiptNumber}`} onClick={() => previewReceipt(r, school)}><Eye size={15} /></button></td>
                   </tr>
