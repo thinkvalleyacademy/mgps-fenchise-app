@@ -4,13 +4,10 @@ import { useEffect, useState } from 'react';
 import { GraduationCap, BriefcaseBusiness, CalendarCheck, Wallet, UserPlus, HandCoins, Megaphone, BarChart3 } from 'lucide-react';
 import { fetchAttendanceReport, fetchFeeReport, type AttendanceReport, type FeeReport } from '../api';
 import type { TenantSchoolOverview } from '../types';
+import { ATTENDANCE_WINDOW_DAYS, LOW_ATTENDANCE_PERCENT, lastDays } from '../metrics';
 import {
   BarList, ChartCard, Kpi, Legend, Meter, MeterList, StatusIcon, SERIES, STATUS_LABEL, attendanceStatus, inr, inrShort, pct, byClassName } from './ui/charts';
 
-function isoDaysAgo(days: number): string {
-  const d = new Date(Date.now() - days * 86400000);
-  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-}
 
 type Loaded<T> = { data?: T; error?: string };
 
@@ -32,7 +29,8 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, children }: 
     fetchFeeReport(schoolId)
       .then((data) => !cancelled && setFees({ data }))
       .catch((e) => !cancelled && setFees({ error: e instanceof Error ? e.message : 'Could not load fees' }));
-    fetchAttendanceReport(schoolId, isoDaysAgo(30), isoDaysAgo(0), 75)
+    const win = lastDays(ATTENDANCE_WINDOW_DAYS);
+    fetchAttendanceReport(schoolId, win.from, win.to, LOW_ATTENDANCE_PERCENT)
       .then((data) => !cancelled && setAttendance({ data }))
       .catch((e) => !cancelled && setAttendance({ error: e instanceof Error ? e.message : 'Could not load attendance' }));
     return () => { cancelled = true; };

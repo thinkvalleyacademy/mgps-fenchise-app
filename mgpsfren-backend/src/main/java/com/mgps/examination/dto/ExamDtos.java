@@ -80,6 +80,23 @@ public final class ExamDtos {
         public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
         public LocalDateTime getUpdatedAt() { return updatedAt; }
         public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
+
+        /** How far the exam has got. One definition, shared by every screen that shows it. */
+        private Integer students;
+        private Integer papers;
+        private Integer marksEntered;
+        private Integer marksExpected;
+        private Integer reportsWritten;
+        public Integer getStudents() { return students; }
+        public void setStudents(Integer students) { this.students = students; }
+        public Integer getPapers() { return papers; }
+        public void setPapers(Integer papers) { this.papers = papers; }
+        public Integer getMarksEntered() { return marksEntered; }
+        public void setMarksEntered(Integer marksEntered) { this.marksEntered = marksEntered; }
+        public Integer getMarksExpected() { return marksExpected; }
+        public void setMarksExpected(Integer marksExpected) { this.marksExpected = marksExpected; }
+        public Integer getReportsWritten() { return reportsWritten; }
+        public void setReportsWritten(Integer reportsWritten) { this.reportsWritten = reportsWritten; }
     }
 
     public static class ExamScheduleRequest {

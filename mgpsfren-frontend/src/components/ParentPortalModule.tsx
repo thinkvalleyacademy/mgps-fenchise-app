@@ -12,6 +12,7 @@ import {
 import { Kpi, Meter, StatusIcon, STATUS_LABEL, attendanceStatus, inr, pct } from './ui/charts';
 import { initials } from './AppNav';
 import { ErrorState, SkeletonRows } from './ui/States';
+import InboxPrompt from './ui/InboxPrompt';
 
 type Tab = 'attendance' | 'fees' | 'progress';
 
@@ -110,6 +111,7 @@ export default function ParentPortalModule() {
 
   return (
     <div className="layout" style={{ gap: 16 }}>
+      <InboxPrompt />
       <section className="card child-head">
         <span className="avatar lg" aria-hidden>{nameInitials(child?.studentName ?? '?')}</span>
         <div style={{ minWidth: 0 }}>

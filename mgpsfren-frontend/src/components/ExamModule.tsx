@@ -90,11 +90,18 @@ export default function ExamModule({ schoolId, schoolName, canManage = false }: 
     if (!classExams.some((e) => e.examId === examId)) setExamId(classExams[0]?.examId ?? '');
   }, [classExams, examId]);
 
+  /** Re-read the exam so its marks / reports counts match what was just saved. */
+  async function refreshExams() {
+    try { setExams(await fetchExams(schoolId)); } catch { /* the next load will catch up */ }
+  }
+  const marksMissing = exam && exam.marksExpected != null ? Math.max(0, exam.marksExpected - (exam.marksEntered ?? 0)) : 0;
+
   async function changeStatus(status: ExamSummary['status']) {
     if (!exam) return;
     try {
       const updated = await updateExamStatus(exam.examId, status);
       setExams((list) => list.map((e) => (e.examId === updated.examId ? updated : e)));
+      setError(null);
     } catch (e: any) {
       setError(e.message);
     }
@@ -120,6 +127,9 @@ export default function ExamModule({ schoolId, schoolName, canManage = false }: 
                 <strong>{e.name}</strong>
                 <span className="muted">{typeLabel(e.examType)} · {dateRange(e)}</span>
                 <StatusPill status={e.status} />
+                {e.marksExpected != null && (e.papers ?? 0) > 0 && (
+                  <span className="muted exam-card-progress">Marks {e.marksEntered ?? 0}/{e.marksExpected} · Reports {e.reportsWritten ?? 0}/{e.students ?? 0}</span>
+                )}
               </button>
             ))}
           </div>
@@ -155,10 +165,16 @@ export default function ExamModule({ schoolId, schoolName, canManage = false }: 
                 <button key={t} type="button" role="tab" aria-selected={tab === t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>{label}</button>
               ))}
             </div>
-            {canManage && exam.status === 'SCHEDULED' && <button type="button" className="secondary" onClick={() => changeStatus('COMPLETED')}><CheckCircle2 size={16} aria-hidden /> Mark exam completed</button>}
+            {canManage && exam.status === 'SCHEDULED' && <button type="button" className="secondary" onClick={() => changeStatus('COMPLETED')} disabled={marksMissing > 0}
+              title={marksMissing > 0 ? `${marksMissing} marks still to enter` : undefined}><CheckCircle2 size={16} aria-hidden /> Mark exam completed</button>}
             {canManage && exam.status === 'COMPLETED' && <button type="button" className="secondary" onClick={() => changeStatus('SCHEDULED')}><RotateCcw size={16} aria-hidden /> Reopen exam</button>}
           </div>
 
+          {canManage && exam.status === 'SCHEDULED' && marksMissing > 0 && (
+            <p className="muted" style={{ margin: 0, fontSize: '0.85rem' }}>
+              {marksMissing} of {exam.marksExpected} marks still to enter. The exam can be completed once every child has a mark (or is marked absent) in every paper.
+            </p>
+          )}
           {exam.status !== 'SCHEDULED' && (
             <p className="notice" role="status" style={{ margin: 0 }}>
               {exam.status === 'COMPLETED'
@@ -171,9 +187,9 @@ export default function ExamModule({ schoolId, schoolName, canManage = false }: 
           {students.length === 0 ? (
             <div className="empty-state"><strong>No children in this class.</strong>Put children in this class from Student Management.</div>
           ) : tab === 'progress' ? (
-            <ProgressReportsTab exam={exam} students={students} onError={setError} />
+            <ProgressReportsTab exam={exam} students={students} onError={setError} onSaved={refreshExams} />
           ) : tab === 'marks' ? (
-            <MarksTab exam={exam} classId={classId} students={students} canManage={canManage} onError={setError} />
+            <MarksTab exam={exam} classId={classId} students={students} canManage={canManage} onError={setError} onSaved={refreshExams} />
           ) : (
             <ResultsTab exam={exam} classId={classId} className={className} schoolName={schoolName} students={students} onError={setError} />
           )}
@@ -241,7 +257,7 @@ function NewExamDialog({ schoolId, classId, className, onCreated, onClose }: {
 
 /* ------------------------------------------------------------------ Progress reports */
 
-function ProgressReportsTab({ exam, students, onError }: { exam: ExamSummary; students: any[]; onError: (m: string) => void }) {
+function ProgressReportsTab({ exam, students, onError, onSaved }: { exam: ExamSummary; students: any[]; onError: (m: string) => void; onSaved?: () => void }) {
   const locked = exam.status !== 'SCHEDULED';
   const [template, setTemplate] = useState<{ skillAreas: string[]; ratingScale: string[] }>({ skillAreas: [], ratingScale: [] });
   const [reports, setReports] = useState<Record<string, ProgressReport>>({});
@@ -300,6 +316,7 @@ function ProgressReportsTab({ exam, students, onError }: { exam: ExamSummary; st
       };
       const saved = await saveProgressReport(exam.examId, studentId, payload);
       setReports((r) => ({ ...r, [studentId]: saved }));
+      onSaved?.();
       if (goNext) {
         const next = nextTodo(studentId);
         if (next) setStudentId(next);
@@ -318,8 +335,12 @@ function ProgressReportsTab({ exam, students, onError }: { exam: ExamSummary; st
     <div className="exam-split">
       <section className="card exam-roster">
         <div className="exam-roster-head">
-          <div><strong>{doneCount} of {students.length}</strong> <span className="muted">reports written</span></div>
-          <Meter value={doneCount} max={students.length} status={doneCount === students.length ? 'good' : undefined} label="Reports written" />
+          {locked && doneCount === 0 ? (
+            <div className="muted">No progress reports were written for this exam.</div>
+          ) : <>
+            <div><strong>{doneCount} of {students.length}</strong> <span className="muted">reports written</span></div>
+            <Meter value={doneCount} max={students.length} status={doneCount === students.length ? 'good' : undefined} label="Reports written" />
+          </>}
         </div>
         <ul>
           {students.map((s) => {
@@ -393,7 +414,7 @@ function ProgressReportsTab({ exam, students, onError }: { exam: ExamSummary; st
 
 type MarkDraft = { marks: string; absent: boolean; remarks: string };
 
-function MarksTab({ exam, classId, students, canManage, onError }: { exam: ExamSummary; classId: string; students: any[]; canManage: boolean; onError: (m: string) => void }) {
+function MarksTab({ exam, classId, students, canManage, onError, onSaved }: { exam: ExamSummary; classId: string; students: any[]; canManage: boolean; onError: (m: string) => void; onSaved?: () => void }) {
   const locked = exam.status !== 'SCHEDULED';
   const [papers, setPapers] = useState<ExamPaper[]>([]);
   const [subjects, setSubjects] = useState<any[]>([]);
@@ -452,6 +473,7 @@ function MarksTab({ exam, classId, students, canManage, onError }: { exam: ExamS
       await saveMarks(paper.scheduleId, entries);
       setSaved(marks);
       setMessage(`Saved marks for ${entries.length} of ${students.length} children.`);
+      onSaved?.();
     } catch (e: any) {
       onError(e.message || 'Could not save marks');
     } finally {
@@ -708,9 +730,13 @@ function ResultsTab({ exam, classId, className, schoolName, students, onError }:
           {avg != null && <Meter value={avg} label="Class average" />}
         </Kpi>
         <Kpi label="Top of the class" icon={<Trophy size={18} />} value={top ? `${top.percentage}%` : '—'} sub={top ? top.studentName : 'No marks yet'} />
-        <Kpi label="Progress reports" icon={<NotebookPen size={18} />} value={`${written} of ${students.length}`} sub={written === students.length ? 'All written' : `${students.length - written} still to write`}>
-          <Meter value={written} max={students.length || 1} status={written === students.length ? 'good' : undefined} label="Progress reports written" />
-        </Kpi>
+        {exam.status !== 'SCHEDULED' && written === 0 ? (
+          <Kpi label="Progress reports" icon={<NotebookPen size={18} />} value="None" sub="Not written for this exam" />
+        ) : (
+          <Kpi label="Progress reports" icon={<NotebookPen size={18} />} value={`${written} of ${students.length}`} sub={written === students.length ? 'All written' : `${students.length - written} still to write`}>
+            <Meter value={written} max={students.length || 1} status={written === students.length ? 'good' : undefined} label="Progress reports written" />
+          </Kpi>
+        )}
         <Kpi label="Children" icon={<Users size={18} />} value={students.length} sub={className} />
       </div>
 

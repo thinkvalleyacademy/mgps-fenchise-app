@@ -3,6 +3,7 @@ import { Building2, GraduationCap, Wallet, Inbox, BarChart3, Plus } from 'lucide
 import { fetchEnquiries, fetchFranchiseReport, type FranchiseReport } from '../api';
 import type { Enquiry, SchoolSummary } from '../types';
 import { ErrorState } from './ui/States';
+import { enquiryCounts, enquiryStatus } from '../metrics';
 import {
   BarList, ChartCard, Kpi, Legend, Meter, MeterList, SegmentedBar, SERIES, attendanceStatus, inr, pct, type Segment
 } from './ui/charts';
@@ -50,8 +51,8 @@ export default function FranchiseDashboard({ schools, onOpen }: { schools: Schoo
   const byStudents = [...rows].sort((a, b) => b.activeStudents - a.activeStudents);
   const byAttendance = [...rows].sort((a, b) => (a.attendancePercent30d ?? 101) - (b.attendancePercent30d ?? 101));
 
-  const stageCounts = STAGES.map((s) => ({ ...s, value: (enquiries ?? []).filter((e) => (e.status ?? 'NEW') === s.status).length }));
-  const open = stageCounts.filter((s) => ['NEW', 'CONTACTED', 'VISIT_SCHEDULED'].includes(s.status)).reduce((a, s) => a + s.value, 0);
+  const stageCounts = STAGES.map((s) => ({ ...s, value: (enquiries ?? []).filter((e) => enquiryStatus(e) === s.status).length }));
+  const open = enquiryCounts(enquiries ?? []).open;
   const newThisWeek = (enquiries ?? []).filter((e) => Date.now() - new Date(e.createdAt).getTime() < 7 * 86400000).length;
   const latest = [...(enquiries ?? [])].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 5);
 

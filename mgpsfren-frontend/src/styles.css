@@ -1003,3 +1003,15 @@ html { -webkit-text-size-adjust: 100%; }
 .school-cal-kind.break { background: var(--warning-soft); color: var(--warning-text); }
 .school-cal-kind.term { background: var(--accent-soft); color: var(--accent); }
 @media (max-width: 860px) { .school-cal-layout { grid-template-columns: 1fr; } .school-cal-reason { display: none; } }
+
+/* Count tiles that filter the list below them. */
+.stat.stat-button { text-align: left; cursor: pointer; font: inherit; color: inherit; border: 1px solid var(--border); }
+.stat.stat-button:hover { border-color: var(--border-strong); }
+
+/* Unread counts: nav items and the topbar bell. */
+.count-badge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.72rem; font-weight: 700; line-height: 1; }
+.nav-item .count-badge { margin-left: auto; }
+.inbox-bell { position: relative; }
+.inbox-bell .count-badge { position: absolute; top: -4px; right: -6px; min-width: 18px; height: 18px; font-size: 0.68rem; padding: 0 5px; box-shadow: 0 0 0 2px var(--surface); }
+.inbox-prompt { display: flex; align-items: center; gap: 10px; margin: 0; flex-wrap: wrap; }
+.inbox-prompt .link-button { margin-left: auto; }
