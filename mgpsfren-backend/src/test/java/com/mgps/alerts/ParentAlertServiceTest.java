@@ -132,6 +132,41 @@ class ParentAlertServiceTest {
         verifyNoInteractions(attendanceRepository, feeService, notificationService);
     }
 
+    @Test
+    void lateArrivalAndAbsenceReasonAreInTheNotice() {
+        StudentAttendance late = new StudentAttendance(UUID.randomUUID(), asha.getId(), today, AttendanceStatus.LATE, null, null, null);
+        late.setArrivedAt(java.time.LocalTime.of(9, 25));
+        when(attendanceRepository.findByStudentIdInAndAttendanceDate(anyCollection(), eq(today))).thenReturn(List.of(late));
+        when(academicYearRepository.findBySchoolIdAndIsActiveTrue(schoolId)).thenReturn(Optional.empty());
+
+        assertThat(service.runForSchool(schoolId, today).absenceNotices()).isEqualTo(1);
+        ArgumentCaptor<NotificationMessage> sent = ArgumentCaptor.forClass(NotificationMessage.class);
+        verify(notificationService, times(2)).notify(sent.capture());
+        assertThat(sent.getValue().title()).startsWith("Late today");
+        assertThat(sent.getValue().body()).contains("Asha arrived late").contains("9:25 AM");
+        assertThat(service.noticeSent(asha.getId(), today, AttendanceStatus.LATE)).isTrue();
+        assertThat(service.noticeSent(asha.getId(), today, AttendanceStatus.ABSENT)).isFalse();
+    }
+
+    @Test
+    void savingAfterTheDailyRunSendsStraightAwayButNotBefore() {
+        StudentAttendance absent = new StudentAttendance(UUID.randomUUID(), asha.getId(), today, AttendanceStatus.ABSENT, null, null, null);
+        absent.setAbsenceReason("SICK");
+        lenient().when(studentRepository.findAllById(anyCollection())).thenReturn(List.of(asha));
+        lenient().when(attendanceRepository.findByStudentIdInAndAttendanceDate(anyCollection(), eq(today))).thenReturn(List.of(absent));
+
+        assertThat(service.notifyNow(schoolId, today, List.of(asha.getId()), today.atTime(9, 30))).isZero();
+        verifyNoInteractions(notificationService);
+        assertThat(service.notifyNow(schoolId, today.minusDays(1), List.of(asha.getId()), today.atTime(12, 0))).isZero();
+
+        assertThat(service.notifyNow(schoolId, today, List.of(asha.getId()), today.atTime(11, 30))).isEqualTo(1);
+        ArgumentCaptor<NotificationMessage> sent = ArgumentCaptor.forClass(NotificationMessage.class);
+        verify(notificationService, times(2)).notify(sent.capture());
+        assertThat(sent.getValue().body()).contains("Reason noted: Unwell");
+        // The daily run the next morning (or a second save) does not send it again.
+        assertThat(service.notifyNow(schoolId, today, List.of(asha.getId()), today.atTime(15, 0))).isZero();
+    }
+
     private Student student(String firstName) {
         return new Student(UUID.randomUUID(), schoolId, "ADM-" + firstName, firstName, "Rao", null, Gender.FEMALE,
             null, null, null, "Parent", "9000000000", null, null,

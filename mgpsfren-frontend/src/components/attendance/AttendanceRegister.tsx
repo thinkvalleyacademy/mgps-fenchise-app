@@ -1,25 +1,29 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Check, ChevronLeft, ChevronRight, Clock, Search, X, CheckCheck, Save, CalendarOff } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Search, CheckCheck, Save, CalendarOff, Lock, History, MessageCircle, Pencil, BellRing } from 'lucide-react';
 import {
   fetchVisibleClasses,
   fetchClassAttendance,
   saveClassAttendance,
+  attendanceApi,
+  type AbsenceReason,
   type AttendanceStatus,
-  type ClassAttendanceRow
+  type ClassAttendanceRow,
+  type ClassAttendanceSheet
 } from '../../api';
+import { ATT, ATT_ORDER, REASONS, reasonLabel, timeLabel } from './status';
+import { ChildHistoryDrawer, CorrectDialog } from './AttendanceHistory';
 import { SegmentedBar, Legend } from '../ui/charts';
 import { SkeletonRows } from '../ui/States';
 import { initials } from '../AppNav';
 
 const nameInitials = (name: string) => { const p = name.trim().split(/\s+/); return initials(p[0], p.length > 1 ? p[p.length - 1] : ''); };
 
-const STATUSES: { value: AttendanceStatus; label: string; icon: typeof Check }[] = [
-  { value: 'PRESENT', label: 'Present', icon: Check },
-  { value: 'ABSENT', label: 'Absent', icon: X },
-  { value: 'LEAVE', label: 'Leave', icon: Clock }
-];
-
-const COLORS = { present: 'var(--good)', absent: 'var(--critical)', leave: 'var(--warning)', unmarked: 'var(--border-strong)' };
+const COLORS = { present: 'var(--good)', late: 'var(--late)', absent: 'var(--critical)', leave: 'var(--warning)', unmarked: 'var(--border-strong)' };
+const needsReason = (st: AttendanceStatus | null) => st === 'ABSENT' || st === 'LEAVE' || st === 'HALF_DAY';
+const nowTime = () => { const d = new Date(); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+const hhmm = (t?: string | null) => (t ? t.slice(0, 5) : '');
+const shortDate = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+const clock = (iso?: string | null) => (iso ? new Date(iso).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }) : '');
 
 export function todayIso(): string {
   const now = new Date();
@@ -34,8 +38,9 @@ function shiftDay(iso: string, days: number): string {
 
 const longDate = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
 
-type Draft = Record<string, { status: AttendanceStatus | null; remarks: string }>;
-type Filter = 'all' | 'unmarked' | 'ABSENT' | 'LEAVE';
+type DraftRow = { status: AttendanceStatus | null; remarks: string; reason: AbsenceReason | null; arrivedAt: string };
+type Draft = Record<string, DraftRow>;
+type Filter = 'all' | 'unmarked' | 'ABSENT' | 'LEAVE' | 'LATE';
 
 /** The daily register: pick a class and day, tap Present / Absent / Leave per child, save. */
 export default function AttendanceRegister({ schoolId, canMark }: { schoolId: string; canMark: boolean }) {
@@ -65,12 +70,17 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
   useEffect(() => { if (classId) sessionStorage.setItem('mgps-att-class', classId); }, [classId]);
 
   const [closedReason, setClosedReason] = useState<string | null>(null);
+  const [sheet, setSheet] = useState<ClassAttendanceSheet | null>(null);
+  const [historyFor, setHistoryFor] = useState<ClassAttendanceRow | null>(null);
+  const [correcting, setCorrecting] = useState<ClassAttendanceRow | null>(null);
+  const [reload, setReload] = useState(0);
 
-  function loadSheet(sheetRows: ClassAttendanceRow[]) {
-    setRows(sheetRows);
-    const next: Draft = {};
-    sheetRows.forEach((row) => { next[row.studentId] = { status: row.status ?? null, remarks: row.remarks ?? '' }; });
-    setDraft(next);
+  function loadSheet(next: ClassAttendanceSheet) {
+    setSheet(next);
+    setRows(next.rows);
+    const d: Draft = {};
+    next.rows.forEach((row) => { d[row.studentId] = { status: row.status ?? null, remarks: row.remarks ?? '', reason: row.absenceReason ?? null, arrivedAt: hhmm(row.arrivedAt) }; });
+    setDraft(d);
   }
 
   useEffect(() => {
@@ -79,15 +89,16 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
     setMessage(null);
     setError(null);
     fetchClassAttendance(schoolId, classId, date)
-      .then((sheet) => { setClosedReason(sheet.closed ? (sheet.closedReason || 'Closed') : null); loadSheet(sheet.rows); })
+      .then((sh) => { setClosedReason(sh.closed ? (sh.closedReason || 'Closed') : null); loadSheet(sh); })
       .catch((err) => setError(err.message || 'Could not load attendance'))
       .finally(() => setLoading(false));
-  }, [schoolId, classId, date]);
+  }, [schoolId, classId, date, reload]);
 
   const counts = useMemo(() => {
     const values = Object.values(draft);
     return {
-      present: values.filter((v) => v.status === 'PRESENT').length,
+      present: values.filter((v) => v.status === 'PRESENT' || v.status === 'HALF_DAY').length,
+      late: values.filter((v) => v.status === 'LATE').length,
       absent: values.filter((v) => v.status === 'ABSENT').length,
       leave: values.filter((v) => v.status === 'LEAVE').length,
       unmarked: values.filter((v) => !v.status).length,
@@ -97,30 +108,39 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
 
   const changed = useMemo(() => rows.filter((r) => {
     const d = draft[r.studentId];
-    return d && ((d.status ?? null) !== (r.status ?? null) || (d.remarks ?? '') !== (r.remarks ?? ''));
+    return d && ((d.status ?? null) !== (r.status ?? null) || (d.remarks ?? '') !== (r.remarks ?? '')
+      || (needsReason(d.status) && (d.reason ?? null) !== (r.absenceReason ?? null)) || (d.status === 'LATE' && d.arrivedAt !== hhmm(r.arrivedAt)));
   }).length, [rows, draft]);
 
   const today = todayIso();
   const isFuture = date > today;
   const closed = closedReason != null;
-  const locked = isFuture || !canMark || closed;
+  const windowOpen = sheet?.editable ?? true;
+  const locked = isFuture || !canMark || closed || !windowOpen;
+  const canCorrect = !!sheet?.canCorrect && !isFuture && !closed;
   const savedBefore = rows.some((r) => r.status);
+  const followUp = rows.filter((r) => r.status === 'ABSENT' || r.status === 'LATE');
 
   const visible = rows.filter((r) => {
     const st = draft[r.studentId]?.status ?? null;
     if (filter === 'unmarked' && st) return false;
-    if ((filter === 'ABSENT' || filter === 'LEAVE') && st !== filter) return false;
+    if ((filter === 'ABSENT' || filter === 'LEAVE' || filter === 'LATE') && st !== filter) return false;
     const q = query.trim().toLowerCase();
     return !q || r.studentName.toLowerCase().includes(q) || (r.admissionNumber ?? '').toLowerCase().includes(q);
   });
 
   function setStatus(studentId: string, status: AttendanceStatus) {
     setMessage(null);
-    setDraft((d) => ({ ...d, [studentId]: { ...d[studentId], status } }));
+    setDraft((d) => {
+      const cur = d[studentId];
+      const arrivedAt = status === 'LATE' && !cur.arrivedAt && date === today ? nowTime() : cur.arrivedAt;
+      return { ...d, [studentId]: { ...cur, status, arrivedAt } };
+    });
   }
 
-  function setRemarks(studentId: string, remarks: string) {
-    setDraft((d) => ({ ...d, [studentId]: { ...d[studentId], remarks } }));
+  function patch(studentId: string, p: Partial<DraftRow>) {
+    setMessage(null);
+    setDraft((d) => ({ ...d, [studentId]: { ...d[studentId], ...p } }));
   }
 
   function markRestPresent() {
@@ -135,11 +155,16 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
   async function handleSave() {
     const entries = rows
       .filter((row) => draft[row.studentId]?.status)
-      .map((row) => ({
-        studentId: row.studentId,
-        status: draft[row.studentId].status as AttendanceStatus,
-        remarks: draft[row.studentId].remarks || undefined
-      }));
+      .map((row) => {
+        const d = draft[row.studentId];
+        return {
+          studentId: row.studentId,
+          status: d.status as AttendanceStatus,
+          remarks: d.remarks || undefined,
+          absenceReason: needsReason(d.status) ? d.reason : null,
+          arrivedAt: d.status === 'LATE' && d.arrivedAt ? `${d.arrivedAt}:00` : null
+        };
+      });
     if (entries.length === 0) {
       setError('Mark at least one child before saving.');
       return;
@@ -148,8 +173,8 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
     setError(null);
     setMessage(null);
     try {
-      const sheet = await saveClassAttendance({ schoolId, classId, attendanceDate: date, entries });
-      loadSheet(sheet.rows);
+      const saved = await saveClassAttendance({ schoolId, classId, attendanceDate: date, entries });
+      loadSheet(saved);
       setMessage(`Saved · ${entries.length} of ${rows.length} children marked.`);
     } catch (err: any) {
       setError(err.message || 'Could not save attendance');
@@ -162,8 +187,10 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
     { id: 'all', label: 'Everyone', n: counts.total },
     { id: 'unmarked', label: 'Not marked', n: counts.unmarked },
     { id: 'ABSENT', label: 'Absent', n: counts.absent },
+    { id: 'LATE', label: 'Late', n: counts.late },
     { id: 'LEAVE', label: 'On leave', n: counts.leave }
   ];
+  const untilLabel = sheet?.editableUntil ? shortDate(sheet.editableUntil) : '';
 
   return (
     <div className="layout" style={{ gap: 16 }}>
@@ -185,7 +212,7 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
         </div>
         <div className="reg-day">
           <strong>{longDate(date)}</strong>
-          <span className="muted">{loading ? 'Loading…' : closed ? `School closed · ${closedReason}` : savedBefore ? 'Register already taken — you can correct it' : 'Not taken yet'}</span>
+          <span className="muted">{loading ? 'Loading…' : closed ? `School closed · ${closedReason}` : !windowOpen && !isFuture ? 'Locked' : savedBefore ? `Taken · teachers can change it until ${untilLabel}` : 'Not taken yet'}</span>
         </div>
       </section>
 
@@ -208,6 +235,7 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
           </div>
           <Legend items={[
             { name: `Present ${counts.present}`, color: COLORS.present },
+            ...(counts.late ? [{ name: `Late ${counts.late}`, color: COLORS.late }] : []),
             { name: `Absent ${counts.absent}`, color: COLORS.absent },
             { name: `Leave ${counts.leave}`, color: COLORS.leave },
             { name: `Not marked ${counts.unmarked}`, color: COLORS.unmarked }
@@ -216,6 +244,7 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
         {counts.total > 0 && (
           <SegmentedBar segments={[
             { key: 'p', name: 'Present', value: counts.present, color: COLORS.present },
+            { key: 't', name: 'Late', value: counts.late, color: COLORS.late },
             { key: 'a', name: 'Absent', value: counts.absent, color: COLORS.absent },
             { key: 'l', name: 'Leave', value: counts.leave, color: COLORS.leave, darkInk: true },
             { key: 'u', name: 'Not marked', value: counts.unmarked, color: COLORS.unmarked, darkInk: true }
@@ -223,7 +252,15 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
         )}
       </section>
 
-      {!canMark && <p className="note info" style={{ margin: 0 }}>Class teachers take attendance. You can review it here.</p>}
+      {!canMark && <p className="note info" style={{ margin: 0 }}>Class teachers take attendance. You can review it here{canCorrect ? ', and correct a mark with “Correct” (your reason is kept in the record)' : ''}.</p>}
+      {canMark && !windowOpen && !isFuture && !closed && (
+        <p className="note reg-locked" style={{ margin: 0 }}><Lock size={15} aria-hidden /> This register is locked. Teachers can change a register for 3 days after the day. Ask the principal if a mark needs correcting.</p>
+      )}
+      {canMark && windowOpen && !isFuture && !closed && (
+        <p className="muted small" style={{ margin: 0 }}>
+          You can change this register until <strong>{untilLabel}</strong>. Parents of children marked absent or late get an app notice at {sheet?.noticeTime === '11:00' ? '11 am' : sheet?.noticeTime}{date === today ? ' (straight away if you save after that)' : ''}.
+        </p>
+      )}
       {isFuture && <p className="note" style={{ margin: 0 }}>This day hasn’t happened yet.</p>}
       {error && <p className="error" style={{ margin: 0 }}>{error}</p>}
 
@@ -256,29 +293,60 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
             {visible.map((row) => {
               const current = draft[row.studentId];
               const st = current?.status ?? null;
-              const showNote = st === 'ABSENT' || st === 'LEAVE' || !!current?.remarks;
+              const meta = [row.admissionNumber, row.sectionName].filter(Boolean).join(' · ');
               return (
-                <li key={row.studentId} className={`reg-row ${st ? st.toLowerCase() : 'unmarked'}`}>
+                <li key={row.studentId} className={`reg-row ${st ? ATT[st].cls : 'unmarked'} ${locked && canCorrect ? 'with-correct' : ''}`}>
                   <span className="avatar" aria-hidden>{nameInitials(row.studentName)}</span>
                   <div className="reg-who">
-                    <strong>{row.studentName}</strong>
-                    <span className="muted">{[row.admissionNumber, row.sectionName].filter(Boolean).join(' · ')}</span>
+                    <button type="button" className="reg-name" onClick={() => setHistoryFor(row)} title="Attendance history">
+                      <strong>{row.studentName}</strong>
+                    </button>
+                    <span className="muted">
+                      {meta}
+                      {row.markedByName && <>{meta ? ' · ' : ''}{row.changed ? 'changed' : 'marked'} by {row.markedByName}{row.markedAt ? `, ${clock(row.markedAt)}` : ''}</>}
+                    </span>
                   </div>
-                  <div className="att-toggle" role="radiogroup" aria-label={`Attendance for ${row.studentName}`}>
-                    {STATUSES.map((s) => {
+                  <div className="att-toggle five" role="radiogroup" aria-label={`Attendance for ${row.studentName}`}>
+                    {ATT_ORDER.map((value) => {
+                      const s = ATT[value];
                       const Icon = s.icon;
                       return (
-                        <button key={s.value} type="button" role="radio" aria-checked={st === s.value} disabled={locked}
-                          className={`${s.value.toLowerCase()} ${st === s.value ? 'on' : ''}`} onClick={() => setStatus(row.studentId, s.value)}>
+                        <button key={value} type="button" role="radio" aria-checked={st === value} disabled={locked}
+                          className={`${s.cls} ${st === value ? 'on' : ''}`} onClick={() => setStatus(row.studentId, value)}>
                           <Icon size={15} aria-hidden /><span>{s.label}</span>
                         </button>
                       );
                     })}
                   </div>
-                  {showNote && (
-                    <input className="reg-note" value={current?.remarks ?? ''} disabled={locked}
-                      placeholder={st === 'LEAVE' ? 'Reason for leave (optional)' : 'Note for the record (optional)'}
-                      onChange={(e) => setRemarks(row.studentId, e.target.value)} aria-label={`Note for ${row.studentName}`} />
+                  {locked && canCorrect && (
+                    <button type="button" className="link-button small reg-correct" onClick={() => setCorrecting(row)}><Pencil size={13} aria-hidden /> Correct</button>
+                  )}
+                  {st && locked && (current.reason || current.remarks || (st === 'LATE' && current.arrivedAt)) && (
+                    <p className="reg-detail muted small" style={{ margin: 0 }}>
+                      {[st === 'LATE' && current.arrivedAt ? `Arrived ${timeLabel(current.arrivedAt)}` : null, reasonLabel(current.reason), current.remarks].filter(Boolean).join(' · ')}
+                    </p>
+                  )}
+                  {st && !locked && (needsReason(st) || st === 'LATE' || current?.remarks) && (
+                    <div className="reg-detail">
+                      {needsReason(st) && (
+                        <div className="chips reason-chips" role="radiogroup" aria-label={`Reason for ${row.studentName}`}>
+                          {REASONS.map((r) => (
+                            <button key={r.value} type="button" role="radio" aria-checked={current.reason === r.value} disabled={locked}
+                              className={`chip small ${current.reason === r.value ? 'on' : ''}`} onClick={() => patch(row.studentId, { reason: current.reason === r.value ? null : r.value })}>
+                              {r.label}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                      {st === 'LATE' && (
+                        <label className="reg-time">Arrived at
+                          <input type="time" value={current.arrivedAt} min="06:00" max="18:00" disabled={locked} onChange={(e) => patch(row.studentId, { arrivedAt: e.target.value })} />
+                        </label>
+                      )}
+                      <input className="reg-note" value={current?.remarks ?? ''} disabled={locked} maxLength={300}
+                        placeholder={st === 'LEAVE' ? 'Note (optional)' : st === 'LATE' ? 'Note (optional), e.g. came with grandfather' : 'Note for the record (optional)'}
+                        onChange={(e) => patch(row.studentId, { remarks: e.target.value })} aria-label={`Note for ${row.studentName}`} />
+                    </div>
                   )}
                 </li>
               );
@@ -287,9 +355,19 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
         )}
       </section>
 
+      {followUp.length > 0 && !closed && (
+        <FollowUp rows={followUp} date={date} today={today} noticeTime={sheet?.noticeTime} onContacted={() => setReload((n) => n + 1)} />
+      )}
+
       </>)}
 
-      {canMark && rows.length > 0 && !isFuture && !closed && (
+      {historyFor && <ChildHistoryDrawer studentId={historyFor.studentId} name={historyFor.studentName} onClose={() => setHistoryFor(null)} />}
+      {correcting && (
+        <CorrectDialog row={correcting} date={date} onClose={() => setCorrecting(null)}
+          onDone={() => { setCorrecting(null); setMessage(null); setReload((n) => n + 1); }} />
+      )}
+
+      {canMark && windowOpen && rows.length > 0 && !isFuture && !closed && (
         <div className="save-bar">
           <span className="save-bar-msg">
             {message ? <span className="amount-ok">{message}</span>
@@ -305,5 +383,55 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
         </div>
       )}
     </div>
+  );
+}
+
+/** Absent and late children after the register is saved: the app notice, and a ready WhatsApp message to the parent. */
+function FollowUp({ rows, date, today, noticeTime, onContacted }: {
+  rows: ClassAttendanceRow[]; date: string; today: string; noticeTime?: string; onContacted: () => void;
+}) {
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  async function whatsapp(row: ClassAttendanceRow) {
+    // Open the tab now (a tab opened after a network call is often blocked), then point it at WhatsApp.
+    const tab = window.open('', '_blank');
+    setBusy(row.studentId);
+    setError(null);
+    try {
+      const r = await attendanceApi.whatsapp(row.studentId, date);
+      if (tab) tab.location.href = r.link; else window.location.href = r.link;
+      onContacted();
+    } catch (e: any) {
+      tab?.close();
+      setError(e.message || 'Could not prepare the message');
+    } finally {
+      setBusy(null);
+    }
+  }
+  const beforeNotice = date === today && noticeTime != null && new Date().toTimeString().slice(0, 5) < noticeTime;
+  return (
+    <section className="card layout follow-up" style={{ gap: 8 }}>
+      <h3 style={{ margin: 0 }}><BellRing size={16} aria-hidden style={{ verticalAlign: -2 }} /> Tell parents</h3>
+      {error && <p className="error" style={{ margin: 0 }}>{error}</p>}
+      <ul className="follow-list">
+        {rows.map((r) => (
+          <li key={r.studentId}>
+            <span style={{ minWidth: 0 }}>
+              <strong>{r.studentName}</strong> <span className={`status-pill ${r.status === 'ABSENT' ? 'due' : 'pending'}`}>{ATT[r.status!].label}{r.status === 'LATE' && r.arrivedAt ? ` ${timeLabel(r.arrivedAt)}` : ''}</span>
+              <br />
+              <span className="muted small">
+                {r.absenceReason ? `${reasonLabel(r.absenceReason)} · ` : ''}
+                {r.parentNotified ? 'App notice sent' : beforeNotice ? `App notice at ${noticeTime === '11:00' ? '11 am' : noticeTime}` : date === today ? 'No parent app login linked' : 'No app notice (past day)'}
+                {r.parentContactedAt ? ` · WhatsApp opened ${clock(r.parentContactedAt)}` : ''}
+              </span>
+            </span>
+            <button type="button" className="secondary small" disabled={busy === r.studentId} onClick={() => whatsapp(r)}>
+              <MessageCircle size={15} aria-hidden /> {r.parentContactedAt ? 'Again' : 'WhatsApp'}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p className="muted small" style={{ margin: 0 }}><History size={13} aria-hidden style={{ verticalAlign: -2 }} /> Tap a child’s name to see their attendance history.</p>
+    </section>
   );
 }

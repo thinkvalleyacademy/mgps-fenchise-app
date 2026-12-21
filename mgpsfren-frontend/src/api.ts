@@ -398,7 +398,8 @@ export async function fetchStudents(schoolId: string): Promise<any[]> {
   return response.content ?? [];
 }
 
-export type AttendanceStatus = 'PRESENT' | 'ABSENT' | 'LEAVE';
+export type AttendanceStatus = 'PRESENT' | 'LATE' | 'HALF_DAY' | 'ABSENT' | 'LEAVE';
+export type AbsenceReason = 'SICK' | 'FAMILY' | 'TRAVEL' | 'FESTIVAL' | 'OTHER' | 'NOT_INFORMED';
 
 export type ClassAttendanceRow = {
   studentId: string;
@@ -407,6 +408,14 @@ export type ClassAttendanceRow = {
   sectionName?: string;
   status?: AttendanceStatus | null;
   remarks?: string | null;
+  absenceReason?: AbsenceReason | null;
+  /** "09:25:00" for a late child. */
+  arrivedAt?: string | null;
+  markedByName?: string | null;
+  markedAt?: string | null;
+  parentContactedAt?: string | null;
+  parentNotified?: boolean;
+  changed?: boolean;
 };
 
 export type ClassAttendanceSheet = {
@@ -420,6 +429,39 @@ export type ClassAttendanceSheet = {
   /** The school calendar says the school is closed this day (weekly off, holiday or break). */
   closed?: boolean;
   closedReason?: string | null;
+  lateCount?: number;
+  halfDayCount?: number;
+  /** Last day teachers can change this register. */
+  editableUntil?: string;
+  editable?: boolean;
+  /** The caller is the principal or admin and can correct any past day, with a reason. */
+  canCorrect?: boolean;
+  /** "11:00": when parents of absent / late children get the app notice. */
+  noticeTime?: string;
+};
+
+export type AttendanceEntry = { studentId: string; status: AttendanceStatus; remarks?: string; absenceReason?: AbsenceReason | null; arrivedAt?: string | null };
+
+export type ClassMonth = {
+  classId: string; className: string; month: string; classPercent: number; schoolDays: number;
+  days: { date: string; open: boolean; closedReason?: string | null }[];
+  rows: { studentId: string; name: string; admissionNumber?: string | null; marks: Record<string, AttendanceStatus>; present: number; late: number;
+    halfDay: number; absent: number; leave: number; marked: number; percent: number; absentRun: number }[];
+};
+export type ChildAttendanceHistory = {
+  studentId: string; name: string; className?: string | null; from: string; to: string; present: number; late: number; halfDay: number;
+  absent: number; leave: number; percent: number;
+  days: { date: string; status: AttendanceStatus; reason?: AbsenceReason | null; reasonLabel?: string | null; arrivedAt?: string | null; remarks?: string | null; markedByName?: string | null; markedAt?: string | null }[];
+  changes: { date: string; oldStatus?: AttendanceStatus | null; newStatus: AttendanceStatus; oldReason?: string | null; newReason?: string | null; note?: string | null; afterWindow: boolean; changedByName?: string | null; changedAt: string }[];
+};
+
+export const attendanceApi = {
+  month: (schoolId: string, classId: string, month: string) => request<ClassMonth>(`/students/attendance/month?schoolId=${schoolId}&classId=${classId}&month=${month}`),
+  history: (studentId: string, from?: string, to?: string) =>
+    request<ChildAttendanceHistory>(`/students/attendance/history/${studentId}?${from ? `from=${from}&` : ''}${to ? `to=${to}` : ''}`),
+  correct: (body: { studentId: string; date: string; status: AttendanceStatus; absenceReason?: AbsenceReason | null; arrivedAt?: string | null; remarks?: string; reason: string }) =>
+    request<ChildAttendanceHistory>('/students/attendance/correct', { method: 'POST', body: JSON.stringify(body) }),
+  whatsapp: (studentId: string, date: string) => request<{ link: string; parentName?: string | null; message: string }>(`/students/attendance/${studentId}/whatsapp?date=${date}`, { method: 'POST' })
 };
 
 export async function fetchClassAttendance(schoolId: string, classId: string, date: string): Promise<ClassAttendanceSheet> {
@@ -430,7 +472,7 @@ export async function saveClassAttendance(payload: {
   schoolId: string;
   classId: string;
   attendanceDate: string;
-  entries: { studentId: string; status: AttendanceStatus; remarks?: string }[];
+  entries: AttendanceEntry[];
 }): Promise<ClassAttendanceSheet> {
   return request('/students/attendance/class', { method: 'POST', body: JSON.stringify(payload) });
 }
@@ -751,8 +793,8 @@ export async function saveParentStudents(userId: string, students: { studentId: 
 
 // Parent portal
 export type PortalAttendance = {
-  from: string; to: string; presentDays: number; absentDays: number; leaveDays: number; attendancePercent: number;
-  days: { date: string; status: 'PRESENT' | 'ABSENT' | 'LEAVE'; remarks?: string | null }[];
+  from: string; to: string; presentDays: number; absentDays: number; leaveDays: number; lateDays?: number; halfDays?: number; attendancePercent: number;
+  days: { date: string; status: AttendanceStatus; remarks?: string | null; reason?: string | null; arrivedAt?: string | null }[];
   /** Days the school was closed in the range (no attendance expected). */
   closedDays?: { date: string; reason: string; kind: 'WEEKLY_OFF' | 'HOLIDAY' | 'BREAK' }[];
 };

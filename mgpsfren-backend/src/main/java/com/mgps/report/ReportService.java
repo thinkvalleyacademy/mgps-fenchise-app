@@ -443,7 +443,8 @@ public class ReportService {
     private static int[] count(List<StudentAttendance> records) {
         int[] c = new int[3];
         for (StudentAttendance r : records) {
-            if (r.getStatus() == AttendanceStatus.PRESENT) c[0]++;
+            // Late and half-day children came to school, so they count as present here.
+            if (com.mgps.student.attendance.AttendanceRules.cameToSchool(r.getStatus())) c[0]++;
             else if (r.getStatus() == AttendanceStatus.ABSENT) c[1]++;
             else if (r.getStatus() == AttendanceStatus.LEAVE) c[2]++;
         }

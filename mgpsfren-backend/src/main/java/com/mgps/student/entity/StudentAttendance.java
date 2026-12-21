@@ -33,6 +33,24 @@ public class StudentAttendance {
     @Column(columnDefinition = "TEXT")
     private String remarks;
 
+    /** Why the child was away (ABSENT / LEAVE / HALF_DAY): SICK, FAMILY, TRAVEL, FESTIVAL, OTHER or NOT_INFORMED. */
+    @Column(name = "absence_reason", length = 20)
+    private String absenceReason;
+
+    /** When a LATE child arrived. */
+    @Column(name = "arrived_at")
+    private java.time.LocalTime arrivedAt;
+
+    @Column(name = "marked_by")
+    private UUID markedBy;
+
+    @Column(name = "marked_by_name", length = 150)
+    private String markedByName;
+
+    /** Last time someone from school opened a WhatsApp message to the parent about this day. */
+    @Column(name = "parent_contacted_at")
+    private LocalDateTime parentContactedAt;
+
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -69,4 +87,15 @@ public class StudentAttendance {
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
     public LocalDateTime getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
+
+    public String getAbsenceReason() { return absenceReason; }
+    public void setAbsenceReason(String absenceReason) { this.absenceReason = absenceReason; }
+    public java.time.LocalTime getArrivedAt() { return arrivedAt; }
+    public void setArrivedAt(java.time.LocalTime arrivedAt) { this.arrivedAt = arrivedAt; }
+    public UUID getMarkedBy() { return markedBy; }
+    public void setMarkedBy(UUID markedBy) { this.markedBy = markedBy; }
+    public String getMarkedByName() { return markedByName; }
+    public void setMarkedByName(String markedByName) { this.markedByName = markedByName; }
+    public LocalDateTime getParentContactedAt() { return parentContactedAt; }
+    public void setParentContactedAt(LocalDateTime parentContactedAt) { this.parentContactedAt = parentContactedAt; }
 }

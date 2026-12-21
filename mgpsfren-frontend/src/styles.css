@@ -1428,3 +1428,77 @@ details > summary { cursor: pointer; font-weight: 600; margin-bottom: 6px; }
 @media print {
   .daybook .diary-toolbar button, .daybook form { display: none; }
 }
+
+/* ------------------------------------------------------------- Attendance: late, reasons, history (#71) */
+:root { --late: #2f6fd6; --late-text: #1d4fa8; --late-soft: #e9f0fc; }
+.att-toggle button.late.on { background: var(--late-soft); border-color: var(--late); color: var(--late-text); }
+.att-toggle button.halfday.on { background: var(--good-soft); border-color: var(--good); color: var(--good-text); border-style: dashed; }
+.att-toggle button.on:disabled { opacity: 1; }
+.reg-row.late { border-left-color: var(--late); background: #f7f9fe; }
+.reg-row.halfday { border-left-color: var(--good); }
+.reg-name { background: none; border: 0; padding: 0; text-align: left; color: inherit; font: inherit; cursor: pointer; min-width: 0; }
+.reg-name:hover strong { text-decoration: underline; }
+.reg-detail { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.reg-detail .reg-note { flex: 1 1 220px; grid-column: auto; }
+.reason-chips { gap: 5px; }
+.chip.small { padding: 3px 10px; font-size: 0.78rem; }
+.chip:disabled { opacity: 0.6; cursor: not-allowed; }
+.chip.on:disabled { opacity: 1; }
+.reg-time { display: inline-flex; align-items: center; gap: 8px; font-size: 0.84rem; color: var(--muted); font-weight: 550; }
+.reg-time input { width: auto; padding: 6px 8px; }
+.reg-row.with-correct { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+.reg-correct { justify-self: end; }
+.reg-locked { display: flex; gap: 8px; align-items: flex-start; }
+.follow-list, .change-list, .day-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.follow-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); }
+.follow-list li:first-child { border-top: 0; }
+.follow-list .status-pill { margin-left: 4px; }
+.change-list li { padding: 6px 0; border-top: 1px solid var(--border); font-size: 0.88rem; }
+.change-list li:first-child, .day-list li:first-child { border-top: 0; }
+.day-list li { display: grid; grid-template-columns: 96px auto minmax(0, 1fr); gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--border); font-size: 0.88rem; }
+.att-chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; white-space: nowrap; background: var(--surface-3); color: var(--muted); }
+.att-chip.present, .att-chip.halfday { background: var(--good-soft); color: var(--good-text); }
+.att-chip.late { background: var(--late-soft); color: var(--late-text); }
+.att-chip.absent { background: var(--critical-soft); color: var(--critical-text); }
+.att-chip.leave { background: var(--warning-soft); color: var(--warning-text); }
+.cal-day.late { background: var(--good-soft); border-color: #a9dcb1; } .cal-day.late .cal-mark { color: var(--late-text); }
+.cal-day.halfday { background: var(--good-soft); border-color: #a9dcb1; border-style: dashed; } .cal-day.halfday .cal-mark { color: var(--good-text); }
+.cal-key.late { background: var(--late); } .cal-key.halfday { background: repeating-linear-gradient(135deg, var(--good) 0 3px, var(--good-soft) 3px 6px); }
+.month-toolbar { align-items: center; }
+.month-grid-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.month-grid { border-collapse: collapse; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+.month-grid th, .month-grid td { border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); padding: 0; min-width: 23px; height: 30px; text-align: center; }
+.month-grid thead th { background: var(--surface-2); color: var(--muted); font-weight: 650; padding: 4px 2px; line-height: 1.1; }
+.month-grid thead th span { display: block; font-size: 0.66rem; font-weight: 500; }
+.month-grid .mg-name { position: sticky; left: 0; z-index: 1; background: var(--surface); text-align: left; padding: 0 10px; min-width: 130px; max-width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 550; }
+.month-grid thead .mg-name { background: var(--surface-2); }
+.month-grid .mg-name .link-button { font-weight: 550; color: var(--text); }
+.month-grid td.present { color: var(--good-text); }
+.month-grid td.late { background: var(--late-soft); color: var(--late-text); font-weight: 650; }
+.month-grid td.halfday { color: var(--good-text); }
+.month-grid td.absent { background: var(--critical-soft); color: var(--critical-text); font-weight: 700; }
+.month-grid td.leave { background: var(--warning-soft); color: var(--warning-text); font-weight: 650; }
+.month-grid .off { background: repeating-linear-gradient(135deg, #eef0f3 0 3px, #f8f9fb 3px 6px); }
+.month-grid td.num, .month-grid th.num { padding: 0 8px; min-width: 34px; }
+.month-grid .mg-pct { font-weight: 650; }
+.month-grid .mg-sum { background: var(--surface-2); }
+.month-grid .mg-last { border-right: 2px solid var(--border-strong); }
+.month-grid .mg-pct.good { color: var(--good-text); }
+.month-grid .mg-pct.low { color: var(--critical-text); }
+/* The register's save bar floats over the list: leave room so the last child is never hidden under it. */
+.reg-list { scroll-padding-bottom: 120px; }
+.save-bar { margin-top: 8px; }
+@media (max-width: 640px) {
+  .att-toggle.five { grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .att-toggle.five button { flex-direction: column; gap: 2px; padding: 6px 2px; font-size: 0.7rem; border-radius: 10px; min-height: 48px; }
+  .reg-detail { grid-column: 1 / -1; }
+  .reg-row.with-correct { grid-template-columns: auto minmax(0, 1fr); }
+  .reg-correct { grid-column: 1 / -1; justify-self: start; }
+  .follow-list li { flex-wrap: wrap; }
+  .day-list li { grid-template-columns: 84px auto; }
+  .day-list li > .muted { grid-column: 1 / -1; }
+}
+@media print {
+  .month-toolbar button, .month-toolbar select { display: none; }
+  .month-grid-wrap { overflow: visible; border: 0; }
+}

@@ -160,6 +160,12 @@ public final class StudentDtos {
         public void setStatus(AttendanceStatus status) { this.status = status; }
         public String getRemarks() { return remarks; }
         public void setRemarks(String remarks) { this.remarks = remarks; }
+        private String absenceReason;
+        private java.time.LocalTime arrivedAt;
+        public String getAbsenceReason() { return absenceReason; }
+        public void setAbsenceReason(String absenceReason) { this.absenceReason = absenceReason; }
+        public java.time.LocalTime getArrivedAt() { return arrivedAt; }
+        public void setArrivedAt(java.time.LocalTime arrivedAt) { this.arrivedAt = arrivedAt; }
     }
 
     public static class AttendanceSummaryResponse {
@@ -378,6 +384,12 @@ public final class StudentDtos {
         public void setStatus(AttendanceStatus status) { this.status = status; }
         public String getRemarks() { return remarks; }
         public void setRemarks(String remarks) { this.remarks = remarks; }
+        private String absenceReason;
+        private java.time.LocalTime arrivedAt;
+        public String getAbsenceReason() { return absenceReason; }
+        public void setAbsenceReason(String absenceReason) { this.absenceReason = absenceReason; }
+        public java.time.LocalTime getArrivedAt() { return arrivedAt; }
+        public void setArrivedAt(java.time.LocalTime arrivedAt) { this.arrivedAt = arrivedAt; }
     }
 
     /** Marks attendance for many students of one class on one day. */
@@ -418,6 +430,29 @@ public final class StudentDtos {
         public void setStatus(AttendanceStatus status) { this.status = status; }
         public String getRemarks() { return remarks; }
         public void setRemarks(String remarks) { this.remarks = remarks; }
+        private String absenceReason;
+        private java.time.LocalTime arrivedAt;
+        public String getAbsenceReason() { return absenceReason; }
+        public void setAbsenceReason(String absenceReason) { this.absenceReason = absenceReason; }
+        public java.time.LocalTime getArrivedAt() { return arrivedAt; }
+        public void setArrivedAt(java.time.LocalTime arrivedAt) { this.arrivedAt = arrivedAt; }
+        private String markedByName;
+        private java.time.LocalDateTime markedAt;
+        private java.time.LocalDateTime parentContactedAt;
+        /** The parents' app notice about this absence or late arrival has gone out. */
+        private boolean parentNotified;
+        /** The mark was changed after it was first saved (see the child's history). */
+        private boolean changed;
+        public String getMarkedByName() { return markedByName; }
+        public void setMarkedByName(String markedByName) { this.markedByName = markedByName; }
+        public java.time.LocalDateTime getMarkedAt() { return markedAt; }
+        public void setMarkedAt(java.time.LocalDateTime markedAt) { this.markedAt = markedAt; }
+        public java.time.LocalDateTime getParentContactedAt() { return parentContactedAt; }
+        public void setParentContactedAt(java.time.LocalDateTime parentContactedAt) { this.parentContactedAt = parentContactedAt; }
+        public boolean isParentNotified() { return parentNotified; }
+        public void setParentNotified(boolean parentNotified) { this.parentNotified = parentNotified; }
+        public boolean isChanged() { return changed; }
+        public void setChanged(boolean changed) { this.changed = changed; }
     }
 
     /** The attendance register of one class for one day, with counts. */
@@ -432,6 +467,28 @@ public final class StudentDtos {
         /** True when the school calendar says the school is closed that day (weekly off, holiday or break). */
         private boolean closed;
         private String closedReason;
+        private int lateCount;
+        private int halfDayCount;
+        /** Last day teachers can change this register. */
+        private LocalDate editableUntil;
+        /** Teachers can still change it today. */
+        private boolean editable;
+        /** The caller is the principal / admin, who can correct a locked day with a reason. */
+        private boolean canCorrect;
+        /** When parents of absent / late children get the app notice (HH:mm, school time). */
+        private String noticeTime;
+        public int getLateCount() { return lateCount; }
+        public void setLateCount(int lateCount) { this.lateCount = lateCount; }
+        public int getHalfDayCount() { return halfDayCount; }
+        public void setHalfDayCount(int halfDayCount) { this.halfDayCount = halfDayCount; }
+        public LocalDate getEditableUntil() { return editableUntil; }
+        public void setEditableUntil(LocalDate editableUntil) { this.editableUntil = editableUntil; }
+        public boolean isEditable() { return editable; }
+        public void setEditable(boolean editable) { this.editable = editable; }
+        public boolean isCanCorrect() { return canCorrect; }
+        public void setCanCorrect(boolean canCorrect) { this.canCorrect = canCorrect; }
+        public String getNoticeTime() { return noticeTime; }
+        public void setNoticeTime(String noticeTime) { this.noticeTime = noticeTime; }
 
         public boolean isClosed() { return closed; }
         public void setClosed(boolean closed) { this.closed = closed; }
