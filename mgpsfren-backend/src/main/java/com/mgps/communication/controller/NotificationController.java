@@ -36,6 +36,11 @@ public class NotificationController {
         return ResponseEntity.ok(ApiResponse.success(notificationService.markRead(notificationId, currentUserId()), "Notification marked as read"));
     }
 
+    @PostMapping("/read-all")
+    public ResponseEntity<ApiResponse<?>> markAllRead() {
+        return ResponseEntity.ok(ApiResponse.success(java.util.Map.of("updated", notificationService.markAllRead(currentUserId())), "All marked as read"));
+    }
+
     private UUID currentUserId() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication != null && authentication.getPrincipal() instanceof AuthenticatedUser principal) {

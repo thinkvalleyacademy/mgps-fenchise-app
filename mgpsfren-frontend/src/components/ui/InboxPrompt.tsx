@@ -8,8 +8,8 @@ export default function InboxPrompt() {
   return (
     <div className="notice inbox-prompt" role="status">
       <Mail size={18} aria-hidden />
-      <span><strong>{unread} new message{unread === 1 ? '' : 's'}</strong> in your inbox.</span>
-      <button type="button" className="link-button" onClick={openInbox}>Open inbox</button>
+      <span><strong>{unread} new</strong> {unread === 1 ? 'notice or message' : 'notices and messages'} for you.</span>
+      <button type="button" className="link-button" onClick={openInbox}>Open</button>
     </div>
   );
 }

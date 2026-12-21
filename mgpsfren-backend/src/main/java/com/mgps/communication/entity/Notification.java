@@ -37,7 +37,16 @@ public class Notification {
     @Column(name = "is_read", nullable = false)
     private boolean read = false;
 
+    /** Where in the app to act on it, e.g. /my-child/fees. */
+    @Column(length = 255)
+    private String link;
+
+    /** Set on a notice's copy, so the board can show it as read and the inbox can leave it out. */
+    @Column(name = "announcement_id")
+    private UUID announcementId;
+
     @CreationTimestamp
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
@@ -67,5 +76,9 @@ public class Notification {
     public void setCategory(String category) { this.category = category; }
     public boolean isRead() { return read; }
     public void setRead(boolean read) { this.read = read; }
+    public String getLink() { return link; }
+    public void setLink(String link) { this.link = link; }
+    public UUID getAnnouncementId() { return announcementId; }
+    public void setAnnouncementId(UUID announcementId) { this.announcementId = announcementId; }
     public LocalDateTime getCreatedAt() { return createdAt; }
 }

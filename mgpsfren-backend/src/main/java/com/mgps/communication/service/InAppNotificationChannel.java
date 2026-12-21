@@ -25,6 +25,8 @@ public class InAppNotificationChannel implements NotificationChannel {
             message.body(),
             message.category()
         );
+        notification.setLink(message.link());
+        notification.setAnnouncementId(message.announcementId());
         notificationRepository.save(notification);
     }
 }

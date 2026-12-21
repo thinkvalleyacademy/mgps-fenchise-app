@@ -48,10 +48,37 @@ public class NotificationService {
         }
     }
 
+    /** Looked up lazily: notices that were archived, ended or deleted leave the inbox too. */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.communication.repository.AnnouncementRepository announcements;
+
+    /**
+     * Everything sent to the user: personal messages and their copies of notices (the
+     * app shows the notice copies on the board, not in the inbox list, but counts them
+     * as unread until opened). Copies of notices no longer on the board are left out.
+     */
     public List<NotificationResponse> getInboxForUser(UUID userId) {
-        return notificationRepository.findByRecipientUserIdOrderByCreatedAtDesc(userId).stream()
+        List<Notification> all = notificationRepository.findByRecipientUserIdOrderByCreatedAtDesc(userId);
+        java.util.Set<UUID> live = liveAnnouncements(all);
+        return all.stream()
+            .filter(n -> n.getAnnouncementId() == null || live.contains(n.getAnnouncementId()))
             .map(this::map)
             .collect(Collectors.toList());
+    }
+
+    private java.util.Set<UUID> liveAnnouncements(List<Notification> list) {
+        java.util.Set<UUID> ids = list.stream().map(Notification::getAnnouncementId).filter(java.util.Objects::nonNull)
+            .collect(Collectors.toSet());
+        if (ids.isEmpty() || announcements == null) return ids;
+        java.time.LocalDateTime now = java.time.LocalDateTime.now();
+        return announcements.findAllById(ids).stream()
+            .filter(a -> a.isPublished() && !a.isArchived() && (a.getExpiresAt() == null || a.getExpiresAt().isAfter(now)))
+            .map(com.mgps.communication.entity.Announcement::getId)
+            .collect(Collectors.toSet());
+    }
+
+    public int markAllRead(UUID userId) {
+        return notificationRepository.markAllRead(userId);
     }
 
     public NotificationResponse markRead(UUID notificationId, UUID userId) {
@@ -72,6 +99,7 @@ public class NotificationService {
         response.setCategory(notification.getCategory());
         response.setRead(notification.isRead());
         response.setCreatedAt(notification.getCreatedAt());
+        response.setLink(notification.getLink());
         return response;
     }
 }
