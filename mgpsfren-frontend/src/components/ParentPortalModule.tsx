@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useRouteTab } from '../routes';
-import { CalendarCheck, ChevronLeft, ChevronRight, GraduationCap, Wallet, Check, X, Clock, Quote } from 'lucide-react';
+import { CalendarCheck, ChevronLeft, ChevronRight, Download, GraduationCap, Wallet, Check, X, Clock, Quote } from 'lucide-react';
 import {
   fetchMyChildren,
   fetchChildAttendance,
@@ -14,6 +14,7 @@ import { Kpi, Meter, StatusIcon, STATUS_LABEL, attendanceStatus, inr, pct } from
 import { initials } from './AppNav';
 import { ErrorState, SkeletonRows } from './ui/States';
 import InboxPrompt from './ui/InboxPrompt';
+import { reportCardPdf } from './reportCard';
 
 type Tab = 'attendance' | 'fees' | 'progress';
 
@@ -43,7 +44,7 @@ const DAY_STATUS = {
 } as const;
 
 /** A parent's view of one child: attendance calendar, fees, and progress reports. */
-export default function ParentPortalModule() {
+export default function ParentPortalModule({ schoolName }: { schoolName?: string } = {}) {
   const [children, setChildren] = useState<ChildRef[] | null>(null);
   const [childId, setChildId] = useState('');
   const [tab, setTab] = useRouteTab<Tab>(['attendance', 'fees', 'progress'], 'attendance');
@@ -239,7 +240,16 @@ export default function ParentPortalModule() {
                       <h3 style={{ margin: 0 }}>{p.examName}</h3>
                       {p.examDate && <span className="muted" style={{ fontSize: '0.82rem' }}>{new Date(`${p.examDate}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>}
                     </div>
-                    {p.grade && <span className="grade-badge lg">{p.grade}</span>}
+                    <div className="progress-card-actions">
+                      {p.grade && <span className="grade-badge lg">{p.grade}</span>}
+                      <button type="button" className="secondary small" aria-label={`Download the ${p.examName} report card`}
+                        onClick={() => { const c = (children ?? []).find((x) => x.studentId === childId); reportCardPdf({
+                          schoolName, examName: p.examName, examDate: p.examDate, className: c?.className, studentName: c?.studentName ?? 'Child',
+                          admissionNumber: c?.admissionNumber, marksObtained: p.marksObtained, maxMarks: p.maxMarks, grade: p.grade,
+                          ratings: p.ratings, remarks: p.overallRemarks }); }}>
+                        <Download size={14} aria-hidden /> <span className="hide-narrow">Report card</span>
+                      </button>
+                    </div>
                   </div>
                   {score != null && (
                     <div className="inline-meter">

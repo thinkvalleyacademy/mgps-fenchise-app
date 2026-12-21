@@ -81,19 +81,24 @@ public class ReportService {
      * Outstanding includes late fines, matching what the fee screen and parents see.
      */
     public FeeReport feeReport(UUID schoolId, UUID academicYearId) {
+        return feeReport(schoolId, academicYearId, null);
+    }
+
+    /** As above, limited to one class when {@code classId} is given (totals then cover that class only). */
+    public FeeReport feeReport(UUID schoolId, UUID academicYearId, UUID classId) {
         tenantGuard.assertSchoolAccessible(schoolId);
-        FeeReport r = inSchool(schoolId, () -> buildFeeReport(schoolId, academicYearId));
+        FeeReport r = inSchool(schoolId, () -> buildFeeReport(schoolId, academicYearId, classId));
         boolean allowed = com.mgps.privacy.PersonalData.callerMaySeeIndividuals();
         List<FeeDueRow> dues = allowed
             ? r.dues().stream().map(d -> new FeeDueRow(d.studentId(), d.studentName(), d.admissionNumber(), d.classId(),
                 d.className(), d.parentName(), com.mgps.privacy.PersonalData.maskPhone(d.parentPhone()), d.totalDue(),
                 d.paid(), d.discount(), d.fine(), d.outstanding(), d.oldestDueDate())).toList()
             : List.of();
-        return new FeeReport(r.academicYearId(), r.academicYearName(), r.expected(), r.collected(), r.discounted(),
+        return new FeeReport(r.academicYearId(), r.academicYearName(), r.classId(), r.expected(), r.collected(), r.discounted(),
             r.fines(), r.outstanding(), r.studentsWithDues(), r.classes(), dues, !allowed);
     }
 
-    private FeeReport buildFeeReport(UUID schoolId, UUID academicYearId) {
+    private FeeReport buildFeeReport(UUID schoolId, UUID academicYearId, UUID classFilter) {
         AcademicYear year = resolveYear(schoolId, academicYearId);
         UUID yearId = year != null ? year.getId() : null;
 
@@ -130,6 +135,9 @@ public class ReportService {
                 oldestDue));
         });
 
+        if (classFilter != null) {
+            perStudent.removeIf(r -> !classFilter.equals(r.classId()));
+        }
         Map<UUID, List<FeeDueRow>> byClass = perStudent.stream()
             .filter(r -> r.classId() != null)
             .collect(Collectors.groupingBy(FeeDueRow::classId));
@@ -147,7 +155,7 @@ public class ReportService {
                 .thenComparing(FeeDueRow::studentName, String.CASE_INSENSITIVE_ORDER))
             .toList();
 
-        return new FeeReport(yearId, year != null ? year.getName() : null,
+        return new FeeReport(yearId, year != null ? year.getName() : null, classFilter,
             sum(perStudent, FeeDueRow::totalDue), sum(perStudent, FeeDueRow::paid),
             sum(perStudent, FeeDueRow::discount), sum(perStudent, FeeDueRow::fine),
             sum(perStudent, FeeDueRow::outstanding), dues.size(), classes, dues, false);
@@ -161,6 +169,10 @@ public class ReportService {
      * so leave counts as not present (same rule as the parent portal).
      */
     public AttendanceReport attendanceReport(UUID schoolId, LocalDate from, LocalDate to, Integer threshold) {
+        return attendanceReport(schoolId, from, to, threshold, null);
+    }
+
+    public AttendanceReport attendanceReport(UUID schoolId, LocalDate from, LocalDate to, Integer threshold, UUID classId) {
         tenantGuard.assertSchoolAccessible(schoolId);
         LocalDate end = to != null ? to : LocalDate.now();
         LocalDate start = from != null ? from : end.withDayOfMonth(1);
@@ -171,19 +183,26 @@ public class ReportService {
             throw new BusinessLogicException("Pick a range of at most one year");
         }
         int limit = threshold == null ? 75 : Math.max(0, Math.min(100, threshold));
-        AttendanceReport r = inSchool(schoolId, () -> buildAttendanceReport(schoolId, start, end, limit));
+        AttendanceReport r = inSchool(schoolId, () -> buildAttendanceReport(schoolId, start, end, limit, classId));
         boolean allowed = com.mgps.privacy.PersonalData.callerMaySeeIndividuals();
-        List<StudentAttendanceSummary> low = allowed
-            ? r.lowAttendance().stream().map(s -> new StudentAttendanceSummary(s.studentId(), s.studentName(),
-                s.admissionNumber(), s.className(), com.mgps.privacy.PersonalData.maskPhone(s.parentPhone()),
-                s.present(), s.absent(), s.leave(), s.attendancePercent())).toList()
-            : List.of();
-        return new AttendanceReport(r.from(), r.to(), r.threshold(), r.overallPercent(), r.classes(), low, r.days(),
-            !allowed, r.lowAttendanceCount());
+        java.util.function.Function<StudentAttendanceSummary, StudentAttendanceSummary> masked = s -> new StudentAttendanceSummary(
+            s.studentId(), s.studentName(), s.admissionNumber(), s.className(), com.mgps.privacy.PersonalData.maskPhone(s.parentPhone()),
+            s.present(), s.absent(), s.leave(), s.attendancePercent(), s.longestAbsentStreak(), s.currentAbsentStreak());
+        List<StudentAttendanceSummary> low = allowed ? r.lowAttendance().stream().map(masked).toList() : List.of();
+        List<StudentAttendanceSummary> streaks = allowed ? r.absentStreaks().stream().map(masked).toList() : List.of();
+        return new AttendanceReport(r.from(), r.to(), classId, r.threshold(), r.overallPercent(), r.classes(), low, r.days(),
+            !allowed, r.lowAttendanceCount(), streaks, r.absentStreakCount());
     }
 
     private AttendanceReport buildAttendanceReport(UUID schoolId, LocalDate start, LocalDate end, int limit) {
-        List<Student> students = studentRepository.findBySchoolIdAndStatusIn(schoolId, CURRENT);
+        return buildAttendanceReport(schoolId, start, end, limit, null);
+    }
+
+    private AttendanceReport buildAttendanceReport(UUID schoolId, LocalDate start, LocalDate end, int limit, UUID classFilter) {
+        List<Student> students = new ArrayList<>(studentRepository.findBySchoolIdAndStatusIn(schoolId, CURRENT));
+        if (classFilter != null) {
+            students.removeIf(st -> !classFilter.equals(st.getClassId()));
+        }
         Map<UUID, String> classNames = classNames(schoolId);
         List<StudentAttendance> records = students.isEmpty() ? List.of()
             : attendanceRepository.findByStudentIdInAndAttendanceDateBetween(
@@ -206,14 +225,23 @@ public class ReportService {
             });
         classes.sort(Comparator.comparing(ClassAttendanceSummary::className, String.CASE_INSENSITIVE_ORDER));
 
-        List<StudentAttendanceSummary> low = students.stream()
+        List<StudentAttendanceSummary> everyone = students.stream()
             .map(s -> {
                 List<StudentAttendance> own = byStudent.getOrDefault(s.getId(), List.of());
                 int[] c = count(own);
+                int[] streak = absentStreaks(own);
                 return new StudentAttendanceSummary(s.getId(), fullName(s), s.getAdmissionNumber(),
                     s.getClassId() != null ? classNames.getOrDefault(s.getClassId(), "—") : "—",
-                    s.getParentPhone(), c[0], c[1], c[2], percent(c[0], own.size()));
+                    s.getParentPhone(), c[0], c[1], c[2], percent(c[0], own.size()), streak[0], streak[1]);
             })
+            .toList();
+        List<StudentAttendanceSummary> streaks = everyone.stream()
+            .filter(r -> r.longestAbsentStreak() >= AttendanceReport.STREAK_DAYS)
+            .sorted(Comparator.comparingInt(StudentAttendanceSummary::currentAbsentStreak).reversed()
+                .thenComparing(Comparator.comparingInt(StudentAttendanceSummary::longestAbsentStreak).reversed())
+                .thenComparing(StudentAttendanceSummary::studentName, String.CASE_INSENSITIVE_ORDER))
+            .toList();
+        List<StudentAttendanceSummary> low = everyone.stream()
             .filter(r -> r.present() + r.absent() + r.leave() > 0 && r.attendancePercent() < limit)
             .sorted(Comparator.comparingDouble(StudentAttendanceSummary::attendancePercent)
                 .thenComparing(StudentAttendanceSummary::studentName, String.CASE_INSENSITIVE_ORDER))
@@ -229,7 +257,8 @@ public class ReportService {
             .toList();
 
         int present = count(records)[0];
-        return new AttendanceReport(start, end, limit, percent(present, records.size()), classes, low, days, false, low.size());
+        return new AttendanceReport(start, end, classFilter, limit, percent(present, records.size()), classes, low, days, false,
+            low.size(), streaks, streaks.size());
     }
 
     // ------------------------------------------------------------- franchise
@@ -239,8 +268,16 @@ public class ReportService {
      * read gets a row with {@code error} set instead of failing the whole report.
      */
     public FranchiseReport franchiseReport() {
+        return franchiseReport(null, null);
+    }
+
+    /** Attendance and fees received over [from, to] (default: the last 30 days); session totals as before. */
+    public FranchiseReport franchiseReport(LocalDate from, LocalDate to) {
         List<School> schools = tenantExecution.inMaster(schoolRepository::findAllWithSubscriptionPlan);
-        LocalDate today = LocalDate.now();
+        LocalDate today = to != null ? to : LocalDate.now();
+        LocalDate start = from != null ? from : today.minusDays(29);
+        if (start.isAfter(today)) throw new BusinessLogicException("'from' must be on or before 'to'");
+        if (ChronoUnit.DAYS.between(start, today) >= MAX_RANGE_DAYS) throw new BusinessLogicException("Pick a range of at most one year");
         List<FranchiseSchoolRow> rows = new ArrayList<>();
         for (School school : schools) {
             String plan = school.getSubscriptionPlan() != null ? school.getSubscriptionPlan().getPlanName() : null;
@@ -249,7 +286,7 @@ public class ReportService {
             // connection attempt wait for the pool timeout (~30s each). Check first.
             if (school.getDatabaseName() == null || !tenantExecution.inMaster(() -> databaseProvisioning.databaseExists(school.getDatabaseName()))) {
                 rows.add(new FranchiseSchoolRow(school.getId(), school.getName(), school.getCity(), status, plan,
-                    0, BigDecimal.ZERO, BigDecimal.ZERO, null, "School database not found"));
+                    0, BigDecimal.ZERO, BigDecimal.ZERO, null, "School database not found", BigDecimal.ZERO));
                 continue;
             }
             try {
@@ -263,21 +300,115 @@ public class ReportService {
                         collected = sum(lines, StudentFeeDTO::getAmountPaid);
                         outstanding = sum(lines, StudentFeeDTO::getOutstandingBalance);
                     }
-                    Double attendance = active == 0 ? null
-                        : buildAttendanceReport(school.getId(), today.minusDays(29), today, 0).overallPercent();
+                    AttendanceReport att = active == 0 ? null : buildAttendanceReport(school.getId(), start, today, 0);
+                    Double attendance = att == null || att.days().isEmpty() ? null : att.overallPercent();
+                    BigDecimal received = buildCollections(school.getId(), start, today, null).total();
                     return new FranchiseSchoolRow(school.getId(), school.getName(), school.getCity(), status, plan,
-                        active, collected, outstanding, attendance, null);
+                        active, collected, outstanding, attendance, null, received);
                 }));
             } catch (RuntimeException ex) {
                 log.warn("Franchise report: could not read school {} ({})", school.getId(), ex.getMessage());
                 rows.add(new FranchiseSchoolRow(school.getId(), school.getName(), school.getCity(), status, plan,
-                    0, BigDecimal.ZERO, BigDecimal.ZERO, null, "Could not read this school's data"));
+                    0, BigDecimal.ZERO, BigDecimal.ZERO, null, "Could not read this school's data", BigDecimal.ZERO));
             }
         }
         rows.sort(Comparator.comparing(FranchiseSchoolRow::schoolName, Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER)));
         return new FranchiseReport(LocalDateTime.now(), rows.size(),
             rows.stream().mapToInt(FranchiseSchoolRow::activeStudents).sum(),
-            sum(rows, FranchiseSchoolRow::feeCollected), sum(rows, FranchiseSchoolRow::feeOutstanding), rows);
+            sum(rows, FranchiseSchoolRow::feeCollected), sum(rows, FranchiseSchoolRow::feeOutstanding), rows,
+            start, today, sum(rows, FranchiseSchoolRow::collectedInRange));
+    }
+
+    // ----------------------------------------------------------- collections
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.fee.repository.FeePaymentRepository paymentRepository;
+
+    void setPaymentRepository(com.mgps.fee.repository.FeePaymentRepository paymentRepository) {
+        this.paymentRepository = paymentRepository;
+    }
+
+    /**
+     * Fees received between {@code from} and {@code to} (inclusive): by day, by payment mode,
+     * by class, and every receipt. Optionally one class only.
+     */
+    public CollectionsReport collectionsReport(UUID schoolId, LocalDate from, LocalDate to, UUID classId) {
+        tenantGuard.assertSchoolAccessible(schoolId);
+        LocalDate end = to != null ? to : LocalDate.now();
+        LocalDate start = from != null ? from : end.withDayOfMonth(1);
+        if (start.isAfter(end)) throw new BusinessLogicException("'from' must be on or before 'to'");
+        if (ChronoUnit.DAYS.between(start, end) >= MAX_RANGE_DAYS) throw new BusinessLogicException("Pick a range of at most one year");
+        CollectionsReport r = inSchool(schoolId, () -> buildCollections(schoolId, start, end, classId));
+        boolean allowed = com.mgps.privacy.PersonalData.callerMaySeeIndividuals();
+        return allowed ? r : new CollectionsReport(r.from(), r.to(), r.classId(), r.total(), r.payments(), r.children(),
+            r.days(), r.modes(), r.classes(), List.of(), true);
+    }
+
+    private CollectionsReport buildCollections(UUID schoolId, LocalDate start, LocalDate end, UUID classFilter) {
+        Map<UUID, String> classNames = classNames(schoolId);
+        List<PaymentRow> rows = (paymentRepository == null ? List.<Object[]>of()
+            : paymentRepository.findPaymentRows(schoolId, start.atStartOfDay(), end.plusDays(1).atStartOfDay()))
+            .stream()
+            .map(o -> {
+                UUID classId = (UUID) o[9];
+                String name = (Objects.toString(o[6], "") + " " + Objects.toString(o[7], "")).trim();
+                return new PaymentRow((String) o[0], (LocalDateTime) o[1], modeLabel((String) o[2]), (BigDecimal) o[3],
+                    (String) o[4], (UUID) o[5], name, (String) o[8], classId,
+                    classId != null ? classNames.getOrDefault(classId, "—") : "—", (String) o[10]);
+            })
+            .filter(r -> classFilter == null || classFilter.equals(r.classId()))
+            .toList();
+        List<CollectionDay> days = rows.stream()
+            .collect(Collectors.groupingBy(r -> r.paidAt().toLocalDate(), java.util.TreeMap::new, Collectors.toList()))
+            .entrySet().stream()
+            .map(e -> new CollectionDay(e.getKey(), sum(e.getValue(), PaymentRow::amount), e.getValue().size()))
+            .toList();
+        List<ModeTotal> modes = rows.stream()
+            .collect(Collectors.groupingBy(PaymentRow::mode, LinkedHashMap::new, Collectors.toList()))
+            .entrySet().stream()
+            .map(e -> new ModeTotal(e.getKey(), sum(e.getValue(), PaymentRow::amount), e.getValue().size()))
+            .sorted(Comparator.comparing(ModeTotal::amount).reversed())
+            .toList();
+        List<ClassCollection> classes = rows.stream()
+            .filter(r -> r.classId() != null)
+            .collect(Collectors.groupingBy(PaymentRow::classId))
+            .entrySet().stream()
+            .map(e -> new ClassCollection(e.getKey(), classNames.getOrDefault(e.getKey(), "—"), sum(e.getValue(), PaymentRow::amount),
+                e.getValue().size(), (int) e.getValue().stream().map(PaymentRow::studentId).distinct().count()))
+            .sorted(Comparator.comparing(ClassCollection::className, String.CASE_INSENSITIVE_ORDER))
+            .toList();
+        int children = (int) rows.stream().map(PaymentRow::studentId).distinct().count();
+        return new CollectionsReport(start, end, classFilter, sum(rows, PaymentRow::amount), rows.size(), children,
+            days, modes, classes, rows, false);
+    }
+
+    private static String modeLabel(String mode) {
+        if (mode == null || mode.isBlank()) return "Not recorded";
+        String m = mode.trim().toUpperCase();
+        return switch (m) {
+            case "CASH" -> "Cash";
+            case "UPI" -> "UPI";
+            case "CHEQUE", "CHECK" -> "Cheque";
+            case "CARD" -> "Card";
+            case "BANK_TRANSFER", "NEFT", "IMPS", "RTGS" -> "Bank transfer";
+            case "ONLINE" -> "Online";
+            default -> m.charAt(0) + m.substring(1).toLowerCase().replace('_', ' ');
+        };
+    }
+
+    /**
+     * {longest, current} runs of consecutive marked days absent. Days with no mark (holidays,
+     * weekends, register not taken) don't break or extend a run; leave breaks it.
+     */
+    static int[] absentStreaks(List<StudentAttendance> records) {
+        List<StudentAttendance> sorted = records.stream()
+            .sorted(Comparator.comparing(StudentAttendance::getAttendanceDate)).toList();
+        int longest = 0, run = 0;
+        for (StudentAttendance r : sorted) {
+            run = r.getStatus() == AttendanceStatus.ABSENT ? run + 1 : 0;
+            longest = Math.max(longest, run);
+        }
+        return new int[]{longest, run};
     }
 
     // --------------------------------------------------------------- helpers

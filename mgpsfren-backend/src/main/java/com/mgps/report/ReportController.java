@@ -25,8 +25,19 @@ public class ReportController {
     @GetMapping("/fees")
     @PreAuthorize("hasAuthority('FEE_MANAGE') or hasAnyRole('HO_READONLY', 'HO_FINANCE', 'HO_REGIONAL')")
     public ResponseEntity<ApiResponse<?>> fees(@RequestParam UUID schoolId,
-                                               @RequestParam(required = false) UUID academicYearId) {
-        return ResponseEntity.ok(ApiResponse.success(reportService.feeReport(schoolId, academicYearId), "Fee report generated"));
+                                               @RequestParam(required = false) UUID academicYearId,
+                                               @RequestParam(required = false) UUID classId) {
+        return ResponseEntity.ok(ApiResponse.success(reportService.feeReport(schoolId, academicYearId, classId), "Fee report generated"));
+    }
+
+    /** Fees received in a date range (this month by default): by day, mode and class, and every receipt. */
+    @GetMapping("/collections")
+    @PreAuthorize("hasAuthority('FEE_MANAGE') or hasAnyRole('HO_READONLY', 'HO_FINANCE', 'HO_REGIONAL')")
+    public ResponseEntity<ApiResponse<?>> collections(@RequestParam UUID schoolId,
+                                                      @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+                                                      @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
+                                                      @RequestParam(required = false) UUID classId) {
+        return ResponseEntity.ok(ApiResponse.success(reportService.collectionsReport(schoolId, from, to, classId), "Collections report generated"));
     }
 
     /** Class-wise attendance over a range (this month by default) and students below the threshold. */
@@ -35,15 +46,17 @@ public class ReportController {
     public ResponseEntity<ApiResponse<?>> attendance(@RequestParam UUID schoolId,
                                                      @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
                                                      @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
-                                                     @RequestParam(required = false) Integer threshold) {
-        return ResponseEntity.ok(ApiResponse.success(reportService.attendanceReport(schoolId, from, to, threshold), "Attendance report generated"));
+                                                     @RequestParam(required = false) Integer threshold,
+                                                     @RequestParam(required = false) UUID classId) {
+        return ResponseEntity.ok(ApiResponse.success(reportService.attendanceReport(schoolId, from, to, threshold, classId), "Attendance report generated"));
     }
 
-    /** One row per school: students, fee collection and dues, 30-day attendance. */
+    /** One row per school: students, fee collection and dues, and attendance and fees received over a range (last 30 days by default). */
     @GetMapping("/franchise")
     @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'HO_READONLY', 'HO_FINANCE', 'HO_REGIONAL')")
-    public ResponseEntity<ApiResponse<?>> franchise() {
-        ReportDtos.FranchiseReport report = reportService.franchiseReport();
+    public ResponseEntity<ApiResponse<?>> franchise(@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+                                                    @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to) {
+        ReportDtos.FranchiseReport report = reportService.franchiseReport(from, to);
         var visible = headOffice.visibleSchools();
         if (visible.isPresent()) {
             // A regional manager sees only their own branches, and totals for those alone.
@@ -52,7 +65,8 @@ public class ReportController {
                 rows.stream().mapToInt(ReportDtos.FranchiseSchoolRow::activeStudents).sum(),
                 rows.stream().map(ReportDtos.FranchiseSchoolRow::feeCollected).reduce(java.math.BigDecimal.ZERO, java.math.BigDecimal::add),
                 rows.stream().map(ReportDtos.FranchiseSchoolRow::feeOutstanding).reduce(java.math.BigDecimal.ZERO, java.math.BigDecimal::add),
-                rows);
+                rows, report.from(), report.to(),
+                rows.stream().map(ReportDtos.FranchiseSchoolRow::collectedInRange).reduce(java.math.BigDecimal.ZERO, java.math.BigDecimal::add));
         }
         return ResponseEntity.ok(ApiResponse.success(report, "Franchise report generated"));
     }

@@ -1039,7 +1039,7 @@ export default function App() {
         return <AttendanceModule schoolId={schoolId!} canMark={myRoles.includes('TEACHER')} canSeeOverview={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL', 'SUPER_ADMIN'].includes(r))} />;
 
       case 'My Child':
-        return <ParentPortalModule />;
+        return <ParentPortalModule schoolName={tenantOverview?.school.schoolName} />;
 
       case 'Examination':
         return <ExamModule schoolId={schoolId!} schoolName={tenantOverview?.school.schoolName} canManage={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL', 'SUPER_ADMIN'].includes(r))} />;
