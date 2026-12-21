@@ -488,7 +488,13 @@ public class UserService {
             throw new BusinessLogicException("You can't delete your own account");
         }
         if (schoolId == null) {
+            AppUser removed = appUserRepository.findById(userId)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
             deleteCurrentDataSourceUser(userId);
+            if (activityLogService != null) {
+                activityLogService.recordByCurrentUser(removed.getSchoolId(), "USER_DELETED", "APP_USER", userId, Map.of(
+                    "email", PiiMasking.maskEmail(removed.getEmail()), "role", removed.getRole().name()));
+            }
             return;
         }
 

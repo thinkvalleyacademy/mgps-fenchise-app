@@ -43,7 +43,9 @@ public class ActivityLogService {
             var auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
             UUID actorId = auth != null && auth.getPrincipal() instanceof com.mgps.user.security.AuthenticatedUser user
                 ? user.getUserId() : null;
-            record(schoolId, actorId, auth != null ? auth.getName() : null, action, entityType, entityId, details);
+            UUID school = schoolId != null ? schoolId
+                : auth != null && auth.getPrincipal() instanceof com.mgps.user.security.AuthenticatedUser user ? user.getSchoolId() : null;
+            record(school, actorId, auth != null ? auth.getName() : null, action, entityType, entityId, details);
         } catch (RuntimeException ex) {
             org.slf4j.LoggerFactory.getLogger(ActivityLogService.class)
                 .warn("Could not record {} for {} {}", action, entityType, entityId, ex);

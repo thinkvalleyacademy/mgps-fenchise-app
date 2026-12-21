@@ -17,6 +17,19 @@ import java.util.UUID;
 
 @Service
 public class TimetableDocumentService {
+    /** Every delete lands in the audit log (who, what, when). Optional so plain unit tests can build the service. */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.audit.ActivityLogService auditLog;
+
+    private void auditDelete(java.util.UUID schoolId, String action, String entityType, java.util.UUID id, java.util.Map<String, ?> details) {
+        if (auditLog == null) return;
+        try {
+            auditLog.recordByCurrentUser(schoolId, action, entityType, id, details);
+        } catch (RuntimeException ignored) {
+            // The delete itself has happened; a logging failure must not undo it.
+        }
+    }
+
 
     private static final Set<String> ALLOWED_MIME = Set.of("image/png", "image/jpeg", "image/webp", "application/pdf");
 
@@ -95,5 +108,7 @@ public class TimetableDocumentService {
             .orElseThrow(() -> new ResourceNotFoundException("Timetable not found"));
         tenantGuard.assertSchoolAccessible(doc.getSchoolId());
         repository.delete(doc);
+        auditDelete(doc.getSchoolId(), "TIMETABLE_DELETED", "TIMETABLE_DOCUMENT", id,
+            java.util.Map.of("title", String.valueOf(doc.getTitle()), "file", String.valueOf(doc.getFileName())));
     }
 }

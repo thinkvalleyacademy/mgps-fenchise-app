@@ -197,7 +197,7 @@ public class TwoFactorService {
         Challenge c = challenges.get(key);
         if (c == null || c.expiresAt().isBefore(Instant.now())) {
             challenges.remove(key);
-            throw new BusinessLogicException("This sign-in has timed out. Enter your password again.");
+            throw new BusinessLogicException("This sign-in step has ended or timed out. Enter your password again.");
         }
         boolean ok = Boolean.TRUE.equals(inMasterTx(() -> records.findById(c.userId())
             .filter(TwoFactorRecord::isEnabled).map(r -> acceptCode(r, code)).orElse(false)));

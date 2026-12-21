@@ -21,6 +21,19 @@ import java.util.stream.Collectors;
 @Service
 @Transactional
 public class AnnouncementService {
+    /** Every delete lands in the audit log (who, what, when). Optional so plain unit tests can build the service. */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.audit.ActivityLogService auditLog;
+
+    private void auditDelete(java.util.UUID schoolId, String action, String entityType, java.util.UUID id, java.util.Map<String, ?> details) {
+        if (auditLog == null) return;
+        try {
+            auditLog.recordByCurrentUser(schoolId, action, entityType, id, details);
+        } catch (RuntimeException ignored) {
+            // The delete itself has happened; a logging failure must not undo it.
+        }
+    }
+
 
     private final AnnouncementRepository announcementRepository;
     private final AppUserRepository appUserRepository;
@@ -98,6 +111,8 @@ public class AnnouncementService {
             throw new BusinessLogicException("You can delete only announcements you posted.");
         }
         announcementRepository.deleteById(announcementId);
+        auditDelete(announcement.getSchoolId(), "ANNOUNCEMENT_DELETED", "ANNOUNCEMENT", announcementId,
+            java.util.Map.of("title", String.valueOf(announcement.getTitle())));
     }
 
     /**

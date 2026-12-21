@@ -258,11 +258,43 @@ public class StudentService {
 
     public void deleteStudent(UUID studentId) {
         Student student = getStudentEntity(studentId);
+        String history = historyOf(studentId);
+        if (history != null) {
+            // Deleting would take fee receipts, attendance and marks with it, and can't be undone.
+            throw new BusinessLogicException(student.getFirstName() + " already has " + history
+                + ". Mark them as left instead: that keeps their records and can be reversed.");
+        }
         studentRepository.deleteById(studentId);
         if (activityLogService != null) {
             java.util.Map<String, Object> details = new java.util.HashMap<>();
             details.put("admissionNumber", student.getAdmissionNumber());
             activityLogService.recordByCurrentUser(student.getSchoolId(), "STUDENT_DELETED", "STUDENT", studentId, details);
+        }
+    }
+
+    /** What would be lost by deleting this child, or null when nothing (an admission made by mistake). */
+    private String historyOf(UUID studentId) {
+        if (entityManager == null) {
+            return null;
+        }
+        java.util.List<String> found = new java.util.ArrayList<>();
+        if (count("SELECT count(*) FROM fee_payments p JOIN student_fees f ON f.id = p.student_fee_id WHERE f.student_id = ?1", studentId) > 0) {
+            found.add("fee payments");
+        }
+        if (count("SELECT count(*) FROM student_attendance_records WHERE student_id = ?1", studentId) > 0) {
+            found.add("attendance");
+        }
+        if (count("SELECT count(*) FROM marks WHERE student_id = ?1", studentId) > 0) {
+            found.add("marks");
+        }
+        return found.isEmpty() ? null : String.join(" and ", found) + " on record";
+    }
+
+    private long count(String sql, UUID studentId) {
+        try {
+            return ((Number) entityManager.createNativeQuery(sql).setParameter(1, studentId).getSingleResult()).longValue();
+        } catch (RuntimeException ex) {
+            return 0;
         }
     }
 

@@ -114,6 +114,8 @@ export default function CommunicationModule({ schoolId, canPost, canRunAlerts = 
   }
 
   async function remove(id: string) {
+    const title = announcements.find((a) => a.announcementId === id)?.title;
+    if (!window.confirm(`Delete the notice${title ? ` “${title}”` : ''}? Parents and staff will no longer see it.`)) return;
     try {
       await deleteAnnouncement(id);
       setAnnouncements((list) => list.filter((a) => a.announcementId !== id));
