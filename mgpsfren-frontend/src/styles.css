@@ -848,6 +848,9 @@ html { -webkit-text-size-adjust: 100%; }
   table[data-stack] td:first-child::before { content: none; }
   table[data-stack] td:first-child > * { max-width: none; }
   table[data-stack] td:empty { display: none; }
+  /* A cell with several buttons (row actions): label on its own line, buttons wrap below it. */
+  table[data-stack] td:has(> button + button), table[data-stack] td:has(> a + button) { flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
+  table[data-stack] td:has(> button + button)::before, table[data-stack] td:has(> a + button)::before { flex-basis: 100%; }
   table[data-stack] td input:not([type=checkbox]), table[data-stack] td select { max-width: 60%; }
   table[data-stack] .inline-meter { width: 60%; }
   table[data-stack] tfoot tr { background: var(--surface-2); }
