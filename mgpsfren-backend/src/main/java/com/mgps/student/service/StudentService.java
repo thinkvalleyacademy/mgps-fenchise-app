@@ -6,6 +6,7 @@ import com.mgps.academic.entity.AcademicYear;
 import com.mgps.academic.repository.AcademicClassRepository;
 import com.mgps.academic.repository.AcademicSectionRepository;
 import com.mgps.academic.repository.AcademicYearRepository;
+import com.mgps.common.exception.BusinessLogicException;
 import com.mgps.common.exception.ResourceNotFoundException;
 import com.mgps.fee.entity.FeeStructure;
 import com.mgps.fee.service.FeeService;
