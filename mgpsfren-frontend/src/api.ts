@@ -750,6 +750,46 @@ export async function fetchStaff(schoolId: string): Promise<any[]> {
   return response.content ?? [];
 }
 
+export type StaffRecordDetails = {
+  gender?: string | null; bloodGroup?: string | null; emergencyName?: string | null; emergencyPhone?: string | null;
+  emergencyRelation?: string | null; idType?: string | null; idNumber?: string | null;
+};
+export type StaffRecord = {
+  staffId: string;
+  details?: StaffRecordDetails | null;
+  login?: { userId: string; email: string; roles: string[] } | null;
+  classes: { classId: string; className: string }[];
+  subjects: { subjectId: string; name: string; className?: string }[];
+  canAssignClasses: boolean;
+};
+export type StaffDocumentView = { documentId: string; documentType: string; fileName?: string; remarks?: string; uploadedAt: string };
+
+export async function fetchStaffRecord(staffId: string): Promise<StaffRecord> {
+  return request(`/staff/${staffId}/record`);
+}
+export async function saveStaffRecord(staffId: string, body: { details?: StaffRecordDetails; subjectIds?: string[]; classIds?: string[] }): Promise<StaffRecord> {
+  return request(`/staff/${staffId}/record`, { method: 'PUT', body: JSON.stringify(body) });
+}
+export async function fetchStaffDocuments(staffId: string): Promise<StaffDocumentView[]> {
+  return request(`/staff/${staffId}/documents`);
+}
+export async function uploadStaffDocument(staffId: string, body: { documentType: string; fileName: string; fileUrl: string; remarks?: string }): Promise<StaffDocumentView> {
+  return request(`/staff/${staffId}/documents`, { method: 'POST', body: JSON.stringify(body) });
+}
+export async function deleteStaffDocument(staffId: string, documentId: string): Promise<void> {
+  await request(`/staff/${staffId}/documents/${documentId}`, { method: 'DELETE' });
+}
+export async function openStaffDocument(staffId: string, documentId: string): Promise<void> {
+  const win = window.open('', '_blank');
+  const res = await fetch(`${apiBaseUrl}/staff/${staffId}/documents/${documentId}/file`, {
+    headers: authToken ? { Authorization: `Bearer ${authToken}` } : {}
+  });
+  if (!res.ok) { win?.close(); throw new Error('Could not open the document'); }
+  const url = URL.createObjectURL(await res.blob());
+  if (win) win.location.href = url; else window.open(url, '_blank');
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
 export async function updateStaff(staffId: string, payload: any): Promise<any> {
   return request(`/staff/${staffId}`, { method: 'PUT', body: JSON.stringify(payload) });
 }

@@ -20,6 +20,7 @@ import FranchiseDashboard from './components/FranchiseDashboard';
 import TeacherTodayDashboard from './components/TeacherTodayDashboard';
 import ImportStudentsDialog from './components/students/ImportStudentsDialog';
 import StudentForm from './components/students/StudentForm';
+import StaffDrawer from './components/staff/StaffDrawer';
 import { ClassScheduleModule } from './components/ClassScheduleModule';
 import TimetableUploadsModule from './components/TimetableUploadsModule';
 import SchoolThemeCard from './components/SchoolThemeCard';
@@ -29,6 +30,7 @@ import HousesDepartmentsModule from './components/HousesDepartmentsModule';
 import { StaffAttendanceRegister, StaffLeavePanel } from './components/StaffAttendanceLeave';
 import { applySchoolTheme } from './theme';
 import { Bell, Menu } from 'lucide-react';
+import { ROLE_HELP } from './roles';
 import { openInbox, resetUnread, useUnreadCount } from './inbox';
 import { Sidebar, MODULE_SUBTITLES, initials } from './components/AppNav';
 
@@ -455,12 +457,18 @@ export default function App() {
                     <select value={userForm.role} onChange={e => setUserForm({ ...userForm, role: e.target.value, additionalRoles: userForm.additionalRoles.filter(r => r !== e.target.value) })}>
                       {ASSIGNABLE_ROLES.map(r => <option key={r} value={r}>{formatRole(r)}</option>)}
                     </select>
+                    {ROLE_HELP[userForm.role] && (
+                      <span className="role-help">
+                        <strong>Can:</strong> {ROLE_HELP[userForm.role].can}
+                        {ROLE_HELP[userForm.role].cannot && <><br /><strong>Cannot:</strong> {ROLE_HELP[userForm.role].cannot}</>}
+                      </span>
+                    )}
                   </label>
                 </div>
                 <fieldset className="role-picker">
                   <legend>Additional roles <span className="hint">(optional, e.g. a principal who also teaches)</span></legend>
                   {ASSIGNABLE_ROLES.filter(r => r !== userForm.role).map(r => (
-                    <label key={r} className="role-option">
+                    <label key={r} className="role-option" title={ROLE_HELP[r]?.can}>
                       <input
                         type="checkbox"
                         checked={userForm.additionalRoles.includes(r)}
@@ -1572,17 +1580,9 @@ function StaffManagementModule({ schoolId }: { schoolId: string }) {
   const [staffToDelete, setStaffToDelete] = useState<any | null>(null);
   const [staff, setStaff] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [showForm, setShowForm] = useState(false);
-  const [editingStaffId, setEditingStaffId] = useState<string | null>(null);
-  const [form, setForm] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    phone: '',
-    payrollEmployeeId: '',
-    designation: 'TEACHER',
-    joiningDate: new Date().toISOString().split('T')[0]
-  });
+  // null = closed, {} = add new, a staff row = open that person
+  const [drawerFor, setDrawerFor] = useState<any | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
   const [staffError, setStaffError] = useState<string | null>(null);
   function loadStaff() {
@@ -1594,51 +1594,6 @@ function StaffManagementModule({ schoolId }: { schoolId: string }) {
       .finally(() => setLoading(false));
   }
   useEffect(loadStaff, [schoolId]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    try {
-      if (editingStaffId) {
-        await updateStaff(editingStaffId, {
-          firstName: form.firstName,
-          lastName: form.lastName,
-          email: form.email,
-          phone: form.phone,
-          designation: form.designation,
-          payrollEmployeeId: form.payrollEmployeeId
-        });
-      } else {
-        await onboardStaff({
-          ...form,
-          schoolId
-        });
-      }
-      setShowForm(false);
-      resetStaffForm();
-      fetchStaff(schoolId).then(setStaff);
-    } catch (err) {
-      alert(err instanceof Error ? err.message : 'Failed to save staff');
-    }
-  }
-
-  function resetStaffForm() {
-    setEditingStaffId(null);
-    setForm({ firstName: '', lastName: '', email: '', phone: '', payrollEmployeeId: '', designation: 'TEACHER', joiningDate: new Date().toISOString().split('T')[0] });
-  }
-
-  function handleEditStaff(member: any) {
-    setEditingStaffId(member.staffId);
-    setShowForm(true);
-    setForm({
-      firstName: member.firstName || '',
-      lastName: member.lastName || '',
-      email: member.email || '',
-      phone: member.phone || '',
-      payrollEmployeeId: member.payrollEmployeeId || '',
-      designation: member.designation || 'TEACHER',
-      joiningDate: member.joiningDate ? new Date(member.joiningDate).toISOString().split('T')[0] : new Date().toISOString().split('T')[0]
-    });
-  }
 
   async function handleDeleteStaff(staffId: string) {
     await deleteStaff(staffId);
@@ -1653,49 +1608,18 @@ function StaffManagementModule({ schoolId }: { schoolId: string }) {
           <p style={{ margin: 0 }}>The staff record for <strong>{staffToDelete.firstName} {staffToDelete.lastName}</strong> will be removed. Their login, if they have one, stays until you delete it in User Management.</p>
         </ConfirmDeleteDialog>
       )}
+      {drawerFor && (
+        <StaffDrawer schoolId={schoolId} member={drawerFor.staffId ? drawerFor : undefined} onClose={() => { setDrawerFor(null); loadStaff(); }}
+          onSaved={(message) => setNotice(message)} />
+      )}
       <div className="module-header">
         <div>
           <p className="section-label">Staff Management</p>
           <h2>Staff Directory</h2>
         </div>
-        <button className="primary small" onClick={() => {
-          if (showForm) {
-            resetStaffForm();
-            setShowForm(false);
-          } else {
-            setShowForm(true);
-          }
-        }}>{showForm ? 'Cancel' : 'Onboard Staff'}</button>
+        <button className="primary small" type="button" onClick={() => setDrawerFor({})}>Add staff</button>
       </div>
-
-      {showForm && (
-        <form onSubmit={handleSubmit} className="card-form-wrap" style={{ marginBottom: 20 }}>
-          <div className="form-grid">
-            <label>First Name <input value={form.firstName} onChange={e => setForm({ ...form, firstName: e.target.value })} required /></label>
-            <label>Last Name <input value={form.lastName} onChange={e => setForm({ ...form, lastName: e.target.value })} required /></label>
-            <label>Email <input type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} required /></label>
-            <label>Phone <input value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} /></label>
-            <label>Payroll ID (optional) <input value={form.payrollEmployeeId} onChange={e => setForm({ ...form, payrollEmployeeId: e.target.value })} /></label>
-            <label>Designation
-              <select value={form.designation} onChange={e => setForm({ ...form, designation: e.target.value })} required>
-                <option value="TEACHER">TEACHER</option>
-                <option value="PRINCIPAL">PRINCIPAL</option>
-                <option value="STAFF">STAFF</option>
-                <option value="ACCOUNTANT">ACCOUNTANT</option>
-              </select>
-            </label>
-            <label>Joining Date <input type="date" value={form.joiningDate} onChange={e => setForm({ ...form, joiningDate: e.target.value })} required /></label>
-          </div>
-          {editingStaffId && (
-            <div style={{ marginTop: 12, padding: 12, background: 'var(--surface-2)', borderRadius: 8 }}>
-              <p className="hint">Employee code is generated automatically by the backend and cannot be changed here.</p>
-            </div>
-          )}
-          <button type="submit" className="primary" style={{ marginTop: 12 }}>
-            {editingStaffId ? 'Update Staff' : 'Complete Onboarding'}
-          </button>
-        </form>
-      )}
+      {notice && <p className="notice" role="status" style={{ marginBottom: 12 }}>{notice} <button type="button" className="link-button" onClick={() => setNotice(null)}>Dismiss</button></p>}
 
       <DataDirectory
         rows={staff}
@@ -1715,7 +1639,7 @@ function StaffManagementModule({ schoolId }: { schoolId: string }) {
             test: (s: any, v) => v === 'current' ? !['INACTIVE', 'RESIGNED'].includes(s.status) : ['INACTIVE', 'RESIGNED'].includes(s.status) }
         ]}
         columns={[
-          { key: 'name', label: 'Name', sortValue: (s: any) => `${s.firstName ?? ''} ${s.lastName ?? ''}`, render: (s: any) => <strong>{s.firstName} {s.lastName}</strong> },
+          { key: 'name', label: 'Name', sortValue: (s: any) => `${s.firstName ?? ''} ${s.lastName ?? ''}`, render: (s: any) => <button type="button" className="cur-link" onClick={() => setDrawerFor(s)}><strong>{s.firstName} {s.lastName}</strong></button> },
           { key: 'code', label: 'Emp ID', sortValue: (s: any) => s.employeeCode, render: (s: any) => s.employeeCode || '—' },
           { key: 'designation', label: 'Designation', sortValue: (s: any) => s.designation, render: (s: any) => <span className="badge">{s.designation || 'Staff'}</span> },
           { key: 'email', label: 'Email', render: (s: any) => s.email || '—' },
@@ -1723,7 +1647,7 @@ function StaffManagementModule({ schoolId }: { schoolId: string }) {
           { key: 'status', label: 'Status', sortValue: (s: any) => s.status, render: (s: any) => <span className={`status-pill ${['INACTIVE', 'RESIGNED'].includes(s.status) ? 'inactive' : 'active'}`}>{(s.status || 'ACTIVE').replace('_', ' ').toLowerCase()}</span> }
         ]}
         actions={(s: any) => <>
-          <button className="secondary small" type="button" onClick={() => handleEditStaff(s)}>Edit</button>
+          <button className="secondary small" type="button" onClick={() => setDrawerFor(s)}>Open</button>
           <button className="secondary small error-text" type="button" onClick={() => setStaffToDelete(s)}>Delete</button>
         </>}
       />
