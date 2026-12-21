@@ -93,12 +93,12 @@ export function StaffAttendanceRegister({ schoolId }: { schoolId: string }) {
           <input type="date" value={date} max={todayIso()} onChange={(e) => setDate(e.target.value)} />
         </label>
       </div>
-      <div className="stats-grid attendance-stats" style={{ marginBottom: 16 }}>
+      {!loading && !closedReason && rows.length > 0 && <div className="stats-grid attendance-stats" style={{ marginBottom: 16 }}>
         <div className="stat"><span>Present</span><strong className="stat-value">{counts.present}</strong></div>
         <div className="stat"><span>Absent</span><strong className="stat-value">{counts.absent}</strong></div>
         <div className="stat"><span>Half day / Leave</span><strong className="stat-value">{counts.half + counts.leave}</strong></div>
         <div className="stat"><span>Not marked</span><strong className="stat-value">{counts.unmarked}</strong></div>
-      </div>
+      </div>}
       {error && <p className="error-text">{error}</p>}
       {message && <p className="hint">{message}</p>}
       {closedReason && !loading ? (
