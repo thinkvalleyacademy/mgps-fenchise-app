@@ -56,7 +56,14 @@ function greeting(): string {
   return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
 }
 
+const ROLE_LABELS: Record<string, string> = {
+  HO_READONLY: 'Head office (read only)',
+  HO_FINANCE: 'Head office finance',
+  HO_REGIONAL: 'Regional manager',
+};
+
 function formatRole(role: string): string {
+  if (ROLE_LABELS[role]) return ROLE_LABELS[role];
   return role.split('_').map((w) => w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
 }
 import { CurriculumModule } from './components/CurriculumModule';

@@ -49,7 +49,7 @@ export default function HeadOfficeUsers({ schools, currentUserId }: { schools: S
       </div>
       {error ? <ErrorState message={error} onRetry={reload} /> : !users ? <SkeletonRows rows={3} /> : (
         <div className="table-wrap">
-          <table>
+          <table className="module-table">
             <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Branches</th><th>Status</th><th /></tr></thead>
             <tbody>
               {users.map((u) => (
