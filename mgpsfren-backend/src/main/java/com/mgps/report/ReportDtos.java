@@ -21,7 +21,7 @@ public final class ReportDtos {
                               BigDecimal discounted, BigDecimal fines, BigDecimal outstanding) {
     }
 
-    public record FeeReport(UUID academicYearId, String academicYearName, BigDecimal expected, BigDecimal collected,
+    public record FeeReport(UUID academicYearId, String academicYearName, UUID classId, BigDecimal expected, BigDecimal collected,
                             BigDecimal discounted, BigDecimal fines, BigDecimal outstanding, int studentsWithDues,
                             List<ClassFeeRow> classes, List<FeeDueRow> dues,
                             /** True when the caller may not see individual children: {@code dues} is then empty. */
@@ -36,32 +36,62 @@ public final class ReportDtos {
 
     public record StudentAttendanceSummary(UUID studentId, String studentName, String admissionNumber,
                                            String className, String parentPhone, int present, int absent, int leave,
-                                           double attendancePercent) {
+                                           double attendancePercent,
+                                           /** Most marked days in a row absent in the range, and the run still going at its end. */
+                                           int longestAbsentStreak, int currentAbsentStreak) {
     }
 
     /** One school day that has at least one mark: the trend behind the overall percent. */
     public record DayAttendance(LocalDate date, int present, int absent, int leave, double attendancePercent) {
     }
 
-    public record AttendanceReport(LocalDate from, LocalDate to, int threshold, double overallPercent,
+    public record AttendanceReport(LocalDate from, LocalDate to, UUID classId, int threshold, double overallPercent,
                                    List<ClassAttendanceSummary> classes,
                                    List<StudentAttendanceSummary> lowAttendance,
                                    List<DayAttendance> days,
                                    /** True when the caller may not see individual children: {@code lowAttendance} is then empty. */
                                    boolean individualsHidden,
                                    /** Children below the threshold, also counted when the list itself is hidden. */
-                                   int lowAttendanceCount) {
+                                   int lowAttendanceCount,
+                                   /** Children absent STREAK_DAYS+ marked days in a row: chronic absence to follow up. */
+                                   List<StudentAttendanceSummary> absentStreaks,
+                                   int absentStreakCount) {
+        public static final int STREAK_DAYS = 3;
     }
 
     // --- Franchise ---
 
     public record FranchiseSchoolRow(UUID schoolId, String schoolName, String city, String status, String planName,
                                      int activeStudents, BigDecimal feeCollected, BigDecimal feeOutstanding,
-                                     Double attendancePercent30d, String error) {
+                                     Double attendancePercent30d, String error,
+                                     /** Fees received between the report's from and to dates. */
+                                     BigDecimal collectedInRange) {
     }
 
     public record FranchiseReport(LocalDateTime generatedAt, int schools, int activeStudents,
                                   BigDecimal feeCollected, BigDecimal feeOutstanding,
-                                  List<FranchiseSchoolRow> rows) {
+                                  List<FranchiseSchoolRow> rows,
+                                  /** Range for attendance and fees received (attendance was a fixed 30 days before). */
+                                  LocalDate from, LocalDate to, BigDecimal collectedInRange) {
+    }
+
+    // --- Collections (fees received in a date range) ---
+    public record PaymentRow(String receiptNumber, LocalDateTime paidAt, String mode, BigDecimal amount, String transactionId,
+                             UUID studentId, String studentName, String admissionNumber, UUID classId, String className,
+                             String feeName) {
+    }
+
+    public record CollectionDay(LocalDate date, BigDecimal amount, int payments) {
+    }
+
+    public record ModeTotal(String mode, BigDecimal amount, int payments) {
+    }
+
+    public record ClassCollection(UUID classId, String className, BigDecimal amount, int payments, int children) {
+    }
+
+    public record CollectionsReport(LocalDate from, LocalDate to, UUID classId, BigDecimal total, int payments, int children,
+                                    List<CollectionDay> days, List<ModeTotal> modes, List<ClassCollection> classes,
+                                    List<PaymentRow> rows, boolean individualsHidden) {
     }
 }

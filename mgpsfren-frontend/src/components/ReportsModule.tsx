@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { calendarApi, fetchCollectionsReport, fetchVisibleClasses, type CollectionsReport } from '../api';
 import { useRouteTab } from '../routes';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
@@ -13,12 +14,35 @@ import {
   type FranchiseReport
 } from '../api';
 import type { SchoolSummary } from '../types';
-import { AlertCircle, Building2, CalendarCheck, Download, FileSpreadsheet, IndianRupee, TrendingUp, Users, UserX, Wallet } from 'lucide-react';
+import { AlertCircle, ArrowDown, ArrowUp, Building2, CalendarCheck, Download, FileSpreadsheet, IndianRupee, Printer, Receipt, Target, TrendingUp, Users, UserX, Wallet } from 'lucide-react';
 import { BarList, ChartCard, ColumnChart, Kpi, Legend, Meter, MeterList, SERIES, StatusIcon, STATUS_LABEL, attendanceStatus, byClassName, inr, inrShort, pct } from './ui/charts';
 
-type Tab = 'franchise' | 'fees' | 'attendance';
+type Tab = 'franchise' | 'fees' | 'collections' | 'attendance';
 /** `money` marks columns shown as ₹ on screen (exports keep plain numbers); `num` right-aligns. */
-type Table = { title: string; head: string[]; rows: (string | number)[][]; money?: number[]; num?: number[] };
+type Table = { id: string; title: string; head: string[]; rows: (string | number)[][]; money?: number[]; num?: number[] };
+type Sort = { col: number; desc: boolean };
+/** Matches ReportDtos.AttendanceReport.STREAK_DAYS on the server. */
+const STREAK_DAYS = 3;
+/** Long tables show this many rows until opened; print and exports always carry every row. */
+const ROW_LIMIT = 15;
+
+/** Numbers sort as numbers, blanks last, the rest by name. */
+function sortRows(rows: (string | number)[][], sort?: Sort): (string | number)[][] {
+  if (!sort) return rows;
+  const value = (c: string | number) => (c === '' || c == null ? null : typeof c === 'number' ? c : /^-?\d+(\.\d+)?$/.test(c) ? Number(c) : c);
+  return [...rows].sort((ra, rb) => {
+    const a = value(ra[sort.col]);
+    const b = value(rb[sort.col]);
+    if (a === null || b === null) return a === null ? (b === null ? 0 : 1) : -1;
+    const d = typeof a === 'number' && typeof b === 'number' ? a - b : String(a).localeCompare(String(b), 'en-IN', { numeric: true });
+    return sort.desc ? -d : d;
+  });
+}
+
+function readTarget(key: string, fallback: number): number {
+  const v = Number(localStorage.getItem(key));
+  return Number.isFinite(v) && v > 0 && v <= 100 ? v : fallback;
+}
 
 function isoDate(d: Date): string {
   const offset = d.getTimezoneOffset() * 60000;
@@ -86,9 +110,9 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
 }) {
   const isSuperAdmin = role === 'SUPER_ADMIN';
   const tabs = useMemo<Tab[]>(() => {
-    if (isSuperAdmin) return ['franchise', 'fees', 'attendance'];
-    if (role === 'ACCOUNTANT') return ['fees'];
-    return ['fees', 'attendance'];
+    if (isSuperAdmin) return ['franchise', 'fees', 'collections', 'attendance'];
+    if (role === 'ACCOUNTANT') return ['fees', 'collections'];
+    return ['fees', 'collections', 'attendance'];
   }, [isSuperAdmin, role]);
 
   const [tab, setTab] = useRouteTab<Tab>(tabs, tabs[0]);
@@ -102,6 +126,14 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
   const [feeReport, setFeeReport] = useState<FeeReport | null>(null);
   const [attendanceReport, setAttendanceReport] = useState<AttendanceReport | null>(null);
   const [franchise, setFranchise] = useState<FranchiseReport | null>(null);
+  const [collections, setCollections] = useState<CollectionsReport | null>(null);
+  const [classes, setClasses] = useState<{ id: string; name: string }[]>([]);
+  const [classId, setClassId] = useState('');
+  const [terms, setTerms] = useState<{ title: string; startDate: string; endDate: string }[]>([]);
+  const [sorts, setSorts] = useState<Record<string, Sort>>({});
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const [collectTarget, setCollectTarget] = useState(() => readTarget('mgps-target-collect', 90));
+  const [attendTarget, setAttendTarget] = useState(() => readTarget('mgps-target-attend', 90));
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -115,6 +147,24 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
     fetchAcademicYears(targetSchool).then(setYears).catch(() => setYears([]));
   }, [targetSchool, isSuperAdmin]);
 
+  // Classes for the class filter, and terms from the school calendar for the period presets.
+  useEffect(() => {
+    setClassId('');
+    if (!targetSchool) { setClasses([]); setTerms([]); return; }
+    fetchVisibleClasses(targetSchool)
+      .then((list) => setClasses(list.map((c: any) => ({ id: c.classId ?? c.id, name: c.name ?? c.className })).filter((c) => c.id)
+        .sort((a, b) => byClassName({ className: a.name }, { className: b.name }))))
+      .catch(() => setClasses([]));
+    // The calendar answers at most about a year at a time: enough for this term and the one before.
+    const now = Date.now();
+    calendarApi.range(targetSchool, isoDate(new Date(now - 300 * 86400000)), isoDate(new Date(now + 60 * 86400000)))
+      .then((v) => setTerms(v.events.filter((e) => e.kind === 'TERM').map((e) => ({ title: e.title, startDate: e.startDate, endDate: e.endDate }))))
+      .catch(() => setTerms([]));
+  }, [targetSchool]);
+
+  useEffect(() => { localStorage.setItem('mgps-target-collect', String(collectTarget)); }, [collectTarget]);
+  useEffect(() => { localStorage.setItem('mgps-target-attend', String(attendTarget)); }, [attendTarget]);
+
   const currentSchoolName = isSuperAdmin
     ? schools.find((s) => s.schoolId === targetSchool)?.name ?? 'School'
     : schoolName ?? 'School';
@@ -124,13 +174,15 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
     setLoading(true);
     try {
       if (tab === 'franchise') {
-        setFranchise(await fetchFranchiseReport());
+        setFranchise(await fetchFranchiseReport(from, to));
       } else if (!targetSchool) {
         setError('Pick a school first.');
       } else if (tab === 'fees') {
-        setFeeReport(await fetchFeeReport(targetSchool, yearId || undefined));
+        setFeeReport(await fetchFeeReport(targetSchool, yearId || undefined, classId || undefined));
+      } else if (tab === 'collections') {
+        setCollections(await fetchCollectionsReport(targetSchool, from, to, classId || undefined));
       } else {
-        setAttendanceReport(await fetchAttendanceReport(targetSchool, from, to, threshold));
+        setAttendanceReport(await fetchAttendanceReport(targetSchool, from, to, threshold, classId || undefined));
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not generate the report');
@@ -141,18 +193,21 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
 
   useEffect(() => {
     void run();
+    // from/to only change on the dated tabs, whose controls show them.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tab, targetSchool, yearId]);
+  }, [tab, targetSchool, yearId, classId, from, to]);
 
   function feeTables(r: FeeReport): Table[] {
     return [
       {
+        id: 'fee-class',
         title: 'Class-wise collection',
         head: ['Class', 'Students', 'Due till date', 'Collected', 'Discount', 'Fines', 'Outstanding'],
         rows: [...r.classes].sort(byClassName).map((c) => [c.className, c.students, plainMoney(c.expected), plainMoney(c.collected), plainMoney(c.discounted), plainMoney(c.fines), plainMoney(c.outstanding)]),
         money: [2, 3, 4, 5, 6], num: [1]
       },
       ...(r.individualsHidden ? [] : [{
+        id: 'fee-dues',
         title: `Students with dues (${r.dues.length})`,
         head: ['Student', 'Adm. no', 'Class', 'Parent', 'Phone', 'Due', 'Paid', 'Fine', 'Outstanding', 'Oldest due'],
         rows: r.dues.map((d) => [d.studentName, d.admissionNumber ?? '', d.className, d.parentName ?? '', d.parentPhone ?? '', plainMoney(d.totalDue), plainMoney(d.paid), plainMoney(d.fine), plainMoney(d.outstanding), d.oldestDueDate ?? '']),
@@ -164,57 +219,123 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
   function attendanceTables(r: AttendanceReport): Table[] {
     return [
       {
+        id: 'att-class',
         title: 'Class-wise attendance',
         head: ['Class', 'Students', 'Days marked', 'Present', 'Absent', 'Leave', 'Attendance %'],
         rows: [...r.classes].sort(byClassName).map((c) => [c.className, c.students, c.daysMarked, c.present, c.absent, c.leave, c.attendancePercent]),
         num: [1, 2, 3, 4, 5, 6]
       },
       ...(r.individualsHidden ? [] : [{
+        id: 'att-streak',
+        title: `Absent ${STREAK_DAYS}+ school days in a row (${(r.absentStreaks ?? []).length})`,
+        head: ['Student', 'Adm. no', 'Class', 'Parent phone', 'Longest run', 'Absent now', 'Absent', 'Attendance %'],
+        rows: (r.absentStreaks ?? []).map((s) => [s.studentName, s.admissionNumber ?? '', s.className, s.parentPhone ?? '', s.longestAbsentStreak ?? 0, s.currentAbsentStreak ? `${s.currentAbsentStreak} days` : '', s.absent, s.attendancePercent]),
+        num: [4, 6, 7]
+      }, {
+        id: 'att-low',
         title: `Below ${r.threshold}% (${r.lowAttendance.length})`,
-        head: ['Student', 'Adm. no', 'Class', 'Parent phone', 'Present', 'Absent', 'Leave', 'Attendance %'],
-        rows: r.lowAttendance.map((s) => [s.studentName, s.admissionNumber ?? '', s.className, s.parentPhone ?? '', s.present, s.absent, s.leave, s.attendancePercent]),
-        num: [4, 5, 6, 7]
+        head: ['Student', 'Adm. no', 'Class', 'Parent phone', 'Present', 'Absent', 'Leave', 'Longest run', 'Attendance %'],
+        rows: r.lowAttendance.map((s) => [s.studentName, s.admissionNumber ?? '', s.className, s.parentPhone ?? '', s.present, s.absent, s.leave, s.longestAbsentStreak ?? 0, s.attendancePercent]),
+        num: [4, 5, 6, 7, 8]
+      }])
+    ];
+  }
+
+  function collectionTables(r: CollectionsReport): Table[] {
+    return [
+      {
+        id: 'col-day', title: 'Received by day', head: ['Date', 'Payments', 'Amount'],
+        rows: r.days.map((d) => [d.date, d.payments, plainMoney(d.amount)]), money: [2], num: [1]
+      },
+      {
+        id: 'col-mode', title: 'By payment mode', head: ['Mode', 'Payments', 'Amount'],
+        rows: r.modes.map((m) => [m.mode, m.payments, plainMoney(m.amount)]), money: [2], num: [1]
+      },
+      {
+        id: 'col-class', title: 'By class', head: ['Class', 'Children paid', 'Payments', 'Amount'],
+        rows: [...r.classes].sort(byClassName).map((c) => [c.className, c.children, c.payments, plainMoney(c.amount)]), money: [3], num: [1, 2]
+      },
+      ...(r.individualsHidden ? [] : [{
+        id: 'col-receipts', title: `Receipts (${r.rows.length})`,
+        head: ['Date', 'Receipt', 'Student', 'Adm. no', 'Class', 'Fee', 'Mode', 'Txn / ref', 'Amount'],
+        rows: r.rows.map((p) => [p.paidAt.slice(0, 10), p.receiptNumber ?? '', p.studentName, p.admissionNumber ?? '', p.className ?? '', p.feeName ?? '', p.mode, p.transactionId ?? '', plainMoney(p.amount)]),
+        money: [8]
       }])
     ];
   }
 
   function franchiseTables(r: FranchiseReport): Table[] {
     return [{
-      title: 'Schools',
-      head: ['School', 'City', 'Status', 'Plan', 'Students', 'Fees collected', 'Fees outstanding', 'Attendance (30 days) %', 'Note'],
-      rows: r.rows.map((s) => [s.schoolName, s.city ?? '', s.status ?? '', s.planName ?? '', s.activeStudents, plainMoney(s.feeCollected), plainMoney(s.feeOutstanding), s.attendancePercent30d ?? '', s.error ?? '']),
-      money: [5, 6], num: [4, 7]
+      id: 'fr-schools',
+      title: 'Branches',
+      head: ['Branch', 'Status', 'Children', 'Received in period', 'Fees collected', 'Fees outstanding', 'Collected %', 'Attendance %', 'On target', 'Note'],
+      rows: r.rows.map((s) => {
+        const share = collectedShare(s.feeCollected, s.feeOutstanding);
+        return [s.city || s.schoolName.replace(/^.*?[–-]\s*/, ''), s.status ?? '', s.activeStudents, plainMoney(s.collectedInRange ?? 0), plainMoney(s.feeCollected), plainMoney(s.feeOutstanding),
+          share, s.attendancePercent30d ?? '', s.error ? '' : onTarget(share, s.attendancePercent30d), s.error ?? ''];
+      }),
+      money: [3, 4, 5], num: [2, 6, 7]
     }];
+  }
+
+  function collectedShare(collected: number, outstanding: number): number {
+    return pct(Number(collected), Number(collected) + Number(outstanding));
+  }
+
+  function onTarget(share: number, attendance?: number | null): string {
+    const misses = [share < collectTarget ? 'fees' : '', attendance != null && attendance < attendTarget ? 'attendance' : ''].filter(Boolean);
+    return misses.length ? `Below on ${misses.join(' and ')}` : 'Yes';
   }
 
   function exportCurrent(kind: 'csv' | 'pdf') {
     const slug = currentSchoolName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    const tables = shownTables;
+    const cls = className ? ` · ${className}` : '';
+    const clsSlug = className ? `-${className.toLowerCase().replace(/[^a-z0-9]+/g, '-')}` : '';
     if (tab === 'fees' && feeReport) {
-      const name = `fees-${slug}-${feeReport.academicYearName ?? 'year'}`;
-      const tables = feeTables(feeReport);
+      const name = `fees-${slug}${clsSlug}-${feeReport.academicYearName ?? 'year'}`;
       kind === 'csv' ? exportCsv(name, tables)
-        : exportPdf(name, `${currentSchoolName}: fee collection and dues`, `Academic year ${feeReport.academicYearName ?? '-'} · generated ${today}`, tables);
+        : exportPdf(name, `${currentSchoolName}: fee collection and dues`, `Academic year ${feeReport.academicYearName ?? '-'}${cls} · generated ${today}`, tables);
+    } else if (tab === 'collections' && collections) {
+      const name = `collections-${slug}${clsSlug}-${collections.from}-to-${collections.to}`;
+      kind === 'csv' ? exportCsv(name, tables)
+        : exportPdf(name, `${currentSchoolName}: fees received`, `${collections.from} to ${collections.to}${cls} · ${money(collections.total)} in ${collections.payments} payments`, tables);
     } else if (tab === 'attendance' && attendanceReport) {
-      const name = `attendance-${slug}-${attendanceReport.from}-to-${attendanceReport.to}`;
-      const tables = attendanceTables(attendanceReport);
+      const name = `attendance-${slug}${clsSlug}-${attendanceReport.from}-to-${attendanceReport.to}`;
       kind === 'csv' ? exportCsv(name, tables)
-        : exportPdf(name, `${currentSchoolName}: attendance`, `${attendanceReport.from} to ${attendanceReport.to} · overall ${attendanceReport.overallPercent}%`, tables);
+        : exportPdf(name, `${currentSchoolName}: attendance`, `${attendanceReport.from} to ${attendanceReport.to}${cls} · overall ${attendanceReport.overallPercent}%`, tables);
     } else if (tab === 'franchise' && franchise) {
-      const name = `franchise-${today}`;
-      const tables = franchiseTables(franchise);
+      const name = `franchise-${franchise.from ?? from}-to-${franchise.to ?? to}`;
       kind === 'csv' ? exportCsv(name, tables)
-        : exportPdf(name, 'Franchise overview', `Generated ${today} · ${franchise.schools} schools · ${franchise.activeStudents} students`, tables);
+        : exportPdf(name, 'All branches', `${franchise.from ?? from} to ${franchise.to ?? to} · ${franchise.schools} branches · ${franchise.activeStudents} children · targets: fees ${collectTarget}%, attendance ${attendTarget}%`, tables);
     }
   }
 
-  const hasData = (tab === 'fees' && feeReport) || (tab === 'attendance' && attendanceReport) || (tab === 'franchise' && franchise);
+  const hasData = (tab === 'fees' && feeReport) || (tab === 'collections' && collections) || (tab === 'attendance' && attendanceReport) || (tab === 'franchise' && franchise);
   const tables: Table[] = tab === 'fees' && feeReport ? feeTables(feeReport)
+    : tab === 'collections' && collections ? collectionTables(collections)
     : tab === 'attendance' && attendanceReport ? attendanceTables(attendanceReport)
     : tab === 'franchise' && franchise ? franchiseTables(franchise) : [];
+  // Exports and print follow the order shown on screen.
+  const shownTables = tables.map((t) => ({ ...t, rows: sortRows(t.rows, sorts[t.id]) }));
+  const className = classes.find((c) => c.id === classId)?.name ?? '';
+
+  function toggleSort(id: string, col: number) {
+    setSorts((prev) => {
+      const cur = prev[id];
+      // First click: numbers high to low, text A to Z. Third click goes back to the report's own order.
+      const numeric = tables.find((t) => t.id === id)?.money?.includes(col) || tables.find((t) => t.id === id)?.num?.includes(col);
+      const next = !cur || cur.col !== col ? { col, desc: !!numeric } : cur.desc === !!numeric ? { col, desc: !cur.desc } : undefined;
+      const copy = { ...prev };
+      if (next) copy[id] = next; else delete copy[id];
+      return copy;
+    });
+  }
 
   const tabMeta: Record<Tab, { label: string; desc: string; icon: JSX.Element }> = {
     franchise: { label: 'All branches', desc: 'Children, fees and attendance per branch', icon: <Building2 size={20} aria-hidden /> },
     fees: { label: 'Fees and dues', desc: 'Collection by class and who still owes', icon: <IndianRupee size={20} aria-hidden /> },
+    collections: { label: 'Fees received', desc: 'Payments in any period, by day, mode and class', icon: <Receipt size={20} aria-hidden /> },
     attendance: { label: 'Attendance', desc: 'By class and by day, and children below the line', icon: <CalendarCheck size={20} aria-hidden /> }
   };
 
@@ -225,22 +346,21 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
     return { from: isoDate(new Date(end.getFullYear(), end.getMonth(), 1)), to: isoDate(end) };
   })();
   const last30 = isoDate(new Date(Date.now() - 29 * 86400000));
+  const term = terms.find((t) => t.startDate <= today && t.endDate >= today)
+    ?? [...terms].filter((t) => t.endDate < today).sort((a, b) => b.endDate.localeCompare(a.endDate))[0];
+  const session = years.find((y) => y.isActive) ?? years.find((y) => y.startDate <= today && y.endDate >= today);
   const periods = [
     { id: 'month', label: 'This month', from: monthStart, to: today },
     { id: 'last', label: 'Last month', from: lastMonth.from, to: lastMonth.to },
-    { id: '30', label: 'Last 30 days', from: last30, to: today }
+    { id: '30', label: 'Last 30 days', from: last30, to: today },
+    ...(term ? [{ id: 'term', label: term.endDate < today ? term.title : `This term (${term.title})`, from: term.startDate, to: term.endDate < today ? term.endDate : today }] : []),
+    ...(session?.startDate && session.startDate <= today ? [{ id: 'session', label: 'Session so far', from: session.startDate, to: today }] : [])
   ];
 
   function pickPeriod(p: { from: string; to: string }) {
     setFrom(p.from);
     setTo(p.to);
   }
-
-  // Re-run attendance when a quick period is picked.
-  useEffect(() => {
-    if (tab === 'attendance') void run();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [from, to]);
 
   const shortDay = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
   const att = attendanceReport;
@@ -276,7 +396,15 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
               </select>
             </label>
           )}
-          {tab === 'attendance' && (
+          {tab !== 'franchise' && classes.length > 0 && (
+            <label className="field">Class
+              <select value={classId} onChange={(e) => setClassId(e.target.value)}>
+                <option value="">All classes</option>
+                {classes.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+              </select>
+            </label>
+          )}
+          {tab !== 'fees' && (
             <>
               <div className="field">
                 <span>Period</span>
@@ -288,19 +416,35 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
               </div>
               <label className="field">From<input type="date" value={from} max={to} onChange={(e) => e.target.value && setFrom(e.target.value)} /></label>
               <label className="field">To<input type="date" value={to} min={from} max={today} onChange={(e) => e.target.value && setTo(e.target.value)} /></label>
-              <label className="field" style={{ maxWidth: 130 }}>Flag below
-                <span className="money-input"><input type="number" min={0} max={100} value={threshold} onChange={(e) => setThreshold(Number(e.target.value))} onBlur={() => void run()} /><span>%</span></span>
-              </label>
+              {tab === 'attendance' && (
+                <label className="field" style={{ maxWidth: 130 }}>Flag below
+                  <span className="money-input"><input type="number" min={0} max={100} value={threshold} onChange={(e) => setThreshold(Number(e.target.value))} onBlur={() => void run()} /><span>%</span></span>
+                </label>
+              )}
+              {tab === 'franchise' && (
+                <>
+                  <label className="field" style={{ maxWidth: 140 }}>Fees target
+                    <span className="money-input"><input type="number" min={1} max={100} value={collectTarget} onChange={(e) => setCollectTarget(Math.min(100, Math.max(1, Number(e.target.value) || 1)))} /><span>%</span></span>
+                  </label>
+                  <label className="field" style={{ maxWidth: 160 }}>Attendance target
+                    <span className="money-input"><input type="number" min={1} max={100} value={attendTarget} onChange={(e) => setAttendTarget(Math.min(100, Math.max(1, Number(e.target.value) || 1)))} /><span>%</span></span>
+                  </label>
+                </>
+              )}
             </>
           )}
-          {tab === 'franchise' && <p className="muted" style={{ margin: 0 }}>Every branch, live from each school’s records.</p>}
         </div>
         <div className="report-export">
+          <button type="button" className="secondary" disabled={!hasData || loading} onClick={() => window.print()}><Printer size={16} aria-hidden /> Print</button>
           <button type="button" className="secondary" disabled={!hasData || loading} onClick={() => exportCurrent('csv')}><FileSpreadsheet size={16} aria-hidden /> Excel (CSV)</button>
           <button type="button" className="primary" disabled={!hasData || loading} onClick={() => exportCurrent('pdf')}><Download size={16} aria-hidden /> PDF</button>
         </div>
       </section>
 
+      <div className="print-only report-print-head">
+        <strong>{tab === 'franchise' ? 'All branches' : currentSchoolName} · {tabMeta[tab].label}</strong>
+        <span>{tab === 'fees' ? `Session ${feeReport?.academicYearName ?? ''}` : `${from} to ${to}`}{className ? ` · ${className}` : ''} · printed {today}</span>
+      </div>
       {error && <p className="error" style={{ margin: 0 }}>{error}</p>}
       {loading && <div className="card muted">Preparing the report…</div>}
 
@@ -334,7 +478,8 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
               {attStatus && <Meter value={att.overallPercent} status={attStatus} label="Attendance" />}
             </Kpi>
             <Kpi label="School days marked" icon={<CalendarCheck size={18} />} value={att.days?.length ?? '—'} sub={`${shortDay(att.from)} – ${shortDay(att.to)}`} />
-            <Kpi label="Classes" icon={<Users size={18} />} value={att.classes.length} sub={currentSchoolName} />
+            <Kpi label={`Absent ${STREAK_DAYS}+ days running`} icon={<Users size={18} />} value={att.absentStreakCount ?? (att.absentStreaks ?? []).length}
+              sub={(att.absentStreaks ?? []).some((s) => s.currentAbsentStreak) ? `${(att.absentStreaks ?? []).filter((s) => s.currentAbsentStreak).length} still absent — call home` : 'longest runs in the period'} />
             <Kpi label={`Below ${att.threshold}%`} icon={<UserX size={18} />} value={att.lowAttendanceCount ?? att.lowAttendance.length} sub="children to follow up" />
           </div>
           <div className="dash-grid">
@@ -354,16 +499,46 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
         </>
       )}
 
+      {!loading && tab === 'collections' && collections && (
+        <>
+          <div className="kpi-row">
+            <Kpi label="Received" icon={<Wallet size={18} />} value={inr(collections.total)} sub={`${shortDay(collections.from)} – ${shortDay(collections.to)}`} />
+            <Kpi label="Payments" icon={<Receipt size={18} />} value={collections.payments} sub={`${collections.children} children`} />
+            <Kpi label="Average payment" icon={<IndianRupee size={18} />} value={collections.payments ? inr(Number(collections.total) / collections.payments) : '—'} />
+            <Kpi label="Busiest day" icon={<CalendarCheck size={18} />}
+              value={collections.days.length ? shortDay([...collections.days].sort((a, b) => Number(b.amount) - Number(a.amount))[0].date) : '—'}
+              sub={collections.days.length ? inr([...collections.days].sort((a, b) => Number(b.amount) - Number(a.amount))[0].amount) : 'no payments in this period'} />
+          </div>
+          <div className="dash-grid">
+            <ChartCard className="span-8" title="Received by day" subtitle="Total fees received each day">
+              <ColumnChart empty="No payments in this period." unit="" color={SERIES[0]}
+                max={Math.max(1, ...collections.days.map((d) => Number(d.amount)))}
+                items={collections.days.map((d) => ({ key: d.date, label: shortDay(d.date), value: Number(d.amount),
+                  tip: `${shortDay(d.date)}\n${inr(d.amount)}\n${d.payments} payment${d.payments === 1 ? '' : 's'}` }))} />
+            </ChartCard>
+            <ChartCard className="span-4" title="By payment mode" subtitle="Share of the amount received">
+              <BarList format={inrShort} empty="No payments in this period."
+                items={collections.modes.map((m) => ({ key: m.mode, name: m.mode, parts: [Number(m.amount)], label: `${pct(m.amount, collections.total)}%`,
+                  tip: `${m.mode}\n${inr(m.amount)} · ${m.payments} payments` }))} />
+            </ChartCard>
+          </div>
+        </>
+      )}
+
       {!loading && tab === 'franchise' && franchise && (
         <>
           <div className="kpi-row">
-            <Kpi label="Branches" icon={<Building2 size={18} />} value={franchise.schools} />
-            <Kpi label="Children" icon={<Users size={18} />} value={franchise.activeStudents.toLocaleString('en-IN')} />
-            <Kpi label="Fees collected" icon={<Wallet size={18} />} value={inr(franchise.feeCollected)}
-              sub={`${pct(franchise.feeCollected, Number(franchise.feeCollected) + Number(franchise.feeOutstanding))}% of due`}>
-              <Meter value={pct(franchise.feeCollected, Number(franchise.feeCollected) + Number(franchise.feeOutstanding))} label="Collected share" />
+            <Kpi label="Branches on target" icon={<Target size={18} />}
+              value={`${franchise.rows.filter((r) => !r.error && onTarget(collectedShare(r.feeCollected, r.feeOutstanding), r.attendancePercent30d) === 'Yes').length} of ${franchise.schools}`}
+              sub={`fees ${collectTarget}% · attendance ${attendTarget}%`} />
+            <Kpi label="Received in period" icon={<Receipt size={18} />} value={inr(franchise.collectedInRange ?? 0)}
+              sub={`${shortDay(franchise.from ?? from)} – ${shortDay(franchise.to ?? to)}`} />
+            <Kpi label="Fees collected this session" icon={<Wallet size={18} />} value={inr(franchise.feeCollected)}
+              sub={`${collectedShare(franchise.feeCollected, franchise.feeOutstanding)}% of due · target ${collectTarget}%`}>
+              <Meter value={collectedShare(franchise.feeCollected, franchise.feeOutstanding)} label="Collected share" />
             </Kpi>
-            <Kpi label="Fees outstanding" icon={<AlertCircle size={18} />} value={<span className="amount-due">{inr(franchise.feeOutstanding)}</span>} />
+            <Kpi label="Fees outstanding" icon={<AlertCircle size={18} />} value={<span className="amount-due">{inr(franchise.feeOutstanding)}</span>}
+              sub={`${franchise.activeStudents.toLocaleString('en-IN')} children · ${franchise.schools} branches`} />
           </div>
           <ChartCard title="Fees by branch" subtitle="Collected and still due"
             legend={<Legend items={[{ name: 'Collected', color: SERIES[0] }, { name: 'Still due', color: SERIES[1] }]} />}>
@@ -376,18 +551,28 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
         </>
       )}
 
-      {!loading && tables.map((t) => (
+      {!loading && shownTables.map((t) => (
         <section key={t.title} className="chart-card">
-          <div className="chart-card-head"><div><h3>{t.title}</h3><p>{t.rows.length} row{t.rows.length === 1 ? '' : 's'} · included in the export</p></div></div>
+          <div className="chart-card-head"><div><h3>{t.title}</h3><p>{t.rows.length} row{t.rows.length === 1 ? '' : 's'} · click a heading to sort · exported in this order</p></div></div>
           {t.rows.length === 0 ? (
             <div className="empty-state"><strong>Nothing to show</strong>No records for this selection.</div>
           ) : (
             <div className="table-wrap">
               <table className="module-table">
-                <thead><tr>{t.head.map((h, j) => <th key={h} className={t.money?.includes(j) || t.num?.includes(j) ? 'num' : ''}>{h}</th>)}</tr></thead>
+                <thead><tr>{t.head.map((h, j) => {
+                  const sort = sorts[t.id];
+                  const on = sort?.col === j;
+                  return (
+                    <th key={h} className={t.money?.includes(j) || t.num?.includes(j) ? 'num' : ''} aria-sort={on ? (sort.desc ? 'descending' : 'ascending') : 'none'}>
+                      <button type="button" className={`th-sort ${on ? 'on' : ''}`} onClick={() => toggleSort(t.id, j)} title={`Sort by ${h}`}>
+                        {h}{on && (sort.desc ? <ArrowDown size={12} aria-hidden /> : <ArrowUp size={12} aria-hidden />)}
+                      </button>
+                    </th>
+                  );
+                })}</tr></thead>
                 <tbody>
                   {t.rows.map((r, i) => (
-                    <tr key={i}>
+                    <tr key={i} className={i >= ROW_LIMIT && !expanded[t.id] ? 'row-more' : undefined}>
                       {r.map((cell, j) => {
                         const isMoney = t.money?.includes(j);
                         const isNum = isMoney || t.num?.includes(j);
@@ -397,6 +582,11 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
                   ))}
                 </tbody>
               </table>
+              {t.rows.length > ROW_LIMIT && (
+                <button type="button" className="link-button table-more" onClick={() => setExpanded((e) => ({ ...e, [t.id]: !e[t.id] }))}>
+                  {expanded[t.id] ? `Show the first ${ROW_LIMIT}` : `Show all ${t.rows.length} rows`}
+                </button>
+              )}
             </div>
           )}
         </section>

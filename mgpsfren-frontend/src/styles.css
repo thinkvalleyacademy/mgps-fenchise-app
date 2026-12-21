@@ -908,6 +908,7 @@ html { -webkit-text-size-adjust: 100%; }
 .cal-key.present { background: var(--good); } .cal-key.absent { background: var(--critical); } .cal-key.leave { background: var(--warning); }
 .progress-card { display: grid; gap: 14px; }
 .progress-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.progress-card-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .grade-badge.lg { min-width: 44px; padding: 6px 10px; font-size: 1.05rem; }
 .rating-list { list-style: none; margin: 0; padding: 0; display: grid; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 .rating-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 12px; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
@@ -1172,3 +1173,22 @@ kbd { font: inherit; font-size: 0.78em; padding: 1px 5px; border: 1px solid var(
   .acct-dl dt { margin-top: 6px; }
   .hide-narrow { display: none; }
 }
+
+/* ---------------------------------------------------------------- Report tables: sort + print (#26) */
+.th-sort { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font: inherit; color: inherit; }
+.th-sort:hover, .th-sort.on { color: var(--accent); }
+.th-sort:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.print-only { display: none; }
+@media print {
+  .print-only { display: block; }
+  .report-print-head { margin-bottom: 8px; }
+  .report-print-head strong { display: block; font-size: 1.1rem; }
+  .report-print-head span { color: #444; font-size: 0.85rem; }
+  .report-picker, .report-toolbar, .page-context, .context-pill, .search-trigger { display: none !important; }
+  .table-wrap { overflow: visible !important; max-height: none !important; }
+  .chart-card { break-inside: avoid-page; }
+  .module-table th, .module-table td { font-size: 9pt; padding: 4px 6px; }
+}
+.module-table tr.row-more { display: none !important; }
+.table-more { display: block; margin: 10px auto 2px; }
+@media print { .module-table tr.row-more { display: table-row !important; } .table-more { display: none; } }

@@ -962,34 +962,54 @@ export type FeeDueRow = {
 };
 export type ClassFeeRow = { classId: string; className: string; students: number; expected: number; collected: number; discounted: number; fines: number; outstanding: number };
 export type FeeReport = {
-  academicYearId?: string | null; academicYearName?: string | null; expected: number; collected: number; discounted: number;
+  academicYearId?: string | null; academicYearName?: string | null; classId?: string | null; expected: number; collected: number; discounted: number;
   fines: number; outstanding: number; studentsWithDues: number; classes: ClassFeeRow[]; dues: FeeDueRow[];
   /** The caller may not see individual children; `dues` is empty. */
   individualsHidden?: boolean;
 };
 export type ClassAttendanceSummary = { classId: string; className: string; students: number; daysMarked: number; present: number; absent: number; leave: number; attendancePercent: number };
-export type StudentAttendanceSummary = { studentId: string; studentName: string; admissionNumber?: string | null; className: string; parentPhone?: string | null; present: number; absent: number; leave: number; attendancePercent: number };
+export type StudentAttendanceSummary = { studentId: string; studentName: string; admissionNumber?: string | null; className: string; parentPhone?: string | null; present: number; absent: number; leave: number; attendancePercent: number;
+  /** Most marked school days in a row absent, and the run still going at the end of the range. */
+  longestAbsentStreak?: number; currentAbsentStreak?: number };
 export type DayAttendance = { date: string; present: number; absent: number; leave: number; attendancePercent: number };
-export type AttendanceReport = { from: string; to: string; threshold: number; overallPercent: number; classes: ClassAttendanceSummary[]; lowAttendance: StudentAttendanceSummary[]; days?: DayAttendance[];
+export type AttendanceReport = { from: string; to: string; classId?: string | null; threshold: number; overallPercent: number; classes: ClassAttendanceSummary[]; lowAttendance: StudentAttendanceSummary[]; days?: DayAttendance[];
   /** The caller may not see individual children; `lowAttendance` is empty. */
-  individualsHidden?: boolean; lowAttendanceCount?: number };
+  individualsHidden?: boolean; lowAttendanceCount?: number;
+  /** Children absent STREAK_DAYS or more marked days in a row. */
+  absentStreaks?: StudentAttendanceSummary[]; absentStreakCount?: number };
 export type FranchiseSchoolRow = {
   schoolId: string; schoolName: string; city?: string | null; status?: string | null; planName?: string | null; activeStudents: number;
   feeCollected: number; feeOutstanding: number; attendancePercent30d?: number | null; error?: string | null;
+  /** Fees received between the report's from and to dates. */
+  collectedInRange?: number | null;
 };
-export type FranchiseReport = { generatedAt: string; schools: number; activeStudents: number; feeCollected: number; feeOutstanding: number; rows: FranchiseSchoolRow[] };
+export type FranchiseReport = { generatedAt: string; schools: number; activeStudents: number; feeCollected: number; feeOutstanding: number; rows: FranchiseSchoolRow[];
+  from?: string; to?: string; collectedInRange?: number };
 
-export async function fetchFeeReport(schoolId: string, academicYearId?: string): Promise<FeeReport> {
+export type PaymentRow = { receiptNumber?: string | null; paidAt: string; mode: string; amount: number; transactionId?: string | null;
+  studentId: string; studentName: string; admissionNumber?: string | null; classId?: string | null; className?: string | null; feeName?: string | null };
+export type CollectionsReport = { from: string; to: string; classId?: string | null; total: number; payments: number; children: number;
+  days: { date: string; amount: number; payments: number }[];
+  modes: { mode: string; amount: number; payments: number }[];
+  classes: { classId?: string | null; className: string; amount: number; payments: number; children: number }[];
+  rows: PaymentRow[]; individualsHidden?: boolean };
+
+export async function fetchCollectionsReport(schoolId: string, from: string, to: string, classId?: string): Promise<CollectionsReport> {
+  return request(`/reports/collections?schoolId=${schoolId}&from=${from}&to=${to}${classId ? `&classId=${classId}` : ''}`);
+}
+
+export async function fetchFeeReport(schoolId: string, academicYearId?: string, classId?: string): Promise<FeeReport> {
   const year = academicYearId ? `&academicYearId=${academicYearId}` : '';
-  return request(`/reports/fees?schoolId=${schoolId}${year}`);
+  const cls = classId ? `&classId=${classId}` : '';
+  return request(`/reports/fees?schoolId=${schoolId}${year}${cls}`);
 }
 
-export async function fetchAttendanceReport(schoolId: string, from: string, to: string, threshold: number): Promise<AttendanceReport> {
-  return request(`/reports/attendance?schoolId=${schoolId}&from=${from}&to=${to}&threshold=${threshold}`);
+export async function fetchAttendanceReport(schoolId: string, from: string, to: string, threshold: number, classId?: string): Promise<AttendanceReport> {
+  return request(`/reports/attendance?schoolId=${schoolId}&from=${from}&to=${to}&threshold=${threshold}${classId ? `&classId=${classId}` : ''}`);
 }
 
-export async function fetchFranchiseReport(): Promise<FranchiseReport> {
-  return request('/reports/franchise');
+export async function fetchFranchiseReport(from?: string, to?: string): Promise<FranchiseReport> {
+  return request(`/reports/franchise${from && to ? `?from=${from}&to=${to}` : ''}`);
 }
 
 // Automatic parent notices

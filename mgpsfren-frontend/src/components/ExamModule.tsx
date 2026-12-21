@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouteTab } from '../routes';
 import { jsPDF } from 'jspdf';
-import { Check, CheckCircle2, Download, FilePlus2, Plus, RotateCcw, Save, ChevronRight, Trophy, Users, Sigma, NotebookPen } from 'lucide-react';
-import { printAccentRgb } from '../theme';
+import { Check, CheckCircle2, Download, FilePlus2, FileSpreadsheet, Plus, RotateCcw, Save, ChevronRight, Trophy, Users, Sigma, NotebookPen } from 'lucide-react';
+import autoTable from 'jspdf-autotable';
+import { printAccentRgb, printTableHeadStyles } from '../theme';
+import { reportCardPdf, type ReportCard } from './reportCard';
 import {
   createExam,
   createExamPaper,
@@ -663,64 +665,56 @@ function ResultsTab({ exam, classId, className, schoolName, students, onError }:
     return ra - rb || studentName(a).localeCompare(studentName(b));
   });
 
-  function printReportCard(student: any) {
-    const doc = new jsPDF();
+  function cardFor(student: any): ReportCard {
     const result = resultByStudent[student.studentId];
     const report = reports[student.studentId];
-    let y = 20;
-    const accent = printAccentRgb();
-    doc.setFontSize(16);
-    doc.setTextColor(...accent);
-    doc.text(schoolName || 'Progress report', 105, y, { align: 'center' });
+    return {
+      schoolName, examName: exam.name, className, studentName: studentName(student), admissionNumber: student.admissionNumber,
+      marksObtained: result?.totalMarksObtained, maxMarks: result?.totalMaxMarks, percentage: result?.percentage,
+      grade: result?.grade, rank: result?.rank, ratings: report?.ratings, remarks: report?.overallRemarks
+    };
+  }
+
+  function printReportCard(student: any) {
+    reportCardPdf(cardFor(student));
+  }
+
+  /** The whole class in one file: one row per child, plus every report card for the PDF. */
+  function resultTable() {
+    const skills = [...new Set(rows.flatMap((s) => reports[s.studentId]?.ratings.map((r) => r.skillArea) ?? []))];
+    const head = ['Rank', 'Child', 'Adm. no', 'Marks', 'Out of', 'Percentage', 'Grade', ...skills, 'Remarks'];
+    const body = rows.map((s) => {
+      const r = resultByStudent[s.studentId];
+      const rep = reports[s.studentId];
+      const has = r && r.totalMaxMarks;
+      return [has ? r.rank ?? '' : '', studentName(s), s.admissionNumber ?? '', has ? r.totalMarksObtained ?? 0 : '', has ? r.totalMaxMarks : '',
+        has ? r.percentage ?? '' : '', r?.grade ?? '', ...skills.map((k) => rep?.ratings.find((x) => x.skillArea === k)?.rating ?? ''), rep?.overallRemarks ?? ''];
+    });
+    return { head, body };
+  }
+
+  const fileBase = `${className}_${exam.name}_results`.replace(/\s+/g, '_').replace(/[^\w-]/g, '');
+
+  function exportResultsCsv() {
+    const { head, body } = resultTable();
+    const cell = (v: unknown) => { const t = String(v ?? ''); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+    const csv = '\ufeff' + [head, ...body].map((r) => r.map(cell).join(',')).join('\n');
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a'); a.href = url; a.download = `${fileBase}.csv`; a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function exportResultsPdf() {
+    const { head, body } = resultTable();
+    const doc = new jsPDF({ orientation: 'landscape' });
+    doc.setFontSize(15);
+    doc.setTextColor(...printAccentRgb());
+    doc.text(`${schoolName ?? ''} · ${exam.name} · ${className}`.replace(/^ · /, ''), 14, 16);
     doc.setTextColor(0, 0, 0);
-    doc.setDrawColor(...accent);
-    doc.setLineWidth(0.8);
-    doc.line(20, y + 3, 190, y + 3);
-    doc.setLineWidth(0.2);
-    doc.setDrawColor(0, 0, 0);
-    y += 10;
-    doc.setFontSize(12);
-    doc.text(`${exam.name} · ${className}`, 105, y, { align: 'center' });
-    y += 14;
-    doc.setFontSize(11);
-    doc.text(`Student: ${studentName(student)}`, 20, y);
-    if (student.admissionNumber) doc.text(`Admission no: ${student.admissionNumber}`, 120, y);
-    y += 12;
-
-    if (result && result.totalMaxMarks) {
-      doc.setFontSize(12);
-      doc.text('Marks', 20, y); y += 7;
-      doc.setFontSize(11);
-      doc.text(`Total: ${result.totalMarksObtained ?? 0} / ${result.totalMaxMarks}   Percentage: ${result.percentage ?? 0}%   Grade: ${result.grade ?? '-'}`, 20, y);
-      y += 12;
-    }
-
-    if (report && report.ratings.length > 0) {
-      doc.setFontSize(12);
-      doc.text('Skill areas', 20, y); y += 7;
-      doc.setFontSize(11);
-      report.ratings.forEach((r) => {
-        doc.text(r.skillArea, 24, y);
-        doc.text(r.rating, 130, y);
-        y += 7;
-      });
-      y += 5;
-    }
-
-    if (report?.overallRemarks) {
-      doc.setFontSize(12);
-      doc.text("Teacher's remarks", 20, y); y += 7;
-      doc.setFontSize(11);
-      const lines = doc.splitTextToSize(report.overallRemarks, 170);
-      doc.text(lines, 20, y);
-      y += lines.length * 6 + 6;
-    }
-
-    y = Math.max(y + 20, 250);
-    doc.text('Class teacher', 30, y);
-    doc.text('Principal', 120, y);
-    doc.text('Parent', 175, y, { align: 'right' });
-    doc.save(`${studentName(student).replace(/\s+/g, '_')}_${exam.name.replace(/\s+/g, '_')}.pdf`);
+    doc.setFontSize(10);
+    doc.text(`${students.length} children · class average ${avg == null ? '-' : `${avg}%`} · printed ${new Date().toLocaleDateString('en-IN')}`, 14, 23);
+    autoTable(doc, { startY: 28, head: [head], body: body.map((r) => r.map(String)), styles: { fontSize: 8 }, headStyles: printTableHeadStyles(), columnStyles: { [head.length - 1]: { cellWidth: 70 } } });
+    doc.save(`${fileBase}.pdf`);
   }
 
   return (
@@ -748,7 +742,12 @@ function ResultsTab({ exam, classId, className, schoolName, students, onError }:
         </ChartCard>
 
         <section className="chart-card span-8">
-          <div className="chart-card-head"><div><h3>Results</h3><p>Ranked by percentage · download each child’s report card</p></div></div>
+          <div className="chart-card-head"><div><h3>Results</h3><p>Ranked by percentage · download each child’s report card</p></div>
+            <div className="report-export">
+              <button type="button" className="secondary small" disabled={!loaded} onClick={exportResultsCsv}><FileSpreadsheet size={14} aria-hidden /> Excel (CSV)</button>
+              <button type="button" className="secondary small" disabled={!loaded} onClick={exportResultsPdf}><Download size={14} aria-hidden /> Class PDF</button>
+            </div>
+          </div>
           <div className="table-wrap">
             <table className="module-table">
               <thead><tr><th className="num">#</th><th>Child</th><th className="num">Marks</th><th>Percentage</th><th>Grade</th><th>Report</th><th></th></tr></thead>
