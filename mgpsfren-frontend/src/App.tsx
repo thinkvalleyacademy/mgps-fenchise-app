@@ -892,7 +892,7 @@ export default function App() {
                       </button>
                     )}
                     </>}
-                    <button type="button" className="secondary" onClick={() => setSchoolView('list')}>
+                    <button type="button" className="secondary" onClick={() => navigate(pathFor('School Management'))}>
                       Back to List
                     </button>
                   </div>

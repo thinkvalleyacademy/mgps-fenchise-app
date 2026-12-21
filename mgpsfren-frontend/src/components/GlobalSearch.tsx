@@ -8,6 +8,7 @@ type Hit = { key: string; kind: 'Screen' | 'Child' | 'Staff' | 'Branch'; title: 
 
 const ICON = { Screen: LayoutGrid, Child: GraduationCap, Staff: UserRound, Branch: Building2 } as const;
 const PER_GROUP = 6;
+const GROUP = { Screen: 'Screens', Child: 'Children', Staff: 'Staff', Branch: 'Branches' } as const;
 
 /**
  * One search box for the whole app (Ctrl/⌘ K): screens this login has, and — where the login
@@ -126,7 +127,7 @@ function SearchDialog({ modules, describe, schoolId, schools, onClose }: {
             const showHead = i === 0 || hits[i - 1].kind !== h.kind;
             return (
               <li key={h.key} role="presentation">
-                {showHead && <p className="gsearch-group">{h.kind === 'Child' ? 'Children' : h.kind === 'Staff' ? 'Staff' : h.kind + 's'}</p>}
+                {showHead && <p className="gsearch-group">{GROUP[h.kind]}</p>}
                 <button type="button" id={`gs-${i}`} role="option" aria-selected={i === active}
                   className={`gsearch-item ${i === active ? 'active' : ''}`} onMouseEnter={() => setActive(i)} onClick={() => go(h)}>
                   <Icon size={17} aria-hidden />
