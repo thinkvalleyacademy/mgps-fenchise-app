@@ -152,8 +152,9 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
       .then((list) => setClasses(list.map((c: any) => ({ id: c.classId ?? c.id, name: c.name ?? c.className })).filter((c) => c.id)
         .sort((a, b) => byClassName({ className: a.name }, { className: b.name }))))
       .catch(() => setClasses([]));
-    const now = new Date();
-    calendarApi.range(targetSchool, isoDate(new Date(now.getFullYear() - 1, now.getMonth(), 1)), isoDate(new Date(now.getFullYear() + 1, now.getMonth(), 1)))
+    // The calendar answers at most about a year at a time: enough for this term and the one before.
+    const now = Date.now();
+    calendarApi.range(targetSchool, isoDate(new Date(now - 300 * 86400000)), isoDate(new Date(now + 60 * 86400000)))
       .then((v) => setTerms(v.events.filter((e) => e.kind === 'TERM').map((e) => ({ title: e.title, startDate: e.startDate, endDate: e.endDate }))))
       .catch(() => setTerms([]));
   }, [targetSchool]);
