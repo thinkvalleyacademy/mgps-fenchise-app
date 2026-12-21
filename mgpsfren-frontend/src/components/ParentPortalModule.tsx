@@ -10,6 +10,7 @@ import {
   type PortalAttendance,
   type PortalProgress
 } from '../api';
+import { ATT, timeLabel } from './attendance/status';
 import { Kpi, Meter, StatusIcon, STATUS_LABEL, attendanceStatus, inr, pct } from './ui/charts';
 import { initials } from './AppNav';
 import { ErrorState, SkeletonRows } from './ui/States';
@@ -41,11 +42,7 @@ function shiftMonth(month: string, n: number): string {
 const monthLabel = (month: string) => new Date(`${month}-01T00:00:00`).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
 const nameInitials = (name: string) => { const p = name.trim().split(/\s+/); return initials(p[0], p.length > 1 ? p[p.length - 1] : ''); };
 
-const DAY_STATUS = {
-  PRESENT: { label: 'Present', short: 'P', icon: Check, cls: 'present' },
-  ABSENT: { label: 'Absent', short: 'A', icon: X, cls: 'absent' },
-  LEAVE: { label: 'Leave', short: 'L', icon: Clock, cls: 'leave' }
-} as const;
+const DAY_STATUS = ATT;
 
 /** A parent's view of one child: attendance calendar, fees, and progress reports. */
 export default function ParentPortalModule({ schoolName }: { schoolName?: string } = {}) {
@@ -112,7 +109,8 @@ export default function ParentPortalModule({ schoolName }: { schoolName?: string
     balance: t.balance + Number(f.outstandingBalance ?? 0)
   }), { due: 0, paid: 0, balance: 0 });
   const latest = (progress ?? []).find((p) => p.marksObtained != null && p.maxMarks) ?? (progress ?? [])[0];
-  const marked = attendance ? attendance.presentDays + attendance.absentDays + attendance.leaveDays : 0;
+  const marked = attendance ? attendance.presentDays + attendance.absentDays + attendance.leaveDays + (attendance.lateDays ?? 0) + (attendance.halfDays ?? 0) : 0;
+  const attended = attendance ? attendance.presentDays + (attendance.lateDays ?? 0) + (attendance.halfDays ?? 0) : 0;
   const attSt = marked ? attendanceStatus(attendance!.attendancePercent) : undefined;
 
   return (
@@ -142,7 +140,7 @@ export default function ParentPortalModule({ schoolName }: { schoolName?: string
         <Kpi label={`Attendance · ${monthLabel(month).split(' ')[0]}`} icon={<CalendarCheck size={18} />}
           loading={loadingAtt || (!attendance && !error)}
           value={marked ? `${attendance!.attendancePercent}%` : '—'}
-          sub={attSt ? <span className="status-inline"><StatusIcon status={attSt} size={14} /> {STATUS_LABEL[attSt]} · {attendance!.presentDays} of {marked} days</span> : 'Not marked yet'}>
+          sub={attSt ? <span className="status-inline"><StatusIcon status={attSt} size={14} /> {STATUS_LABEL[attSt]} · {attended} of {marked} days</span> : 'Not marked yet'}>
           {attSt && <Meter value={attendance!.attendancePercent} status={attSt} label="Attendance" />}
         </Kpi>
         <Kpi label="Fees" icon={<Wallet size={18} />} loading={fees === null && !feesFailed}
@@ -182,15 +180,17 @@ export default function ParentPortalModule({ schoolName }: { schoolName?: string
                 <span><i className="cal-key present" />Present {attendance.presentDays}</span>
                 <span><i className="cal-key absent" />Absent {attendance.absentDays}</span>
                 <span><i className="cal-key leave" />Leave {attendance.leaveDays}</span>
+                {(attendance.lateDays ?? 0) > 0 && <span><i className="cal-key late" />Late {attendance.lateDays}</span>}
+                {(attendance.halfDays ?? 0) > 0 && <span><i className="cal-key halfday" />Half day {attendance.halfDays}</span>}
                 <span><i className="cal-key closed" />School closed</span>
               </div>
               <ClosedList closedDays={attendance.closedDays ?? []} />
-              {attendance.days.some((d) => d.remarks) && (
+              {attendance.days.some((d) => d.remarks || d.reason || d.arrivedAt) && (
                 <div className="list-rows" style={{ marginTop: 12 }}>
-                  {attendance.days.filter((d) => d.remarks).map((d) => (
+                  {attendance.days.filter((d) => d.remarks || d.reason || d.arrivedAt).map((d) => (
                     <div key={d.date}>
-                      <span>{new Date(`${d.date}T00:00:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })} · {DAY_STATUS[d.status]?.label}</span>
-                      <span className="muted">{d.remarks}</span>
+                      <span>{new Date(`${d.date}T00:00:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })} · {DAY_STATUS[d.status]?.label}{d.arrivedAt ? ` at ${timeLabel(d.arrivedAt)}` : ''}</span>
+                      <span className="muted">{[d.reason, d.remarks].filter(Boolean).join(' · ')}</span>
                     </div>
                   ))}
                 </div>

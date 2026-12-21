@@ -89,19 +89,22 @@ public class ParentPortalService {
         List<StudentAttendance> records = attendanceRepository.findByStudentIdAndAttendanceDateBetween(studentId, start, end);
         List<PortalAttendanceDay> days = records.stream()
             .sorted(Comparator.comparing(StudentAttendance::getAttendanceDate))
-            .map(r -> new PortalAttendanceDay(r.getAttendanceDate(), r.getStatus(), r.getRemarks()))
+            .map(r -> new PortalAttendanceDay(r.getAttendanceDate(), r.getStatus(), r.getRemarks(),
+                com.mgps.student.attendance.AttendanceRules.reasonLabel(r.getAbsenceReason()), r.getArrivedAt()))
             .collect(Collectors.toList());
         long present = records.stream().filter(r -> r.getStatus() == AttendanceStatus.PRESENT).count();
         long absent = records.stream().filter(r -> r.getStatus() == AttendanceStatus.ABSENT).count();
         long leave = records.stream().filter(r -> r.getStatus() == AttendanceStatus.LEAVE).count();
-        double percent = records.isEmpty() ? 0.0 : Math.round(present * 1000.0 / records.size()) / 10.0;
+        long late = records.stream().filter(r -> r.getStatus() == AttendanceStatus.LATE).count();
+        long halfDay = records.stream().filter(r -> r.getStatus() == AttendanceStatus.HALF_DAY).count();
+        double percent = com.mgps.student.attendance.AttendanceRules.percent(records.stream().map(StudentAttendance::getStatus).toList());
         UUID schoolId = studentRepository.findById(studentId).map(com.mgps.student.entity.Student::getSchoolId).orElse(null);
         List<PortalClosedDay> closed = calendar == null || schoolId == null ? List.of()
             // Closed days are known ahead, so cover the rest of the month even when attendance stops at today.
             : calendar.closedDays(schoolId, start, end.withDayOfMonth(end.lengthOfMonth())).values().stream()
                 .map(d -> new PortalClosedDay(d.date(), d.reason(), d.kind() == null ? "WEEKLY_OFF" : d.kind().name()))
                 .toList();
-        return new PortalAttendance(start, end, (int) present, (int) absent, (int) leave, percent, days, closed);
+        return new PortalAttendance(start, end, (int) present, (int) absent, (int) leave, (int) late, (int) halfDay, percent, days, closed);
     }
 
     public List<StudentFeeDTO> fees(UUID studentId) {
@@ -146,11 +149,11 @@ public class ParentPortalService {
         return student;
     }
 
-    public record PortalAttendanceDay(LocalDate date, AttendanceStatus status, String remarks) {
+    public record PortalAttendanceDay(LocalDate date, AttendanceStatus status, String remarks, String reason, java.time.LocalTime arrivedAt) {
     }
 
     public record PortalAttendance(LocalDate from, LocalDate to, int presentDays, int absentDays, int leaveDays,
-                                   double attendancePercent, List<PortalAttendanceDay> days,
+                                   int lateDays, int halfDays, double attendancePercent, List<PortalAttendanceDay> days,
                                    List<PortalClosedDay> closedDays) {
     }
 

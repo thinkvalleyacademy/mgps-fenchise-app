@@ -54,6 +54,20 @@ public class StudentService {
     @org.springframework.beans.factory.annotation.Autowired(required = false)
     private com.mgps.access.AccessScopeService accessScope;
 
+    /** Edit window, who marked, change log and parent notices (#71). Optional for unit tests. */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.student.attendance.AttendanceTracker attendanceTracker;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.student.attendance.AttendanceChangeRepository attendanceChanges;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.alerts.ParentAlertService parentAlerts;
+
+    public void setAttendanceTracker(com.mgps.student.attendance.AttendanceTracker tracker) {
+        this.attendanceTracker = tracker;
+    }
+
     private void assertClassInScope(UUID classId) {
         if (accessScope != null && classId != null) {
             accessScope.assertClassAccessible(classId);
@@ -400,15 +414,39 @@ public class StudentService {
 
     public StudentAttendanceResponse markAttendance(UUID studentId, StudentAttendanceRequest request) {
         Student student = getStudentEntity(studentId);
-        LocalDate attendanceDate = request.getAttendanceDate() != null ? request.getAttendanceDate() : LocalDate.now();
+        LocalDate attendanceDate = request.getAttendanceDate() != null ? request.getAttendanceDate() : today();
+        if (attendanceTracker != null) {
+            attendanceTracker.assertRegisterOpen(attendanceDate);
+        } else if (attendanceDate.isAfter(LocalDate.now())) {
+            throw new com.mgps.common.exception.BusinessLogicException("Attendance cannot be marked for a future date");
+        }
         if (calendar != null) {
             calendar.assertOpen(student.getSchoolId(), attendanceDate, "Attendance isn't taken on closed days.");
         }
-        StudentAttendance attendance = attendanceRepository.findByStudentIdAndAttendanceDate(studentId, attendanceDate)
-            .orElseGet(() -> new StudentAttendance(UUID.randomUUID(), studentId, attendanceDate, request.getStatus(), request.getRemarks(), null, null));
-        attendance.setStatus(request.getStatus());
-        attendance.setRemarks(request.getRemarks());
-        return mapAttendance(attendanceRepository.save(attendance));
+        com.mgps.student.attendance.AttendanceRules.Mark mark = com.mgps.student.attendance.AttendanceRules.normalise(
+            request.getStatus(), request.getAbsenceReason(), request.getArrivedAt(), request.getRemarks());
+        java.util.Optional<StudentAttendance> found = attendanceRepository.findByStudentIdAndAttendanceDate(studentId, attendanceDate);
+        StudentAttendance attendance = found.orElseGet(() -> new StudentAttendance(UUID.randomUUID(), studentId, attendanceDate, mark.status(), null, null, null));
+        applyMark(student.getSchoolId(), attendance, found.isEmpty(), mark);
+        StudentAttendanceResponse saved = mapAttendance(attendanceRepository.save(attendance));
+        if (attendanceTracker != null) attendanceTracker.afterSave(student.getSchoolId(), attendanceDate, List.of(studentId));
+        return saved;
+    }
+
+    private LocalDate today() {
+        return attendanceTracker != null ? attendanceTracker.today() : LocalDate.now();
+    }
+
+    /** Applies a teacher's mark; with the tracker the change log and "marked by" are kept too. */
+    private void applyMark(UUID schoolId, StudentAttendance record, boolean isNew, com.mgps.student.attendance.AttendanceRules.Mark mark) {
+        if (attendanceTracker != null) {
+            attendanceTracker.apply(schoolId, record, isNew, mark, null, false, attendanceTracker.me(), attendanceTracker.myName());
+        } else {
+            record.setStatus(mark.status());
+            record.setAbsenceReason(mark.reason());
+            record.setArrivedAt(mark.arrivedAt());
+            record.setRemarks(mark.remarks());
+        }
     }
 
     /**
@@ -451,6 +489,9 @@ public class StudentService {
             academicSectionRepository.findAllById(sectionIds)
                 .forEach(section -> sectionNames.put(section.getId(), section.getName()));
         }
+        java.util.Set<UUID> changedIds = attendanceChanges == null || students.isEmpty() ? java.util.Set.of()
+            : attendanceChanges.findByStudentIdInAndAttendanceDate(students.stream().map(Student::getId).toList(), attendanceDate).stream()
+                .map(com.mgps.student.attendance.AttendanceChange::getStudentId).collect(Collectors.toSet());
         List<ClassAttendanceRow> rows = new java.util.ArrayList<>();
         for (Student student : students) {
             ClassAttendanceRow row = new ClassAttendanceRow();
@@ -462,6 +503,15 @@ public class StudentService {
             if (record != null) {
                 row.setStatus(record.getStatus());
                 row.setRemarks(record.getRemarks());
+                row.setAbsenceReason(record.getAbsenceReason());
+                row.setArrivedAt(record.getArrivedAt());
+                row.setMarkedByName(record.getMarkedByName());
+                row.setMarkedAt(record.getUpdatedAt());
+                row.setParentContactedAt(record.getParentContactedAt());
+                row.setChanged(changedIds.contains(student.getId()));
+                if (parentAlerts != null && (record.getStatus() == AttendanceStatus.ABSENT || record.getStatus() == AttendanceStatus.LATE)) {
+                    row.setParentNotified(parentAlerts.noticeSent(student.getId(), attendanceDate, record.getStatus()));
+                }
             }
             rows.add(row);
         }
@@ -470,6 +520,12 @@ public class StudentService {
         sheet.setAbsentCount((int) rows.stream().filter(r -> r.getStatus() == AttendanceStatus.ABSENT).count());
         sheet.setLeaveCount((int) rows.stream().filter(r -> r.getStatus() == AttendanceStatus.LEAVE).count());
         sheet.setUnmarkedCount((int) rows.stream().filter(r -> r.getStatus() == null).count());
+        sheet.setLateCount((int) rows.stream().filter(r -> r.getStatus() == AttendanceStatus.LATE).count());
+        sheet.setHalfDayCount((int) rows.stream().filter(r -> r.getStatus() == AttendanceStatus.HALF_DAY).count());
+        sheet.setEditableUntil(com.mgps.student.attendance.AttendanceRules.editableUntil(attendanceDate));
+        sheet.setEditable(com.mgps.student.attendance.AttendanceRules.withinWindow(attendanceDate, today()));
+        sheet.setCanCorrect(attendanceTracker != null && attendanceTracker.isLead());
+        sheet.setNoticeTime(com.mgps.alerts.ParentAlertService.DAILY_RUN.toString());
         return sheet;
     }
 
@@ -484,8 +540,10 @@ public class StudentService {
         }
         tenantGuard.assertSchoolAccessible(request.getSchoolId());
         assertClassInScope(request.getClassId());
-        LocalDate attendanceDate = request.getAttendanceDate() != null ? request.getAttendanceDate() : LocalDate.now();
-        if (attendanceDate.isAfter(LocalDate.now())) {
+        LocalDate attendanceDate = request.getAttendanceDate() != null ? request.getAttendanceDate() : today();
+        if (attendanceTracker != null) {
+            attendanceTracker.assertRegisterOpen(attendanceDate);
+        } else if (attendanceDate.isAfter(LocalDate.now())) {
             throw new com.mgps.common.exception.BusinessLogicException("Attendance cannot be marked for a future date");
         }
         if (calendar != null) {
@@ -511,16 +569,22 @@ public class StudentService {
             if (!classStudentIds.contains(entry.getStudentId())) {
                 throw new com.mgps.common.exception.BusinessLogicException("Student " + entry.getStudentId() + " is not in this class");
             }
+            com.mgps.student.attendance.AttendanceRules.Mark mark = com.mgps.student.attendance.AttendanceRules.normalise(
+                entry.getStatus(), entry.getAbsenceReason(), entry.getArrivedAt(), entry.getRemarks());
             StudentAttendance record = existing.get(entry.getStudentId());
-            if (record == null) {
-                record = new StudentAttendance(UUID.randomUUID(), entry.getStudentId(), attendanceDate,
-                    entry.getStatus(), entry.getRemarks(), null, null);
+            boolean isNew = record == null;
+            if (isNew) {
+                record = new StudentAttendance(UUID.randomUUID(), entry.getStudentId(), attendanceDate, mark.status(), null, null, null);
             }
-            record.setStatus(entry.getStatus());
-            record.setRemarks(entry.getRemarks());
+            applyMark(request.getSchoolId(), record, isNew, mark);
             toSave.add(record);
         }
         attendanceRepository.saveAll(toSave);
+        if (attendanceTracker != null) {
+            attendanceTracker.afterSave(request.getSchoolId(), attendanceDate, toSave.stream()
+                .filter(r -> r.getStatus() == AttendanceStatus.ABSENT || r.getStatus() == AttendanceStatus.LATE)
+                .map(StudentAttendance::getStudentId).toList());
+        }
         return getClassAttendance(request.getSchoolId(), request.getClassId(), attendanceDate);
     }
 
@@ -537,8 +601,9 @@ public class StudentService {
         summary.setPresentDays((int) records.stream().filter(r -> r.getStatus() == AttendanceStatus.PRESENT).count());
         summary.setAbsentDays((int) records.stream().filter(r -> r.getStatus() == AttendanceStatus.ABSENT).count());
         summary.setLeaveDays((int) records.stream().filter(r -> r.getStatus() == AttendanceStatus.LEAVE).count());
-        summary.setAttendancePercentage(summary.getTotalDays() == 0 ? 0.0 :
-            (summary.getPresentDays() * 100.0) / summary.getTotalDays());
+        // Late counts as a full day and half day as half (see AttendanceRules).
+        summary.setAttendancePercentage(com.mgps.student.attendance.AttendanceRules.percent(
+            records.stream().map(StudentAttendance::getStatus).toList()));
         return summary;
     }
 

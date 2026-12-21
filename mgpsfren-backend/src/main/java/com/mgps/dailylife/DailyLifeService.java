@@ -439,7 +439,7 @@ public class DailyLifeService {
         List<Student> kids = activeStudents(schoolId).stream().filter(s -> classId == null || classId.equals(s.getClassId())).toList();
         Map<UUID, AttendanceStatus> marks = attendanceOn(kids.stream().map(Student::getId).toList(), day);
         Set<UUID> gone = logs.stream().map(PickupLog::getStudentId).collect(Collectors.toSet());
-        List<Student> present = kids.stream().filter(s -> marks.get(s.getId()) == AttendanceStatus.PRESENT).toList();
+        List<Student> present = kids.stream().filter(s -> com.mgps.student.attendance.AttendanceRules.cameToSchool(marks.get(s.getId()))).toList();
         List<Student> waiting = present.stream().filter(s -> !gone.contains(s.getId()))
             .sorted(Comparator.comparing(this::name, String.CASE_INSENSITIVE_ORDER)).toList();
         return new GateDay(day, present.size(), gone.size(), (int) logs.stream().filter(l -> !l.isAuthorised()).count(),

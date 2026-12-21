@@ -1,5 +1,9 @@
 package com.mgps.alerts;
 
+import com.mgps.student.attendance.AttendanceRules;
+import java.time.LocalDateTime;
+import java.util.Collection;
+
 import com.mgps.academic.entity.AcademicYear;
 import com.mgps.academic.repository.AcademicYearRepository;
 import com.mgps.access.ParentStudentLink;
@@ -49,6 +53,9 @@ public class ParentAlertService {
 
     private static final Set<StudentStatus> CURRENT = EnumSet.of(StudentStatus.ADMITTED, StudentStatus.ACTIVE);
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH);
+    private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("h:mm a", Locale.ENGLISH);
+    /** When the daily run sends absence notices (alerts.cron default, IST). */
+    public static final java.time.LocalTime DAILY_RUN = java.time.LocalTime.of(11, 0);
 
     private final StudentRepository studentRepository;
     private final StudentAttendanceRepository attendanceRepository;
@@ -100,20 +107,66 @@ public class ParentAlertService {
 
     private void sendAbsenceNotices(UUID schoolId, LocalDate today, Map<UUID, Student> students,
                                     Map<UUID, Set<UUID>> parents, Counter counter) {
-        List<StudentAttendance> absences = attendanceRepository
-            .findByStudentIdInAndAttendanceDate(students.keySet(), today).stream()
-            .filter(a -> a.getStatus() == AttendanceStatus.ABSENT)
-            .toList();
-        for (StudentAttendance absence : absences) {
-            Student child = students.get(absence.getStudentId());
-            String key = "ABSENT:" + child.getId() + ":" + today;
-            String body = firstName(child) + " was marked absent today (" + today.format(DAY) + ")."
-                + (absence.getRemarks() != null && !absence.getRemarks().isBlank() ? " Teacher's note: " + absence.getRemarks().trim() + "." : "")
-                + " If this is a mistake or your child is unwell, please let the school know.";
-            if (send(schoolId, key, child, parents, "Absent today: " + fullName(child), body, CATEGORY_ATTENDANCE, LINK_ATTENDANCE, counter)) {
+        List<StudentAttendance> marks = attendanceRepository
+            .findByStudentIdInAndAttendanceDate(students.keySet(), today);
+        for (StudentAttendance mark : marks) {
+            if (sendDayNotice(schoolId, today, students.get(mark.getStudentId()), mark, parents, counter)) {
                 counter.absence++;
             }
         }
+    }
+
+    /** The absence (or late arrival) notice for one child's mark; false when not needed or already sent. */
+    private boolean sendDayNotice(UUID schoolId, LocalDate day, Student child, StudentAttendance mark,
+                                  Map<UUID, Set<UUID>> parents, Counter counter) {
+        if (child == null) {
+            return false;
+        }
+        String note = mark.getRemarks() != null && !mark.getRemarks().isBlank() ? " Teacher's note: " + mark.getRemarks().trim() + "." : "";
+        if (mark.getStatus() == AttendanceStatus.ABSENT) {
+            String reason = AttendanceRules.reasonLabel(mark.getAbsenceReason());
+            String body = firstName(child) + " was marked absent today (" + day.format(DAY) + ")."
+                + (reason != null && !"NOT_INFORMED".equals(mark.getAbsenceReason()) ? " Reason noted: " + reason + "." : "")
+                + note + " If this is a mistake or your child is unwell, please let the school know.";
+            return send(schoolId, "ABSENT:" + child.getId() + ":" + day, child, parents, "Absent today: " + fullName(child),
+                body, CATEGORY_ATTENDANCE, LINK_ATTENDANCE, counter);
+        }
+        if (mark.getStatus() == AttendanceStatus.LATE) {
+            String at = mark.getArrivedAt() == null ? "" : " at " + mark.getArrivedAt().format(TIME);
+            String body = firstName(child) + " arrived late today (" + day.format(DAY) + ")" + at + "." + note;
+            return send(schoolId, "LATE:" + child.getId() + ":" + day, child, parents, "Late today: " + fullName(child),
+                body, CATEGORY_ATTENDANCE, LINK_ATTENDANCE, counter);
+        }
+        return false;
+    }
+
+    /**
+     * Sends today's absence and late notices for these children straight away when the register is
+     * saved after the daily run ({@link #DAILY_RUN}); before then the daily run sends them, which leaves
+     * the teacher time to correct a wrong mark. Returns how many notices went out.
+     */
+    public int notifyNow(UUID schoolId, LocalDate day, Collection<UUID> studentIds, LocalDateTime now) {
+        if (!properties.absence() || studentIds.isEmpty() || !day.equals(now.toLocalDate()) || now.toLocalTime().isBefore(DAILY_RUN)) {
+            return 0;
+        }
+        Map<UUID, Student> byId = studentRepository.findAllById(studentIds).stream()
+            .filter(s -> s.getStatus() == null || CURRENT.contains(s.getStatus()))
+            .collect(Collectors.toMap(Student::getId, Function.identity()));
+        Map<UUID, Set<UUID>> parents = linkRepository.findByStudentIdIn(byId.keySet()).stream()
+            .collect(Collectors.groupingBy(ParentStudentLink::getStudentId,
+                Collectors.mapping(ParentStudentLink::getParentUserId, Collectors.toCollection(LinkedHashSet::new))));
+        Counter counter = new Counter();
+        int sent = 0;
+        for (StudentAttendance mark : attendanceRepository.findByStudentIdInAndAttendanceDate(byId.keySet(), day)) {
+            if (sendDayNotice(schoolId, day, byId.get(mark.getStudentId()), mark, parents, counter)) sent++;
+        }
+        return sent;
+    }
+
+    /** Whether parents of this child have already had today's notice about this mark. */
+    public boolean noticeSent(UUID studentId, LocalDate day, AttendanceStatus status) {
+        String prefix = status == AttendanceStatus.ABSENT ? "ABSENT:" : status == AttendanceStatus.LATE ? "LATE:" : null;
+        return prefix != null && alertLogRepository.existsById(prefix + studentId + ":" + day);
     }
 
     private void sendFeeNotices(UUID schoolId, LocalDate today, Map<UUID, Student> students,
