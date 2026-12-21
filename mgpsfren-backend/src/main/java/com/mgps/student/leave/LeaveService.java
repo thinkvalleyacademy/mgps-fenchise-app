@@ -118,6 +118,8 @@ public class LeaveService {
         LeaveRules.checkDates(req.fromDate(), req.toDate(), today);
         String reason = LeaveRules.reason(req.reason());
         String note = LeaveRules.note(req.note(), "OTHER".equals(reason));
+        boolean hasFile = req.attachment() != null && req.attachment().dataUrl() != null && !req.attachment().dataUrl().isBlank();
+        if (hasFile) checkFileType(req.attachment().dataUrl());
         int days = schoolDays(s.getSchoolId(), req.fromDate(), req.toDate());
         if (days == 0) throw new BusinessLogicException("The school is closed on " + (req.fromDate().equals(req.toDate()) ? "that day" : "all those days") + ", so no leave is needed");
         if (!requests.overlapping(studentId, req.fromDate(), req.toDate()).isEmpty()) {
@@ -126,7 +128,7 @@ public class LeaveService {
         UUID me = scope.currentUserId();
         LeaveRequest r = new LeaveRequest(s.getSchoolId(), studentId, s.getClassId(), me, tracker.myName(), LeaveRequest.LEAVE,
             req.fromDate(), req.toDate(), reason, note, LocalDateTime.now(AttendanceTracker.ZONE));
-        if (req.attachment() != null && req.attachment().dataUrl() != null && !req.attachment().dataUrl().isBlank()) {
+        if (hasFile) {
             r.attach(store(s.getSchoolId(), req.attachment()), cleanName(req.attachment().name()));
         }
         requests.save(r);
@@ -316,11 +318,15 @@ public class LeaveService {
         return n;
     }
 
-    private String store(UUID schoolId, Attachment a) {
-        String dataUrl = a.dataUrl();
+    private static void checkFileType(String dataUrl) {
         int comma = dataUrl.indexOf(',');
         String mime = dataUrl.startsWith("data:") && comma > 5 ? dataUrl.substring(5, comma).split(";")[0] : "";
         if (!FILE_TYPES.contains(mime)) throw new BusinessLogicException("Attach a photo (JPG, PNG) or a PDF");
+    }
+
+    private String store(UUID schoolId, Attachment a) {
+        String dataUrl = a.dataUrl();
+        checkFileType(dataUrl);
         if (files == null) throw new BusinessLogicException("File storage is not available");
         return files.storeDataUrl(schoolId, FILE_CATEGORY, dataUrl);
     }
