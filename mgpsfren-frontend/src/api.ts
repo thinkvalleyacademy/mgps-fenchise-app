@@ -757,7 +757,7 @@ export type StaffRecordDetails = {
 export type StaffRecord = {
   staffId: string;
   details?: StaffRecordDetails | null;
-  login?: { userId: string; email: string; roles: string[] } | null;
+  login?: { userId: string; email: string; name?: string; roles: string[]; linked: boolean } | null;
   classes: { classId: string; className: string }[];
   subjects: { subjectId: string; name: string; className?: string }[];
   canAssignClasses: boolean;
@@ -767,7 +767,7 @@ export type StaffDocumentView = { documentId: string; documentType: string; file
 export async function fetchStaffRecord(staffId: string): Promise<StaffRecord> {
   return request(`/staff/${staffId}/record`);
 }
-export async function saveStaffRecord(staffId: string, body: { details?: StaffRecordDetails; subjectIds?: string[]; classIds?: string[] }): Promise<StaffRecord> {
+export async function saveStaffRecord(staffId: string, body: { details?: StaffRecordDetails; subjectIds?: string[]; classIds?: string[]; userId?: string; unlinkLogin?: boolean }): Promise<StaffRecord> {
   return request(`/staff/${staffId}/record`, { method: 'PUT', body: JSON.stringify(body) });
 }
 export async function fetchStaffDocuments(staffId: string): Promise<StaffDocumentView[]> {

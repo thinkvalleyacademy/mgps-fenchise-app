@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { FileText, Trash2, Upload } from 'lucide-react';
 import {
-  deleteStaffDocument, fetchClasses, fetchStaffDocuments, fetchStaffRecord, fetchSubjects, onboardStaff, openStaffDocument,
+  deleteStaffDocument, fetchClasses, fetchStaffDocuments, fetchUsers, fetchStaffRecord, fetchSubjects, onboardStaff, openStaffDocument,
   saveStaffRecord, updateStaff, uploadStaffDocument, type StaffDocumentView, type StaffRecord
 } from '../../api';
 import { ROLE_HELP } from '../../roles';
@@ -189,6 +189,21 @@ function TeachingTab({ schoolId, staffId, record, email, onSaved, onError }: {
   const [classIds, setClassIds] = useState<string[]>(record?.classes.map((c) => c.classId) ?? []);
   const [subjectIds, setSubjectIds] = useState<string[]>(record?.subjects.map((s) => s.subjectId) ?? []);
   const [saving, setSaving] = useState(false);
+  const [logins, setLogins] = useState<any[]>([]);
+  const [linkTo, setLinkTo] = useState('');
+
+  useEffect(() => {
+    fetchUsers(schoolId).then((list) => setLogins(list.filter((u: any) => !['PARENT', 'STUDENT'].includes(u.role)))).catch(() => setLogins([]));
+  }, [schoolId]);
+
+  async function link(unlink: boolean) {
+    setSaving(true);
+    try {
+      onSaved(await saveStaffRecord(staffId, unlink ? { unlinkLogin: true } : { userId: linkTo }));
+      setLinkTo('');
+    } catch (e: any) { onError(e.message || 'Could not link the login.'); }
+    finally { setSaving(false); }
+  }
 
   useEffect(() => {
     fetchClasses(schoolId).then(async (list) => {
@@ -214,6 +229,28 @@ function TeachingTab({ schoolId, staffId, record, email, onSaved, onError }: {
 
   return (
     <div className="student-form">
+      <fieldset>
+        <legend>Portal login</legend>
+        {record?.login ? (
+          <p style={{ margin: 0 }}>
+            <strong>{record.login.name || record.login.email}</strong> <span className="muted">· {record.login.email} · {record.login.roles.map((r) => r.replace('_', ' ').toLowerCase()).join(', ')}</span>
+            {record.login.linked
+              ? <> <button type="button" className="link-button" onClick={() => link(true)} disabled={saving}>Unlink</button></>
+              : <span className="hint" style={{ display: 'block' }}>Found by the same email.</span>}
+          </p>
+        ) : (
+          <div className="form-grid">
+            <label>Link to a login
+              <select value={linkTo} onChange={(e) => setLinkTo(e.target.value)}>
+                <option value="">Choose a staff login</option>
+                {logins.map((u: any) => <option key={u.userId} value={u.userId}>{`${u.firstName ?? ''} ${u.lastName ?? ''}`.trim() || u.email} · {String(u.role).toLowerCase()}</option>)}
+              </select>
+            </label>
+            <label>&nbsp;<button type="button" className="secondary" onClick={() => link(false)} disabled={!linkTo || saving}>Link</button></label>
+            <p className="hint full" style={{ margin: 0 }}>No login uses {email || 'this email'}. Link the person’s login here, or create one in User Management.</p>
+          </div>
+        )}
+      </fieldset>
       <fieldset>
         <legend>Classes they teach</legend>
         {record?.canAssignClasses ? (

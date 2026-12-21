@@ -36,12 +36,13 @@ public class StaffRecordService {
 
     public record SubjectRef(UUID subjectId, String name, String className) {}
 
-    public record Login(UUID userId, String email, List<String> roles) {}
+    public record Login(UUID userId, String email, String name, List<String> roles, boolean linked) {}
 
     public record StaffRecord(UUID staffId, Details details, Login login, List<ClassRef> classes,
                               List<SubjectRef> subjects, boolean canAssignClasses) {}
 
-    public record UpdateRequest(Details details, List<UUID> subjectIds, List<UUID> classIds) {}
+    /** userId links a login to this person; unlinkLogin removes the link (email matching applies again). */
+    public record UpdateRequest(Details details, List<UUID> subjectIds, List<UUID> classIds, UUID userId, Boolean unlinkLogin) {}
 
     public record DocumentView(UUID documentId, String documentType, String fileName, String remarks, java.time.LocalDateTime uploadedAt) {}
 
@@ -101,8 +102,13 @@ public class StaffRecordService {
         return v == null || v.isBlank() ? null : v.trim();
     }
 
-    /** The portal login that belongs to this staff member: same email, same school. */
+    /** The portal login that belongs to this staff member: the linked one, else the one with the same email. */
     Optional<AppUser> loginFor(StaffMember m) {
+        StaffDetails d = detailsRepository.findById(m.getId()).orElse(null);
+        if (d != null && d.getUserId() != null) {
+            Optional<AppUser> linked = users.findById(d.getUserId()).filter(x -> x.getSchoolId() == null || x.getSchoolId().equals(m.getSchoolId()));
+            if (linked.isPresent()) return linked;
+        }
         if (m.getEmail() == null || m.getEmail().isBlank()) return Optional.empty();
         String email = m.getEmail().trim();
         Optional<AppUser> u = users.findByEmail(email.toLowerCase(Locale.ROOT));
@@ -120,7 +126,8 @@ public class StaffRecordService {
         boolean teacher = login.map(u -> u.hasRole(UserRole.TEACHER)).orElse(false);
         List<ClassRef> cls = teacher ? accessAdmin.getTeacherClasses(login.get().getId()) : List.of();
         return new StaffRecord(staffId, details,
-            login.map(u -> new Login(u.getId(), u.getEmail(), u.getRoles().stream().map(Enum::name).sorted().toList())).orElse(null),
+            login.map(u -> new Login(u.getId(), u.getEmail(), ((u.getFirstName() == null ? "" : u.getFirstName()) + " " + (u.getLastName() == null ? "" : u.getLastName())).trim(),
+                u.getRoles().stream().map(Enum::name).sorted().toList(), d != null && u.getId().equals(d.getUserId()))).orElse(null),
             cls, subjectRefs(m.getSchoolId(), d == null ? null : d.getSubjectIds()), teacher);
     }
 
@@ -163,8 +170,20 @@ public class StaffRecordService {
             }
             d.setSubjectIds(ids.isEmpty() ? null : ids.stream().map(UUID::toString).collect(Collectors.joining(",")));
         }
+        if (Boolean.TRUE.equals(req.unlinkLogin())) {
+            d.setUserId(null);
+        } else if (req.userId() != null) {
+            AppUser u = users.findById(req.userId()).orElseThrow(() -> new BusinessLogicException("That login does not exist"));
+            if (u.getSchoolId() != null && !u.getSchoolId().equals(m.getSchoolId())) {
+                throw new BusinessLogicException("That login belongs to another school");
+            }
+            d.setUserId(u.getId());
+            if (activityLog != null) {
+                activityLog.recordByCurrentUser(m.getSchoolId(), "STAFF_LOGIN_LINKED", "STAFF", staffId, Map.of("userId", u.getId().toString()));
+            }
+        }
         d.setUpdatedAt(java.time.LocalDateTime.now());
-        detailsRepository.save(d);
+        detailsRepository.saveAndFlush(d);
 
         if (req.classIds() != null) {
             AppUser login = loginFor(m).filter(u -> u.hasRole(UserRole.TEACHER)).orElseThrow(() -> new BusinessLogicException(

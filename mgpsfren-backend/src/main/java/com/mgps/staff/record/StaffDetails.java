@@ -44,6 +44,10 @@ public class StaffDetails {
     @Column(name = "subject_ids", columnDefinition = "TEXT")
     private String subjectIds;
 
+    /** The portal login that belongs to this person, when linked explicitly. */
+    @Column(name = "user_id")
+    private UUID userId;
+
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
@@ -67,6 +71,8 @@ public class StaffDetails {
     public void setIdNumber(String v) { idNumber = v; }
     public String getSubjectIds() { return subjectIds; }
     public void setSubjectIds(String v) { subjectIds = v; }
+    public UUID getUserId() { return userId; }
+    public void setUserId(UUID v) { userId = v; }
     public LocalDateTime getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(LocalDateTime v) { updatedAt = v; }
 }
