@@ -25,6 +25,7 @@ import { ClassScheduleModule } from './components/ClassScheduleModule';
 import TimetableUploadsModule from './components/TimetableUploadsModule';
 import SchoolThemeCard from './components/SchoolThemeCard';
 import SchoolDashboard from './components/SchoolDashboard';
+import SetupGuide, { SetupBanner } from './components/SetupGuide';
 import StudentProfilePanel from './components/StudentProfilePanel';
 import HousesDepartmentsModule from './components/HousesDepartmentsModule';
 import { StaffAttendanceRegister, StaffLeavePanel } from './components/StaffAttendanceLeave';
@@ -112,6 +113,9 @@ function formatDate(value?: string) {
 const moduleDefinitions: Record<string, { description: string }> = {
   Dashboard: {
     description: 'Executive summary and KPI widgets for your role.'
+  },
+  'Setup Guide': {
+    description: 'Guided school setup with a completeness meter.'
   },
   'Academic Session': {
     description: 'Manage academic years and current active session.'
@@ -361,7 +365,7 @@ export default function App() {
   }, [authProfile?.schoolId]);
 
   function getModulesForRoles(roles: string[]) {
-    const schoolAdmin = ['Dashboard', 'Academic Session', 'School Calendar', 'Class Management', 'Section Management', 'Subject Management', 'Houses & Departments', 'User Management', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Curriculum', 'Attendance', 'Examination', 'Communication', 'Reports'];
+    const schoolAdmin = ['Dashboard', 'Setup Guide', 'Academic Session', 'School Calendar', 'Class Management', 'Section Management', 'Subject Management', 'Houses & Departments', 'User Management', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Curriculum', 'Attendance', 'Examination', 'Communication', 'Reports'];
     const moduleMap: Record<string, string[]> = {
       SUPER_ADMIN: ['Dashboard', 'School Management', 'User Management', 'Curriculum', 'Subscription Management', 'Enquiries', 'Audit Logs', 'Reports'],
       SCHOOL_ADMIN: schoolAdmin,
@@ -558,6 +562,8 @@ export default function App() {
     const myRoles = rolesOf(authProfile);
 
     switch (selectedModule) {
+      case 'Setup Guide':
+        return <SetupGuide schoolId={schoolId!} onOpen={setSelectedModule} />;
       case 'Academic Session':
         return <AcademicSessionModule schoolId={schoolId!} />;
       case 'Class Management':
@@ -834,7 +840,8 @@ export default function App() {
         if (authProfile?.schoolId) {
           const canManage = myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL'].includes(r));
           return (
-            <SchoolDashboard schoolId={authProfile.schoolId} counts={tenantOverview?.dashboard} onOpen={setSelectedModule}>
+            <SchoolDashboard schoolId={authProfile.schoolId} counts={tenantOverview?.dashboard} onOpen={setSelectedModule}
+              banner={canManage ? <SetupBanner schoolId={authProfile.schoolId} onOpen={setSelectedModule} /> : undefined}>
               {canManage && (
                 <SchoolThemeCard
                   schoolId={authProfile.schoolId}

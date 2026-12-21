@@ -1160,3 +1160,15 @@ export const calendarApi = {
   addNationalHolidays: (schoolId: string, from: string, to: string) =>
     request<{ added: number; skipped: number }>(`/calendar/national-holidays?schoolId=${schoolId}&from=${from}&to=${to}`, { method: 'POST' })
 };
+
+export type SetupStep = {
+  key: string; title: string; why: string; done: boolean; complete: number; total: number;
+  missing: string[]; module: string; feeds: string[]; blocked: boolean;
+};
+export type SetupStatus = {
+  schoolId: string; sessionName?: string; percent: number; stepsDone: number; stepsTotal: number;
+  nextStep?: string; steps: SetupStep[];
+};
+export async function fetchSetupStatus(schoolId: string): Promise<SetupStatus> {
+  return request<SetupStatus>(`/school-setup?schoolId=${encodeURIComponent(schoolId)}`);
+}
