@@ -24,7 +24,6 @@ export default function TeacherTodayDashboard({ schoolId, onOpen }: { schoolId: 
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const today = todayIso();
-  const weekend = [0, 6].includes(new Date(today + 'T00:00:00').getDay());
 
   useEffect(() => {
     let cancelled = false;
@@ -52,6 +51,10 @@ export default function TeacherTodayDashboard({ schoolId, onOpen }: { schoolId: 
   }, [schoolId, today, attempt]);
 
   const list = classes ?? [];
+  // The school calendar decides closed days (weekly off, holidays, breaks); every register reports it.
+  const closedSheet = list.find((c) => c.attendance?.closed);
+  const weekend = !!closedSheet;
+  const closedReason = closedSheet?.attendance?.closedReason || 'Closed';
   const withKids = list.filter((c) => (c.attendance?.rows.length ?? 0) > 0);
   const registersDone = withKids.filter((c) => c.attendance!.unmarkedCount === 0).length;
   const present = list.reduce((n, c) => n + (c.attendance?.presentCount ?? 0), 0);
@@ -84,10 +87,10 @@ export default function TeacherTodayDashboard({ schoolId, onOpen }: { schoolId: 
 
       {classes && classes.length > 0 && (
         <>
-          {weekend && <p className="note info" style={{ margin: 0 }}>It’s the weekend — no register or lessons today.</p>}
+          {weekend && <p className="note info" style={{ margin: 0 }}>School closed today · {closedReason}. No register or lessons.</p>}
           <div className="kpi-row">
             <Kpi label="Registers taken" icon={<ClipboardCheck size={18} />} value={weekend ? '—' : `${registersDone} of ${withKids.length}`}
-              sub={weekend ? 'No register on the weekend' : withKids.length === 0 ? 'No children in your classes yet' : registersDone === withKids.length ? 'All done for today' : `${withKids.length - registersDone} class${withKids.length - registersDone === 1 ? '' : 'es'} to mark`}>
+              sub={weekend ? `School closed · ${closedReason}` : withKids.length === 0 ? 'No children in your classes yet' : registersDone === withKids.length ? 'All done for today' : `${withKids.length - registersDone} class${withKids.length - registersDone === 1 ? '' : 'es'} to mark`}>
               {withKids.length > 0 && !weekend && <Meter value={registersDone} max={withKids.length} status={registersDone === withKids.length ? 'good' : undefined} label="Registers taken" />}
             </Kpi>
             <Kpi label="Present today" icon={<Users size={18} />} value={weekend ? '—' : `${present} of ${children}`} sub={`across ${list.length} class${list.length === 1 ? '' : 'es'}`} />

@@ -166,12 +166,14 @@ export default function ParentPortalModule() {
           </div>
           {error && !attendance ? <ErrorState message={error} onRetry={retry} /> : loadingAtt || !attendance ? <SkeletonRows rows={5} height={28} label="Loading attendance" /> : (
             <>
-              <AttendanceCalendar month={month} days={attendance.days} />
+              <AttendanceCalendar month={month} days={attendance.days} closedDays={attendance.closedDays ?? []} />
               <div className="legend" style={{ marginTop: 12 }}>
                 <span><i className="cal-key present" />Present {attendance.presentDays}</span>
                 <span><i className="cal-key absent" />Absent {attendance.absentDays}</span>
                 <span><i className="cal-key leave" />Leave {attendance.leaveDays}</span>
+                <span><i className="cal-key closed" />School closed</span>
               </div>
+              <ClosedList closedDays={attendance.closedDays ?? []} />
               {attendance.days.some((d) => d.remarks) && (
                 <div className="list-rows" style={{ marginTop: 12 }}>
                   {attendance.days.filter((d) => d.remarks).map((d) => (
@@ -260,7 +262,37 @@ export default function ParentPortalModule() {
 }
 
 /** Month grid, Monday first. Each marked day shows a coloured cell and a letter (P / A / L). */
-function AttendanceCalendar({ month, days }: { month: string; days: PortalAttendance['days'] }) {
+type ClosedDay = NonNullable<PortalAttendance['closedDays']>[number];
+
+/** Holidays and breaks in the month (weekly days off are left out), consecutive days grouped. */
+function ClosedList({ closedDays }: { closedDays: ClosedDay[] }) {
+  const groups: { from: string; to: string; reason: string; kind: string }[] = [];
+  closedDays.filter((d) => d.kind !== 'WEEKLY_OFF').forEach((d) => {
+    const last = groups[groups.length - 1];
+    const prevDay = last && isoDate(new Date(new Date(`${last.to}T00:00:00`).getTime() + 86400000));
+    // A Sunday inside a break keeps the break in one line.
+    if (last && last.reason === d.reason && (prevDay === d.date || closedDays.some((c) => c.date === prevDay && c.kind === 'WEEKLY_OFF'))) {
+      last.to = d.date;
+    } else {
+      groups.push({ from: d.date, to: d.date, reason: d.reason, kind: d.kind });
+    }
+  });
+  if (groups.length === 0) return null;
+  const fmt = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+  return (
+    <div className="list-rows" style={{ marginTop: 12 }}>
+      {groups.map((g) => (
+        <div key={g.from}>
+          <span>{g.reason}</span>
+          <span className="muted">{g.from === g.to ? fmt(g.from) : `${fmt(g.from)} – ${fmt(g.to)}`} · {g.kind === 'BREAK' ? 'Break' : 'Holiday'}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function AttendanceCalendar({ month, days, closedDays = [] }: { month: string; days: PortalAttendance['days']; closedDays?: ClosedDay[] }) {
+  const closedByDate = new Map(closedDays.map((d) => [d.date, d]));
   const [y, m] = month.split('-').map(Number);
   const first = new Date(y, m - 1, 1);
   const count = new Date(y, m, 0).getDate();
@@ -276,11 +308,14 @@ function AttendanceCalendar({ month, days }: { month: string; days: PortalAttend
         const iso = `${month}-${String(day).padStart(2, '0')}`;
         const rec = byDate.get(iso);
         const st = rec ? DAY_STATUS[rec.status] : null;
+        const closed = !rec ? closedByDate.get(iso) : undefined;
+        const label = st ? `${st.label}${rec?.remarks ? ` — ${rec.remarks}` : ''}` : closed ? `School closed: ${closed.reason}` : undefined;
         return (
-          <span key={iso} role="gridcell" className={`cal-day ${st?.cls ?? ''} ${iso === today ? 'today' : ''} ${iso > today ? 'future' : ''}`}
-            title={st ? `${st.label}${rec?.remarks ? ` — ${rec.remarks}` : ''}` : undefined} aria-label={`${day}${st ? `: ${st.label}` : ''}`}>
+          <span key={iso} role="gridcell" className={`cal-day ${st?.cls ?? ''} ${closed ? 'closed' : ''} ${iso === today ? 'today' : ''} ${iso > today ? 'future' : ''}`}
+            title={label} aria-label={`${day}${label ? `: ${label}` : ''}`}>
             <span className="cal-num">{day}</span>
             {st && <span className="cal-mark">{st.short}</span>}
+            {closed && closed.kind !== 'WEEKLY_OFF' && <span className="cal-mark">{closed.kind === 'BREAK' ? 'B' : 'H'}</span>}
           </span>
         );
       })}

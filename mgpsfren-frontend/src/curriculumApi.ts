@@ -52,6 +52,8 @@ export interface DayPlanView {
   completedBy: string | null;
   completedAt: string | null;
   periods: PeriodView[];
+  /** Set when the school calendar says the school is closed that day. */
+  closedReason?: string | null;
 }
 
 export interface ClassWeekView {
@@ -84,6 +86,7 @@ export interface ParentDay {
   topics: string[];
   homeConnection: string | null;
   status: DayPlanStatus;
+  closedReason?: string | null;
 }
 
 export interface ParentWeekSummary {

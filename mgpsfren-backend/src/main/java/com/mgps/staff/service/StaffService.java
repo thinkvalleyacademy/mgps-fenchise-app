@@ -32,6 +32,14 @@ public class StaffService {
     private final AcademicDepartmentRepository departmentRepository;
     private final TenantGuard tenantGuard;
 
+    /** Holiday/term calendar; optional so plain unit tests can build the service without it. */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.calendar.SchoolCalendarService calendar;
+
+    public void setCalendar(com.mgps.calendar.SchoolCalendarService calendar) {
+        this.calendar = calendar;
+    }
+
     public StaffService(StaffMemberRepository staffMemberRepository,
                         StaffAttendanceRepository attendanceRepository,
                         StaffLeaveRepository leaveRepository,
@@ -150,6 +158,9 @@ public class StaffService {
     public StaffAttendanceResponse markAttendance(UUID staffId, StaffAttendanceRequest request) {
         StaffMember member = getStaffEntity(staffId);
         LocalDate attendanceDate = request.getAttendanceDate() != null ? request.getAttendanceDate() : LocalDate.now();
+        if (calendar != null) {
+            calendar.assertOpen(member.getSchoolId(), attendanceDate, "Staff attendance isn't taken on closed days.");
+        }
         StaffAttendanceRecord record = attendanceRepository.findByStaffIdAndAttendanceDate(staffId, attendanceDate)
             .orElseGet(() -> new StaffAttendanceRecord(UUID.randomUUID(), staffId, attendanceDate, request.getStatus(), request.getRemarks(), null, null));
         record.setStatus(request.getStatus());

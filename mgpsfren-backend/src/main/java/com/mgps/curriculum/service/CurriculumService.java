@@ -89,6 +89,26 @@ public class CurriculumService {
     @Autowired(required = false)
     private CurriculumReleaseAppliedRepository appliedRepository;
 
+    /** Holiday/term calendar, to label days the school is closed. */
+    @Autowired(required = false)
+    private com.mgps.calendar.SchoolCalendarService calendar;
+
+    void setCalendar(com.mgps.calendar.SchoolCalendarService calendar) {
+        this.calendar = calendar;
+    }
+
+    /** Why the school is closed on each of these days' dates (open days left out). */
+    private Map<LocalDate, String> closedReasons(UUID schoolId, List<CurriculumDayPlan> days) {
+        if (calendar == null || days.isEmpty()) {
+            return Map.of();
+        }
+        LocalDate from = days.stream().map(CurriculumDayPlan::getPlanDate).min(Comparator.naturalOrder()).orElseThrow();
+        LocalDate to = days.stream().map(CurriculumDayPlan::getPlanDate).max(Comparator.naturalOrder()).orElseThrow();
+        Map<LocalDate, String> reasons = new java.util.HashMap<>();
+        calendar.closedDays(schoolId, from, to).forEach((date, info) -> reasons.put(date, info.reason()));
+        return reasons;
+    }
+
     public CurriculumService(CurriculumLibrary library,
                              CurriculumWeekRepository weekRepository,
                              CurriculumClassWeekRepository classWeekRepository,
@@ -481,6 +501,7 @@ public class CurriculumService {
         List<CurriculumDayPlan> days = classWeeks.isEmpty() ? List.of()
             : dayPlanRepository.findByClassWeekIdInOrderByPlanDate(classWeeks.stream().map(CurriculumClassWeek::getId).toList());
         Map<UUID, List<PeriodView>> periods = periodsByDay(days);
+        Map<LocalDate, String> closed = closedReasons(week.getSchoolId(), days);
         Map<UUID, List<CurriculumDayPlan>> daysByClassWeek = days.stream()
             .collect(Collectors.groupingBy(CurriculumDayPlan::getClassWeekId));
         List<ClassWeekView> classViews = classWeeks.stream()
@@ -488,7 +509,7 @@ public class CurriculumService {
             .map(cw -> new ClassWeekView(cw.getId(), cw.getClassId(), cw.getTrack(), cw.getLearningOutcome(),
                 splitLines(cw.getAssessmentChecklist()), cw.getClassNote(),
                 daysByClassWeek.getOrDefault(cw.getId(), List.of()).stream()
-                    .map(d -> dayView(d, periods.getOrDefault(d.getId(), List.of())))
+                    .map(d -> dayView(d, periods.getOrDefault(d.getId(), List.of()), closed.get(d.getPlanDate())))
                     .toList()))
             .toList();
         return new WeekDetail(summary(week, days), classViews);
@@ -510,7 +531,8 @@ public class CurriculumService {
             dayPlanRepository.findByClassWeekIdInOrderByPlanDate(List.of(classWeek.getId()));
         return new DayDetail(summary(week, weekDays), classWeek.getLearningOutcome(),
             splitLines(classWeek.getAssessmentChecklist()), classWeek.getClassNote(),
-            dayView(day, periodViews(periodRepository.findByDayPlanIdOrderByPeriodNo(day.getId()))));
+            dayView(day, periodViews(periodRepository.findByDayPlanIdOrderByPeriodNo(day.getId())),
+                closedReasons(schoolId, List.of(day)).get(day.getPlanDate())));
     }
 
     /** What parents see for their child's class in a week. */
@@ -525,12 +547,13 @@ public class CurriculumService {
             .orElseThrow(() -> new ResourceNotFoundException("This class has no plan for the week"));
         List<CurriculumDayPlan> days = dayPlanRepository.findByClassWeekIdInOrderByPlanDate(List.of(classWeek.getId()));
         Map<UUID, List<PeriodView>> periods = periodsByDay(days);
+        Map<LocalDate, String> closed = closedReasons(week.getSchoolId(), days);
         List<ParentDay> parentDays = days.stream()
             .map(d -> new ParentDay(d.getDayOfWeek(), d.getPlanDate(), d.getTitle(),
                 periods.getOrDefault(d.getId(), List.of()).stream()
                     .map(p -> p.subject() + ": " + p.topic())
                     .toList(),
-                d.getHomeConnection(), d.getStatus()))
+                d.getHomeConnection(), d.getStatus(), closed.get(d.getPlanDate())))
             .toList();
         return new ParentWeekSummary(week.getWeekNo(), week.getMonthName(), week.getStartDate(), week.getTheme(),
             week.getTitle(), classWeek.getLearningOutcome(), parentDays);
@@ -723,6 +746,11 @@ public class CurriculumService {
 
     public DayPlanView completeDay(UUID dayPlanId, CompleteDayRequest request, UUID userId) {
         CurriculumDayPlan day = accessibleDay(dayPlanId);
+        if (request.completed() && calendar != null) {
+            UUID schoolId = classWeekRepository.findById(day.getClassWeekId())
+                .flatMap(cw -> weekRepository.findById(cw.getWeekId())).map(CurriculumWeek::getSchoolId).orElse(null);
+            calendar.assertOpen(schoolId, day.getPlanDate(), "Lessons can't be marked done on a closed day.");
+        }
         if (request.completed()) {
             day.setStatus(DayPlanStatus.COMPLETED);
             day.setCompletedBy(userId);
@@ -788,9 +816,13 @@ public class CurriculumService {
     }
 
     private static DayPlanView dayView(CurriculumDayPlan day, List<PeriodView> periods) {
+        return dayView(day, periods, null);
+    }
+
+    private static DayPlanView dayView(CurriculumDayPlan day, List<PeriodView> periods, String closedReason) {
         return new DayPlanView(day.getId(), day.getClassId(), day.getDayOfWeek(), day.getPlanDate(), day.getTitle(),
             day.getHomeConnection(), day.getTeacherNote(), day.getStatus(), day.isCustomized(),
-            day.getCompletedBy(), day.getCompletedAt(), periods);
+            day.getCompletedBy(), day.getCompletedAt(), periods, closedReason);
     }
 
     private static List<PeriodView> periodViews(List<CurriculumPeriod> periods) {

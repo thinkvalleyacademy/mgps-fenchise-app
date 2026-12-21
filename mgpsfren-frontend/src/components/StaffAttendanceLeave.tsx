@@ -2,6 +2,7 @@ import { SkeletonRows } from './ui/States';
 import { useEffect, useMemo, useState } from 'react';
 import {
   applyStaffLeave,
+  calendarApi,
   decideStaffLeave,
   fetchSchoolLeaves,
   fetchStaff,
@@ -33,11 +34,14 @@ export function StaffAttendanceRegister({ schoolId }: { schoolId: string }) {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [closedReason, setClosedReason] = useState<string | null>(null);
 
   useEffect(() => {
     setLoading(true);
     setMessage(null);
     setError(null);
+    setClosedReason(null);
+    calendarApi.day(schoolId, date).then((d) => setClosedReason(d.open ? null : (d.reason || 'Closed'))).catch(() => setClosedReason(null));
     fetchStaffRegister(schoolId, date)
       .then((list) => {
         setRows(list);
@@ -97,7 +101,14 @@ export function StaffAttendanceRegister({ schoolId }: { schoolId: string }) {
       </div>
       {error && <p className="error-text">{error}</p>}
       {message && <p className="hint">{message}</p>}
-      {loading ? <p className="hint">Loading register…</p> : rows.length === 0 ? (
+      {closedReason && !loading ? (
+        <section className="card closed-day" role="status">
+          <div>
+            <strong>School closed · {closedReason}</strong>
+            <span className="muted">No staff register is taken on a closed day. Weekly days off, holidays and breaks come from the School calendar.</span>
+          </div>
+        </section>
+      ) : loading ? <SkeletonRows rows={5} label="Loading register" /> : rows.length === 0 ? (
         <div className="empty-state"><strong>No staff yet.</strong><p>Onboard staff in the Directory tab first.</p></div>
       ) : (
         <>

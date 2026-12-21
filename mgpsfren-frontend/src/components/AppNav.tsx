@@ -2,7 +2,7 @@ import type { LucideIcon } from 'lucide-react';
 import {
   LayoutDashboard, Building2, Users, CreditCard, Inbox, ScrollText, BarChart3, CalendarRange, Layers, Rows3,
   BookOpen, Flag, GraduationCap, BriefcaseBusiness, Wallet, Clock, NotebookPen, CalendarCheck, ClipboardList,
-  Megaphone, Baby, LogOut, X, KeyRound
+  Megaphone, Baby, LogOut, X, KeyRound, CalendarDays
 } from 'lucide-react';
 
 export const MODULE_ICONS: Record<string, LucideIcon> = {
@@ -19,6 +19,7 @@ export const MODULE_ICONS: Record<string, LucideIcon> = {
   Attendance: CalendarCheck,
   Fees: Wallet,
   'Academic Session': CalendarRange,
+  'School Calendar': CalendarDays,
   'Class Management': Layers,
   'Section Management': Rows3,
   'Subject Management': BookOpen,
@@ -35,7 +36,7 @@ const NAV_GROUPS: { label: string; modules: string[] }[] = [
   { label: 'Franchise', modules: ['School Management', 'Enquiries', 'Subscription Management', 'Audit Logs'] },
   { label: 'Daily work', modules: ['Attendance', 'Fees', 'Examination', 'Communication'] },
   { label: 'People', modules: ['Student Management', 'Staff Management', 'User Management'] },
-  { label: 'Teaching', modules: ['Curriculum', 'Timetable'] },
+  { label: 'Teaching', modules: ['Curriculum', 'Timetable', 'School Calendar'] },
   { label: 'School setup', modules: ['Academic Session', 'Class Management', 'Section Management', 'Subject Management', 'Houses & Departments'] }
 ];
 
@@ -52,6 +53,7 @@ export const MODULE_SUBTITLES: Record<string, string> = {
   Attendance: 'Mark and review daily class attendance.',
   Fees: 'Fee plans, collection, receipts and dues.',
   'Academic Session': 'Academic years and the active session.',
+  'School Calendar': 'Weekly days off, holidays, breaks and terms. Attendance and lesson plans follow it.',
   'Class Management': 'Classes offered in this school.',
   'Section Management': 'Sections within each class.',
   'Subject Management': 'Subjects taught in each class.',

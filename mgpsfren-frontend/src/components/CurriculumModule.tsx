@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { fetchAcademicYears, fetchClasses, fetchMyAccess, ChildRef } from '../api';
+import { calendarApi, fetchAcademicYears, fetchClasses, fetchMyAccess, ChildRef } from '../api';
 import { SkeletonRows, ErrorState } from './ui/States';
 import {
   curriculumApi,
@@ -178,8 +178,12 @@ function TodayView({ schoolId, classId, canManage, isAdmin }: { schoolId: string
   const [note, setNote] = useState('');
   const [open, setOpen] = useState<number | null>(null);
 
+  const [closedReason, setClosedReason] = useState<string | null>(null);
+
   const load = useCallback(() => {
     setError('');
+    setClosedReason(null);
+    calendarApi.day(schoolId, date).then(d => setClosedReason(d.open ? null : (d.reason || 'Closed'))).catch(() => undefined);
     curriculumApi.day(schoolId, classId, date)
       .then(d => { setDetail(d); setNote(d.day.teacherNote ?? ''); })
       .catch(err => { setDetail(null); setError(errorText(err, 'No plan for this date.')); });
@@ -212,7 +216,15 @@ function TodayView({ schoolId, classId, canManage, isAdmin }: { schoolId: string
         <button type="button" className="secondary small" onClick={() => setDate(toIsoDate(new Date()))}>Today</button>
       </div>
 
-      {error && (
+      {closedReason && (
+        <div className="card closed-day" role="status">
+          <div>
+            <strong>School closed · {closedReason}</strong>
+            <span className="cur-muted">{formatDate(date, { weekday: 'long', day: 'numeric', month: 'long' })} is a closed day in the school calendar, so there are no lessons to teach.</span>
+          </div>
+        </div>
+      )}
+      {error && !closedReason && (
         <p className="cur-empty">
           {error.startsWith('No curriculum plan')
             ? `No lessons are planned for ${formatDate(date, { weekday: 'long', day: 'numeric', month: 'long' })}. Weekends, holidays and break weeks have no plan.`
@@ -232,6 +244,7 @@ function TodayView({ schoolId, classId, canManage, isAdmin }: { schoolId: string
               {detail.learningOutcome && <p><strong>This week:</strong> {detail.learningOutcome}</p>}
               {detail.classNote && <p className="cur-note">{detail.classNote}</p>}
             </div>
+            {detail.day.closedReason && <span className="cur-closed-tag">Closed · {detail.day.closedReason}</span>}
             <span className={detail.day.status === 'COMPLETED' ? 'cur-status done' : 'cur-status'}>
               {detail.day.status === 'COMPLETED' ? 'Completed' : 'Planned'}
             </span>
@@ -269,7 +282,7 @@ function TodayView({ schoolId, classId, canManage, isAdmin }: { schoolId: string
             </details>
           )}
 
-          {canManage && (
+          {canManage && !detail.day.closedReason && (
             <div className="cur-complete">
               <label>Teacher note
                 <textarea rows={2} value={note} onChange={e => setNote(e.target.value)} placeholder="How did the day go? Anything to carry over?" />
@@ -461,13 +474,14 @@ function ClassWeekGrid({ classWeek, className, canManage, onEditPeriod, onEditDa
           </thead>
           <tbody>
             {classWeek.days.map(day => (
-              <tr key={day.id} className={day.status === 'COMPLETED' ? 'done' : undefined}>
+              <tr key={day.id} className={day.closedReason ? 'closed' : day.status === 'COMPLETED' ? 'done' : undefined}>
                 <th scope="row">
                   <button type="button" className="cur-link" disabled={!canManage} onClick={() => onEditDay(day)}>
                     <strong>{DAY_SHORT[day.dayOfWeek]} {formatDate(day.planDate)}</strong>
                     <span className="cur-muted">{day.title ?? 'Add title'}</span>
                   </button>
                   {day.status === 'COMPLETED' && <span className="cur-status done">Done</span>}
+                  {day.closedReason && <span className="cur-closed-tag">Closed · {day.closedReason}</span>}
                 </th>
                 {periodNos.map(n => {
                   const period = day.periods.find(p => p.periodNo === n);
@@ -825,6 +839,7 @@ function ParentView({ weeks, classId }: { weeks: WeekSummary[]; classId: string 
             {summary.days.map(d => (
               <article key={d.planDate} className="cur-parent-day">
                 <h4>{DAY_SHORT[d.dayOfWeek]} {formatDate(d.planDate)} {d.status === 'COMPLETED' && <span className="cur-status done">Done</span>}</h4>
+                {d.closedReason && <span className="cur-closed-tag">No school · {d.closedReason}</span>}
                 {d.title && <p><strong>{d.title}</strong></p>}
                 {d.topics.length > 0 ? <ul>{d.topics.map(t => <li key={t}>{t}</li>)}</ul> : <p className="cur-muted">No lessons planned.</p>}
                 {d.homeConnection && <p className="cur-home"><strong>At home:</strong> {d.homeConnection}</p>}

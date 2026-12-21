@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Check, ChevronLeft, ChevronRight, Clock, Search, X, CheckCheck, Save } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, Clock, Search, X, CheckCheck, Save, CalendarOff } from 'lucide-react';
 import {
   fetchVisibleClasses,
   fetchClassAttendance,
@@ -61,6 +61,8 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
 
   useEffect(() => { if (classId) sessionStorage.setItem('mgps-att-class', classId); }, [classId]);
 
+  const [closedReason, setClosedReason] = useState<string | null>(null);
+
   function loadSheet(sheetRows: ClassAttendanceRow[]) {
     setRows(sheetRows);
     const next: Draft = {};
@@ -74,7 +76,7 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
     setMessage(null);
     setError(null);
     fetchClassAttendance(schoolId, classId, date)
-      .then((sheet) => loadSheet(sheet.rows))
+      .then((sheet) => { setClosedReason(sheet.closed ? (sheet.closedReason || 'Closed') : null); loadSheet(sheet.rows); })
       .catch((err) => setError(err.message || 'Could not load attendance'))
       .finally(() => setLoading(false));
   }, [schoolId, classId, date]);
@@ -97,7 +99,8 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
 
   const today = todayIso();
   const isFuture = date > today;
-  const locked = isFuture || !canMark;
+  const closed = closedReason != null;
+  const locked = isFuture || !canMark || closed;
   const savedBefore = rows.some((r) => r.status);
 
   const visible = rows.filter((r) => {
@@ -179,10 +182,19 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
         </div>
         <div className="reg-day">
           <strong>{longDate(date)}</strong>
-          <span className="muted">{loading ? 'Loading…' : savedBefore ? 'Register already taken — you can correct it' : 'Not taken yet'}</span>
+          <span className="muted">{loading ? 'Loading…' : closed ? `School closed · ${closedReason}` : savedBefore ? 'Register already taken — you can correct it' : 'Not taken yet'}</span>
         </div>
       </section>
 
+      {closed && !loading ? (
+        <section className="card closed-day" role="status">
+          <CalendarOff size={22} aria-hidden />
+          <div>
+            <strong>School closed · {closedReason}</strong>
+            <span className="muted">No register is taken on {longDate(date)}. The school calendar sets weekly days off, holidays and breaks.</span>
+          </div>
+        </section>
+      ) : (<>
       <section className="card reg-progress">
         <div className="reg-progress-head">
           <div>
@@ -270,7 +282,9 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
         )}
       </section>
 
-      {canMark && rows.length > 0 && !isFuture && (
+      </>)}
+
+      {canMark && rows.length > 0 && !isFuture && !closed && (
         <div className="save-bar">
           <span className="save-bar-msg">
             {message ? <span className="amount-ok">{message}</span>

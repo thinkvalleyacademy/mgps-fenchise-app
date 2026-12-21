@@ -970,3 +970,36 @@ html { -webkit-text-size-adjust: 100%; }
 .ho-period-text { display: grid; gap: 1px; min-width: 0; color: var(--text); }
 .ho-period-subject { font-size: 0.74rem; font-weight: 650; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
 .ho-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+
+/* School calendar: closed days */
+.cal-day.closed { background: repeating-linear-gradient(135deg, var(--surface-3) 0 6px, var(--surface) 6px 12px); border-style: dashed; }
+.cal-day.closed .cal-num { color: var(--muted); }
+.cal-day.closed .cal-mark { color: var(--muted); }
+.cal-key.closed { background: repeating-linear-gradient(135deg, #c9ced6 0 3px, #f3f4f6 3px 6px); }
+.closed-day { display: flex; gap: 12px; align-items: flex-start; border-style: dashed; background: var(--surface-2, var(--surface)); }
+.closed-day > div { display: grid; gap: 4px; }
+.closed-day svg { color: var(--muted); flex: none; margin-top: 2px; }
+.cur-closed-tag { display: inline-block; font-size: 0.72rem; font-weight: 650; color: var(--muted); background: var(--surface-3); border: 1px dashed var(--border-strong, var(--border)); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+.cur-grid tr.closed td, .cur-grid tr.closed th { background: repeating-linear-gradient(135deg, var(--surface-3) 0 6px, transparent 6px 12px); }
+.cur-grid tr.closed .cur-cell { opacity: 0.55; }
+.school-cal-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1fr); gap: 16px; align-items: start; }
+.school-cal-side { display: grid; gap: 16px; }
+.school-cal-h3 { margin: 0 0 10px; font-size: 0.95rem; }
+.school-cal-grid .cal-day { font: inherit; color: inherit; padding: 4px 2px; overflow: hidden; }
+.school-cal-grid button.cal-day { cursor: pointer; }
+.school-cal-grid button.cal-day:hover { border-color: var(--accent-line); background: var(--accent-soft); }
+.school-cal-grid .cal-day.term { border-bottom: 3px solid var(--accent-line); }
+.school-cal-reason { font-size: 0.62rem; line-height: 1.1; color: var(--muted); text-align: center; max-width: 100%; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.school-cal-off { color: var(--faint); }
+.cal-key.term { background: var(--accent-line); }
+.school-cal-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.school-cal-list li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.school-cal-list li:last-child { border-bottom: 0; }
+.school-cal-list li.past { opacity: 0.6; }
+.school-cal-what { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.school-cal-actions { display: flex; gap: 2px; }
+.school-cal-kind { font-size: 0.7rem; font-weight: 650; border-radius: 999px; padding: 2px 8px; flex: none; width: 62px; text-align: center; }
+.school-cal-kind.holiday { background: var(--critical-soft); color: var(--critical-text); }
+.school-cal-kind.break { background: var(--warning-soft); color: var(--warning-text); }
+.school-cal-kind.term { background: var(--accent-soft); color: var(--accent); }
+@media (max-width: 860px) { .school-cal-layout { grid-template-columns: 1fr; } .school-cal-reason { display: none; } }

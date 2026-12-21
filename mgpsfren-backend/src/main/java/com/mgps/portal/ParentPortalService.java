@@ -50,6 +50,14 @@ public class ParentPortalService {
     private final ExamRepository examRepository;
     private final MarksService marksService;
 
+    /** Holiday/term calendar; optional so plain unit tests can build the service without it. */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.calendar.SchoolCalendarService calendar;
+
+    public void setCalendar(com.mgps.calendar.SchoolCalendarService calendar) {
+        this.calendar = calendar;
+    }
+
     public ParentPortalService(AccessScopeService accessScope, AccessAdminService accessAdminService,
                                StudentRepository studentRepository, StudentAttendanceRepository attendanceRepository,
                                FeeService feeService, ExamProgressReportRepository progressReportRepository,
@@ -87,7 +95,12 @@ public class ParentPortalService {
         long absent = records.stream().filter(r -> r.getStatus() == AttendanceStatus.ABSENT).count();
         long leave = records.stream().filter(r -> r.getStatus() == AttendanceStatus.LEAVE).count();
         double percent = records.isEmpty() ? 0.0 : Math.round(present * 1000.0 / records.size()) / 10.0;
-        return new PortalAttendance(start, end, (int) present, (int) absent, (int) leave, percent, days);
+        UUID schoolId = studentRepository.findById(studentId).map(com.mgps.student.entity.Student::getSchoolId).orElse(null);
+        List<PortalClosedDay> closed = calendar == null || schoolId == null ? List.of()
+            : calendar.closedDays(schoolId, start, end).values().stream()
+                .map(d -> new PortalClosedDay(d.date(), d.reason(), d.kind() == null ? "WEEKLY_OFF" : d.kind().name()))
+                .toList();
+        return new PortalAttendance(start, end, (int) present, (int) absent, (int) leave, percent, days, closed);
     }
 
     public List<StudentFeeDTO> fees(UUID studentId) {
@@ -136,7 +149,12 @@ public class ParentPortalService {
     }
 
     public record PortalAttendance(LocalDate from, LocalDate to, int presentDays, int absentDays, int leaveDays,
-                                   double attendancePercent, List<PortalAttendanceDay> days) {
+                                   double attendancePercent, List<PortalAttendanceDay> days,
+                                   List<PortalClosedDay> closedDays) {
+    }
+
+    /** A day the school was closed (no attendance expected): kind is WEEKLY_OFF, HOLIDAY or BREAK. */
+    public record PortalClosedDay(LocalDate date, String reason, String kind) {
     }
 
     public record PortalRating(String skillArea, String rating) {

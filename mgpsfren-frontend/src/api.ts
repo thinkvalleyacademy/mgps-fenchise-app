@@ -408,6 +408,9 @@ export type ClassAttendanceSheet = {
   absentCount: number;
   leaveCount: number;
   unmarkedCount: number;
+  /** The school calendar says the school is closed this day (weekly off, holiday or break). */
+  closed?: boolean;
+  closedReason?: string | null;
 };
 
 export async function fetchClassAttendance(schoolId: string, classId: string, date: string): Promise<ClassAttendanceSheet> {
@@ -644,6 +647,8 @@ export async function saveParentStudents(userId: string, students: { studentId: 
 export type PortalAttendance = {
   from: string; to: string; presentDays: number; absentDays: number; leaveDays: number; attendancePercent: number;
   days: { date: string; status: 'PRESENT' | 'ABSENT' | 'LEAVE'; remarks?: string | null }[];
+  /** Days the school was closed in the range (no attendance expected). */
+  closedDays?: { date: string; reason: string; kind: 'WEEKLY_OFF' | 'HOLIDAY' | 'BREAK' }[];
 };
 
 export type PortalProgress = {
@@ -1029,3 +1034,26 @@ export async function createHouse(payload: { schoolId: string; name: string; col
 export async function updateSubscriptionPlan(planId: string, payload: SubscriptionPlanDraft): Promise<SubscriptionPlan> {
   return request(`/subscription-plans/${planId}`, { method: 'PUT', body: JSON.stringify(payload) });
 }
+
+// ------------------------------------------------------------------ School calendar
+
+export type CalendarEventKind = 'HOLIDAY' | 'BREAK' | 'TERM';
+export type Weekday = 'MONDAY' | 'TUESDAY' | 'WEDNESDAY' | 'THURSDAY' | 'FRIDAY' | 'SATURDAY' | 'SUNDAY';
+export type CalendarDay = { date: string; open: boolean; kind?: CalendarEventKind | null; reason?: string | null; term?: string | null };
+export type CalendarEvent = { id: string; kind: CalendarEventKind; title: string; startDate: string; endDate: string; days: number; closesSchool: boolean };
+export type CalendarView = { weeklyOff: Weekday[]; events: CalendarEvent[]; days: CalendarDay[] };
+export type CalendarEventInput = { schoolId: string; kind: CalendarEventKind; title: string; startDate: string; endDate: string };
+
+export const calendarApi = {
+  range: (schoolId: string, from: string, to: string) =>
+    request<CalendarView>(`/calendar?schoolId=${schoolId}&from=${from}&to=${to}`),
+  day: (schoolId: string, date: string) => request<CalendarDay>(`/calendar/day?schoolId=${schoolId}&date=${date}`),
+  create: (body: CalendarEventInput) => request<CalendarEvent>('/calendar/events', { method: 'POST', body: JSON.stringify(body) }),
+  update: (id: string, body: CalendarEventInput) =>
+    request<CalendarEvent>(`/calendar/events/${id}`, { method: 'PUT', body: JSON.stringify(body) }),
+  remove: (id: string) => request<void>(`/calendar/events/${id}`, { method: 'DELETE' }),
+  setWeeklyOff: (schoolId: string, days: Weekday[]) =>
+    request<Weekday[]>('/calendar/weekly-off', { method: 'PUT', body: JSON.stringify({ schoolId, days }) }),
+  addNationalHolidays: (schoolId: string, from: string, to: string) =>
+    request<{ added: number; skipped: number }>(`/calendar/national-holidays?schoolId=${schoolId}&from=${from}&to=${to}`, { method: 'POST' })
+};

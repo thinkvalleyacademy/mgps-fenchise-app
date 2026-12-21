@@ -50,6 +50,7 @@ function formatRole(role: string): string {
 }
 import { CurriculumModule } from './components/CurriculumModule';
 import { HeadOfficeCurriculum } from './components/HeadOfficeCurriculum';
+import { SchoolCalendarModule } from './components/SchoolCalendarModule';
 import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, registerUser, setPersonalDataAllowed, fetchUsers, updateUser, updateUserStatus, deleteUser, saveSession, restoreSession, logoutSession, onSessionChange, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl, updateSubscriptionPlan } from './api';
 import type {
   AuthProfile,
@@ -109,6 +110,9 @@ const moduleDefinitions: Record<string, { description: string }> = {
   },
   'Academic Session': {
     description: 'Manage academic years and current active session.'
+  },
+  'School Calendar': {
+    description: 'Weekly days off, holidays, breaks and terms.'
   },
   'Class Management': {
     description: 'Configure and manage school classes.'
@@ -345,15 +349,15 @@ export default function App() {
   }, [authProfile?.schoolId]);
 
   function getModulesForRoles(roles: string[]) {
-    const schoolAdmin = ['Dashboard', 'Academic Session', 'Class Management', 'Section Management', 'Subject Management', 'Houses & Departments', 'User Management', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Curriculum', 'Attendance', 'Examination', 'Communication', 'Reports'];
+    const schoolAdmin = ['Dashboard', 'Academic Session', 'School Calendar', 'Class Management', 'Section Management', 'Subject Management', 'Houses & Departments', 'User Management', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Curriculum', 'Attendance', 'Examination', 'Communication', 'Reports'];
     const moduleMap: Record<string, string[]> = {
       SUPER_ADMIN: ['Dashboard', 'School Management', 'User Management', 'Curriculum', 'Subscription Management', 'Enquiries', 'Audit Logs', 'Reports'],
       SCHOOL_ADMIN: schoolAdmin,
       PRINCIPAL: schoolAdmin,
-      TEACHER: ['Dashboard', 'Timetable', 'Curriculum', 'Attendance', 'Examination', 'Communication'],
+      TEACHER: ['Dashboard', 'Timetable', 'Curriculum', 'Attendance', 'Examination', 'Communication', 'School Calendar'],
       ACCOUNTANT: ['Dashboard', 'Fees', 'Reports'],
       STAFF: ['Dashboard', 'Timetable', 'Communication'],
-      PARENT: ['My Child', 'Timetable', 'Curriculum', 'Communication'],
+      PARENT: ['My Child', 'Timetable', 'Curriculum', 'Communication', 'School Calendar'],
       STUDENT: ['My Child', 'Timetable', 'Communication']
     };
     // Union across every role the user holds, in a stable order.
@@ -557,6 +561,8 @@ export default function App() {
           return <ClassScheduleModule schoolId={schoolId!} />;
         }
         return <TimetableUploadsModule schoolId={schoolId!} canManage={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL'].includes(r))} />;
+      case 'School Calendar':
+        return <SchoolCalendarModule schoolId={schoolId!} canManage={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL'].includes(r))} />;
       case 'Curriculum':
         // Head office manages the curriculum for every branch; it has no school of its own here.
         if (myRoles.includes('SUPER_ADMIN') && !schoolId) {
