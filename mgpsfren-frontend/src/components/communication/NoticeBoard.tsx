@@ -152,7 +152,7 @@ function NoticeCard({ a, lang, isNew, audience, onEdit, onPin, onArchive, onDele
   const scheduled = a.published === false;
 
   return (
-    <article className={`card announcement notice ${a.pinned ? 'pinned' : ''} ${isNew ? 'is-new' : ''}`} lang={showHindi ? 'hi' : 'en'}>
+    <article className={`card announcement notice-card ${a.pinned ? 'pinned' : ''} ${isNew ? 'is-new' : ''}`} lang={showHindi ? 'hi' : 'en'}>
       <div className="announcement-head">
         <h4>
           {a.pinned && <Pin size={15} className="notice-pin" aria-label="Pinned" />}

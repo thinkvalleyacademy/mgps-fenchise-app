@@ -1198,9 +1198,9 @@ kbd { font: inherit; font-size: 0.78em; padding: 1px 5px; border: 1px solid var(
 .check { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer; }
 .check input { width: auto; margin: 0; }
 .danger-text { color: var(--critical-text) !important; }
-.notice.pinned { border-color: var(--accent-line); }
-.notice.is-new { box-shadow: inset 3px 0 0 var(--accent-strong); }
-.notice h4 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.notice-card.pinned { border-color: var(--accent-line); }
+.notice-card.is-new { box-shadow: inset 3px 0 0 var(--accent-strong); }
+.notice-card h4 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .notice-pin { color: var(--accent-strong); flex-shrink: 0; }
 .notice-new { font-size: 0.7rem; }
 .notice-file { margin: 0 0 10px; }
@@ -1261,3 +1261,4 @@ kbd { font: inherit; font-size: 0.78em; padding: 1px 5px; border: 1px solid var(
   .compose .form-row-2 { grid-template-columns: 1fr; }
   .bubble { max-width: 92%; }
 }
+.query-thread > .link-button { justify-self: start; }
