@@ -213,9 +213,14 @@ function TodayView({ schoolId, classId, canManage, isAdmin }: { schoolId: string
       </div>
 
       {error && (
-        <p className="cur-empty">{error} {isAdmin
-          ? 'If the curriculum is not loaded yet, load it from "Load curriculum".'
-          : 'Weekends and holidays have no plan. If this is a school day, ask the school office to load the curriculum.'}</p>
+        <p className="cur-empty">
+          {error.startsWith('No curriculum plan')
+            ? `No lessons are planned for ${formatDate(date, { weekday: 'long', day: 'numeric', month: 'long' })}. Weekends, holidays and break weeks have no plan.`
+            : error}{' '}
+          {isAdmin
+            ? 'If this is a school day, check the curriculum is loaded ("Load curriculum").'
+            : 'If this is a school day, ask the school office to load the curriculum.'}
+        </p>
       )}
 
       {detail && (

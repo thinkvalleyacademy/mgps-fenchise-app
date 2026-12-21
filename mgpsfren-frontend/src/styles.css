@@ -966,4 +966,7 @@ html { -webkit-text-size-adjust: 100%; }
 .ho-day-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .ho-day-head h4 { margin: 0; }
 .ho-periods { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
-.ho-periods .cur-link { display: flex; gap: 6px; align-items: baseline; text-align: left; flex-wrap: wrap; }
+.ho-periods .cur-link { display: flex; gap: 8px; align-items: flex-start; text-align: left; width: 100%; padding: 4px 0; }
+.ho-period-text { display: grid; gap: 1px; min-width: 0; color: var(--text); }
+.ho-period-subject { font-size: 0.74rem; font-weight: 650; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.ho-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }

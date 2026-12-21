@@ -450,8 +450,7 @@ function TemplateEditor({ overview, onChanged }: { overview: TemplateOverview; o
                         <li key={p.periodNo}>
                           <button type="button" className="cur-link" onClick={() => setEditingPeriod({ day: d, periodNo: p.periodNo, period: p })}>
                             <span className="cur-pno">P{p.periodNo}</span>
-                            <span className="cur-subject">{p.subject}</span>
-                            <span className="cur-topic">{p.topic}</span>
+                            <span className="ho-period-text"><span className="ho-period-subject">{p.subject}</span><span>{p.topic}</span></span>
                           </button>
                         </li>
                       ))}
@@ -522,7 +521,7 @@ function WeekForm({ week, onSaved }: { week: TemplateWeek; onSaved: (w: Template
   return (
     <form className="card ho-card cur-form" onSubmit={save}>
       <span className="cur-kicker">Week {week.weekNo} · {week.month} · {TRACK_LABELS[week.track]}</span>
-      <div className="cur-form-row">
+      <div className="ho-two">
         <label>Theme (all tracks)<input value={theme} onChange={e => setTheme(e.target.value)} required maxLength={150} /></label>
         <label>Week title (all tracks)<input value={title} onChange={e => setTitle(e.target.value)} maxLength={200} /></label>
       </div>
