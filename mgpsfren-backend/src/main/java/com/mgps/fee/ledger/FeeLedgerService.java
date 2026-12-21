@@ -420,17 +420,27 @@ public class FeeLedgerService {
         LocalDateTime from = day.atStartOfDay(), to = day.plusDays(1).atStartOfDay();
         List<FeeReceipt> received = receipts.findBySchoolIdAndReceiptDateGreaterThanEqualAndReceiptDateLessThanOrderByReceiptDate(schoolId, from, to);
         List<FeeReceipt> reversed = receipts.findBySchoolIdAndReversedAtGreaterThanEqualAndReversedAtLessThanOrderByReversedAt(schoolId, from, to);
-        List<FeeReceipt> live = received.stream().filter(FeeReceipt::isActive).toList();
-        Map<String, List<FeeReceipt>> byMode = live.stream().collect(Collectors.groupingBy(r -> r.getPaymentMode() == null ? "OTHER" : r.getPaymentMode(), TreeMap::new, Collectors.toList()));
+        // Money in: every receipt taken this day except one cancelled as entered by mistake (that money never came).
+        // A receipt later refunded did bring money in; the refund goes out as its own line on the day it is given.
+        List<FeeReceipt> in = received.stream().filter(FeeLedgerService::broughtMoneyIn).toList();
+        List<FeeReceipt> refunds = reversed.stream().filter(r -> r.getRefundMode() != null).toList();
+        Map<String, List<FeeReceipt>> byMode = in.stream().collect(Collectors.groupingBy(r -> r.getPaymentMode() == null ? "OTHER" : r.getPaymentMode(), TreeMap::new, Collectors.toList()));
         List<ModeTotal> modes = byMode.entrySet().stream().map(e -> new ModeTotal(e.getKey(), e.getValue().size(), total(e.getValue()))).toList();
-        BigDecimal cashRefunds = total(reversed.stream().filter(r -> "CASH".equals(r.getRefundMode())).toList());
-        BigDecimal cash = total(byMode.getOrDefault("CASH", List.of())).subtract(cashRefunds);
-        BigDecimal upi = total(byMode.getOrDefault("UPI", List.of()));
-        BigDecimal other = total(live).subtract(total(byMode.getOrDefault("CASH", List.of()))).subtract(upi);
+        Map<String, BigDecimal> out = refunds.stream().collect(Collectors.groupingBy(FeeReceipt::getRefundMode, Collectors.reducing(BigDecimal.ZERO, FeeReceipt::getTotal, BigDecimal::add)));
+        BigDecimal cashIn = total(byMode.getOrDefault("CASH", List.of())), upiIn = total(byMode.getOrDefault("UPI", List.of()));
+        BigDecimal cash = cashIn.subtract(out.getOrDefault("CASH", BigDecimal.ZERO));
+        BigDecimal upi = upiIn.subtract(out.getOrDefault("UPI", BigDecimal.ZERO));
+        BigDecimal otherOut = out.entrySet().stream().filter(e -> !"CASH".equals(e.getKey()) && !"UPI".equals(e.getKey())).map(Map.Entry::getValue).reduce(BigDecimal.ZERO, BigDecimal::add);
+        BigDecimal other = total(in).subtract(cashIn).subtract(upiIn).subtract(otherOut);
         Closing closing = daybook.findById(new FeeDaybookClosing.Key(schoolId, day)).map(c -> new Closing(c.getCashExpected(), c.getCashCounted(),
             c.getCashCounted().subtract(c.getCashExpected()), c.isUpiMatched(), c.getNote(), c.getClosedByName(), c.getClosedAt())).orElse(null);
-        return new DayBook(day, modes, total(live), total(reversed.stream().filter(r -> r.getRefundMode() != null).toList()), cash, upi, other,
+        return new DayBook(day, modes, total(in), total(refunds), cash, upi, other,
             receiptViews(received), receiptViews(reversed), (int) claims.countBySchoolIdAndStatus(schoolId, FeePaymentClaim.SUBMITTED), closing);
+    }
+
+    /** False only for a receipt cancelled because it was entered by mistake: no money changed hands. */
+    static boolean broughtMoneyIn(FeeReceipt r) {
+        return r.isActive() || r.getRefundMode() != null;
     }
 
     /** Records the day's cash count against the receipts. Can be redone the same day if the count changes. */

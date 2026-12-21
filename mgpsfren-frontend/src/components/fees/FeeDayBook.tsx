@@ -62,7 +62,7 @@ export default function FeeDayBook({ schoolId, schoolName }: { schoolId: string;
       {error ? <ErrorState message={error} onRetry={() => setAttempt((n) => n + 1)} /> : !book ? <SkeletonRows rows={5} height={30} label="Loading the day book" /> : (
         <>
           <div className="summary-strip">
-            <div className="ok"><span>Received</span><strong>{inr(book.received)}</strong><span>{book.receipts.filter((r) => r.status === 'ACTIVE').length} receipts</span></div>
+            <div className="ok"><span>Received</span><strong>{inr(book.received)}</strong><span>{book.byMode.reduce((n, m) => n + m.count, 0)} receipts</span></div>
             <div><span>Cash in hand</span><strong>{inr(book.cashExpected)}</strong></div>
             <div><span>UPI</span><strong>{inr(book.upiExpected)}</strong></div>
             {book.otherExpected > 0 && <div><span>Bank / cheque / card</span><strong>{inr(book.otherExpected)}</strong></div>}

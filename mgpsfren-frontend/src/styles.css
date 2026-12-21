@@ -1421,7 +1421,8 @@ details > summary { cursor: pointer; font-weight: 600; margin-bottom: 6px; }
   .upi-open { justify-self: stretch; align-self: stretch; }
   .instalments li { grid-template-columns: 1fr auto; }
   .instalments li .status-pill { grid-column: 2; }
-  .receipt-list li { flex-wrap: wrap; }
+  .receipt-list li { align-items: flex-start; }
+  .receipt-actions { flex-wrap: wrap; justify-content: flex-end; max-width: 112px; }
   .settings-qr { flex-direction: column; align-items: flex-start; }
 }
 @media print {
