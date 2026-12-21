@@ -35,6 +35,8 @@ export interface PeriodView {
   videoUrl: string | null;
   durationMinutes: number | null;
   done: boolean;
+  /** Set by head office: read-only at the branch. */
+  mandated: boolean;
 }
 
 export interface DayPlanView {
@@ -99,12 +101,17 @@ export interface LoadLibraryResult {
   classWeeksCreated: number;
   dayPlansCreated: number;
   dayPlansFilled: number;
-  dayPlansSkippedCustomized: number;
+  dayPlansKept: number;
+  releaseVersion: number;
+  releaseTitle: string;
 }
 
 export interface LibrarySummary {
   calendar: { weekNo: number; month: string; phase: string; theme: string; title: string; gapWeeksBefore: number }[];
   contentWeeks: Record<CurriculumTrack, number[]>;
+  /** Head-office release this branch loads from; 0 = built-in curriculum. */
+  releaseVersion: number;
+  releaseTitle: string;
 }
 
 export interface PeriodInput {
@@ -122,7 +129,9 @@ export interface PeriodInput {
 const json = (body: unknown) => JSON.stringify(body);
 
 export const curriculumApi = {
-  library: () => request<LibrarySummary>('/curriculum/library'),
+  library: (schoolId: string) => request<LibrarySummary>(`/curriculum/library?schoolId=${schoolId}`),
+  currentSessionWeeks: (schoolId: string) =>
+    request<WeekSummary[]>(`/curriculum/weeks/current-session?schoolId=${schoolId}`),
   load: (payload: { schoolId: string; academicYearId: string; firstMonday: string; classes: { classId: string; track: CurriculumTrack }[] }) =>
     request<LoadLibraryResult>('/curriculum/load', { method: 'POST', body: json(payload) }),
   weeks: (schoolId: string, academicYearId: string) =>
@@ -172,4 +181,116 @@ export function formatDate(iso: string, opts: Intl.DateTimeFormatOptions = { day
 
 export const DAY_SHORT: Record<string, string> = {
   MONDAY: 'Mon', TUESDAY: 'Tue', WEDNESDAY: 'Wed', THURSDAY: 'Thu', FRIDAY: 'Fri', SATURDAY: 'Sat', SUNDAY: 'Sun'
+};
+
+// ------------------------------------------------------------------ Head office
+
+export interface TemplateWeekRef {
+  weekNo: number;
+  month: string;
+  phase: string;
+  theme: string;
+  title: string | null;
+  gapWeeksBefore: number;
+  written: Record<CurriculumTrack, boolean>;
+}
+
+export interface TemplateOverview {
+  weeks: TemplateWeekRef[];
+  draftUpdatedAt: string | null;
+  draftUpdatedBy: string | null;
+  draftChanged: boolean;
+  latestVersion: number | null;
+}
+
+export interface TemplatePeriod {
+  periodNo: number;
+  subject: string;
+  learningDomain: string | null;
+  topic: string;
+  objective: string | null;
+  materials: string | null;
+  steps: string[];
+  assessment: string | null;
+  durationMinutes: number | null;
+}
+
+export interface TemplateDay {
+  day: DayOfWeek;
+  title: string | null;
+  homeConnection: string | null;
+  periods: TemplatePeriod[];
+}
+
+export interface TemplateWeek {
+  track: CurriculumTrack;
+  weekNo: number;
+  month: string;
+  theme: string;
+  title: string | null;
+  learningOutcome: string | null;
+  assessmentChecklist: string[];
+  trackNote: string | null;
+  days: TemplateDay[];
+}
+
+export interface ReleaseView {
+  version: number;
+  title: string;
+  notes: string | null;
+  publishedAt: string;
+  publishedBy: string | null;
+  branches: number;
+}
+
+export interface PushResult {
+  schoolId: string;
+  schoolName: string | null;
+  ok: boolean;
+  message: string | null;
+  daysUpdated: number;
+  daysKept: number;
+}
+
+export interface BranchCompliance {
+  schoolId: string;
+  schoolName: string;
+  city: string | null;
+  sessionName: string | null;
+  appliedVersion: number | null;
+  appliedAt: string | null;
+  pushedVersion: number | null;
+  pushedAt: string | null;
+  lastPushFailed: boolean;
+  lastPushMessage: string | null;
+  classesTotal: number;
+  classesWithPlan: number;
+  daysDue: number;
+  daysCompleted: number;
+  localPeriods: number;
+  lastCompletedAt: string | null;
+  error: string | null;
+}
+
+const HO = '/head-office/curriculum';
+const weekPath = (track: CurriculumTrack, weekNo: number) => `${HO}/template/${track}/weeks/${weekNo}`;
+
+export const headOfficeCurriculumApi = {
+  overview: () => request<TemplateOverview>(`${HO}/template`),
+  week: (track: CurriculumTrack, weekNo: number) => request<TemplateWeek>(weekPath(track, weekNo)),
+  updateWeek: (track: CurriculumTrack, weekNo: number, body: { theme?: string; title?: string; learningOutcome?: string; assessmentChecklist?: string[]; trackNote?: string }) =>
+    request<TemplateWeek>(weekPath(track, weekNo), { method: 'PUT', body: json(body) }),
+  updateDay: (track: CurriculumTrack, weekNo: number, day: DayOfWeek, body: { title?: string; homeConnection?: string }) =>
+    request<TemplateWeek>(`${weekPath(track, weekNo)}/days/${day}`, { method: 'PUT', body: json(body) }),
+  savePeriod: (track: CurriculumTrack, weekNo: number, day: DayOfWeek, periodNo: number, body: PeriodInput) =>
+    request<TemplateWeek>(`${weekPath(track, weekNo)}/days/${day}/periods/${periodNo}`, { method: 'PUT', body: json(body) }),
+  deletePeriod: (track: CurriculumTrack, weekNo: number, day: DayOfWeek, periodNo: number) =>
+    request<TemplateWeek>(`${weekPath(track, weekNo)}/days/${day}/periods/${periodNo}`, { method: 'DELETE' }),
+  resetDraft: () => request<TemplateOverview>(`${HO}/template/reset`, { method: 'POST' }),
+  releases: () => request<ReleaseView[]>(`${HO}/releases`),
+  publish: (title: string, notes: string) =>
+    request<ReleaseView>(`${HO}/releases`, { method: 'POST', body: json({ title, notes }) }),
+  push: (version: number, schoolIds: string[]) =>
+    request<PushResult[]>(`${HO}/releases/${version}/push`, { method: 'POST', body: json({ schoolIds }) }),
+  compliance: () => request<BranchCompliance[]>(`${HO}/compliance`)
 };

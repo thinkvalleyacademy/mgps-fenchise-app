@@ -27,7 +27,7 @@ import java.util.TreeMap;
  * schools copy it into their own database through {@code CurriculumService#loadLibrary}.
  */
 @Component
-public class CurriculumLibrary {
+public class CurriculumLibrary implements CurriculumSource {
 
     private static final Logger log = LoggerFactory.getLogger(CurriculumLibrary.class);
     static final String BASE = "classpath:curriculum/mgps/";
@@ -68,12 +68,21 @@ public class CurriculumLibrary {
         }
     }
 
+    @Override
     public List<CalendarWeek> calendarWeeks() {
         return calendar.weeks();
     }
 
+    @Override
     public Optional<TrackWeek> week(CurriculumTrack track, int weekNo) {
         return Optional.ofNullable(weeksByTrack.get(track).get(weekNo));
+    }
+
+    /** The built-in curriculum as one editable document (head office's starting draft). */
+    public TemplateContent toContent() {
+        Map<CurriculumTrack, List<TrackWeek>> tracks = new EnumMap<>(CurriculumTrack.class);
+        weeksByTrack.forEach((track, weeks) -> tracks.put(track, List.copyOf(weeks.values())));
+        return new TemplateContent(calendar.weeks(), tracks);
     }
 
     /** Week numbers that have written day-by-day content, per track. */
