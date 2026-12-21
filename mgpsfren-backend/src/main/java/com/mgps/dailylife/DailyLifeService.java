@@ -176,6 +176,7 @@ public class DailyLifeService {
         UUID me = accessScope.currentUserId();
         DiaryEntry e = diary.findByStudentIdAndDiaryDate(s.getId(), day)
             .orElseGet(() -> new DiaryEntry(s.getSchoolId(), s.getId(), cls.getId(), day, me));
+        deleteAfterCommit(e.getPhotoRef());
         e.setPhotoRef(ref);
         return view(diary.save(e));
     }
@@ -184,6 +185,7 @@ public class DailyLifeService {
         Student s = student(studentId);
         writableClass(s.getClassId());
         diary.findByStudentIdAndDiaryDate(s.getId(), date).ifPresent(e -> {
+            deleteAfterCommit(e.getPhotoRef());
             e.setPhotoRef(null);
             if (e.isEmpty()) diary.delete(e);
             else diary.save(e);
@@ -279,7 +281,9 @@ public class DailyLifeService {
         ClassUpdate u = updates.findById(updateId).orElseThrow(() -> new ResourceNotFoundException("Update not found"));
         writableClass(u.getClassId());
         if (!canDelete(u.getCreatedBy())) throw new AccessDeniedException("Only the person who posted it, or the admin, can delete it");
-        photos.deleteAll(photos.findByUpdateId(u.getId()));
+        List<ClassUpdatePhoto> pics = photos.findByUpdateId(u.getId());
+        pics.forEach(p -> deleteAfterCommit(p.getFileRef()));
+        photos.deleteAll(pics);
         updates.delete(u);
         activityLog.recordByCurrentUser(u.getSchoolId(), "CLASS_UPDATE_DELETED", "CLASS_UPDATE", u.getId(), Map.of());
     }
@@ -330,6 +334,7 @@ public class DailyLifeService {
         Homework h = homework.findById(id).orElseThrow(() -> new ResourceNotFoundException("Homework not found"));
         writableClass(h.getClassId());
         homeworkDone.deleteAll(homeworkDone.findByHomeworkIdIn(List.of(h.getId())));
+        deleteAfterCommit(h.getAttachmentRef());
         homework.delete(h);
         activityLog.recordByCurrentUser(h.getSchoolId(), "HOMEWORK_DELETED", "HOMEWORK", h.getId(), Map.of());
     }
@@ -350,8 +355,12 @@ public class DailyLifeService {
         LocalDate assigned = in.assignedOn() == null ? (h.getAssignedOn() == null ? today() : h.getAssignedOn()) : in.assignedOn();
         if (in.dueOn() != null && in.dueOn().isBefore(assigned)) throw new BusinessLogicException("The due date is before the day it was set");
         h.update(title, details, assigned, in.dueOn());
-        if (Boolean.TRUE.equals(in.removeAttachment())) h.attach(null, null);
-        if (in.attachment() != null && in.attachment().dataUrl() != null && !in.attachment().dataUrl().isBlank()) {
+        boolean replacing = in.attachment() != null && in.attachment().dataUrl() != null && !in.attachment().dataUrl().isBlank();
+        if (Boolean.TRUE.equals(in.removeAttachment()) || replacing) {
+            deleteAfterCommit(h.getAttachmentRef());
+            h.attach(null, null);
+        }
+        if (replacing) {
             h.attach(AnnouncementService.storeFile(files, h.getSchoolId(), in.attachment()), AnnouncementService.cleanName(in.attachment().name()));
         }
     }
@@ -576,6 +585,22 @@ public class DailyLifeService {
         if (!IMAGE_TYPES.contains(mime)) throw new BusinessLogicException("Photos must be JPG, PNG or WebP");
         if (files == null) throw new BusinessLogicException("File storage is not available");
         return files.storeDataUrl(schoolId, PHOTO_CATEGORY, dataUrl);
+    }
+
+    /** Files go only once the database change has committed, so a rolled-back delete keeps its file. */
+    private void deleteAfterCommit(String ref) {
+        if (ref == null || files == null) return;
+        if (org.springframework.transaction.support.TransactionSynchronizationManager.isSynchronizationActive()) {
+            org.springframework.transaction.support.TransactionSynchronizationManager.registerSynchronization(
+                new org.springframework.transaction.support.TransactionSynchronization() {
+                    @Override
+                    public void afterCommit() {
+                        files.deleteReference(ref);
+                    }
+                });
+        } else {
+            files.deleteReference(ref);
+        }
     }
 
     private void alertParents(Student s, String title, String body, String category, String link) {

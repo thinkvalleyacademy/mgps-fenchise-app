@@ -166,6 +166,16 @@ public class FileStorageService {
         return new FileSystemResource(path);
     }
 
+    /** Removes a stored file; a missing or malformed reference is ignored. */
+    public void deleteReference(String reference) {
+        if (reference == null || reference.isBlank()) return;
+        try {
+            Files.deleteIfExists(resolveReference(reference));
+        } catch (IOException | IllegalArgumentException ex) {
+            log.warn("Could not delete stored file {}", reference, ex);
+        }
+    }
+
     public String contentTypeOfReference(String reference) {
         try {
             String mime = Files.probeContentType(resolveReference(reference));
