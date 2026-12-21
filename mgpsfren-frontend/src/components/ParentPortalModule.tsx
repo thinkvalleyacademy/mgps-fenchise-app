@@ -16,6 +16,7 @@ import { ErrorState, SkeletonRows } from './ui/States';
 import InboxPrompt from './ui/InboxPrompt';
 import { reportCardPdf } from './reportCard';
 import { ChildHomework, ChildToday } from './daily/ChildDayView';
+import ParentFees from './fees/ParentFees';
 
 type Tab = 'today' | 'homework' | 'attendance' | 'fees' | 'progress';
 const TABS: Tab[] = ['today', 'homework', 'attendance', 'fees', 'progress'];
@@ -199,39 +200,7 @@ export default function ParentPortalModule({ schoolName }: { schoolName?: string
         </section>
       )}
 
-      {tab === 'fees' && (
-        <section className="card layout" style={{ gap: 14 }}>
-          {feesFailed ? <ErrorState message="Could not load fees." onRetry={retry} /> : fees === null ? <SkeletonRows rows={4} height={22} label="Loading fees" /> : fees.length === 0 ? <p className="muted">No fees assigned yet.</p> : (
-            <>
-              <div className="summary-strip">
-                <div><span>Due so far</span><strong>{inr(feeTotals.due)}</strong></div>
-                <div className="ok"><span>Paid</span><strong>{inr(feeTotals.paid)}</strong></div>
-                <div className={feeTotals.balance > 0 ? 'due' : 'ok'}><span>Balance</span><strong>{inr(feeTotals.balance)}</strong></div>
-              </div>
-              <div className="table-wrap">
-                <table className="module-table">
-                  <thead><tr><th>Fee</th><th className="num">Due so far</th><th className="num">Paid</th><th className="num">Balance</th><th>Status</th></tr></thead>
-                  <tbody>
-                    {fees.map((f) => {
-                      const bal = Number(f.outstandingBalance ?? 0);
-                      return (
-                        <tr key={f.id}>
-                          <td><strong>{f.feeCategoryName}</strong><div className="muted" style={{ fontSize: '0.78rem' }}>{f.recurrenceType === 'MONTHLY' ? 'Every month' : 'One-time'}{Number(f.fineAccrued) > 0 ? ` · late fine ${inr(f.fineAccrued)}` : ''}</div></td>
-                          <td className="num">{inr(Number(f.totalDueTillDate ?? f.amountDue ?? 0) + Number(f.fineAccrued ?? 0))}</td>
-                          <td className="num">{inr(f.amountPaid)}</td>
-                          <td className="num">{bal > 0 ? <span className="amount-due">{inr(bal)}</span> : inr(0)}</td>
-                          <td><span className={`status-pill ${bal > 0 ? 'due' : 'paid'}`}>{bal > 0 ? 'Due' : 'Paid'}</span></td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-              {feeTotals.balance > 0 && <p className="note info" style={{ margin: 0 }}>Pay at the school office by cash, UPI or card. You’ll get a receipt for every payment.</p>}
-            </>
-          )}
-        </section>
-      )}
+      {tab === 'fees' && childId && <ParentFees key={childId} studentId={childId} />}
 
       {tab === 'progress' && (
         <div className="layout" style={{ gap: 12 }}>

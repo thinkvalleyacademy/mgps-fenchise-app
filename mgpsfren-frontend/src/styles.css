@@ -147,7 +147,7 @@ a { color: var(--accent); }
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
 }
 .module-panel { padding: 22px 24px; min-width: 0; }
-.module-header, .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.module-header, .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; min-width: 0; }
 .module-header h2, .card-header h2 { font-size: 1.15rem; }
 .eyebrow, .section-label { margin: 0 0 4px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
 .lede, .hint { color: var(--muted); line-height: 1.55; }
@@ -1371,4 +1371,60 @@ details > summary { cursor: pointer; font-weight: 600; margin-bottom: 6px; }
   .tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; justify-self: stretch !important; }
   .tabs::-webkit-scrollbar { display: none; }
   .tabs button { flex: none; }
+}
+
+/* ------------------------------------------------------------- Fees: ledger, UPI, receipts, day book (#25) */
+.tab-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 6px; border-radius: 9px; background: var(--critical-text); color: #fff; font-size: 0.7rem; font-weight: 700; line-height: 1; vertical-align: 1px; }
+.row-actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.error-text.small, .error-text { color: var(--critical-text); font-size: 0.8rem; font-weight: 500; }
+.fee-ledger-line { border-top: 1px solid var(--border); padding: 8px 0; }
+.fee-ledger-line:first-of-type { border-top: 0; }
+.fee-ledger-head { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0; background: none; border: 0; text-align: left; color: inherit; font: inherit; cursor: pointer; }
+.fee-ledger-tail { display: inline-flex; align-items: center; gap: 6px; flex: none; color: var(--muted); }
+.instalments { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 2px; }
+.instalments li { display: grid; grid-template-columns: 1fr auto 96px; align-items: center; gap: 10px; padding: 5px 8px; border-radius: 8px; font-size: 0.86rem; }
+.instalments li:nth-child(odd) { background: var(--surface-2); }
+.instalments .status-pill { justify-self: end; }
+.pay-upi-body { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; }
+.pay-qr { display: grid; justify-items: center; gap: 6px; }
+.qr-img { width: 200px; height: 200px; object-fit: contain; border: 1px solid var(--border); border-radius: var(--radius-sm); background: #fff; padding: 6px; }
+.qr-empty { display: grid; place-items: center; color: var(--faint); width: 120px; height: 120px; }
+.upi-id-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.upi-id-row code { font-size: 0.95rem; padding: 4px 8px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); word-break: break-all; }
+.upi-open { justify-content: center; align-self: start; }
+.upi-open.disabled { opacity: 0.5; pointer-events: none; }
+.pay-step2 { display: grid; gap: 8px; border-top: 1px dashed var(--border-strong); padding-top: 12px; }
+.pay-step2 > .secondary { justify-self: start; }
+.claim-list, .receipt-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.claim-list li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--border); }
+.claim-list li:first-child, .receipt-list li:first-child { border-top: 0; }
+.claim-icon { flex: none; margin-top: 2px; }
+.claim-icon.wait { color: var(--warning-text); }
+.claim-icon.ok { color: var(--good-text); }
+.claim-icon.bad { color: var(--critical-text); }
+.receipt-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); }
+.receipt-list li.reversed > span:first-child { opacity: 0.7; }
+.receipt-list li.reversed strong { text-decoration: line-through; }
+.receipt-actions { display: inline-flex; align-items: center; gap: 2px; flex: none; }
+.collect-receipts { margin-top: 14px; }
+.collect-receipts > .card { box-shadow: none; padding: 0; border: 0; background: transparent; }
+.settings-qr { display: flex; gap: 14px; align-items: center; }
+.settings-qr .qr-img { width: 120px; height: 120px; }
+.sibling-group { display: grid; gap: 4px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.sibling-child { font-size: 0.88rem; }
+.row-reversed td { color: var(--muted); }
+.row-reversed td:nth-child(5) { text-decoration: line-through; }
+.daybook tfoot td { border-top: 1px solid var(--border-strong); background: var(--surface-2); }
+@media (max-width: 640px) {
+  .pay-upi-body { grid-template-columns: 1fr; }
+  .qr-img { width: 220px; height: 220px; }
+  .upi-open { justify-self: stretch; align-self: stretch; }
+  .instalments li { grid-template-columns: 1fr auto; }
+  .instalments li .status-pill { grid-column: 2; }
+  .receipt-list li { align-items: flex-start; }
+  .receipt-actions { flex-wrap: wrap; justify-content: flex-end; max-width: 112px; }
+  .settings-qr { flex-direction: column; align-items: flex-start; }
+}
+@media print {
+  .daybook .diary-toolbar button, .daybook form { display: none; }
 }

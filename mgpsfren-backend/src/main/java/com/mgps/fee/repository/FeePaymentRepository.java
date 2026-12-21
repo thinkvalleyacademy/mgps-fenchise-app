@@ -16,6 +16,8 @@ public interface FeePaymentRepository extends JpaRepository<FeePayment, UUID> {
     /** Newest first, limited in the database rather than after loading every payment. */
     List<FeePayment> findTop10BySchoolIdOrderByCreatedAtDesc(UUID schoolId);
     List<FeePayment> findByStudentFeeId(UUID studentFeeId);
+    List<FeePayment> findByReceiptIdIn(java.util.Collection<UUID> receiptIds);
+    List<FeePayment> findTop10BySchoolIdAndReversedFalseOrderByCreatedAtDesc(UUID schoolId);
 
     /**
      * Payments received in [from, to): receipt, time, mode, amount, transaction id, then the child
@@ -25,7 +27,7 @@ public interface FeePaymentRepository extends JpaRepository<FeePayment, UUID> {
         + "s.id, s.firstName, s.lastName, s.admissionNumber, s.classId, c.name "
         + "from FeePayment p join p.studentFee f join f.student s "
         + "left join f.feeStructure fs left join fs.category c "
-        + "where p.schoolId = :schoolId and p.paymentDate >= :from and p.paymentDate < :to "
+        + "where p.schoolId = :schoolId and p.reversed = false and p.paymentDate >= :from and p.paymentDate < :to "
         + "order by p.paymentDate")
     List<Object[]> findPaymentRows(@Param("schoolId") UUID schoolId, @Param("from") LocalDateTime from,
                                    @Param("to") LocalDateTime to);

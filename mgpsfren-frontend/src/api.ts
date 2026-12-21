@@ -1420,3 +1420,72 @@ export const dailyApi = {
   saveOptions: (schoolId: string, showHouses: boolean) =>
     request<{ showHouses: boolean }>(`/school-options?schoolId=${schoolId}`, { method: 'PUT', body: JSON.stringify({ showHouses }) })
 };
+
+// ---------------------------------------------------------------- fees: receipts, UPI, ledger (#25)
+
+export type Instalment = { number: number; label: string; dueDate?: string | null; amount: number; paid: number; status: 'PAID' | 'PART' | 'OVERDUE' | 'DUE' | 'UPCOMING' };
+export type LedgerLine = {
+  studentFeeId: string; category: string; recurrence: 'MONTHLY' | 'ONE_TIME'; amount: number; sessionTotal: number; dueNow: number; paid: number;
+  discount: number; discountReason?: string | null; fine: number; fineRule?: string | null; balance: number; status?: string | null;
+  academicYearName?: string | null; schedule: Instalment[];
+};
+export type ReceiptLineView = { category: string; amount: number; discount: number; period?: string | null };
+export type ReceiptView = {
+  receiptId: string; receiptNumber: string; date: string; studentId: string; studentName: string; admissionNumber?: string | null;
+  className?: string | null; total: number; paymentMode?: string | null; transactionId?: string | null; remarks?: string | null;
+  source: 'OFFICE' | 'PARENT_UPI'; status: 'ACTIVE' | 'REVERSED'; reversedAt?: string | null; reversalReason?: string | null;
+  refundMode?: string | null; collectedBy?: string | null; lines: ReceiptLineView[];
+};
+export type UpiClaim = {
+  claimId: string; studentId: string; studentName: string; className?: string | null; parentName: string; amount: number;
+  transactionRef: string; paidOn: string; note?: string | null; hasProof: boolean; status: 'SUBMITTED' | 'VERIFIED' | 'REJECTED';
+  reviewNote?: string | null; createdAt: string; reviewedAt?: string | null; receiptNumber?: string | null; receiptId?: string | null; balanceDue?: number | null;
+};
+export type FeeLedger = {
+  studentId: string; studentName: string; admissionNumber?: string | null; className?: string | null; schoolName?: string | null; schoolLogo?: string | null;
+  totals: { dueNow: number; paid: number; discount: number; fine: number; sessionTotal: number; maxPayable: number; nextDue?: Instalment | null };
+  lines: LedgerLine[]; receipts: ReceiptView[]; claims: UpiClaim[];
+  upi?: { upiId: string; payeeName?: string | null; hasQr: boolean; note?: string | null } | null;
+};
+export type DayBook = {
+  date: string; byMode: { mode: string; count: number; total: number }[]; received: number; refunded: number;
+  cashExpected: number; upiExpected: number; otherExpected: number; receipts: ReceiptView[]; reversed: ReceiptView[]; claimsPending: number;
+  closing?: { cashExpected: number; cashCounted: number; difference: number; upiMatched: boolean; note?: string | null; closedByName?: string | null; closedAt: string } | null;
+};
+export type PaymentSettings = {
+  upiId?: string | null; payeeName?: string | null; hasQr: boolean; paymentNote?: string | null; receiptPrefix: string;
+  siblingDiscountPercent: number; yearlyDiscountPercent: number; nextReceiptNumber: string; canEdit: boolean;
+};
+export type SiblingPlan = {
+  percent: number; families: number; linesToApply: number; totalDiscount: number; applied: boolean;
+  groups: { studentId: string; name: string; className?: string | null; eldest: boolean; lines: { studentFeeId: string; category: string; discount: number; outcome: string }[] }[][];
+};
+
+export const ledgerApi = {
+  ledger: (studentId: string, academicYearId?: string) => request<FeeLedger>(`/fees/ledger/${studentId}${academicYearId ? `?academicYearId=${academicYearId}` : ''}`),
+  collect: (body: { schoolId: string; studentId: string; academicYearId?: string; amount: number; paymentMode: string; transactionId?: string; remarks?: string }) =>
+    request<ReceiptView>('/fees/payments/allocate', { method: 'POST', body: JSON.stringify(body) }),
+  reverse: (receiptId: string, reason: string, refundMode?: string | null) =>
+    request<ReceiptView>(`/fees/receipts/${receiptId}/reverse`, { method: 'POST', body: JSON.stringify({ reason, refundMode: refundMode || null }) }),
+  claims: (schoolId: string, status: 'pending' | 'done') => request<UpiClaim[]>(`/fees/upi-payments?schoolId=${schoolId}&status=${status}`),
+  pendingCount: (schoolId: string) => request<{ pending: number }>(`/fees/upi-payments/count?schoolId=${schoolId}`),
+  verify: (claimId: string, amount?: number, note?: string) =>
+    request<UpiClaim>(`/fees/upi-payments/${claimId}/verify`, { method: 'POST', body: JSON.stringify({ amount: amount ?? null, note: note || null }) }),
+  reject: (claimId: string, note: string) => request<UpiClaim>(`/fees/upi-payments/${claimId}/reject`, { method: 'POST', body: JSON.stringify({ note }) }),
+  proofPath: (claimId: string) => `/fee-pay/upi-payments/${claimId}/proof`,
+  dayBook: (schoolId: string, date: string) => request<DayBook>(`/fees/daybook?schoolId=${schoolId}&date=${date}`),
+  closeDay: (body: { schoolId: string; date: string; cashCounted: number; upiMatched: boolean; note?: string }) =>
+    request<DayBook>('/fees/daybook/close', { method: 'POST', body: JSON.stringify(body) }),
+  settings: (schoolId: string) => request<PaymentSettings>(`/fees/payment-settings?schoolId=${schoolId}`),
+  saveSettings: (schoolId: string, body: { upiId?: string; payeeName?: string; qrDataUrl?: string; removeQr?: boolean; paymentNote?: string; receiptPrefix?: string; siblingDiscountPercent?: number }) =>
+    request<PaymentSettings>(`/fees/payment-settings?schoolId=${schoolId}`, { method: 'PUT', body: JSON.stringify(body) }),
+  schoolQrPath: (schoolId: string) => `/fee-pay/qr?schoolId=${schoolId}`,
+  sibling: (schoolId: string, academicYearId: string | undefined, apply: boolean) =>
+    request<SiblingPlan>(`/fees/sibling-discount?schoolId=${schoolId}${academicYearId ? `&academicYearId=${academicYearId}` : ''}&apply=${apply}`, { method: 'POST' }),
+  // parent
+  myChild: (studentId: string) => request<FeeLedger>(`/fee-pay/children/${studentId}`),
+  report: (studentId: string, body: { amount: number; transactionRef: string; paidOn: string; note?: string; proof?: FileUpload | null }) =>
+    request<UpiClaim>(`/fee-pay/children/${studentId}/upi-payments`, { method: 'POST', body: JSON.stringify(body) }),
+  childQrPath: (studentId: string) => `/fee-pay/children/${studentId}/qr`,
+  receipt: (receiptId: string) => request<ReceiptView>(`/fee-pay/receipts/${receiptId}`)
+};

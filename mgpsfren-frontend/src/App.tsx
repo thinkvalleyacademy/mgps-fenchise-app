@@ -659,7 +659,7 @@ export default function App() {
       case 'Houses & Departments':
         return <HousesDepartmentsModule schoolId={schoolId!} />;
       case 'Fees':
-        return <FeeManagementModule schoolId={schoolId!} />;
+        return <FeeManagementModule schoolId={schoolId!} schoolName={tenantOverview?.school.schoolName} />;
       case 'Timetable':
         if (ADVANCED_TIMETABLE) {
           return <ClassScheduleModule schoolId={schoolId!} />;

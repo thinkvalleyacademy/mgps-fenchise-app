@@ -86,6 +86,10 @@ public class FeeService {
     @Autowired
     private TenantGuard tenantGuard;
 
+    /** Numbered receipts (#25). Optional so slim test contexts without it still start. */
+    @Autowired(required = false)
+    private com.mgps.fee.ledger.FeeReceiptRepository receiptRepository;
+
     // --- Fee Category Operations ---
 
     public FeeCategoryDTO createCategory(FeeCategoryDTO dto) {
@@ -375,7 +379,13 @@ public class FeeService {
     public FeePaymentDTO processPayment(FeePaymentDTO dto) {
         StudentFee studentFee = studentFeeRepository.findById(dto.getStudentFeeId())
                 .orElseThrow(() -> new RuntimeException("Student Fee record not found"));
-        return processPaymentInternal(studentFee, dto);
+        tenantGuard.assertSchoolAccessible(studentFee.getSchoolId());
+        FeePaymentDTO result = processPaymentInternal(studentFee, dto);
+        FeePayment line = paymentRepository.findById(result.getId()).orElseThrow();
+        com.mgps.fee.ledger.FeeReceipt receipt = issueReceipt(studentFee.getSchoolId(), studentFee.getStudent().getId(), List.of(line),
+                dto.getPaymentMode(), dto.getTransactionId(), dto.getRemarks(), com.mgps.fee.ledger.FeeReceipt.OFFICE, null, dto.getProcessedBy());
+        if (receipt != null) result.setReceiptNumber(receipt.getReceiptNumber());
+        return result;
     }
 
     private FeePaymentDTO processPaymentInternal(StudentFee studentFee, FeePaymentDTO dto) {
@@ -384,30 +394,112 @@ public class FeeService {
         }
 
         validateMonthlyPaymentRange(studentFee, dto);
+        FeePayment saved = recordLine(studentFee, dto.getAmountPaid(), BigDecimal.ZERO, dto.getPaymentMode(), dto.getTransactionId(),
+                dto.getRemarks(), dto.getProcessedBy(), dto.getMonthFrom(), dto.getMonthTo());
+        return mapToDTO(saved);
+    }
 
+    /**
+     * Records one fee line of a collection and adds it to what the student has paid. The line
+     * carries a temporary number until {@link #issueReceipt} numbers the whole collection.
+     */
+    public FeePayment recordLine(StudentFee studentFee, BigDecimal amount, BigDecimal discountGiven, String mode, String transactionId,
+                                 String remarks, UUID processedBy, Integer monthFrom, Integer monthTo) {
         FeePayment payment = new FeePayment();
         payment.setId(UUID.randomUUID());
         payment.setSchoolId(studentFee.getSchoolId());
         payment.setStudentFee(studentFee);
-        payment.setAmountPaid(dto.getAmountPaid());
+        payment.setAmountPaid(amount);
+        payment.setDiscountGiven(discountGiven == null ? BigDecimal.ZERO : discountGiven);
         payment.setPaymentDate(LocalDateTime.now());
-        payment.setPaymentMode(dto.getPaymentMode());
-        payment.setTransactionId(dto.getTransactionId());
-        payment.setReceiptNumber(dto.getReceiptNumber() != null ? dto.getReceiptNumber() : "REC-" + System.currentTimeMillis());
-        payment.setRemarks(dto.getRemarks());
-        payment.setProcessedBy(dto.getProcessedBy());
-        payment.setMonthFrom(dto.getMonthFrom());
-        payment.setMonthTo(dto.getMonthTo());
-
+        payment.setPaymentMode(mode);
+        payment.setTransactionId(blankToNull(transactionId));
+        payment.setReceiptNumber("REC-" + payment.getId().toString().substring(0, 8));
+        payment.setRemarks(remarks);
+        payment.setProcessedBy(processedBy);
+        payment.setMonthFrom(monthFrom);
+        payment.setMonthTo(monthTo);
         FeePayment saved = paymentRepository.save(payment);
 
-        // Update StudentFee status and paid amount
-        studentFee.setAmountPaid(studentFee.getAmountPaid().add(dto.getAmountPaid()));
-
+        studentFee.setAmountPaid(safeAmount(studentFee.getAmountPaid()).add(amount));
         updateStatus(studentFee);
         studentFeeRepository.save(studentFee);
+        return saved;
+    }
 
-        return mapToDTO(saved);
+    /**
+     * Gives a collection its receipt: the next number in the school's series for the financial
+     * year (e.g. RCPT/2026-27/00042), shared by every line. A UPI or bank reference already on
+     * another live receipt is refused, so the same transfer can't be counted twice.
+     */
+    public com.mgps.fee.ledger.FeeReceipt issueReceipt(UUID schoolId, UUID studentId, List<FeePayment> lines, String mode,
+                                                      String transactionId, String remarks, String source, UUID claimId, UUID by) {
+        if (receiptRepository == null || lines.isEmpty()) return null;
+        String txn = blankToNull(transactionId);
+        if (txn != null) {
+            receiptRepository.findFirstBySchoolIdAndStatusAndTransactionIdIgnoreCase(schoolId, com.mgps.fee.ledger.FeeReceipt.ACTIVE, txn)
+                .ifPresent(r -> { throw new BusinessLogicException("Reference " + txn + " is already on receipt " + r.getReceiptNumber() + "."); });
+        }
+        LocalDateTime now = LocalDateTime.now();
+        String prefix = getOrCreateSettingsEntity(schoolId).getReceiptPrefix();
+        String series = financialYear(now.toLocalDate());
+        Integer n = receiptRepository.takeNumber(schoolId, series);
+        String number = receiptNumber(prefix, series, n == null ? 1 : n);
+        BigDecimal total = lines.stream().map(FeePayment::getAmountPaid).reduce(BigDecimal.ZERO, BigDecimal::add);
+        com.mgps.fee.ledger.FeeReceipt receipt = receiptRepository.save(new com.mgps.fee.ledger.FeeReceipt(
+                schoolId, studentId, number, now, total, mode, txn, remarks, source, claimId, by));
+        for (FeePayment line : lines) {
+            line.setReceiptId(receipt.getId());
+            line.setReceiptNumber(number);
+        }
+        paymentRepository.saveAll(lines);
+        return receipt;
+    }
+
+    /** The number the next receipt will get, for the settings preview. */
+    public String nextReceiptNumber(UUID schoolId) {
+        String series = financialYear(LocalDate.now());
+        Integer n = receiptRepository == null ? 1 : receiptRepository.peekNumber(schoolId, series);
+        return receiptNumber(getOrCreateSettingsEntity(schoolId).getReceiptPrefix(), series, n == null ? 1 : n);
+    }
+
+    /** April to March, as "2026-27". */
+    public static String financialYear(LocalDate date) {
+        int start = date.getMonthValue() >= 4 ? date.getYear() : date.getYear() - 1;
+        return start + "-" + String.format("%02d", (start + 1) % 100);
+    }
+
+    public static String receiptNumber(String prefix, String series, int n) {
+        String p = prefix == null || prefix.isBlank() ? "RCPT" : prefix;
+        return p + "/" + series + "/" + String.format("%05d", n);
+    }
+
+    private static String blankToNull(String s) {
+        return s == null || s.isBlank() ? null : s.trim();
+    }
+
+    // --- Helpers shared with the ledger (#25) ---
+
+    public BigDecimal outstanding(StudentFee sf) { return calculateOutstandingBalance(sf); }
+    public BigDecimal fine(StudentFee sf) { return calculateFine(sf); }
+    public BigDecimal dueTillDate(StudentFee sf) { return calculateTotalDueTillDate(sf); }
+    public int paidThroughMonth(StudentFee sf) { return calculatePaidThroughMonth(sf); }
+    public int dueThroughMonth(StudentFee sf) { return calculateDueThroughMonth(sf); }
+    public int monthsInSession(StudentFee sf) { return calculateTotalMonthsInSession(sf); }
+    public boolean isMonthly(StudentFee sf) { return RECURRENCE_MONTHLY.equals(sf.getFeeStructure().getRecurrenceType()); }
+    public void refreshStatus(StudentFee sf) { updateStatus(sf); }
+    public StudentFeeDTO toDTO(StudentFee sf) { return mapToDTO(sf); }
+    public FeeSettings settingsOf(UUID schoolId) { return getOrCreateSettingsEntity(schoolId); }
+    public FeeSettings saveSettings(FeeSettings settings) { return feeSettingsRepository.save(settings); }
+    public String[] branding(UUID schoolId) { SchoolBranding b = findSchoolBranding(schoolId); return new String[] { b.schoolName(), b.logoUrl() }; }
+
+    /** The whole session's fee for a line (every month for a monthly fee), before discount and fines. */
+    public BigDecimal fullSessionAmount(StudentFee sf) {
+        return isMonthly(sf) ? sf.getAmountDue().multiply(BigDecimal.valueOf(calculateTotalMonthsInSession(sf))) : sf.getAmountDue();
+    }
+
+    public LocalDate sessionStart(StudentFee sf) {
+        return academicYearRepository.findById(sf.getFeeStructure().getAcademicYearId()).map(AcademicYear::getStartDate).orElse(null);
     }
 
     /**
@@ -440,6 +532,7 @@ public class FeeService {
                 : BigDecimal.ZERO;
 
         List<FeePaymentDTO> payments = new ArrayList<>();
+        List<FeePayment> lines = new ArrayList<>();
         BigDecimal totalCollected = BigDecimal.ZERO;
         BigDecimal totalDiscount = BigDecimal.ZERO;
 
@@ -479,22 +572,24 @@ public class FeeService {
                         "Yearly payment discount (" + discountPercent.stripTrailingZeros().toPlainString() + "%)"));
             }
 
-            FeePaymentDTO paymentDto = new FeePaymentDTO();
-            paymentDto.setAmountPaid(amountToCollect);
-            paymentDto.setPaymentMode(dto.getPaymentMode());
-            paymentDto.setTransactionId(dto.getTransactionId());
-            paymentDto.setRemarks(dto.getRemarks());
-            paymentDto.setProcessedBy(dto.getProcessedBy());
-            paymentDto.setMonthFrom(monthFrom);
-            paymentDto.setMonthTo(monthTo);
-
-            payments.add(processPaymentInternal(sf, paymentDto));
+            if (amountToCollect.compareTo(BigDecimal.ZERO) <= 0) {
+                continue;
+            }
+            FeePayment line = recordLine(sf, amountToCollect, discountForItem, dto.getPaymentMode(), dto.getTransactionId(),
+                    dto.getRemarks(), dto.getProcessedBy(), monthFrom, monthTo);
+            lines.add(line);
+            payments.add(mapToDTO(line));
             totalCollected = totalCollected.add(amountToCollect);
             totalDiscount = totalDiscount.add(discountForItem);
         }
 
         if (payments.isEmpty()) {
             throw new BusinessLogicException("No pending fees to collect for the selected period");
+        }
+        com.mgps.fee.ledger.FeeReceipt receipt = issueReceipt(dto.getSchoolId(), dto.getStudentId(), lines, dto.getPaymentMode(),
+                dto.getTransactionId(), dto.getRemarks(), com.mgps.fee.ledger.FeeReceipt.OFFICE, null, dto.getProcessedBy());
+        if (receipt != null) {
+            payments.forEach(p -> p.setReceiptNumber(receipt.getReceiptNumber()));
         }
 
         BulkFeePaymentResultDTO result = new BulkFeePaymentResultDTO();
@@ -564,7 +659,7 @@ public class FeeService {
 
     public List<FeePaymentDTO> getRecentPayments(UUID schoolId) {
         tenantGuard.assertSchoolAccessible(schoolId);
-        List<FeePayment> latest = paymentRepository.findTop10BySchoolIdOrderByCreatedAtDesc(schoolId);
+        List<FeePayment> latest = paymentRepository.findTop10BySchoolIdAndReversedFalseOrderByCreatedAtDesc(schoolId);
         if (latest.isEmpty()) {
             return List.of();
         }
