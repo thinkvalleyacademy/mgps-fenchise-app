@@ -26,6 +26,8 @@ import ImportStudentsDialog from './components/students/ImportStudentsDialog';
 import StudentForm from './components/students/StudentForm';
 import StaffDrawer from './components/staff/StaffDrawer';
 import TimetableModule from './components/timetable/TimetableModule';
+import BranchOperations from './components/schools/BranchOperations';
+import SupportBanner from './components/schools/SupportBanner';
 import SchoolThemeCard from './components/SchoolThemeCard';
 import SchoolDashboard from './components/SchoolDashboard';
 import SetupGuide, { SetupBanner } from './components/SetupGuide';
@@ -75,7 +77,7 @@ function formatRole(role: string): string {
 import { CurriculumModule } from './components/CurriculumModule';
 import { HeadOfficeCurriculum } from './components/HeadOfficeCurriculum';
 import { SchoolCalendarModule } from './components/SchoolCalendarModule';
-import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, loginWithCode, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, registerUser, setPersonalDataAllowed, fetchUsers, updateUser, updateUserStatus, deleteUser, saveSession, restoreSession, logoutSession, onSessionChange, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl, updateSubscriptionPlan, fetchContactChangeCount, dailyApi } from './api';
+import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, loginWithCode, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, registerUser, setPersonalDataAllowed, fetchUsers, updateUser, updateUserStatus, deleteUser, saveSession, restoreSession, logoutSession, onSessionChange, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl, updateSubscriptionPlan, fetchContactChangeCount, dailyApi, endSupport, supportInfo } from './api';
 import type {
   AuthProfile,
   SchoolRegistrationPayload,
@@ -257,7 +259,7 @@ export default function App() {
   }, []);
   const [schoolView, setSchoolView] = useState<'list' | 'create' | 'edit' | 'view'>('list');
   const [selectedSchoolId, setSelectedSchoolId] = useState<string | null>(null);
-  const [detailTab, setDetailTab] = useState<'overview' | 'users' | 'subscription' | 'activity'>('overview');
+  const [detailTab, setDetailTab] = useState<'overview' | 'operations' | 'users' | 'subscription' | 'activity'>('overview');
   const [tenantOverview, setTenantOverview] = useState<TenantSchoolOverview | null>(null);
   const [schoolUsers, setSchoolUsers] = useState<AuthProfile[]>([]);
   // Start as loading so "no users" never flashes before the first load.
@@ -382,7 +384,7 @@ export default function App() {
     const [, id, tab] = segments(path);
     if (id && schools.some((x) => x.schoolId === id)) {
       if (selectedSchoolId !== id || schoolView !== 'view') showSchool(id);
-      const tabs = ['users', 'subscription', 'activity'] as const;
+      const tabs = ['operations', 'users', 'subscription', 'activity'] as const;
       setDetailTab((tabs as readonly string[]).includes(tab) ? (tab as typeof tabs[number]) : 'overview');
     } else if (!id && schoolView === 'view') {
       setSchoolView('list');
@@ -756,6 +758,7 @@ export default function App() {
               <div className="detail-view">
                 <div style={{ display: 'flex', gap: 12, marginBottom: 24, borderBottom: '1px solid var(--border)' }}>
                   <button className={`nav-item ${detailTab === 'overview' ? 'active' : ''}`} onClick={() => openSchoolTab('overview')} style={{ border: 'none', background: 'transparent', padding: '12px 0', marginRight: 24, borderBottom: detailTab === 'overview' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Overview</button>
+                  <button className={`nav-item ${detailTab === 'operations' ? 'active' : ''}`} onClick={() => openSchoolTab('operations')} style={{ border: 'none', background: 'transparent', padding: '12px 0', marginRight: 24, borderBottom: detailTab === 'operations' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Operations</button>
                   {canChangeHeadOffice && <button className={`nav-item ${detailTab === 'users' ? 'active' : ''}`} onClick={() => openSchoolTab('users')} style={{ border: 'none', background: 'transparent', padding: '12px 0', marginRight: 24, borderBottom: detailTab === 'users' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Users</button>}
                   <button className={`nav-item ${detailTab === 'subscription' ? 'active' : ''}`} onClick={() => openSchoolTab('subscription')} style={{ border: 'none', background: 'transparent', padding: '12px 0', marginRight: 24, borderBottom: detailTab === 'subscription' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Subscription</button>
                   <button className={`nav-item ${detailTab === 'activity' ? 'active' : ''}`} onClick={() => openSchoolTab('activity')} style={{ border: 'none', background: 'transparent', padding: '12px 0', borderBottom: detailTab === 'activity' ? '2px solid var(--accent)' : 'none', borderRadius: 0 }}>Activity Logs</button>
@@ -820,6 +823,10 @@ export default function App() {
                     </div>
                     <TenantDashboardCards dashboard={tenantOverview?.dashboard} />
                   </>
+                )}
+
+                {detailTab === 'operations' && (
+                  <BranchOperations schoolId={selectedSchool.schoolId} canSupport={canChangeHeadOffice} />
                 )}
 
                 {detailTab === 'users' && canChangeHeadOffice && (
@@ -1020,6 +1027,11 @@ export default function App() {
   }
 
   function logout() {
+    if (supportInfo()) {
+      // In a support view, signing out ends the view and returns to head office.
+      void endSupport().then((info) => navigate(pathFor('School Management', info?.session.schoolId, 'operations'), { replace: true }));
+      return;
+    }
     void logoutSession(); // revokes the tokens on the server
     resetToLogin();
   }
@@ -1110,12 +1122,12 @@ export default function App() {
     }
   }
 
-  // A branch's page is linkable: /school-management/<schoolId>[/users|subscription|activity].
+  // A branch's page is linkable: /school-management/<schoolId>[/operations|users|subscription|activity].
   function handleViewSchool(schoolId: string) {
     navigate(pathFor('School Management', schoolId));
   }
 
-  function openSchoolTab(tab: 'overview' | 'users' | 'subscription' | 'activity') {
+  function openSchoolTab(tab: 'overview' | 'operations' | 'users' | 'subscription' | 'activity') {
     if (selectedSchoolId) navigate(pathFor('School Management', selectedSchoolId, tab === 'overview' ? undefined : tab));
   }
 
@@ -1452,6 +1464,7 @@ export default function App() {
           </header>
 
           <main className="module-shell">
+            <SupportBanner />
             {renderModuleContent()}
           </main>
         </div>

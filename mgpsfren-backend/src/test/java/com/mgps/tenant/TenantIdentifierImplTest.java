@@ -196,14 +196,27 @@ class TenantIdentifierImplTest {
     }
 
     @Test
-    @DisplayName("Should let a superadmin target a tenant explicitly via header")
-    void testSuperAdminMayTargetTenantViaHeader() {
+    @DisplayName("Should ignore a superadmin's X-Tenant-Id header: branches open only through a support view (#40)")
+    void testSuperAdminHeaderIsIgnored() {
         MockHttpServletRequest request = new MockHttpServletRequest();
         request.setRequestURI("/api/students");
         request.addHeader("Authorization", "Bearer " + jwtService.generateAccessToken(superAdmin()));
         request.addHeader("X-Tenant-Id", "school1");
 
-        assertThat(tenantIdentifier.resolveTenant(request)).isEqualTo("school1");
+        assertThat(tenantIdentifier.resolveTenant(request)).isNull();
+    }
+
+    @Test
+    @DisplayName("Should route a support-view token to its branch")
+    void testSupportTokenUsesItsBranch() {
+        java.util.UUID schoolId = java.util.UUID.fromString("33333333-3333-3333-3333-333333333333");
+        MockHttpServletRequest request = new MockHttpServletRequest();
+        request.setRequestURI("/api/students");
+        request.addHeader("Authorization", "Bearer " + jwtService.generateSupportToken("superadmin@example.com",
+            java.util.UUID.randomUUID(), schoolId, java.util.UUID.randomUUID(), 60_000));
+        request.addHeader("X-Tenant-Id", "victim_school");
+
+        assertThat(tenantIdentifier.resolveTenant(request)).isEqualTo(schoolId.toString());
     }
 
     @Test

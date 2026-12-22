@@ -37,6 +37,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         this.accessGate = accessGate;
     }
 
+    private com.mgps.headoffice.branch.SupportSessionService supportSessions;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    @org.springframework.context.annotation.Lazy
+    public void setSupportSessions(com.mgps.headoffice.branch.SupportSessionService supportSessions) {
+        this.supportSessions = supportSessions;
+    }
+
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
         throws ServletException, IOException {
@@ -48,6 +56,30 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 && "access".equals(jwtService.extractTokenType(token))
                 && !tokenRevocationService.isRevoked(jwtService.extractTokenId(token))
                 && SecurityContextHolder.getContext().getAuthentication() == null) {
+                String supportId = jwtService.extractSupportSessionId(token);
+                if (supportId != null) {
+                    // Head office's support view (#40): only while its session runs, and only to read.
+                    boolean read = com.mgps.headoffice.branch.SupportRules.isRead(request.getMethod());
+                    var session = supportSessions == null ? java.util.Optional.<com.mgps.headoffice.branch.SupportSession>empty()
+                        : supportSessions.touch(java.util.UUID.fromString(supportId), request.getRequestURI(), read);
+                    if (session.isEmpty()) {
+                        filterChain.doFilter(request, response);
+                        return;
+                    }
+                    if (!read) {
+                        response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                        response.setContentType("application/json");
+                        response.getWriter().write("{\"success\":false,\"message\":\"Support view is read-only. Nothing was changed.\",\"error\":{\"code\":\"SUPPORT_READ_ONLY\",\"message\":\"Support view is read-only. Nothing was changed.\"}}");
+                        return;
+                    }
+                    AuthenticatedUser au = userDetailsService.supportUser(jwtService.extractEmail(token),
+                        jwtService.extractUserId(token), session.get().getSchoolId());
+                    UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(au, null, au.getAuthorities());
+                    authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                    SecurityContextHolder.getContext().setAuthentication(authentication);
+                    filterChain.doFilter(request, response);
+                    return;
+                }
                 String email = jwtService.extractEmail(token);
                 UserDetails userDetails = userDetailsService.loadUserByUsername(email);
                 if (accessGate != null && userDetails instanceof AuthenticatedUser au

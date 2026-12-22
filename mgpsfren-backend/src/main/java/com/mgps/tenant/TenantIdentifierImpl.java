@@ -137,12 +137,11 @@ public class TenantIdentifierImpl implements TenantIdentifier {
         }
 
         if (MASTER.equals(tenantFromToken)) {
-            // Superadmins are global. They may explicitly target a tenant, and
-            // only they may do so, because only they are authorised platform-wide.
-            String impersonated = resolveFromHeader(request);
-            if (impersonated != null) {
-                log.info("Superadmin targeting tenant via header: {} [{}]", impersonated, path);
-                return impersonated;
+            // Superadmins work on master. They no longer pick a branch with the X-Tenant-Id header: that was
+            // unaudited access to a branch's data. A branch is opened only through a support view, which needs a
+            // reason, is logged, tells the branch and can only read (#40).
+            if (resolveFromHeader(request) != null) {
+                log.warn("Ignored X-Tenant-Id from a superadmin token; use a support view [{}]", path);
             }
             return null;
         }

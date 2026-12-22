@@ -1769,3 +1769,15 @@ button.tt-cell.filled { border: 1px solid var(--border); }
   .prio-list li button { grid-column: 2; justify-self: start; }
 }
 .prio-dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+/* ------------------------------------------------------------------ Branch oversight (#40) */
+.branch-ops { gap: 16px; }
+.ops-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px 20px; margin: 0; }
+.ops-facts div { min-width: 0; }
+.ops-facts dt { color: var(--muted); font-size: 0.8rem; }
+.ops-facts dd { margin: 2px 0 0; font-weight: 600; }
+.ops-facts dd small { font-weight: 400; color: var(--muted); }
+#support-h { display: inline-flex; align-items: center; gap: 6px; }
+.support-banner { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--warning-soft); color: var(--warning-text); border: 1px solid rgba(138, 90, 0, 0.25); }
+.support-banner > span { flex: 1 1 240px; display: grid; gap: 2px; min-width: 0; }
+.support-banner small { color: var(--warning-text); opacity: 0.85; overflow-wrap: anywhere; }
