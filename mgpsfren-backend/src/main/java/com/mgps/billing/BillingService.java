@@ -246,7 +246,7 @@ public class BillingService {
 
     public Map<String, Object> changeSubscription(UUID schoolId, String planId, String cycle, String status, LocalDate trialEndsOn, String notes) {
         assertVisible(schoolId);
-        return tenants.inMaster(() -> {
+        tenants.inMaster(() -> {
             School s = schools.findByIdWithSubscriptionPlan(schoolId).orElseThrow(() -> new ResourceNotFoundException("Branch not found"));
             BranchSubscription b = subs.findBySchoolId(schoolId).orElseGet(() -> subs.save(newSubscription(s, today())));
             Map<String, Object> changed = new LinkedHashMap<>();
@@ -294,8 +294,9 @@ public class BillingService {
             subs.save(b);
             if (!changed.isEmpty()) audit(schoolId, "BILLING_SUBSCRIPTION_CHANGED", b.getId(), changed);
             advance(b, s, today(), callerName());
-            return branchDetail(schoolId);
         });
+        // Read back after the change has committed.
+        return branchDetail(schoolId);
     }
 
     /** Head office issues the next period's invoice now instead of waiting for the renewal date. */
