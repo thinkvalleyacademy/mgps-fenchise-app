@@ -29,6 +29,8 @@ import TimetableModule from './components/timetable/TimetableModule';
 import BranchOperations from './components/schools/BranchOperations';
 import SupportBanner from './components/schools/SupportBanner';
 import SchoolThemeCard from './components/SchoolThemeCard';
+import SignInCoverage, { DashboardCoverage } from './components/SignInCoverage';
+import WelcomeCard from './components/WelcomeCard';
 import SchoolDashboard from './components/SchoolDashboard';
 import SetupGuide, { SetupBanner } from './components/SetupGuide';
 import DailyDiaryModule from './components/daily/DailyDiaryModule';
@@ -510,7 +512,6 @@ export default function App() {
             <p className="section-label">User Management</p>
             <h2>Manage user roles and access</h2>
           </div>
-          <span className="badge">Permissions</span>
         </div>
 
         {canSelectSchool && (
@@ -544,6 +545,7 @@ export default function App() {
           </div>
         ) : (
           <>
+            {!showUserForm && <div style={{ marginBottom: 20 }}><SignInCoverage schoolId={activeUserManagementSchoolId} users={schoolUsers} /></div>}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
               <h3>Users</h3>
               {!showUserForm && (
@@ -679,7 +681,18 @@ export default function App() {
       case 'My Account':
         return <AccountPage onChangePassword={() => setShowChangePassword(true)} onTwoFactor={() => setShowTwoFactor(true)} />;
       case 'Setup Guide':
-        return <SetupGuide schoolId={schoolId!} onOpen={setSelectedModule} showHouses={showHouses} onShowHouses={setShowHouses} />;
+        return (
+          <>
+            <SetupGuide schoolId={schoolId!} onOpen={setSelectedModule} showHouses={showHouses} onShowHouses={setShowHouses} />
+            {schoolId && myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL'].includes(r)) && (
+              <SchoolThemeCard
+                schoolId={schoolId}
+                themeColor={tenantOverview?.school.themeColor}
+                onSaved={(color) => setTenantOverview((cur) => cur ? { ...cur, school: { ...cur.school, themeColor: color } } : cur)}
+              />
+            )}
+          </>
+        );
       case 'Academic Session':
         return <AcademicSessionModule schoolId={schoolId!} />;
       case 'Class Management':
@@ -916,13 +929,7 @@ export default function App() {
           return (
             <SchoolDashboard schoolId={authProfile.schoolId} counts={tenantOverview?.dashboard} onOpen={setSelectedModule}
               banner={canManage ? <SetupBanner schoolId={authProfile.schoolId} onOpen={setSelectedModule} /> : undefined}>
-              {canManage && (
-                <SchoolThemeCard
-                  schoolId={authProfile.schoolId}
-                  themeColor={tenantOverview?.school.themeColor}
-                  onSaved={(color) => setTenantOverview((cur) => cur ? { ...cur, school: { ...cur.school, themeColor: color } } : cur)}
-                />
-              )}
+              {canManage && <DashboardCoverage schoolId={authProfile.schoolId} onOpenUsers={() => setSelectedModule('User Management')} />}
             </SchoolDashboard>
           );
         }
@@ -1477,6 +1484,9 @@ export default function App() {
 
           <main className="module-shell">
             <SupportBanner />
+            {(selectedModule === 'Dashboard' || selectedModule === 'My Child') && (
+              <WelcomeCard userId={authProfile.userId} firstName={authProfile.firstName} roles={rolesOf(authProfile)} onOpenHelp={() => setSelectedModule('My Account')} />
+            )}
             {renderModuleContent()}
           </main>
         </div>

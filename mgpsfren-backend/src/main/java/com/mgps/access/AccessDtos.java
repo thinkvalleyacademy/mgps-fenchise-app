@@ -26,4 +26,9 @@ public final class AccessDtos {
 
     public record ParentStudentsRequest(List<ParentLinkItem> students) {
     }
+
+    /** Families on the app: enrolled children, how many have a parent login, and how many of those parents have signed in. */
+    public record FamilyCoverage(int children, int withParentLogin, int parentSignedIn, int parentActive30Days,
+                                 List<ChildRef> withoutParentLogin) {
+    }
 }

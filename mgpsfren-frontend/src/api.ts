@@ -344,6 +344,12 @@ export function passwordLinkUrl(token: string): string {
   return `${window.location.origin}/set-password?token=${encodeURIComponent(token)}`;
 }
 
+export type FamilyCoverage = {
+  children: number; withParentLogin: number; parentSignedIn: number; parentActive30Days: number;
+  withoutParentLogin: { studentId: string; studentName: string; admissionNumber?: string | null; classId?: string | null; className?: string | null }[];
+};
+export const familyCoverage = (schoolId: string) => request<FamilyCoverage>(`/access/family-coverage?schoolId=${schoolId}`);
+
 export async function createPasswordLink(userId: string, schoolId?: string | null): Promise<PasswordLink> {
   // Head-office logins belong to no school: the link is made without one.
   return request(schoolId ? `/users/${userId}/password-link?schoolId=${schoolId}` : `/users/${userId}/password-link`, { method: 'POST' });

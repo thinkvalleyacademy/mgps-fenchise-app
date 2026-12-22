@@ -15,7 +15,7 @@ const ROLE_NAMES: Record<string, string> = {
 };
 
 /** Short how-tos per role, for the Help section. */
-const HOW_TO: Record<string, string[]> = {
+export const HOW_TO: Record<string, string[]> = {
   PARENT: [
     'My Child shows attendance, fees and progress reports for each of your children.',
     'Communication has the school’s notices and your inbox; the bell shows anything unread.',
