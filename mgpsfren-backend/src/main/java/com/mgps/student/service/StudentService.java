@@ -64,6 +64,9 @@ public class StudentService {
     @org.springframework.beans.factory.annotation.Autowired(required = false)
     private com.mgps.alerts.ParentAlertService parentAlerts;
 
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.student.leave.LeaveService leaveService;
+
     public void setAttendanceTracker(com.mgps.student.attendance.AttendanceTracker tracker) {
         this.attendanceTracker = tracker;
     }
@@ -492,6 +495,8 @@ public class StudentService {
         java.util.Set<UUID> changedIds = attendanceChanges == null || students.isEmpty() ? java.util.Set.of()
             : attendanceChanges.findByStudentIdInAndAttendanceDate(students.stream().map(Student::getId).toList(), attendanceDate).stream()
                 .map(com.mgps.student.attendance.AttendanceChange::getStudentId).collect(Collectors.toSet());
+        java.util.Map<UUID, com.mgps.student.leave.LeaveService.LeaveBrief> leaveOn = leaveService == null || students.isEmpty()
+            ? java.util.Map.of() : leaveService.openOn(students.stream().map(Student::getId).toList(), attendanceDate);
         List<ClassAttendanceRow> rows = new java.util.ArrayList<>();
         for (Student student : students) {
             ClassAttendanceRow row = new ClassAttendanceRow();
@@ -499,6 +504,7 @@ public class StudentService {
             row.setAdmissionNumber(student.getAdmissionNumber());
             row.setStudentName((nullSafe(student.getFirstName()) + " " + nullSafe(student.getLastName())).trim());
             row.setSectionName(student.getSectionId() != null ? sectionNames.get(student.getSectionId()) : null);
+            row.setLeave(leaveOn.get(student.getId()));
             StudentAttendance record = byStudent.get(student.getId());
             if (record != null) {
                 row.setStatus(record.getStatus());

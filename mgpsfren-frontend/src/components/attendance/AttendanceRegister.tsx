@@ -12,6 +12,7 @@ import {
 } from '../../api';
 import { ATT, ATT_ORDER, REASONS, reasonLabel, timeLabel } from './status';
 import { ChildHistoryDrawer, CorrectDialog } from './AttendanceHistory';
+import { LeaveBadge, LeaveDecisionDialog } from './LeaveRequests';
 import { SegmentedBar, Legend } from '../ui/charts';
 import { SkeletonRows } from '../ui/States';
 import { initials } from '../AppNav';
@@ -43,7 +44,9 @@ type Draft = Record<string, DraftRow>;
 type Filter = 'all' | 'unmarked' | 'ABSENT' | 'LEAVE' | 'LATE';
 
 /** The daily register: pick a class and day, tap Present / Absent / Leave per child, save. */
-export default function AttendanceRegister({ schoolId, canMark }: { schoolId: string; canMark: boolean }) {
+export default function AttendanceRegister({ schoolId, canMark, canDecideLeave = false, onLeaveChanged }: {
+  schoolId: string; canMark: boolean; canDecideLeave?: boolean; onLeaveChanged?: () => void;
+}) {
   const [classes, setClasses] = useState<any[]>([]);
   const [classesLoaded, setClassesLoaded] = useState(false);
   const [classId, setClassId] = useState(() => sessionStorage.getItem('mgps-att-class') || '');
@@ -73,13 +76,20 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
   const [sheet, setSheet] = useState<ClassAttendanceSheet | null>(null);
   const [historyFor, setHistoryFor] = useState<ClassAttendanceRow | null>(null);
   const [correcting, setCorrecting] = useState<ClassAttendanceRow | null>(null);
+  const [reviewing, setReviewing] = useState<ClassAttendanceRow | null>(null);
   const [reload, setReload] = useState(0);
 
   function loadSheet(next: ClassAttendanceSheet) {
     setSheet(next);
     setRows(next.rows);
     const d: Draft = {};
-    next.rows.forEach((row) => { d[row.studentId] = { status: row.status ?? null, remarks: row.remarks ?? '', reason: row.absenceReason ?? null, arrivedAt: hhmm(row.arrivedAt) }; });
+    next.rows.forEach((row) => {
+      // Approved leave fills in Leave for a child not yet marked; the teacher still saves the register.
+      const onLeave = !row.status && row.leave?.status === 'APPROVED' && canMark && next.editable !== false && !next.closed;
+      d[row.studentId] = onLeave
+        ? { status: 'LEAVE', remarks: '', reason: row.leave!.reason, arrivedAt: '' }
+        : { status: row.status ?? null, remarks: row.remarks ?? '', reason: row.absenceReason ?? null, arrivedAt: hhmm(row.arrivedAt) };
+    });
     setDraft(d);
   }
 
@@ -305,6 +315,7 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
                       {meta}
                       {row.markedByName && <>{meta ? ' · ' : ''}{row.changed ? 'changed' : 'marked'} by {row.markedByName}{row.markedAt ? `, ${clock(row.markedAt)}` : ''}</>}
                     </span>
+                    {row.leave && <LeaveBadge leave={row.leave} onReview={canDecideLeave ? () => setReviewing(row) : undefined} />}
                   </div>
                   <div className="att-toggle five" role="radiogroup" aria-label={`Attendance for ${row.studentName}`}>
                     {ATT_ORDER.map((value) => {
@@ -361,6 +372,10 @@ export default function AttendanceRegister({ schoolId, canMark }: { schoolId: st
 
       </>)}
 
+      {reviewing?.leave && (
+        <LeaveDecisionDialog request={{ ...reviewing.leave, studentName: reviewing.studentName }} onClose={() => setReviewing(null)}
+          onDone={(m) => { setReviewing(null); setMessage(m); setReload((n) => n + 1); onLeaveChanged?.(); }} />
+      )}
       {historyFor && <ChildHistoryDrawer studentId={historyFor.studentId} name={historyFor.studentName} onClose={() => setHistoryFor(null)} />}
       {correcting && (
         <CorrectDialog row={correcting} date={date} onClose={() => setCorrecting(null)}

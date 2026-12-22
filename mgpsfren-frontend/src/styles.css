@@ -1502,3 +1502,24 @@ details > summary { cursor: pointer; font-weight: 600; margin-bottom: 6px; }
   .month-toolbar button, .month-toolbar select { display: none; }
   .month-grid-wrap { overflow: visible; border: 0; }
 }
+
+/* ------------------------------------------------------------- Leave from parents (#84) */
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.status-pill.approved { background: var(--good-soft); color: var(--good-text); border-color: rgba(15, 122, 36, 0.2); }
+.status-pill.declined { background: var(--critical-soft); color: var(--critical-text); border-color: rgba(180, 35, 36, 0.2); }
+.leave-explain { margin-top: 14px; padding: 12px 14px; border: 1px solid rgba(180, 35, 36, 0.2); background: var(--critical-soft); border-radius: var(--radius-sm); }
+.leave-explain h4 { margin: 0 0 4px; font-size: 0.92rem; }
+.leave-explain .list-rows > div { border-color: rgba(180, 35, 36, 0.15); }
+.leave-list { margin-top: 12px; }
+.leave-list > div { align-items: flex-start; }
+.leave-list > div > div:first-child { min-width: 0; display: grid; gap: 2px; justify-items: start; }
+.leave-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+.leave-badge { display: inline-flex; align-items: center; gap: 4px; margin-top: 3px; padding: 1px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; width: fit-content; }
+.leave-badge.pending { background: var(--warning-soft); color: var(--warning-text); }
+.leave-badge.approved { background: var(--surface-3); color: var(--text); }
+.leave-badge .link-button { padding: 0 4px; font-size: 0.74rem; }
+@media (max-width: 600px) {
+  .leave-card .card-head .primary { width: 100%; justify-content: center; }
+  .leave-list > div { flex-wrap: wrap; }
+  .leave-side { flex-direction: row; align-items: center; width: 100%; justify-content: space-between; }
+}

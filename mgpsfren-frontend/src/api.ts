@@ -416,6 +416,8 @@ export type ClassAttendanceRow = {
   parentContactedAt?: string | null;
   parentNotified?: boolean;
   changed?: boolean;
+  /** Leave the parent asked for on this day (#84). */
+  leave?: LeaveBrief | null;
 };
 
 export type ClassAttendanceSheet = {
@@ -462,6 +464,47 @@ export const attendanceApi = {
   correct: (body: { studentId: string; date: string; status: AttendanceStatus; absenceReason?: AbsenceReason | null; arrivedAt?: string | null; remarks?: string; reason: string }) =>
     request<ChildAttendanceHistory>('/students/attendance/correct', { method: 'POST', body: JSON.stringify(body) }),
   whatsapp: (studentId: string, date: string) => request<{ link: string; parentName?: string | null; message: string }>(`/students/attendance/${studentId}/whatsapp?date=${date}`, { method: 'POST' })
+};
+
+// ---------------------------------------------------------------- parent leave and absence reasons (#84)
+
+export type LeaveStatus = 'PENDING' | 'APPROVED' | 'DECLINED' | 'CANCELLED';
+export type LeaveBrief = {
+  requestId: string; status: LeaveStatus; reason: AbsenceReason; reasonLabel?: string; note?: string | null;
+  fromDate: string; toDate: string; parentName?: string | null; hasAttachment?: boolean;
+};
+export type LeaveRequestView = {
+  requestId: string; studentId: string; studentName: string; className?: string | null; parentName?: string | null;
+  kind: 'LEAVE' | 'EXPLANATION'; fromDate: string; toDate: string; schoolDays: number;
+  reason: AbsenceReason; reasonLabel?: string; note?: string | null; hasAttachment: boolean; attachmentName?: string | null;
+  status: LeaveStatus; decidedByName?: string | null; decidedAt?: string | null; decisionNote?: string | null;
+  createdAt: string; canCancel: boolean;
+};
+export type ParentLeaveView = {
+  studentId: string; studentName: string; requests: LeaveRequestView[];
+  toExplain: { date: string; teacherNote?: string | null }[]; reasons: AbsenceReason[];
+};
+
+export const leaveApi = {
+  mine: (studentId: string) => request<ParentLeaveView>(`/leave/children/${studentId}`),
+  apply: (studentId: string, body: { fromDate: string; toDate: string; reason: AbsenceReason; note?: string; attachment?: { name: string; dataUrl: string } | null }) =>
+    request<LeaveRequestView>(`/leave/children/${studentId}`, { method: 'POST', body: JSON.stringify(body) }),
+  explain: (studentId: string, body: { date: string; reason: AbsenceReason; note?: string }) =>
+    request<LeaveRequestView>(`/leave/children/${studentId}/explain`, { method: 'POST', body: JSON.stringify(body) }),
+  cancel: (id: string) => request<LeaveRequestView>(`/leave/requests/${id}/cancel`, { method: 'POST' }),
+  list: (schoolId: string, status: 'pending' | 'recent' = 'pending') => request<LeaveRequestView[]>(`/leave/requests?schoolId=${schoolId}&status=${status}`),
+  count: (schoolId: string) => request<{ pending: number }>(`/leave/requests/count?schoolId=${schoolId}`),
+  approve: (id: string, note?: string) => request<LeaveRequestView>(`/leave/requests/${id}/approve`, { method: 'POST', body: JSON.stringify({ note }) }),
+  decline: (id: string, note: string) => request<LeaveRequestView>(`/leave/requests/${id}/decline`, { method: 'POST', body: JSON.stringify({ note }) }),
+  /** The doctor's note or letter, opened in a new tab with the login token. */
+  async openAttachment(id: string): Promise<void> {
+    const win = window.open('', '_blank');
+    const res = await fetch(`${apiBaseUrl}/leave/requests/${id}/attachment`, { headers: authToken ? { Authorization: `Bearer ${authToken}` } : {} });
+    if (!res.ok) { win?.close(); throw new Error('Could not open the file'); }
+    const url = URL.createObjectURL(await res.blob());
+    if (win) win.location.href = url; else window.open(url, '_blank');
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
 };
 
 export async function fetchClassAttendance(schoolId: string, classId: string, date: string): Promise<ClassAttendanceSheet> {
