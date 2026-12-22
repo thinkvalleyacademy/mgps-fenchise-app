@@ -1529,7 +1529,7 @@ details > summary { cursor: pointer; font-weight: 600; margin-bottom: 6px; }
 .warn-inline { color: var(--warning-text); font-size: 0.82rem; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
 .error-inline { display: inline-flex; align-items: center; gap: 4px; }
 .enq-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.enq-module, .enq-module > * { min-width: 0; }
+.enq-module, .enq-module > *, .enq-module .layout > * { min-width: 0; }
 .enq-module .table-wrap { overflow-x: auto; }
 .enq-toolbar select { padding: 8px 10px; width: auto; flex: 0 1 180px; }
 .enq-toolbar .primary { margin-left: auto; }
