@@ -891,6 +891,8 @@ export type PortalProgress = {
   examId: string; examName: string; examDate?: string | null; overallRemarks?: string | null;
   ratings: { skillArea: string; rating: string }[];
   marksObtained?: number | null; maxMarks?: number | null; grade?: string | null;
+  examType?: string | null; percentage?: number | null;
+  subjects?: { subject: string; marks?: number | null; maxMarks?: number | null; absent: boolean; remarks?: string | null }[];
 };
 
 export async function fetchMyChildren(): Promise<ChildRef[]> {
@@ -1264,6 +1266,21 @@ export async function fetchFeeReport(schoolId: string, academicYearId?: string, 
   const cls = classId ? `&classId=${classId}` : '';
   return request(`/reports/fees?schoolId=${schoolId}${year}${cls}`);
 }
+
+export type PeopleReport = {
+  from: string; to: string; children: number; boys: number; girls: number; joined: number; left: number;
+  classes: { className: string; children: number; boys: number; girls: number; joined: number; left: number }[];
+  months: { month: string; admitted: number; left: number; enquiries: number }[];
+  enquiries: number; enquiriesAdmitted: number; enquiriesLost: number; conversionPercent: number;
+  stages: { stage: string; label: string; count: number }[];
+  sources: { source: string; enquiries: number; admitted: number }[];
+  lostReasons: Record<string, number>;
+  staff: number; staffActive: number; staffByDesignation: Record<string, number>;
+  staffRows: { name: string; designation?: string | null; status?: string | null; present: number; halfDay: number; absent: number; onLeave: number; leaveDaysApproved: number }[];
+  staffDaysMarked: number; staffPresencePercent: number; leaveDaysByType: Record<string, number>; pendingLeave: number;
+};
+export const fetchPeopleReport = (schoolId: string, from: string, to: string) =>
+  request<PeopleReport>(`/reports/people?schoolId=${schoolId}&from=${from}&to=${to}`);
 
 export async function fetchAttendanceReport(schoolId: string, from: string, to: string, threshold: number, classId?: string): Promise<AttendanceReport> {
   return request(`/reports/attendance?schoolId=${schoolId}&from=${from}&to=${to}&threshold=${threshold}${classId ? `&classId=${classId}` : ''}`);

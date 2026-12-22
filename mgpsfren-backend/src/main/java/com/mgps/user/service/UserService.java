@@ -269,7 +269,48 @@ public class UserService {
 
         user.setLastLoginAt(LocalDateTime.now());
         appUserRepository.save(user);
+        copySignInStamp(user);
         return buildAuthResponse(user);
+    }
+
+    /**
+     * A school user exists in master and in the school's own database with the same id; sign-in
+     * writes only the copy it ran against. Once that commits, copy the time to the other, so the
+     * school's user list (read from its own database) shows who has really signed in.
+     */
+    private void copySignInStamp(AppUser user) {
+        UUID schoolId = user.getSchoolId();
+        LocalDateTime at = user.getLastLoginAt();
+        UUID userId = user.getId();
+        if (schoolId == null || at == null) {
+            return;
+        }
+        Runnable copy = () -> {
+            try {
+                tenantExecutionService.inMaster(() -> stampIfOlder(userId, at));
+                tenantExecutionService.inMaster(() -> schoolRepository.findById(schoolId))
+                    .ifPresent(school -> tenantExecutionService.inTenant(school, () -> stampIfOlder(userId, at)));
+            } catch (RuntimeException e) {
+                log.warn("Could not copy sign-in time for user {}: {}", userId, e.getMessage());
+            }
+        };
+        if (org.springframework.transaction.support.TransactionSynchronizationManager.isSynchronizationActive()) {
+            org.springframework.transaction.support.TransactionSynchronizationManager.registerSynchronization(
+                new org.springframework.transaction.support.TransactionSynchronization() {
+                    @Override public void afterCommit() { copy.run(); }
+                });
+        } else {
+            copy.run();
+        }
+    }
+
+    private void stampIfOlder(UUID userId, LocalDateTime at) {
+        appUserRepository.findById(userId).ifPresent(u -> {
+            if (u.getLastLoginAt() == null || u.getLastLoginAt().isBefore(at)) {
+                u.setLastLoginAt(at);
+                appUserRepository.save(u);
+            }
+        });
     }
 
     /** Second step of a two-step sign-in: the challenge from the password step plus a code. */
@@ -287,6 +328,7 @@ public class UserService {
             assertBranchOpen(user);
             user.setLastLoginAt(LocalDateTime.now());
             appUserRepository.save(user);
+            copySignInStamp(user);
             return buildAuthResponse(user);
         };
         if (c.schoolId() != null) {

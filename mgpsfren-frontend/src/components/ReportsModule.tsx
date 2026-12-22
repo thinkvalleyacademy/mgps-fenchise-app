@@ -9,16 +9,18 @@ import {
   fetchAttendanceReport,
   fetchFeeReport,
   fetchFranchiseReport,
+  fetchPeopleReport,
+  type PeopleReport,
   branchAccessApi,
   type AttendanceReport,
   type FeeReport,
   type FranchiseReport
 } from '../api';
 import type { SchoolSummary } from '../types';
-import { AlertCircle, ArrowDown, ArrowUp, Building2, CalendarCheck, Download, FileSpreadsheet, IndianRupee, Printer, Receipt, Target, TrendingUp, Users, UserX, Wallet } from 'lucide-react';
+import { AlertCircle, ArrowDown, ArrowUp, Building2, CalendarCheck, Download, FileSpreadsheet, IndianRupee, Printer, Receipt, Target, TrendingUp, UserPlus, Users, UserX, Wallet } from 'lucide-react';
 import { BarList, ChartCard, ColumnChart, Kpi, Legend, Meter, MeterList, SERIES, StatusIcon, STATUS_LABEL, attendanceStatus, byClassName, inr, inrShort, pct } from './ui/charts';
 
-type Tab = 'franchise' | 'fees' | 'collections' | 'attendance';
+type Tab = 'franchise' | 'fees' | 'collections' | 'attendance' | 'people';
 /** `money` marks columns shown as ₹ on screen (exports keep plain numbers); `num` right-aligns. */
 type Table = { id: string; title: string; head: string[]; rows: (string | number)[][]; money?: number[]; num?: number[] };
 type Sort = { col: number; desc: boolean };
@@ -52,6 +54,10 @@ function isoDate(d: Date): string {
 
 function money(value: number | null | undefined): string {
   return `₹${Number(value ?? 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+}
+
+function monthName(ym: string) {
+  return new Date(`${ym}-01T00:00:00`).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
 }
 
 function plainMoney(value: number | null | undefined): string {
@@ -113,9 +119,9 @@ export default function ReportsModule({ role, schoolId, schools, schoolName, myB
 }) {
   const isSuperAdmin = role === 'SUPER_ADMIN';
   const tabs = useMemo<Tab[]>(() => {
-    if (isSuperAdmin) return ['franchise', 'fees', 'collections', 'attendance'];
+    if (isSuperAdmin) return ['franchise', 'fees', 'collections', 'attendance', 'people'];
     if (role === 'ACCOUNTANT') return ['fees', 'collections'];
-    return myBranches ? ['fees', 'collections', 'attendance', 'franchise'] : ['fees', 'collections', 'attendance'];
+    return myBranches ? ['fees', 'collections', 'attendance', 'people', 'franchise'] : ['fees', 'collections', 'attendance', 'people'];
   }, [isSuperAdmin, role, myBranches]);
   const branchesLabel = isSuperAdmin ? 'All branches' : 'My branches';
 
@@ -131,6 +137,7 @@ export default function ReportsModule({ role, schoolId, schools, schoolName, myB
   const [attendanceReport, setAttendanceReport] = useState<AttendanceReport | null>(null);
   const [franchise, setFranchise] = useState<FranchiseReport | null>(null);
   const [collections, setCollections] = useState<CollectionsReport | null>(null);
+  const [people, setPeople] = useState<PeopleReport | null>(null);
   const [classes, setClasses] = useState<{ id: string; name: string }[]>([]);
   const [classId, setClassId] = useState('');
   const [terms, setTerms] = useState<{ title: string; startDate: string; endDate: string }[]>([]);
@@ -185,6 +192,8 @@ export default function ReportsModule({ role, schoolId, schools, schoolName, myB
         setFeeReport(await fetchFeeReport(targetSchool, yearId || undefined, classId || undefined));
       } else if (tab === 'collections') {
         setCollections(await fetchCollectionsReport(targetSchool, from, to, classId || undefined));
+      } else if (tab === 'people') {
+        setPeople(await fetchPeopleReport(targetSchool, from, to));
       } else {
         setAttendanceReport(await fetchAttendanceReport(targetSchool, from, to, threshold, classId || undefined));
       }
@@ -200,6 +209,24 @@ export default function ReportsModule({ role, schoolId, schools, schoolName, myB
     // from/to only change on the dated tabs, whose controls show them.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab, targetSchool, yearId, classId, from, to]);
+
+  function peopleTables(r: PeopleReport): Table[] {
+    const LEAVE: Record<string, string> = { SICK: 'Sick', CASUAL: 'Casual', EARNED: 'Earned', UNPAID: 'Unpaid', OTHER: 'Other' };
+    return [
+      { id: 'ppl-class', title: 'Children by class', head: ['Class', 'Children', 'Boys', 'Girls', 'Joined in period', 'Left in period'],
+        rows: [...r.classes].sort(byClassName).map((c) => [c.className, c.children, c.boys, c.girls, c.joined, c.left]), num: [1, 2, 3, 4, 5] },
+      { id: 'ppl-month', title: 'Month by month', head: ['Month', 'Enquiries', 'Admitted', 'Left'],
+        rows: r.months.map((m) => [monthName(m.month), m.enquiries, m.admitted, m.left]), num: [1, 2, 3] },
+      { id: 'ppl-source', title: 'Where enquiries came from', head: ['Source', 'Enquiries', 'Admitted', 'Conversion'],
+        rows: r.sources.map((x) => [x.source, x.enquiries, x.admitted, x.enquiries ? `${Math.round((x.admitted / x.enquiries) * 100)}%` : '']), num: [1, 2] },
+      ...(Object.keys(r.lostReasons).length ? [{ id: 'ppl-lost', title: 'Why families did not join', head: ['Reason', 'Enquiries'],
+        rows: Object.entries(r.lostReasons).sort((a, b) => b[1] - a[1]), num: [1] }] : []),
+      ...(r.staffRows.length ? [{ id: 'ppl-staff', title: 'Staff attendance and leave', head: ['Staff', 'Role', 'Present', 'Half day', 'Absent', 'On leave', 'Leave approved (days)'],
+        rows: r.staffRows.map((x) => [x.name, x.designation ?? '', x.present, x.halfDay, x.absent, x.onLeave, x.leaveDaysApproved]), num: [2, 3, 4, 5, 6] }] : []),
+      ...(Object.keys(r.leaveDaysByType).length ? [{ id: 'ppl-leave', title: 'Staff leave by type (days)', head: ['Type', 'Days'],
+        rows: Object.entries(r.leaveDaysByType).map(([k, v]) => [LEAVE[k] ?? k, v]), num: [1] }] : [])
+    ];
+  }
 
   function feeTables(r: FeeReport): Table[] {
     return [
@@ -308,6 +335,10 @@ export default function ReportsModule({ role, schoolId, schools, schoolName, myB
       const name = `attendance-${slug}${clsSlug}-${attendanceReport.from}-to-${attendanceReport.to}`;
       kind === 'csv' ? exportCsv(name, tables)
         : exportPdf(name, `${currentSchoolName}: attendance`, `${attendanceReport.from} to ${attendanceReport.to}${cls} · overall ${attendanceReport.overallPercent}%`, tables);
+    } else if (tab === 'people' && people) {
+      const name = `people-${slug}-${people.from}-to-${people.to}`;
+      kind === 'csv' ? exportCsv(name, tables)
+        : exportPdf(name, `${currentSchoolName}: admissions, children and staff`, `${people.from} to ${people.to} · ${people.children} children · ${people.enquiries} enquiries · ${people.staff} staff`, tables);
     } else if (tab === 'franchise' && franchise) {
       const name = `franchise-${franchise.from ?? from}-to-${franchise.to ?? to}`;
       kind === 'csv' ? exportCsv(name, tables)
@@ -315,10 +346,11 @@ export default function ReportsModule({ role, schoolId, schools, schoolName, myB
     }
   }
 
-  const hasData = (tab === 'fees' && feeReport) || (tab === 'collections' && collections) || (tab === 'attendance' && attendanceReport) || (tab === 'franchise' && franchise);
+  const hasData = (tab === 'fees' && feeReport) || (tab === 'collections' && collections) || (tab === 'attendance' && attendanceReport) || (tab === 'people' && people) || (tab === 'franchise' && franchise);
   const tables: Table[] = tab === 'fees' && feeReport ? feeTables(feeReport)
     : tab === 'collections' && collections ? collectionTables(collections)
     : tab === 'attendance' && attendanceReport ? attendanceTables(attendanceReport)
+    : tab === 'people' && people ? peopleTables(people)
     : tab === 'franchise' && franchise ? franchiseTables(franchise) : [];
   // Exports and print follow the order shown on screen.
   const shownTables = tables.map((t) => ({ ...t, rows: sortRows(t.rows, sorts[t.id]) }));
@@ -340,7 +372,8 @@ export default function ReportsModule({ role, schoolId, schools, schoolName, myB
     franchise: { label: branchesLabel, desc: 'Children, fees and attendance per branch', icon: <Building2 size={20} aria-hidden /> },
     fees: { label: 'Fees and dues', desc: 'Collection by class and who still owes', icon: <IndianRupee size={20} aria-hidden /> },
     collections: { label: 'Fees received', desc: 'Payments in any period, by day, mode and class', icon: <Receipt size={20} aria-hidden /> },
-    attendance: { label: 'Attendance', desc: 'By class and by day, and children below the line', icon: <CalendarCheck size={20} aria-hidden /> }
+    attendance: { label: 'Attendance', desc: 'By class and by day, and children below the line', icon: <CalendarCheck size={20} aria-hidden /> },
+    people: { label: 'Admissions and staff', desc: 'Enquiries to admissions, class strength, staff presence and leave', icon: <UserPlus size={20} aria-hidden /> }
   };
 
   const monthStart = today.slice(0, 8) + '01';
@@ -400,7 +433,7 @@ export default function ReportsModule({ role, schoolId, schools, schoolName, myB
               </select>
             </label>
           )}
-          {tab !== 'franchise' && classes.length > 0 && (
+          {tab !== 'franchise' && tab !== 'people' && classes.length > 0 && (
             <label className="field">Class
               <select value={classId} onChange={(e) => setClassId(e.target.value)}>
                 <option value="">All classes</option>
@@ -500,6 +533,33 @@ export default function ReportsModule({ role, schoolId, schools, schoolName, myB
                 }))} />
             </ChartCard>
           </div>
+        </>
+      )}
+
+      {!loading && tab === 'people' && people && (
+        <>
+          <div className="kpi-row">
+            <Kpi label="Children" icon={<Users size={18} />} value={people.children} sub={`${people.boys} boys · ${people.girls} girls`} />
+            <Kpi label="Joined / left" icon={<UserPlus size={18} />} value={`${people.joined} / ${people.left}`} sub={`${shortDay(people.from)} – ${shortDay(people.to)}`} />
+            <Kpi label="Enquiries" icon={<Target size={18} />} value={people.enquiries}
+              sub={people.enquiries ? `${people.enquiriesAdmitted} admitted · ${people.conversionPercent}% conversion` : 'None in this period'} />
+            <Kpi label="Staff present" icon={<CalendarCheck size={18} />} value={people.staffDaysMarked ? `${people.staffPresencePercent}%` : '—'}
+              sub={`${people.staffActive} active staff${people.pendingLeave ? ` · ${people.pendingLeave} leave to decide` : ''}`} />
+          </div>
+          <div className="dash-grid">
+            <ChartCard className="span-8" title="Enquiries and admissions by month" subtitle="Enquiries received, children admitted and children who left"
+              table={{ columns: ['Month', 'Enquiries', 'Admitted', 'Left'], numeric: [false, true, true, true], rows: people.months.map((m) => [monthName(m.month), m.enquiries, m.admitted, m.left]) }}>
+              <BarList empty="Nothing in this period."
+                items={people.months.map((m) => ({ key: m.month, name: monthName(m.month), parts: [m.admitted, m.left], label: `${m.enquiries} enq.`,
+                  tip: `${monthName(m.month)}\n${m.enquiries} enquiries · ${m.admitted} admitted · ${m.left} left` }))} />
+              <Legend items={[{ name: 'Admitted', color: SERIES[0] }, { name: 'Left', color: SERIES[1] }]} />
+            </ChartCard>
+            <ChartCard className="span-4" title="Enquiry pipeline" subtitle="Where this period's enquiries stand now">
+              <BarList empty="No enquiries in this period."
+                items={people.stages.map((st) => ({ key: st.stage, name: st.label, parts: [st.count], tip: `${st.label}: ${st.count}` }))} />
+            </ChartCard>
+          </div>
+          {people.staffRows.length === 0 && people.staff > 0 && <p className="muted" style={{ margin: 0 }}>Staff names are shown to the school’s own office only.</p>}
         </>
       )}
 
