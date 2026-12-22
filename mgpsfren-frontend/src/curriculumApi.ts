@@ -20,6 +20,16 @@ export interface WeekSummary {
   title: string | null;
   dayPlans: number;
   completedDayPlans: number;
+  /** Kept from parents by the school (#60). */
+  hiddenFromParents?: boolean;
+}
+
+export interface CurriculumVersion {
+  appliedVersion: number | null;
+  appliedAt: string | null;
+  availableVersion: number;
+  availableTitle: string;
+  updateAvailable: boolean;
 }
 
 export interface PeriodView {
@@ -157,6 +167,10 @@ export const curriculumApi = {
     request<PeriodView>(`/curriculum/days/${dayPlanId}/periods/${periodNo}`, { method: 'PUT', body: json(body) }),
   deletePeriod: (dayPlanId: string, periodNo: number) =>
     request<void>(`/curriculum/days/${dayPlanId}/periods/${periodNo}`, { method: 'DELETE' }),
+  version: (schoolId: string, academicYearId: string) =>
+    request<CurriculumVersion>(`/curriculum/version?schoolId=${schoolId}&academicYearId=${academicYearId}`),
+  setParentVisibility: (weekId: string, hidden: boolean) =>
+    request<WeekSummary>(`/curriculum/weeks/${weekId}/parent-visibility`, { method: 'PUT', body: json({ hidden }) }),
   setPeriodDone: (periodId: string, done: boolean) =>
     request<PeriodView>(`/curriculum/periods/${periodId}/done`, { method: 'PATCH', body: json({ done }) })
 };

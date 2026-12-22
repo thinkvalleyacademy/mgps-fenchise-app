@@ -67,6 +67,19 @@ public class CurriculumController {
         return ResponseEntity.ok(ApiResponse.success(service.getWeek(weekId, classId), "Week retrieved"));
     }
 
+    @GetMapping("/version")
+    @PreAuthorize(ADMIN)
+    public ResponseEntity<ApiResponse<CurriculumVersion>> version(@RequestParam UUID schoolId, @RequestParam UUID academicYearId) {
+        return ResponseEntity.ok(ApiResponse.success(service.version(schoolId, academicYearId), "OK"));
+    }
+
+    @PutMapping("/weeks/{weekId}/parent-visibility")
+    @PreAuthorize(ADMIN)
+    public ResponseEntity<ApiResponse<WeekSummary>> parentVisibility(@PathVariable UUID weekId, @RequestBody ParentVisibilityRequest body) {
+        return ResponseEntity.ok(ApiResponse.success(service.setParentVisibility(weekId, body.hidden()),
+            body.hidden() ? "Hidden from parents" : "Shown to parents"));
+    }
+
     @GetMapping("/weeks/{weekId}/parent-summary")
     @PreAuthorize("hasAuthority('CURRICULUM_VIEW')")
     public ResponseEntity<ApiResponse<ParentWeekSummary>> parentSummary(@PathVariable UUID weekId,

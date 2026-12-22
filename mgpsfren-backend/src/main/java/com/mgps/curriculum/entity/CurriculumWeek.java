@@ -41,6 +41,10 @@ public class CurriculumWeek {
     @Column(length = 200)
     private String title;
 
+    /** Parents don't see this week's plan (#60). */
+    @Column(name = "hidden_from_parents", nullable = false)
+    private boolean hiddenFromParents;
+
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -49,6 +53,8 @@ public class CurriculumWeek {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
+    public boolean isHiddenFromParents() { return hiddenFromParents; }
+    public void setHiddenFromParents(boolean hiddenFromParents) { this.hiddenFromParents = hiddenFromParents; }
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
     public UUID getSchoolId() { return schoolId; }

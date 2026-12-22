@@ -487,9 +487,43 @@ public class CurriculumService {
             : dayPlanRepository.findByClassWeekIdInOrderByPlanDate(new ArrayList<>(weekByClassWeek.keySet()));
         Map<UUID, List<CurriculumDayPlan>> daysByWeek = days.stream()
             .collect(Collectors.groupingBy(d -> weekByClassWeek.get(d.getClassWeekId())));
+        boolean family = familyOnly();
         return weeks.stream()
+            .filter(w -> !(family && w.isHiddenFromParents()))
             .map(w -> summary(w, daysByWeek.getOrDefault(w.getId(), List.of())))
             .toList();
+    }
+
+    /** A parent or student with no staff role: they don't see weeks the school keeps from parents. */
+    private static boolean familyOnly() {
+        var auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null) return false;
+        java.util.Set<String> roles = auth.getAuthorities().stream().map(a -> a.getAuthority()).collect(Collectors.toSet());
+        boolean family = roles.contains("ROLE_PARENT") || roles.contains("ROLE_STUDENT");
+        boolean staff = roles.stream().anyMatch(r -> r.equals("ROLE_SCHOOL_ADMIN") || r.equals("ROLE_PRINCIPAL") || r.equals("ROLE_TEACHER")
+            || r.equals("ROLE_SUPER_ADMIN") || r.equals("ROLE_ACCOUNTANT") || r.equals("ROLE_STAFF"));
+        return family && !staff;
+    }
+
+    /** Admins keep a week's plan from parents, or share it again. */
+    public WeekSummary setParentVisibility(UUID weekId, boolean hidden) {
+        CurriculumWeek week = accessibleWeek(weekId);
+        week.setHiddenFromParents(hidden);
+        week = weekRepository.save(week);
+        return summary(week, daysOfWeek(week));
+    }
+
+    /** The release this session was loaded from and the newest one head office pushed to the branch. */
+    @Transactional(readOnly = true)
+    public CurriculumVersion version(UUID schoolId, UUID academicYearId) {
+        tenantGuard.assertSchoolAccessible(schoolId);
+        boolean loaded = weekRepository.findByAcademicYearIdOrderByWeekNo(academicYearId).stream().anyMatch(w -> w.getSchoolId().equals(schoolId));
+        Optional<CurriculumReleaseApplied> applied = appliedRepository == null ? Optional.empty()
+            : appliedRepository.findFirstByAcademicYearIdOrderByAppliedAtDesc(academicYearId);
+        Integer appliedVersion = applied.map(CurriculumReleaseApplied::getVersion).orElse(loaded ? 0 : null);
+        VersionedSource source = sourceFor(schoolId);
+        return new CurriculumVersion(appliedVersion, applied.map(CurriculumReleaseApplied::getAppliedAt).orElse(null),
+            source.version(), source.title(), appliedVersion != null && source.version() > appliedVersion);
     }
 
     /** Weeks of the school's active session (what parents and teachers browse). */
@@ -556,6 +590,9 @@ public class CurriculumService {
         }
         CurriculumWeek week = accessibleWeek(weekId);
         assertClassAccessible(classId);
+        if (week.isHiddenFromParents() && familyOnly()) {
+            throw new ResourceNotFoundException("The school hasn't shared this week's plan yet");
+        }
         CurriculumClassWeek classWeek = classWeekRepository.findByWeekIdAndClassId(weekId, classId)
             .orElseThrow(() -> new ResourceNotFoundException("This class has no plan for the week"));
         List<CurriculumDayPlan> days = dayPlanRepository.findByClassWeekIdInOrderByPlanDate(List.of(classWeek.getId()));
@@ -831,7 +868,7 @@ public class CurriculumService {
     private static WeekSummary summary(CurriculumWeek week, List<CurriculumDayPlan> days) {
         int completed = (int) days.stream().filter(d -> d.getStatus() == DayPlanStatus.COMPLETED).count();
         return new WeekSummary(week.getId(), week.getWeekNo(), week.getMonthName(), week.getStartDate(),
-            week.getStartDate().plusDays(4), week.getTheme(), week.getTitle(), days.size(), completed);
+            week.getStartDate().plusDays(4), week.getTheme(), week.getTitle(), days.size(), completed, week.isHiddenFromParents());
     }
 
     private static DayPlanView dayView(CurriculumDayPlan day, List<PeriodView> periods) {
