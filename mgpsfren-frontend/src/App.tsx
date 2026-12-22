@@ -195,7 +195,7 @@ const moduleDefinitions: Record<string, { description: string }> = {
     description: 'Manage announcements, notices and messaging.'
   },
   Enquiries: {
-    description: 'View public inquiries submitted through the website.'
+    description: 'Admission enquiries: follow up, admit, and see how many join.'
   },
   'My Child': {
     description: 'Attendance, fees and progress reports for your child.'
@@ -431,12 +431,12 @@ export default function App() {
   }, [authProfile?.schoolId]);
 
   function getModulesForRoles(roles: string[]) {
-    const schoolAdmin = ['Dashboard', 'Setup Guide', 'Academic Session', 'School Calendar', 'Class Management', 'Section Management', 'Subject Management', 'Houses & Departments', 'User Management', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Curriculum', 'Attendance', 'Daily Diary', 'Examination', 'Communication', 'Reports'];
+    const schoolAdmin = ['Dashboard', 'Setup Guide', 'Academic Session', 'School Calendar', 'Class Management', 'Section Management', 'Subject Management', 'Houses & Departments', 'User Management', 'Enquiries', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Curriculum', 'Attendance', 'Daily Diary', 'Examination', 'Communication', 'Reports'];
     const moduleMap: Record<string, string[]> = {
       SUPER_ADMIN: ['Dashboard', 'School Management', 'User Management', 'Curriculum', 'Subscription Management', 'Enquiries', 'Audit Logs', 'Reports'],
       HO_READONLY: ['Dashboard', 'School Management', 'Enquiries', 'Audit Logs', 'Reports'],
       HO_FINANCE: ['Dashboard', 'School Management', 'Subscription Management', 'Reports'],
-      HO_REGIONAL: ['Dashboard', 'School Management', 'Audit Logs', 'Reports'],
+      HO_REGIONAL: ['Dashboard', 'School Management', 'Enquiries', 'Audit Logs', 'Reports'],
       SCHOOL_ADMIN: schoolAdmin,
       PRINCIPAL: schoolAdmin,
       TEACHER: ['Dashboard', 'Timetable', 'Curriculum', 'Attendance', 'Daily Diary', 'Examination', 'Communication', 'School Calendar'],
@@ -1045,7 +1045,7 @@ export default function App() {
         return <ReportsModule role={HEAD_OFFICE_ROLES.includes(authProfile?.role ?? '') ? 'SUPER_ADMIN' : authProfile?.role ?? ''} schoolId={schoolId} schools={schools} schoolName={tenantOverview?.school.schoolName} />;
 
       case 'Enquiries':
-        return <EnquiryModule readOnly={!canChangeHeadOffice} />;
+        return <EnquiryModule />;
 
       case 'Attendance':
         return <AttendanceModule schoolId={schoolId!} canMark={myRoles.includes('TEACHER')} canSeeOverview={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL', 'SUPER_ADMIN'].includes(r))} />;

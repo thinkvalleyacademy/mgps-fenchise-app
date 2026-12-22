@@ -9,6 +9,8 @@ import type {
   AuthProfile,
   TenantSchoolOverview,
   Enquiry,
+  EnquirySource,
+  EnquiryStatus,
   SchoolStatus
 } from './types';
 
@@ -1121,6 +1123,46 @@ export async function fetchEnquiries(): Promise<Enquiry[]> {
   if (Array.isArray(response)) return response;
   return response.content ?? [];
 }
+
+// ---------------------------------------------------------------- admissions pipeline (#56, #42)
+
+export type EnquiryBranch = { id: string; name: string; city?: string | null };
+export type EnquiryAccess = {
+  access: { headOffice: boolean; canEdit: boolean; canAssignBranch: boolean; schoolId?: string | null; branches: EnquiryBranch[] };
+  stages: EnquiryStatus[]; sources: EnquirySource[]; classes: string[]; lostReasons: string[];
+};
+export type EnquiryDetail = {
+  enquiry: Enquiry; history: { at: string; byName?: string | null; type: string; text?: string | null }[];
+  repeats: Enquiry[]; canEdit: boolean; canAssignBranch: boolean;
+};
+export type EnquiryUpdate = {
+  status?: EnquiryStatus; note?: string; ownerUserId?: string; nextFollowUp?: string; lostReason?: string; schoolId?: string;
+  studentClass?: string; childName?: string; childDob?: string; source?: EnquirySource;
+};
+export type NewEnquiry = {
+  fullName: string; mobileNumber: string; email?: string; studentClass?: string; childName?: string; childDob?: string;
+  source: EnquirySource; query?: string; schoolId?: string; ownerUserId?: string; nextFollowUp?: string;
+};
+export type EnquiryBranchRow = {
+  schoolId?: string | null; branchName: string; total: number; byStage: Record<EnquiryStatus, number>; admitted: number;
+  conversionPct?: number | null; open: number; firstResponseOverdue: number; followUpsDue: number; medianResponseHours?: number | null;
+};
+export type EnquiryReport = {
+  from: string; to: string; branches: EnquiryBranchRow[]; total: EnquiryBranchRow;
+  sources: { source: EnquirySource; total: number; admitted: number; conversionPct?: number | null }[];
+};
+
+export const enquiryApi = {
+  list: () => request<Enquiry[]>('/enquiries'),
+  access: () => request<EnquiryAccess>('/enquiries/access'),
+  detail: (id: string) => request<EnquiryDetail>(`/enquiries/${id}`),
+  update: (id: string, body: EnquiryUpdate) => request<EnquiryDetail>(`/enquiries/${id}`, { method: 'PATCH', body: JSON.stringify(body) }),
+  create: (body: NewEnquiry) => request<Enquiry>('/enquiries/new', { method: 'POST', body: JSON.stringify(body) }),
+  sameNumber: (mobile: string) => request<Enquiry[]>(`/enquiries/same-number?mobile=${encodeURIComponent(mobile)}`),
+  owners: (schoolId: string) => request<{ userId: string; name: string; role: string }[]>(`/enquiries/owners?schoolId=${schoolId}`),
+  report: (from?: string, to?: string) => request<EnquiryReport>(`/enquiries/report?${from ? `from=${from}&` : ''}${to ? `to=${to}` : ''}`),
+  remove: (id: string) => request<void>(`/enquiries/${id}`, { method: 'DELETE' })
+};
 
 export async function updateEnquiry(id: string, payload: { status?: string; notes?: string }): Promise<Enquiry> {
   return request(`/enquiries/${id}`, { method: 'PATCH', body: JSON.stringify(payload) });

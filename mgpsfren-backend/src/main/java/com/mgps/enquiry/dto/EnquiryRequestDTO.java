@@ -29,5 +29,13 @@ public class EnquiryRequestDTO {
     @Size(max = 50)
     private String studentClass;
     
+    @Size(max = 2000)
     private String query;
+
+    /** Optional: the child's name, so the office doesn't retype it at admission. */
+    @Size(max = 150)
+    private String childName;
+
+    /** Optional: the branch the family chose on the website. */
+    private java.util.UUID branchId;
 }

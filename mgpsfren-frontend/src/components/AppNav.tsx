@@ -38,7 +38,7 @@ const NAV_GROUPS: { label: string; modules: string[] }[] = [
   { label: 'Overview', modules: ['Dashboard', 'My Child', 'Reports'] },
   { label: 'Franchise', modules: ['School Management', 'Enquiries', 'Subscription Management', 'Audit Logs'] },
   { label: 'Daily work', modules: ['Attendance', 'Daily Diary', 'Fees', 'Examination', 'Communication'] },
-  { label: 'People', modules: ['Student Management', 'Staff Management', 'User Management'] },
+  { label: 'People', modules: ['Enquiries', 'Student Management', 'Staff Management', 'User Management'] },
   { label: 'Teaching', modules: ['Curriculum', 'Timetable', 'School Calendar'] },
   { label: 'School setup', modules: ['Setup Guide', 'Academic Session', 'Class Management', 'Section Management', 'Subject Management', 'Houses & Departments'] }
 ];
@@ -48,7 +48,7 @@ export const MODULE_SUBTITLES: Record<string, string> = {
   'My Account': 'Your details, password, alerts and help.',
   Reports: 'Fees, attendance and franchise reports, ready to download.',
   'School Management': 'All franchise branches and their details.',
-  Enquiries: 'Admission enquiries from the website. Follow up and track each one.',
+  Enquiries: 'Every family who asked about admission. Call back, follow up, and admit from here.',
   'Subscription Management': 'Plans and limits for each branch.',
   'Audit Logs': 'Who changed what, and when.',
   'Student Management': 'Admissions, student profiles and class placement.',
@@ -89,7 +89,12 @@ export function Sidebar({ modules, badges, selected, onSelect, brand, user, onLo
   onClose: () => void;
 }) {
   const allowed = new Set(modules);
-  const grouped = NAV_GROUPS.map((g) => ({ ...g, modules: g.modules.filter((m) => allowed.has(m)) })).filter((g) => g.modules.length > 0);
+  // Branch staff have Enquiries but no franchise screens: it sits with People for them, with Franchise for head office.
+  const seen = new Set<string>();
+  const grouped = NAV_GROUPS
+    .filter((g) => g.label !== 'Franchise' || allowed.has('School Management'))
+    .map((g) => ({ ...g, modules: g.modules.filter((m) => allowed.has(m) && !seen.has(m) && (seen.add(m), true)) }))
+    .filter((g) => g.modules.length > 0);
   const placed = new Set(grouped.flatMap((g) => g.modules));
   // My Account is reached from your name at the foot of the menu, not listed with the screens.
   const rest = modules.filter((m) => !placed.has(m) && m !== 'My Account');

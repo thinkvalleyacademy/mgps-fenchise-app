@@ -1,202 +1,161 @@
 import { useEffect, useMemo, useState } from 'react';
-import { deleteEnquiry, fetchEnquiries, updateEnquiry } from '../api';
-import type { Enquiry, EnquiryStatus } from '../types';
-import { enquiryCounts, enquiryStatus, isOpenEnquiry } from '../metrics';
+import { Plus, Search, AlarmClock, CalendarClock, Repeat } from 'lucide-react';
+import { enquiryApi, type EnquiryAccess } from '../api';
+import type { Enquiry, EnquirySource } from '../types';
+import { useRouteTab } from '../routes';
+import { ErrorState, SkeletonRows } from './ui/States';
+import AddEnquiryDialog from './enquiries/AddEnquiryDialog';
+import EnquiryDrawer from './enquiries/EnquiryDrawer';
+import EnquiryReport from './enquiries/EnquiryReport';
+import { SOURCE, SOURCE_ORDER, STAGE, STAGE_ORDER, ageLabel, dayLabel, isOpen, phoneLabel, shortBranch, stageOf } from './enquiries/shared';
 
-const STATUSES: { value: EnquiryStatus; label: string; pill: string }[] = [
-  { value: 'NEW', label: 'New', pill: 'pending' },
-  { value: 'CONTACTED', label: 'Contacted', pill: 'inactive' },
-  { value: 'VISIT_SCHEDULED', label: 'Visit scheduled', pill: 'inactive' },
-  { value: 'ADMITTED', label: 'Admitted', pill: 'active' },
-  { value: 'CLOSED', label: 'Closed', pill: 'locked' }
-];
-const labelOf = (s?: string) => STATUSES.find((x) => x.value === s)?.label ?? 'New';
-const pillOf = (s?: string) => STATUSES.find((x) => x.value === s)?.pill ?? 'pending';
+type Tab = 'pipeline' | 'report';
+type Filter = 'OPEN' | 'DUE' | 'LATE' | 'ALL' | (typeof STAGE_ORDER)[number];
 
-function formatWhen(value: string) {
-  const d = new Date(value);
-  return d.toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: 'numeric' });
-}
-
-/** Admission enquiries from mothersgoose.in, with simple follow-up tracking. */
-export default function EnquiryModule({ readOnly = false }: { readOnly?: boolean }) {
-  const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
-  const [loading, setLoading] = useState(true);
+/**
+ * Admission enquiries (#56, #42): every family who asked, from the website, a walk-in or a call.
+ * The branch office follows each one up and admits the child from it; head office routes website
+ * enquiries to branches and compares how the branches convert.
+ */
+export default function EnquiryModule() {
+  const [tab, setTab] = useRouteTab<Tab>(['pipeline', 'report'], 'pipeline');
+  const [meta, setMeta] = useState<EnquiryAccess | null>(null);
+  const [list, setList] = useState<Enquiry[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const [filter, setFilter] = useState<Filter>('OPEN');
   const [search, setSearch] = useState('');
-  const [statusFilter, setStatusFilter] = useState<string>('OPEN');
-  const [classFilter, setClassFilter] = useState('');
-  const [selected, setSelected] = useState<Enquiry | null>(null);
-  const [notes, setNotes] = useState('');
-  const [saving, setSaving] = useState(false);
+  const [branch, setBranch] = useState('');
+  const [cls, setCls] = useState('');
+  const [source, setSource] = useState('');
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [adding, setAdding] = useState(false);
 
-  async function load() {
-    setLoading(true);
-    try {
-      setEnquiries(await fetchEnquiries());
-      setError(null);
-    } catch (err: any) {
-      setError(err.message || 'Failed to load enquiries');
-    } finally {
-      setLoading(false);
-    }
-  }
+  useEffect(() => {
+    setError(null);
+    Promise.all([enquiryApi.access(), enquiryApi.list()])
+      .then(([m, l]) => { setMeta(m); setList(l); })
+      .catch((e) => setError(e.message || 'Could not load enquiries'));
+  }, [attempt]);
+  const refresh = () => enquiryApi.list().then(setList).catch(() => {});
 
-  useEffect(() => { load(); }, []);
-
-  const classes = useMemo(() => Array.from(new Set(enquiries.map((e) => e.studentClass).filter(Boolean))).sort(), [enquiries]);
-
-  const counts = useMemo(() => enquiryCounts(enquiries), [enquiries]);
-
-  const visible = useMemo(() => {
+  const ho = meta?.access.headOffice ?? false;
+  const scoped = useMemo(() => (list ?? []).filter((e) => {
+    if (branch === 'none' && e.schoolId) return false;
+    if (branch && branch !== 'none' && e.schoolId !== branch) return false;
+    if (cls && e.studentClass !== cls) return false;
+    if (source && (e.source ?? 'WEBSITE') !== source) return false;
     const q = search.trim().toLowerCase();
-    return enquiries.filter((e) => {
-      const status = enquiryStatus(e);
-      if (statusFilter === 'OPEN' && !isOpenEnquiry(e)) return false;
-      if (statusFilter === 'FOLLOW_UP' && status !== 'CONTACTED' && status !== 'VISIT_SCHEDULED') return false;
-      if (statusFilter !== 'OPEN' && statusFilter !== 'FOLLOW_UP' && statusFilter && status !== statusFilter) return false;
-      if (classFilter && e.studentClass !== classFilter) return false;
-      if (!q) return true;
-      return [e.fullName, e.email, e.mobileNumber, e.query].some((v) => (v ?? '').toLowerCase().includes(q));
-    });
-  }, [enquiries, search, statusFilter, classFilter]);
+    return !q || [e.fullName, e.childName, e.mobileNumber, e.email, e.query].some((v) => (v ?? '').toLowerCase().includes(q));
+  }), [list, branch, cls, source, search]);
 
-  function open(e: Enquiry) {
-    setSelected(e);
-    setNotes(e.notes ?? '');
-  }
+  const count = (f: Filter) => scoped.filter((e) => matches(e, f)).length;
+  const visible = scoped.filter((e) => matches(e, filter));
 
-  async function save(patch: { status?: string; notes?: string }) {
-    if (!selected) return;
-    setSaving(true);
-    try {
-      const updated = await updateEnquiry(selected.id, patch);
-      setEnquiries((list) => list.map((e) => (e.id === updated.id ? updated : e)));
-      setSelected(updated);
-    } catch (err: any) {
-      setError(err.message || 'Could not update the enquiry');
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  async function remove(e: Enquiry) {
-    if (!window.confirm(`Delete the enquiry from ${e.fullName}? Use this only for spam or test entries.`)) return;
-    try {
-      await deleteEnquiry(e.id);
-      setEnquiries((list) => list.filter((x) => x.id !== e.id));
-      if (selected?.id === e.id) setSelected(null);
-    } catch (err: any) {
-      setError(err.message || 'Could not delete the enquiry');
-    }
-  }
+  if (error && !list) return <ErrorState message={error} onRetry={() => setAttempt((n) => n + 1)} />;
 
   return (
-    <section className="module-panel">
-      <div className="module-header">
-        <div>
-          <p className="section-label">Enquiries</p>
-          <h2>Admission enquiries from the website</h2>
-        </div>
-        <button type="button" className="secondary small" onClick={load} disabled={loading}>{loading ? 'Refreshing…' : 'Refresh'}</button>
+    <div className="layout enq-module">
+      <div className="tabs" role="tablist" style={{ alignSelf: 'flex-start', justifySelf: 'start' }}>
+        <button type="button" role="tab" aria-selected={tab === 'pipeline'} className={tab === 'pipeline' ? 'active' : ''} onClick={() => setTab('pipeline')}>Enquiries</button>
+        <button type="button" role="tab" aria-selected={tab === 'report'} className={tab === 'report' ? 'active' : ''} onClick={() => setTab('report')}>Report</button>
       </div>
 
-      {/* The four tiles always add up to the total: every enquiry is in exactly one of them. */}
-      <p className="muted" style={{ margin: '0 0 8px' }}>{loading && enquiries.length === 0 ? 'Loading…' : `${counts.total} enquiries in all · ${counts.open} open`}</p>
-      <div className="stats-grid attendance-stats" style={{ marginBottom: 20 }}>
-        <button type="button" className="stat stat-button" onClick={() => setStatusFilter('NEW')}><span>New</span><strong className="stat-value">{counts.new}</strong></button>
-        <button type="button" className="stat stat-button" onClick={() => setStatusFilter('FOLLOW_UP')}><span>In follow-up</span><strong className="stat-value">{counts.followUp}</strong></button>
-        <button type="button" className="stat stat-button" onClick={() => setStatusFilter('ADMITTED')}><span>Admitted</span><strong className="stat-value">{counts.admitted}</strong></button>
-        <button type="button" className="stat stat-button" onClick={() => setStatusFilter('CLOSED')}><span>Closed</span><strong className="stat-value">{counts.closed}</strong></button>
-      </div>
-
-      <div className="form-grid enquiry-filters" style={{ marginBottom: 16 }}>
-        <label>Search
-          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Name, phone, email or question" />
-        </label>
-        <label>Status
-          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
-            <option value="OPEN">Open (new + follow-up)</option>
-            <option value="FOLLOW_UP">In follow-up (contacted + visit)</option>
-            {STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
-            <option value="">All</option>
-          </select>
-        </label>
-        <label>Class
-          <select value={classFilter} onChange={(e) => setClassFilter(e.target.value)}>
-            <option value="">All classes</option>
-            {classes.map((c) => <option key={c} value={c}>{c}</option>)}
-          </select>
-        </label>
-      </div>
-
-      {error && <p className="error-text">{error}</p>}
-
-      {loading && enquiries.length === 0 ? <p className="hint">Loading enquiries…</p> : visible.length === 0 ? (
-        <div className="empty-state"><strong>No enquiries match.</strong><p>Try “All” in the status filter.</p></div>
-      ) : (
-        <div className="table-wrap">
-          <table className="module-table enquiry-table">
-            <thead>
-              <tr><th>Received</th><th>Parent</th><th>Contact</th><th>Class</th><th>Question</th><th>Status</th><th></th></tr>
-            </thead>
-            <tbody>
-              {visible.map((e) => (
-                <tr key={e.id} className={selected?.id === e.id ? 'row-selected' : ''}>
-                  <td className="nowrap">{formatWhen(e.createdAt)}</td>
-                  <td><strong>{e.fullName}</strong></td>
-                  <td>
-                    <a href={`tel:${e.mobileNumber}`}>{e.mobileNumber}</a>
-                    {e.email && <div className="hint"><a href={`mailto:${e.email}`}>{e.email}</a></div>}
-                  </td>
-                  <td>{e.studentClass || '-'}</td>
-                  <td className="enquiry-query" title={e.query}>{e.query || <span className="hint">—</span>}</td>
-                  <td><span className={`status-pill ${pillOf(e.status)}`}>{labelOf(e.status)}</span></td>
-                  <td className="nowrap">
-                    <button type="button" className="secondary small" onClick={() => open(e)}>{readOnly ? 'View' : 'Follow up'}</button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-
-      {selected && (
-        <div className="links-overlay" role="dialog" aria-modal="true" aria-label={`Enquiry from ${selected.fullName}`}>
-          <div className="card links-dialog">
-            <div className="module-header">
-              <div>
-                <p className="section-label">Enquiry · {formatWhen(selected.createdAt)}</p>
-                <h2>{selected.fullName}</h2>
-                <p className="hint">
-                  <a href={`tel:${selected.mobileNumber}`}>{selected.mobileNumber}</a>{selected.email && <> · <a href={`mailto:${selected.email}`}>{selected.email}</a></>} · {selected.studentClass || 'Class not given'}
-                </p>
-              </div>
-              <button type="button" className="secondary small" onClick={() => setSelected(null)}>Close</button>
-            </div>
-            <p className="enquiry-question">{selected.query || 'No question was written.'}</p>
-            <p className="section-label" style={{ marginTop: 16 }}>Status</p>
-            <div className="cur-tabs" role="radiogroup" aria-label="Enquiry status">
-              {STATUSES.map((s) => (
-                <button key={s.value} type="button" role="radio" aria-checked={(selected.status ?? 'NEW') === s.value} disabled={saving || readOnly}
-                  className={`cur-tab ${(selected.status ?? 'NEW') === s.value ? 'active' : ''}`} onClick={() => save({ status: s.value })}>
-                  {s.label}
-                </button>
-              ))}
-            </div>
-            <label style={{ display: 'grid', gap: 6, marginTop: 16 }}>Notes
-              <textarea rows={4} value={notes} readOnly={readOnly} onChange={(e) => setNotes(e.target.value)} placeholder="e.g. Called on 18 Dec, visiting Saturday 10 am" />
+      {tab === 'report' ? <EnquiryReport headOffice={ho} /> : (
+        <section className="card">
+          <div className="enq-toolbar">
+            <label className="enq-search"><Search size={16} aria-hidden />
+              <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Name, child or mobile" aria-label="Search enquiries" />
             </label>
-            {!readOnly && <div className="actions" style={{ marginTop: 12, justifyContent: 'space-between' }}>
-              <button type="button" className="primary" disabled={saving || notes === (selected.notes ?? '')} onClick={() => save({ notes })}>
-                {saving ? 'Saving…' : 'Save notes'}
-              </button>
-              <button type="button" className="secondary small error-text" onClick={() => remove(selected)}>Delete (spam / test)</button>
-            </div>}
+            {ho && meta && (
+              <select value={branch} onChange={(e) => setBranch(e.target.value)} aria-label="Branch">
+                <option value="">All branches</option>
+                <option value="none">Not routed yet</option>
+                {meta.access.branches.map((b) => <option key={b.id} value={b.id}>{shortBranch(b.name)}</option>)}
+              </select>
+            )}
+            <select value={cls} onChange={(e) => setCls(e.target.value)} aria-label="Class">
+              <option value="">All classes</option>
+              {(meta?.classes ?? []).map((c) => <option key={c} value={c}>{c}</option>)}
+            </select>
+            <select value={source} onChange={(e) => setSource(e.target.value)} aria-label="Source">
+              <option value="">All sources</option>
+              {SOURCE_ORDER.map((s) => <option key={s} value={s}>{SOURCE[s]}</option>)}
+            </select>
+            {meta?.access.canEdit && <button type="button" className="primary" onClick={() => setAdding(true)}><Plus size={16} aria-hidden /> Add enquiry</button>}
           </div>
-        </div>
+
+          <div className="chips enq-filters" role="tablist" aria-label="Show">
+            {([['OPEN', 'Open'], ['LATE', 'Not called back'], ['DUE', 'Follow-up due'], ...STAGE_ORDER.map((s) => [s, STAGE[s].label]), ['ALL', 'All']] as [Filter, string][]).map(([f, l]) => (
+              <button key={f} type="button" role="tab" aria-selected={filter === f} className={`chip ${filter === f ? 'on' : ''} ${f === 'LATE' && count('LATE') ? 'absent-chip' : ''}`} onClick={() => setFilter(f)}>
+                {l}<span className="chip-n">{list ? count(f) : '·'}</span>
+              </button>
+            ))}
+          </div>
+
+          {!list ? <SkeletonRows rows={6} label="Loading enquiries" /> : visible.length === 0 ? (
+            <div className="empty-state" style={{ marginTop: 12 }}>
+              <strong>{filter === 'LATE' ? 'Everyone has been called back' : filter === 'DUE' ? 'No follow-ups due' : 'No enquiries here'}</strong>
+              {list.length === 0 ? 'Enquiries from the website, and ones you add for walk-ins and calls, appear here.' : 'Try another filter.'}
+            </div>
+          ) : (
+            <div className="table-wrap">
+              <table className="module-table enq-table">
+                <thead>
+                  <tr>
+                    <th>Family</th><th>Mobile</th>{ho && <th>Branch</th>}<th>Stage</th><th>Next step</th><th>Following up</th><th>Received</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {visible.map((e) => {
+                    const st = stageOf(e);
+                    return (
+                      <tr key={e.id} className="clickable" onClick={() => setOpenId(e.id)}>
+                        <td>
+                          <div>
+                            <button type="button" className="reg-name" onClick={(x) => { x.stopPropagation(); setOpenId(e.id); }}><strong>{e.fullName}</strong></button>
+                            <div className="muted small">
+                              {[e.childName, e.studentClass, SOURCE[(e.source ?? 'WEBSITE') as EnquirySource]].filter(Boolean).join(' · ')}
+                              {e.duplicateOf && <span className="enq-repeat" title="Asked before from the same number"><Repeat size={12} aria-hidden /> repeat</span>}
+                            </div>
+                          </div>
+                        </td>
+                        <td className="nowrap">{phoneLabel(e.mobileNumber)}</td>
+                        {ho && <td>{e.branchName ? shortBranch(e.branchName) : <span className="badge warning">Not routed</span>}</td>}
+                        <td><span className={`status-pill ${STAGE[st].pill}`}>{STAGE[st].label}</span></td>
+                        <td>
+                          {e.firstResponseOverdue ? <span className="error-inline"><AlarmClock size={13} aria-hidden /> Call back · waiting {ageLabel(e.ageDays)}</span>
+                            : e.followUpDue ? <span className="warn-inline"><CalendarClock size={13} aria-hidden /> Call {dayLabel(e.nextFollowUp)}</span>
+                            : e.nextFollowUp && isOpen(e) ? <span>Call {dayLabel(e.nextFollowUp)}</span>
+                            : st === 'CLOSED' ? <span className="muted">{e.lostReason ?? 'Closed'}</span>
+                            : st === 'ADMITTED' ? <span className="muted">{e.convertedAt ? `Joined ${dayLabel(e.convertedAt)}` : 'Joined'}</span>
+                            : <span className="muted">—</span>}
+                        </td>
+                        <td>{e.ownerName ?? <span className="muted">—</span>}</td>
+                        <td className="nowrap">{dayLabel(e.createdAt)}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
       )}
-    </section>
+
+      {openId && meta && <EnquiryDrawer key={openId} id={openId} meta={meta} onClose={() => setOpenId(null)} onChanged={refresh} onOpen={setOpenId} />}
+      {adding && meta && (
+        <AddEnquiryDialog meta={meta} onClose={() => setAdding(false)} onOpenExisting={(id) => { setAdding(false); setOpenId(id); }}
+          onAdded={(e) => { setAdding(false); refresh(); setOpenId(e.id); }} />
+      )}
+    </div>
   );
+}
+
+function matches(e: Enquiry, f: Filter): boolean {
+  if (f === 'ALL') return true;
+  if (f === 'OPEN') return isOpen(e);
+  if (f === 'LATE') return !!e.firstResponseOverdue;
+  if (f === 'DUE') return !!e.followUpDue;
+  return stageOf(e) === f;
 }
