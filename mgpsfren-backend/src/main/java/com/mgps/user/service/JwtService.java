@@ -70,6 +70,35 @@ public class JwtService {
             .compact();
     }
 
+    /**
+     * A short-lived, read-only token for head office's support view of a branch (#40). It names the super admin
+     * who asked for it and the session that records why; the session is checked on every request.
+     */
+    public String generateSupportToken(String actorEmail, UUID actorId, UUID schoolId, UUID sessionId, long expiresInMs) {
+        Map<String, Object> claims = new HashMap<>();
+        claims.put("jti", UUID.randomUUID().toString());
+        claims.put("userId", actorId.toString());
+        claims.put("schoolId", schoolId.toString());
+        claims.put("tenantId", schoolId.toString());
+        claims.put("role", "SCHOOL_ADMIN");
+        claims.put("status", "ACTIVE");
+        claims.put("tokenType", "access");
+        claims.put("support", sessionId.toString());
+        return Jwts.builder()
+            .claims(claims)
+            .subject(actorEmail)
+            .issuedAt(Date.from(Instant.now()))
+            .expiration(Date.from(Instant.now().plusMillis(expiresInMs)))
+            .signWith(secretKey)
+            .compact();
+    }
+
+    /** The support session a token belongs to, or null for an ordinary token. */
+    public String extractSupportSessionId(String token) {
+        Object v = parseClaims(token).get("support");
+        return v != null ? v.toString() : null;
+    }
+
     public String extractEmail(String token) {
         return parseClaims(token).getSubject();
     }

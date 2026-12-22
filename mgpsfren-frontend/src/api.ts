@@ -170,6 +170,12 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
     headers
   });
 
+  if (response.status === 401 && authToken && !path.startsWith('/auth/') && supportInfo()) {
+    // The support view ended or ran out (#40): go back to the head office session, not the login page.
+    leaveSupport();
+    throw new Error('The support view has ended.');
+  }
+
   if (response.status === 401 && authToken && !path.startsWith('/auth/')) {
     if (await tryRefresh()) {
       headers['Authorization'] = `Bearer ${authToken}`;
@@ -1725,3 +1731,77 @@ export const teacherApi = {
   askLeave: (body: { leaveType: string; startDate: string; endDate: string; reason: string }): Promise<MyLeave> =>
     request('/staff/me/leave', { method: 'POST', body: JSON.stringify(body) })
 };
+
+// ------------------------------------------------------------------ Branch oversight and support view (#40)
+
+export type SupportSessionView = {
+  id: string; schoolId: string; schoolName?: string; userName?: string; reason: string; minutes: number;
+  startedAt: string; expiresAt: string; endedAt?: string | null; endReason?: string | null; active: boolean;
+  requests: number; blockedWrites: number; lastSeenAt?: string | null;
+};
+type Agg = Record<string, number | string | null>;
+export type BranchClassOps = {
+  classId: string; name: string; sections: number; children: number; teachers?: string | null;
+  register?: { lastDay?: string | null; present: number; marked: number } | null;
+  lessons30?: { done: number; planned: number } | null;
+  timetable?: { lessons: number; noTeacher: number } | null;
+  diary7?: number | null;
+  dues?: { children: number; amount: number } | null;
+};
+export type BranchOperations = {
+  schoolId: string; schoolName: string; today: string; session?: string | null;
+  people?: { children: number; staff: number; teachers: number; parents: number } | null;
+  attendance?: { lastDay?: string | null; present7: number; marked7: number; rate7?: number | null } | null;
+  classes: BranchClassOps[];
+  fees?: { outstanding: number; childrenWithDues: number; childrenOverdue: number; collectedThisMonth: number; upiToCheck: number } | null;
+  queries?: { open: number; unanswered: number; oldestOpen?: string | null; last30: number } | null;
+  leave?: { staffOnLeaveToday: number; staffPending: number; childPending: number } | null;
+  communication?: { notices30: number; diary7: number; lastActivity?: string | null; actions7: number } | null;
+  exams?: { upcoming: number; nextOn?: string | null; completed: number } | null;
+  enquiries?: Agg | null;
+};
+
+export const branchApi = {
+  operations: (schoolId: string): Promise<BranchOperations> => request(`/head-office/branches/${schoolId}/operations`),
+  supportHistory: (schoolId: string): Promise<SupportSessionView[]> => request(`/head-office/branches/${schoolId}/support-sessions`),
+  startSupport: (schoolId: string, reason: string, minutes: number): Promise<{ session: SupportSessionView; accessToken: string; expiresIn: number; profile: AuthProfile }> =>
+    request(`/head-office/branches/${schoolId}/support-sessions`, { method: 'POST', body: JSON.stringify({ reason, minutes }) }),
+  endSupport: (id: string): Promise<SupportSessionView> => request(`/head-office/support-sessions/${id}/end`, { method: 'POST' })
+};
+
+// While a support view is open, the head office session waits here and the read-only support token is in use.
+const SUPPORT_KEY = 'mgps-support';
+export type SupportInfo = { session: SupportSessionView; back: StoredSession };
+
+export function supportInfo(): SupportInfo | null {
+  try {
+    const raw = sessionStorage.getItem(SUPPORT_KEY);
+    return raw ? (JSON.parse(raw) as SupportInfo) : null;
+  } catch { return null; }
+}
+
+/** Switch this tab to the support view. The current session is kept to come back to. */
+export function enterSupport(res: { session: SupportSessionView; accessToken: string; profile: AuthProfile }) {
+  const raw = sessionStorage.getItem(SESSION_KEY);
+  if (!raw) throw new Error('Sign in again first');
+  sessionStorage.setItem(SUPPORT_KEY, JSON.stringify({ session: res.session, back: JSON.parse(raw) }));
+  saveSession({ accessToken: res.accessToken, refreshToken: '', profile: res.profile });
+  onSessionChanged?.({ accessToken: res.accessToken, refreshToken: '', profile: res.profile });
+}
+
+/** Back to the head office session (the server-side session is ended separately). */
+export function leaveSupport(): SupportInfo | null {
+  const info = supportInfo();
+  if (!info) return null;
+  sessionStorage.removeItem(SUPPORT_KEY);
+  saveSession(info.back);
+  onSessionChanged?.(info.back);
+  return info;
+}
+
+/** End the support view on the server, then return to head office. */
+export async function endSupport(): Promise<SupportInfo | null> {
+  const info = leaveSupport();
+  if (info) { try { await branchApi.endSupport(info.session.id); } catch { /* it ends by itself when time runs out */ } }
+  return info;
+}
