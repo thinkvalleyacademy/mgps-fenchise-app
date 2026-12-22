@@ -43,6 +43,20 @@ public class SchoolController {
 
     @Autowired
     private com.mgps.headoffice.HeadOfficeAccess headOfficeAccess;
+
+    @Autowired
+    private com.mgps.school.service.SchoolProfileService profileService;
+
+    @Autowired
+    private com.mgps.user.repository.AppUserRepository appUsers;
+
+    private String callerName() {
+        var auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || !(auth.getPrincipal() instanceof com.mgps.user.security.AuthenticatedUser u)) return null;
+        return appUsers.findById(u.getUserId())
+            .map(a -> ((a.getFirstName() == null ? "" : a.getFirstName()) + " " + (a.getLastName() == null ? "" : a.getLastName())).trim())
+            .filter(n -> !n.isBlank()).orElse(u.getUsername());
+    }
     
     /**
      * Register a new school
@@ -90,29 +104,32 @@ public class SchoolController {
     public ResponseEntity<ApiResponse<?>> getAllSchools(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size,
-            @RequestParam(required = false) SchoolStatus status) {
-        
-        log.info("Fetching schools - page: {}, size: {}, status: {}", page, size, status);
-        
-        Pageable pageable = PageRequest.of(page, size);
-        Page<SchoolDTO> schools;
-        
-        var visible = headOfficeAccess.visibleSchools();
-        if (visible.isPresent()) {
-            // Regional managers: only their assigned branches.
-            Pageable all = PageRequest.of(0, 1000);
-            List<SchoolDTO> mine = (status != null ? schoolService.getSchoolsByStatus(status, all) : schoolService.getAllSchools(all))
-                .getContent().stream().filter(s -> visible.get().contains(s.getSchoolId())).toList();
-            schools = new org.springframework.data.domain.PageImpl<>(mine, pageable, mine.size());
-        } else if (status != null) {
-            schools = schoolService.getSchoolsByStatus(status, pageable);
-        } else {
-            schools = schoolService.getAllSchools(pageable);
-        }
-        
+            @RequestParam(required = false) SchoolStatus status,
+            @RequestParam(required = false) String q,
+            @RequestParam(required = false) UUID planId,
+            @RequestParam(required = false) String city,
+            @RequestParam(required = false) String sort) {
+        Page<SchoolDTO> schools = schoolService.search(q, status, planId, city, sort, page, size, headOfficeAccess.visibleSchools());
         return ResponseEntity.ok(ApiResponse.success(schools, "Schools retrieved successfully"));
     }
-    
+
+    /** Status counts, cities and plans for the branch list's filters (#43). */
+    @GetMapping("/facets")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'HO_READONLY', 'HO_FINANCE', 'HO_REGIONAL')")
+    public ResponseEntity<ApiResponse<?>> facets() {
+        return ResponseEntity.ok(ApiResponse.success(schoolService.facets(headOfficeAccess.visibleSchools()), "Branch filters"));
+    }
+
+    /** Is this short code free? Also suggests one from the city. */
+    @GetMapping("/code-check")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
+    public ResponseEntity<ApiResponse<?>> codeCheck(@RequestParam(required = false) String code,
+                                                    @RequestParam(required = false) String city,
+                                                    @RequestParam(required = false) String name,
+                                                    @RequestParam(required = false) UUID schoolId) {
+        return ResponseEntity.ok(ApiResponse.success(profileService.check(code, city, name, schoolId), "Code checked"));
+    }
+
     /**
      * Update school details
      * PUT /api/schools/{schoolId}
@@ -157,7 +174,7 @@ public class SchoolController {
         
         log.info("Changing school status to {}: {}", dto.getStatus(), schoolId);
         
-        SchoolDTO updatedSchool = schoolService.changeStatus(schoolId, dto.getStatus());
+        SchoolDTO updatedSchool = schoolService.changeStatus(schoolId, dto.getStatus(), dto.getReason(), callerName());
         
         return ResponseEntity.ok(ApiResponse.success(updatedSchool, "School status changed successfully"));
     }

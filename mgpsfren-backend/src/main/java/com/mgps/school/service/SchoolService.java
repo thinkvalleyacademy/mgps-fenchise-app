@@ -66,6 +66,18 @@ public class SchoolService {
     @Autowired
     private com.mgps.tenant.TenantExecutionService tenantExecutionService;
 
+    @Autowired
+    private SchoolProfileService profileService;
+
+    @Autowired(required = false)
+    private SchoolAccessGate accessGate;
+
+    @Autowired(required = false)
+    private com.mgps.academic.repository.AcademicYearRepository academicYearRepository;
+
+    @Autowired(required = false)
+    private com.mgps.audit.ActivityLogService activityLog;
+
     /**
      * Register a new school
      * Steps:
@@ -127,6 +139,11 @@ public class SchoolService {
             .status(SchoolStatus.ACTIVE)
             .build();
         school.setThemeColor(normalizeThemeColor(dto.getThemeColor()));
+        profileService.apply(school, dto.getProfile(), true);
+        java.time.LocalDate[] session = dto.getSessionStart() != null && dto.getSessionEnd() != null
+            ? new java.time.LocalDate[]{dto.getSessionStart(), dto.getSessionEnd()}
+            : com.mgps.school.SchoolProfileRules.sessionFor(java.time.LocalDate.now(java.time.ZoneId.of(com.mgps.school.SchoolProfileRules.timezone(school.getTimezone()))));
+        com.mgps.school.SchoolProfileRules.checkSession(session[0], session[1]);
         
         // Generate database name and tenant key from school metadata
         String databaseName = generateDatabaseName(dto.getName(), dto.getCity(), dto.getPostalCode());
@@ -162,6 +179,21 @@ public class SchoolService {
             // Non-critical error, but log it
         }
 
+        // Open the first session so the branch can add classes straight away (#43).
+        if (academicYearRepository != null) {
+            try {
+                tenantExecutionService.inTenant(savedSchool, () -> {
+                    if (academicYearRepository.findBySchoolIdAndIsActiveTrue(savedSchool.getId()).isEmpty()) {
+                        java.time.LocalDateTime now = java.time.LocalDateTime.now();
+                        academicYearRepository.save(new com.mgps.academic.entity.AcademicYear(UUID.randomUUID(), savedSchool.getId(),
+                            com.mgps.school.SchoolProfileRules.sessionName(session[0], session[1]), session[0], session[1], true, now, now));
+                    }
+                });
+            } catch (Exception e) {
+                log.error("Could not open the first session for school {}", savedSchool.getId(), e);
+            }
+        }
+
         // Return response DTO
         return SchoolCreatedDTO.builder()
             .schoolId(savedSchool.getId())
@@ -192,6 +224,56 @@ public class SchoolService {
             .map(this::mapToDTO);
     }
     
+    /**
+     * The branch list (#43): search by name, code, city, territory, owner or admin email; filter by status,
+     * plan and city; sort; page. {@code visible} limits a regional manager to their branches.
+     */
+    @Transactional(readOnly = true)
+    public Page<SchoolDTO> search(String q, SchoolStatus status, UUID planId, String city, String sort, int page, int size,
+                                  java.util.Optional<java.util.Set<UUID>> visible) {
+        String needle = q == null ? "" : q.trim().toLowerCase(java.util.Locale.ROOT);
+        java.util.Comparator<School> order = switch (sort == null ? "name" : sort) {
+            case "newest" -> java.util.Comparator.comparing(School::getCreatedAt, java.util.Comparator.nullsLast(java.util.Comparator.reverseOrder()));
+            case "oldest" -> java.util.Comparator.comparing(School::getCreatedAt, java.util.Comparator.nullsLast(java.util.Comparator.naturalOrder()));
+            case "city" -> java.util.Comparator.comparing((School x) -> x.getCity() == null ? "" : x.getCity(), String.CASE_INSENSITIVE_ORDER)
+                .thenComparing(School::getName, String.CASE_INSENSITIVE_ORDER);
+            default -> java.util.Comparator.comparing(School::getName, String.CASE_INSENSITIVE_ORDER);
+        };
+        List<School> all = schoolRepository.findAllWithSubscriptionPlan().stream()
+            .filter(x -> visible.map(v -> v.contains(x.getId())).orElse(true))
+            .filter(x -> status == null || x.getStatus() == status)
+            .filter(x -> planId == null || (x.getSubscriptionPlan() != null && planId.equals(x.getSubscriptionPlan().getId())))
+            .filter(x -> city == null || city.isBlank() || city.trim().equalsIgnoreCase(x.getCity()))
+            .filter(x -> needle.isEmpty() || java.util.stream.Stream.of(x.getName(), x.getCode(), x.getCity(), x.getState(), x.getTerritory(),
+                    x.getOwnerName(), x.getPrincipalName(), x.getAdminEmail())
+                .anyMatch(v -> v != null && v.toLowerCase(java.util.Locale.ROOT).contains(needle)))
+            .sorted(order)
+            .toList();
+        int sz = Math.max(1, Math.min(size, 100));
+        int from = Math.min(Math.max(page, 0) * sz, all.size());
+        List<SchoolDTO> pageItems = all.subList(from, Math.min(from + sz, all.size())).stream()
+            .map(x -> mapToDTO(schoolRepository.findByIdWithPlanAndDomains(x.getId()).orElse(x))).toList();
+        return new org.springframework.data.domain.PageImpl<>(pageItems, org.springframework.data.domain.PageRequest.of(Math.max(page, 0), sz), all.size());
+    }
+
+    /** Counts by status and the cities and plans in use, for the list's filters. */
+    @Transactional(readOnly = true)
+    public java.util.Map<String, Object> facets(java.util.Optional<java.util.Set<UUID>> visible) {
+        List<School> all = schoolRepository.findAllWithSubscriptionPlan().stream()
+            .filter(x -> visible.map(v -> v.contains(x.getId())).orElse(true)).toList();
+        java.util.Map<String, Long> byStatus = new java.util.LinkedHashMap<>();
+        for (SchoolStatus st : SchoolStatus.values()) byStatus.put(st.name(), all.stream().filter(x -> x.getStatus() == st).count());
+        java.util.Map<String, Object> out = new java.util.LinkedHashMap<>();
+        out.put("total", all.size());
+        out.put("byStatus", byStatus);
+        out.put("cities", all.stream().map(School::getCity).filter(c -> c != null && !c.isBlank()).distinct().sorted(String.CASE_INSENSITIVE_ORDER).toList());
+        out.put("plans", all.stream().map(School::getSubscriptionPlan).filter(java.util.Objects::nonNull)
+            .collect(java.util.stream.Collectors.toMap(SubscriptionPlan::getId, SubscriptionPlan::getPlanName, (a, b) -> a, java.util.LinkedHashMap::new))
+            .entrySet().stream().map(e -> java.util.Map.of("planId", e.getKey(), "planName", e.getValue())).toList());
+        out.put("statusMeaning", com.mgps.school.SchoolProfileRules.STATUS_MEANING);
+        return out;
+    }
+
     /**
      * Get schools by status
      */
@@ -249,6 +331,7 @@ public class SchoolService {
             // An empty value resets the school to the default theme.
             school.setThemeColor(normalizeThemeColor(dto.getThemeColor()));
         }
+        profileService.apply(school, dto.getProfile(), false);
         
         School updated = schoolRepository.save(school);
         School snapshotSchool = schoolRepository.findByIdWithSubscriptionPlan(schoolId).orElse(updated);
@@ -263,13 +346,35 @@ public class SchoolService {
      * Change school status (activate/deactivate/suspend)
      */
     public SchoolDTO changeStatus(UUID schoolId, SchoolStatus newStatus) {
+        return changeStatus(schoolId, newStatus, null, null);
+    }
+
+    /** Suspending or closing needs a reason; it is kept on the branch and in the audit log (#43). */
+    public SchoolDTO changeStatus(UUID schoolId, SchoolStatus newStatus, String reason, String byName) {
         log.info("Changing school status to {}: {}", newStatus, schoolId);
+        if (newStatus == null) throw new com.mgps.common.exception.BusinessLogicException("Choose a status");
         
         School school = schoolRepository.findById(schoolId)
             .orElseThrow(() -> new ResourceNotFoundException("School not found"));
+        SchoolStatus before = school.getStatus();
+        if (before == newStatus) throw new com.mgps.common.exception.BusinessLogicException("The branch is already " + newStatus.name().toLowerCase());
+        String why = com.mgps.school.SchoolProfileRules.statusReason(newStatus.name(), reason);
         
         school.setStatus(newStatus);
+        school.setStatusReason(why);
+        school.setStatusChangedAt(java.time.LocalDateTime.now());
+        school.setStatusChangedBy(byName);
         School updated = schoolRepository.save(school);
+        if (accessGate != null) accessGate.forget(schoolId);
+        if (activityLog != null) {
+            try {
+                java.util.Map<String, Object> d = new java.util.HashMap<>();
+                d.put("from", String.valueOf(before));
+                d.put("to", newStatus.name());
+                if (why != null) d.put("reason", why);
+                activityLog.recordByCurrentUser(schoolId, "SCHOOL_STATUS_CHANGED", "SCHOOL", schoolId, d);
+            } catch (RuntimeException ignored) { }
+        }
         School snapshotSchool = schoolRepository.findByIdWithSubscriptionPlan(schoolId).orElse(updated);
         tenantSchoolDataService.synchronizeSnapshot(snapshotSchool);
         
@@ -327,6 +432,7 @@ public class SchoolService {
             .updatedAt(school.getUpdatedAt())
             .build();
         result.setThemeColor(school.getThemeColor());
+        result.setProfile(SchoolProfileService.toProfile(school));
         return result;
     }
 

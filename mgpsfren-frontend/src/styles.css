@@ -1568,3 +1568,31 @@ details > summary { cursor: pointer; font-weight: 600; margin-bottom: 6px; }
   .enq-toolbar .primary { width: 100%; margin-left: 0; justify-content: center; }
   .enq-facts { grid-template-columns: 1fr 1fr; }
 }
+
+/* Branch list (#43) */
+.school-registry, .school-registry > *, .school-registry .card > * { min-width: 0; }
+.school-registry .table-wrap { overflow-x: auto; }
+.school-chiprow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: 12px; }
+.school-chiprow .link-button { display: inline-flex; align-items: center; gap: 4px; }
+.school-legend { display: grid; gap: 8px; margin: 10px 0 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.school-legend > div { display: grid; grid-template-columns: 96px 1fr; gap: 10px; align-items: baseline; }
+.school-legend dd { margin: 0; font-size: 0.86rem; }
+.school-table { margin-top: 12px; }
+.school-reason { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 4px; }
+.school-actions { display: flex; gap: 4px; align-items: center; justify-content: flex-end; }
+.school-menu { position: relative; }
+.school-menu .icon-only { padding: 4px 8px; display: inline-flex; align-items: center; }
+.school-menu-pop { position: absolute; right: 0; top: calc(100% + 4px); z-index: 30; min-width: 210px; display: grid; padding: 4px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); }
+.school-menu-pop button { text-align: left; background: none; border: 0; padding: 8px 10px; border-radius: 6px; font-size: 0.88rem; color: var(--text); width: 100%; }
+.school-menu-pop button:hover, .school-menu-pop button:focus-visible { background: var(--surface-3); }
+.school-pager { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+.school-pager > div { display: flex; gap: 6px; }
+.school-meaning { margin: 0 0 8px; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--surface-2); font-size: 0.88rem; }
+.school-form { display: grid; gap: 14px; }
+.school-form .good-text { color: var(--good-text); }
+@media (max-width: 600px) {
+  .school-legend > div { grid-template-columns: 1fr; gap: 4px; }
+  .school-reason { max-width: none; white-space: normal; }
+  .school-actions { justify-content: flex-start; }
+  .school-chiprow .chips { flex-wrap: nowrap; overflow-x: auto; }
+}
