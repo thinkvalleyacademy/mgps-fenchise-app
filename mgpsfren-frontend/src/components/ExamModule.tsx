@@ -419,7 +419,7 @@ function ProgressReportsTab({ exam, students, onError, onSaved }: { exam: ExamSu
                 <button type="button" className={`roster-item ${s.studentId === studentId ? 'on' : ''}`} onClick={() => pick(s.studentId)}>
                   <span className={`avatar ${done ? 'done' : ''}`} aria-hidden>{done ? <Check size={15} /> : initials(s.firstName, s.lastName)}</span>
                   <span className="roster-name">{studentName(s)}</span>
-                  <span className={done ? 'amount-ok' : 'muted'} style={{ fontSize: '0.78rem' }}>{done ? 'Done' : 'To do'}</span>
+                  <span className={done ? 'amount-ok' : 'muted'} style={{ fontSize: '0.78rem' }}>{done ? 'Done' : locked ? 'Not written' : 'To do'}</span>
                 </button>
               </li>
             );
@@ -431,7 +431,8 @@ function ProgressReportsTab({ exam, students, onError, onSaved }: { exam: ExamSu
         {!student && (
           <div className="empty-state" style={{ margin: 0 }}>
             <strong>Pick a child from the list</strong>
-            {firstTodo ? 'Their report opens here. Reports still to write are marked “To do”.' : 'Every report for this exam is written. Pick a child to read or change theirs.'}
+            {locked ? 'Their report opens here to read. This exam is closed, so reports cannot be changed.'
+              : firstTodo ? 'Their report opens here. Reports still to write are marked “To do”.' : 'Every report for this exam is written. Pick a child to read or change theirs.'}
             {firstTodo && !locked && (
               <div style={{ marginTop: 12 }}>
                 <button type="button" className="primary" onClick={() => pick(firstTodo.studentId)}>Start with {studentName(firstTodo)}</button>
