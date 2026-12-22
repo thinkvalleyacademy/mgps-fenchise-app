@@ -19,7 +19,7 @@ type Row = { key: string; icon: JSX.Element; text: JSX.Element; sub?: string; ac
  * The top of a teacher's home (#73): what needs them now, today's periods, and their own leave.
  * Each row opens the screen where it is done.
  */
-export default function TeacherPriorities({ schoolId }: { schoolId: string }) {
+export default function TeacherPriorities({ schoolId, closed }: { schoolId: string; /** Why the school is shut today, from the calendar. */ closed?: string }) {
   const [inbox, setInbox] = useState<InboxNotification[] | null>(null);
   const [queries, setQueries] = useState<ParentQuery[] | null>(null);
   const [work, setWork] = useState<TeacherWork | null>(null);
@@ -96,7 +96,7 @@ export default function TeacherPriorities({ schoolId }: { schoolId: string }) {
             {rows.map((r) => (
               <li key={r.key} className={r.tone ? `tone-${r.tone}` : ''}>
                 <span className="prio-icon">{r.icon}</span>
-                <span className="prio-text">{r.text}{r.sub && <small>{r.sub}</small>}</span>
+                <span className="prio-text"><span>{r.text}</span>{r.sub && <small>{r.sub}</small>}</span>
                 <button type="button" className="secondary small" onClick={r.go}>{r.action} <ChevronRight size={14} aria-hidden /></button>
               </li>
             ))}
@@ -110,6 +110,7 @@ export default function TeacherPriorities({ schoolId }: { schoolId: string }) {
           <button type="button" className="link-button" onClick={() => navigate('/timetable')}>My week</button></div>
         {!mine ? <SkeletonRows rows={3} label="Loading today's periods" />
           : onLeaveToday ? <p className="muted">You're on leave today. Enjoy the day off.</p>
+          : closed ? <p className="muted">School closed today · {closed}.</p>
           : !g ? <p className="muted">You aren't on the timetable yet.</p>
           : !schoolDay ? <p className="muted">No periods today.</p>
           : periods.length === 0 ? <p className="muted">No periods for you today.</p>

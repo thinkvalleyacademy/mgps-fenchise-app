@@ -65,7 +65,7 @@ export default function TeacherTodayDashboard({ schoolId, onOpen }: { schoolId: 
 
   return (
     <div className="layout" style={{ gap: 16 }}>
-      <TeacherPriorities schoolId={schoolId} />
+      <TeacherPriorities schoolId={schoolId} closed={weekend ? closedReason : undefined} />
       {error && <ErrorState message={error} onRetry={() => { setClasses(null); setAttempt((n) => n + 1); }} />}
       {!classes && !error && (
         <>
