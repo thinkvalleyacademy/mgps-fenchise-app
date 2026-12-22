@@ -3,7 +3,7 @@ import {
   LayoutDashboard, Building2, Users, CreditCard, Inbox, ScrollText, BarChart3, CalendarRange, Layers, Rows3,
   BookOpen, Flag, GraduationCap, BriefcaseBusiness, Wallet, Clock, NotebookPen, CalendarCheck, ClipboardList,
   Megaphone, Baby, LogOut, X, KeyRound, CalendarDays, ShieldCheck,
-  ListChecks, Sun
+  ListChecks, Sun, Send
 } from 'lucide-react';
 
 export const MODULE_ICONS: Record<string, LucideIcon> = {
@@ -14,6 +14,7 @@ export const MODULE_ICONS: Record<string, LucideIcon> = {
   Enquiries: Inbox,
   'Subscription Management': CreditCard,
   'Audit Logs': ScrollText,
+  'Branch Communication': Send,
   'Student Management': GraduationCap,
   'Staff Management': BriefcaseBusiness,
   'User Management': Users,
@@ -36,7 +37,7 @@ export const MODULE_ICONS: Record<string, LucideIcon> = {
 /** Sidebar groups, in display order. A module appears only if the user's roles allow it. */
 const NAV_GROUPS: { label: string; modules: string[] }[] = [
   { label: 'Overview', modules: ['Dashboard', 'My Child', 'Reports'] },
-  { label: 'Franchise', modules: ['School Management', 'Enquiries', 'Subscription Management', 'Audit Logs'] },
+  { label: 'Franchise', modules: ['School Management', 'Branch Communication', 'Enquiries', 'Subscription Management', 'Audit Logs'] },
   { label: 'Daily work', modules: ['Attendance', 'Daily Diary', 'Fees', 'Examination', 'Communication'] },
   { label: 'People', modules: ['Enquiries', 'Student Management', 'Staff Management', 'User Management'] },
   { label: 'Teaching', modules: ['Curriculum', 'Timetable', 'School Calendar'] },
@@ -51,6 +52,7 @@ export const MODULE_SUBTITLES: Record<string, string> = {
   Enquiries: 'Every family who asked about admission. Call back, follow up, and admit from here.',
   'Subscription Management': 'Plans, invoices and payments for each branch.',
   'Audit Logs': 'Who changed what, and when.',
+  'Branch Communication': 'Circulars to branches, and their requests for help.',
   'Student Management': 'Admissions, student profiles and class placement.',
   'Staff Management': 'Staff profiles, attendance and leave.',
   'User Management': 'Logins and roles for staff and parents.',

@@ -296,7 +296,7 @@ public class AnnouncementService {
         return list.stream().map(a -> {
             AnnouncementResponse r = map(a);
             r.setRead(mine.get(a.getId()));
-            r.setCreatedByName(authors.get(a.getCreatedBy()));
+            r.setCreatedByName(a.getHoCircularId() != null ? "Head office" : authors.get(a.getCreatedBy()));
             boolean manage = canManage(a);
             r.setCanManage(manage);
             if (manage) {
@@ -324,6 +324,7 @@ public class AnnouncementService {
 
     /** Its author, or school-wide staff who may post. */
     private boolean canManage(Announcement a) {
+        if (a.getHoCircularId() != null) return false;
         if (accessScope == null) return true;
         if (!mayPost()) return false;
         return accessScope.currentScope().unrestricted() || Objects.equals(accessScope.currentUserId(), a.getCreatedBy());
@@ -464,6 +465,7 @@ public class AnnouncementService {
         response.setPublished(announcement.isPublished());
         response.setAttachmentName(announcement.getAttachmentName());
         response.setEditedAt(announcement.getEditedAt());
+        response.setFromHeadOffice(announcement.getHoCircularId() != null);
         return response;
     }
 

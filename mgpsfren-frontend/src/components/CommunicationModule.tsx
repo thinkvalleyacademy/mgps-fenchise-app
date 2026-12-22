@@ -1,11 +1,13 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Megaphone, Plus } from 'lucide-react';
 import { useRouteRest, useRouteTab } from '../routes';
 import {
   fetchAccount,
   fetchMyNotifications,
   fetchVisibleClasses,
+  branchHoApi,
   queryApi,
+  supportInfo,
   runParentAlerts,
   type InboxNotification
 } from '../api';
@@ -13,23 +15,38 @@ import { publishInbox } from '../inbox';
 import NoticeBoard from './communication/NoticeBoard';
 import InboxList from './communication/InboxList';
 import QueriesPanel from './communication/QueriesPanel';
+import HeadOfficePanel from './communication/HeadOfficePanel';
 
-type Tab = 'board' | 'inbox' | 'queries';
+type Tab = 'board' | 'inbox' | 'queries' | 'head-office';
 
 /**
  * Notice board (school notices, read status for whoever posted), Messages (alerts meant for
  * this person, each with a link to act on) and Questions (parents ask, the school answers).
  * A notice appears only on the board, never again in Messages.
  */
-export default function CommunicationModule({ schoolId, canPost, canRunAlerts = false, schoolWide = false, isParent = false, canQueries = false }: {
+export default function CommunicationModule({ schoolId, canPost, canRunAlerts = false, schoolWide = false, isParent = false, canQueries = false, headOffice = false }: {
   schoolId: string; canPost: boolean; canRunAlerts?: boolean; schoolWide?: boolean; currentUserId?: string;
   isParent?: boolean; canQueries?: boolean;
+  /** Branch admins and principals: circulars from head office and help requests to it (#41). */
+  headOffice?: boolean;
 }) {
-  const tabs: Tab[] = canQueries ? ['board', 'inbox', 'queries'] : ['board', 'inbox'];
+  const tabs: Tab[] = [...(canQueries ? ['board', 'inbox', 'queries'] as Tab[] : ['board', 'inbox'] as Tab[]), ...(headOffice ? ['head-office' as Tab] : [])];
   // /communication/inbox opens Messages (the bell links there); /communication/queries/<id> opens a question.
   const [tab, setTab] = useRouteTab<Tab>(tabs, 'board');
   const [rest, setRest] = useRouteRest();
   const openQueryId = tab === 'queries' ? rest[1] : undefined;
+  const openHelpId = tab === 'head-office' && rest[1] === 'help' ? rest[2] : undefined;
+  const [hoWaiting, setHoWaiting] = useState(0);
+  // On phones the tab row scrolls sideways: keep the open tab in sight (a link can open the last one).
+  const tabRow = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = tabRow.current;
+    const active = row?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!row || !active) return;
+    const r = row.getBoundingClientRect(), t = active.getBoundingClientRect();
+    if (t.right > r.right) row.scrollLeft += t.right - r.right + 8;
+    else if (t.left < r.left) row.scrollLeft -= r.left - t.left + 8;
+  }, [tab]);
 
   const [inbox, setInbox] = useState<InboxNotification[]>([]);
   const [queryCounts, setQueryCounts] = useState<{ open: number; unread: number }>({ open: 0, unread: 0 });
@@ -53,6 +70,14 @@ export default function CommunicationModule({ schoolId, canPost, canRunAlerts = 
     fetchAccount().then((a) => setLang(a.preferences?.language === 'hi' ? 'hi' : 'en')).catch(() => undefined);
     if (canPost) fetchVisibleClasses(schoolId).then((list) => setClasses(list.map((c: any) => ({ classId: c.classId, name: c.name })))).catch(() => setClasses([]));
   }, [schoolId, canPost, loadInbox, loadQueryCounts]);
+
+  // The Head office tab's count: circulars waiting for acknowledgement and replies waiting to be read.
+  useEffect(() => {
+    if (!headOffice || tab === 'head-office') return;
+    Promise.all([branchHoApi.circulars(), branchHoApi.requests()])
+      .then(([c, r]) => setHoWaiting(c.filter((x) => x.needsAck && !x.acknowledgedAt).length + r.filter((x) => x.status === 'ANSWERED').length))
+      .catch(() => undefined);
+  }, [headOffice, tab]);
 
   // Back on the board or Messages: refresh the counts the tabs show.
   useEffect(() => { if (tab !== 'queries') loadInbox(); }, [tab, loadInbox]);
@@ -81,12 +106,14 @@ export default function CommunicationModule({ schoolId, canPost, canRunAlerts = 
   const label: Record<Tab, string> = {
     board: 'Notice board',
     inbox: 'Messages',
-    queries: isParent ? 'Ask the school' : 'Parent questions'
+    queries: isParent ? 'Ask the school' : 'Parent questions',
+    'head-office': 'Head office'
   };
   const badge: Record<Tab, number> = {
     board: tab === 'board' ? 0 : noticesUnread,
     inbox: personalUnread,
-    queries: isParent ? queryCounts.unread : queryCounts.unread || queryCounts.open
+    queries: isParent ? queryCounts.unread : queryCounts.unread || queryCounts.open,
+    'head-office': hoWaiting
   };
 
   return (
@@ -111,7 +138,7 @@ export default function CommunicationModule({ schoolId, canPost, canRunAlerts = 
 
       {alertSummary && <p className="muted" style={{ marginBottom: 12 }}>{alertSummary}</p>}
 
-      <div className="tabs comm-tabs" role="tablist" style={{ marginBottom: 16 }}>
+      <div className="tabs comm-tabs" role="tablist" style={{ marginBottom: 16 }} ref={tabRow}>
         {tabs.map((t) => (
           <button key={t} type="button" role="tab" aria-selected={tab === t} className={`tab ${tab === t ? 'active' : ''}`} onClick={() => { setTab(t); }}>
             {label[t]}{badge[t] > 0 && <span className="tab-count" aria-label={`${badge[t]} new`}>{badge[t]}</span>}
@@ -138,6 +165,11 @@ export default function CommunicationModule({ schoolId, canPost, canRunAlerts = 
           <InboxList items={personal} onError={setError}
             onChange={(next) => { const all = [...inbox.filter((n) => n.category === 'ANNOUNCEMENT'), ...next]; setInbox(all); publishInbox(all); }} />
         </>
+      )}
+
+      {tab === 'head-office' && headOffice && (
+        <HeadOfficePanel lang={lang} helpId={openHelpId} onCounts={setHoWaiting} readOnly={!!supportInfo()}
+          onOpenHelp={(id) => setRest(id ? ['head-office', 'help', id] : ['head-office'])} />
       )}
 
       {tab === 'queries' && canQueries && (

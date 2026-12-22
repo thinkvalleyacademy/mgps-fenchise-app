@@ -76,6 +76,7 @@ function formatRole(role: string): string {
 }
 import { CurriculumModule } from './components/CurriculumModule';
 import { HeadOfficeCurriculum } from './components/HeadOfficeCurriculum';
+import HeadOfficeComms from './components/headoffice/HeadOfficeComms';
 import { SchoolCalendarModule } from './components/SchoolCalendarModule';
 import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, loginWithCode, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, registerUser, setPersonalDataAllowed, fetchUsers, updateUser, updateUserStatus, deleteUser, saveSession, restoreSession, logoutSession, onSessionChange, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl, updateSubscriptionPlan, fetchContactChangeCount, dailyApi, endSupport, supportInfo } from './api';
 import type {
@@ -163,6 +164,9 @@ const moduleDefinitions: Record<string, { description: string }> = {
   },
   'Subscription Management': {
     description: 'Plans, invoices and payments for each branch.'
+  },
+  'Branch Communication': {
+    description: 'Send circulars to branches and answer their help requests.'
   },
   'Audit Logs': {
     description: 'Track system activity and user actions across the franchise.'
@@ -436,10 +440,10 @@ export default function App() {
   function getModulesForRoles(roles: string[]) {
     const schoolAdmin = ['Dashboard', 'Setup Guide', 'Academic Session', 'School Calendar', 'Class Management', 'Section Management', 'Subject Management', 'Houses & Departments', 'User Management', 'Enquiries', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Curriculum', 'Attendance', 'Daily Diary', 'Examination', 'Communication', 'Reports'];
     const moduleMap: Record<string, string[]> = {
-      SUPER_ADMIN: ['Dashboard', 'School Management', 'User Management', 'Curriculum', 'Subscription Management', 'Enquiries', 'Audit Logs', 'Reports'],
-      HO_READONLY: ['Dashboard', 'School Management', 'Enquiries', 'Audit Logs', 'Reports'],
+      SUPER_ADMIN: ['Dashboard', 'School Management', 'Branch Communication', 'User Management', 'Curriculum', 'Subscription Management', 'Enquiries', 'Audit Logs', 'Reports'],
+      HO_READONLY: ['Dashboard', 'School Management', 'Branch Communication', 'Enquiries', 'Audit Logs', 'Reports'],
       HO_FINANCE: ['Dashboard', 'School Management', 'Subscription Management', 'Reports'],
-      HO_REGIONAL: ['Dashboard', 'School Management', 'Enquiries', 'Audit Logs', 'Reports'],
+      HO_REGIONAL: ['Dashboard', 'School Management', 'Branch Communication', 'Enquiries', 'Audit Logs', 'Reports'],
       SCHOOL_ADMIN: schoolAdmin,
       PRINCIPAL: schoolAdmin,
       TEACHER: ['Dashboard', 'Timetable', 'Curriculum', 'Attendance', 'Daily Diary', 'Examination', 'Communication', 'School Calendar'],
@@ -957,13 +961,16 @@ export default function App() {
       case 'Examination':
         return <ExamModule schoolId={schoolId!} schoolName={tenantOverview?.school.schoolName} canManage={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL', 'SUPER_ADMIN'].includes(r))} />;
 
+      case 'Branch Communication':
+        return <HeadOfficeComms schools={schools} canSend={canChangeHeadOffice} />;
+
       case 'Communication':
         {
         const staffRoles = ['SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER', 'ACCOUNTANT', 'STAFF'];
         const isStaff = myRoles.some(r => staffRoles.includes(r));
         const isParent = !isStaff && myRoles.includes('PARENT');
         return <CommunicationModule schoolId={schoolId!} canPost={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER'].includes(r))} canRunAlerts={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL'].includes(r))} schoolWide={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL', 'SUPER_ADMIN'].includes(r))} currentUserId={authProfile?.userId}
-          isParent={isParent} canQueries={isStaff || isParent} />;
+          isParent={isParent} canQueries={isStaff || isParent} headOffice={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL'].includes(r))} />;
       }
 
     }

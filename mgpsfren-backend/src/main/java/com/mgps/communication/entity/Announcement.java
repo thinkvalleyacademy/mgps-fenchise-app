@@ -71,6 +71,10 @@ public class Announcement {
     @Column(name = "attachment_name", length = 255)
     private String attachmentName;
 
+    /** Set when the notice came from a head-office circular (#41): the branch can't change it. */
+    @Column(name = "ho_circular_id")
+    private UUID hoCircularId;
+
     @Column(name = "edited_at")
     private LocalDateTime editedAt;
 
@@ -137,4 +141,7 @@ public class Announcement {
     private static boolean hasText(String s) { return s != null && !s.isBlank(); }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public LocalDateTime getUpdatedAt() { return updatedAt; }
+
+    public UUID getHoCircularId() { return hoCircularId; }
+    public void setHoCircularId(UUID hoCircularId) { this.hoCircularId = hoCircularId; }
 }
