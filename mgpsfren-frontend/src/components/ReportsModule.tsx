@@ -9,6 +9,7 @@ import {
   fetchAttendanceReport,
   fetchFeeReport,
   fetchFranchiseReport,
+  branchAccessApi,
   type AttendanceReport,
   type FeeReport,
   type FranchiseReport
@@ -102,8 +103,10 @@ function exportPdf(filename: string, heading: string, subtitle: string, tables: 
   doc.save(`${filename}.pdf`);
 }
 
-export default function ReportsModule({ role, schoolId, schools, schoolName }: {
+export default function ReportsModule({ role, schoolId, schools, schoolName, myBranches = false }: {
   role: string;
+  /** Runs more than one branch (#63): adds the "My branches" comparison. */
+  myBranches?: boolean;
   schoolId?: string | null;
   schools: SchoolSummary[];
   schoolName?: string;
@@ -112,8 +115,9 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
   const tabs = useMemo<Tab[]>(() => {
     if (isSuperAdmin) return ['franchise', 'fees', 'collections', 'attendance'];
     if (role === 'ACCOUNTANT') return ['fees', 'collections'];
-    return ['fees', 'collections', 'attendance'];
-  }, [isSuperAdmin, role]);
+    return myBranches ? ['fees', 'collections', 'attendance', 'franchise'] : ['fees', 'collections', 'attendance'];
+  }, [isSuperAdmin, role, myBranches]);
+  const branchesLabel = isSuperAdmin ? 'All branches' : 'My branches';
 
   const [tab, setTab] = useRouteTab<Tab>(tabs, tabs[0]);
   const [targetSchool, setTargetSchool] = useState<string>(schoolId ?? '');
@@ -174,7 +178,7 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
     setLoading(true);
     try {
       if (tab === 'franchise') {
-        setFranchise(await fetchFranchiseReport(from, to));
+        setFranchise(isSuperAdmin ? await fetchFranchiseReport(from, to) : await branchAccessApi.report(from, to));
       } else if (!targetSchool) {
         setError('Pick a school first.');
       } else if (tab === 'fees') {
@@ -307,7 +311,7 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
     } else if (tab === 'franchise' && franchise) {
       const name = `franchise-${franchise.from ?? from}-to-${franchise.to ?? to}`;
       kind === 'csv' ? exportCsv(name, tables)
-        : exportPdf(name, 'All branches', `${franchise.from ?? from} to ${franchise.to ?? to} · ${franchise.schools} branches · ${franchise.activeStudents} children · targets: fees ${collectTarget}%, attendance ${attendTarget}%`, tables);
+        : exportPdf(name, branchesLabel, `${franchise.from ?? from} to ${franchise.to ?? to} · ${franchise.schools} branches · ${franchise.activeStudents} children · targets: fees ${collectTarget}%, attendance ${attendTarget}%`, tables);
     }
   }
 
@@ -333,7 +337,7 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
   }
 
   const tabMeta: Record<Tab, { label: string; desc: string; icon: JSX.Element }> = {
-    franchise: { label: 'All branches', desc: 'Children, fees and attendance per branch', icon: <Building2 size={20} aria-hidden /> },
+    franchise: { label: branchesLabel, desc: 'Children, fees and attendance per branch', icon: <Building2 size={20} aria-hidden /> },
     fees: { label: 'Fees and dues', desc: 'Collection by class and who still owes', icon: <IndianRupee size={20} aria-hidden /> },
     collections: { label: 'Fees received', desc: 'Payments in any period, by day, mode and class', icon: <Receipt size={20} aria-hidden /> },
     attendance: { label: 'Attendance', desc: 'By class and by day, and children below the line', icon: <CalendarCheck size={20} aria-hidden /> }
@@ -442,7 +446,7 @@ export default function ReportsModule({ role, schoolId, schools, schoolName }: {
       </section>
 
       <div className="print-only report-print-head">
-        <strong>{tab === 'franchise' ? 'All branches' : currentSchoolName} · {tabMeta[tab].label}</strong>
+        <strong>{tab === 'franchise' ? branchesLabel : currentSchoolName} · {tabMeta[tab].label}</strong>
         <span>{tab === 'fees' ? `Session ${feeReport?.academicYearName ?? ''}` : `${from} to ${to}`}{className ? ` · ${className}` : ''} · printed {today}</span>
       </div>
       {error && <p className="error" style={{ margin: 0 }}>{error}</p>}

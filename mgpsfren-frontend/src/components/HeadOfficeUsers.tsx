@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { AuthProfile, SchoolSummary } from '../types';
-import { deleteUser, fetchRegionalBranches, fetchUsers, registerUser, saveRegionalBranches, updateUserStatus } from '../api';
+import { branchAccessApi, deleteUser, fetchRegionalBranches, fetchUsers, registerUser, saveRegionalBranches, updateUserStatus } from '../api';
 import { ROLE_HELP } from '../roles';
 import { PasswordLinkDialog } from './PasswordDialogs';
 import ConfirmDeleteDialog from './ui/ConfirmDeleteDialog';
@@ -16,6 +16,7 @@ const LABEL: Record<string, string> = {
 /** Head-office logins: the super admin adds read-only, finance and regional-manager logins. */
 export default function HeadOfficeUsers({ schools, currentUserId }: { schools: SchoolSummary[]; currentUserId?: string }) {
   const [users, setUsers] = useState<AuthProfile[] | null>(null);
+  const [owners, setOwners] = useState<AuthProfile[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [adding, setAdding] = useState(false);
@@ -30,6 +31,7 @@ export default function HeadOfficeUsers({ schools, currentUserId }: { schools: S
     fetchUsers()
       .then((all) => {
         const mine = all.filter((u) => !u.schoolId && (u.role === 'SUPER_ADMIN' || HO_ROLES.includes(u.role)));
+        setOwners(all.filter((u) => u.schoolId && (u.role === 'SCHOOL_ADMIN' || u.role === 'PRINCIPAL')));
         setUsers(mine);
         mine.filter((u) => u.role === 'HO_REGIONAL').forEach((u) =>
           fetchRegionalBranches(u.userId).then((ids) => setBranchCounts((c) => ({ ...c, [u.userId]: ids.length }))).catch(() => undefined));
@@ -79,6 +81,7 @@ export default function HeadOfficeUsers({ schools, currentUserId }: { schools: S
           </table>
         </div>
       )}
+      {owners && owners.length > 0 && <BranchOwners owners={owners} schools={schools} canEdit={!!currentUserId && users?.some((u) => u.userId === currentUserId && u.role === 'SUPER_ADMIN') === true} />}
       {adding && <AddHeadOfficeUser schools={schools} onClose={() => setAdding(false)}
         onCreated={(u) => { setAdding(false); reload(); setLinkFor({ user: u, isNew: true }); }} />}
       {branchesFor && <BranchesDialog user={branchesFor} schools={schools} onClose={() => setBranchesFor(null)} onSaved={() => { setBranchesFor(null); reload(); }} />}
@@ -169,6 +172,83 @@ function BranchesDialog({ user, schools, onClose, onSaved }: { user: AuthProfile
         }}>{saving ? 'Saving…' : 'Save branches'}</button></>}>
       {!value ? (error ? <p className="error">{error}</p> : <SkeletonRows rows={3} />) : <BranchPicker schools={schools} value={value} onChange={setValue} />}
       {value && error && <p className="error">{error}</p>}
+    </Dialog>
+  );
+}
+
+/**
+ * Branch admins and principals, and the other branches each one also runs (#63). Someone who runs more than one
+ * branch switches between them from the top bar and gets a report across them.
+ */
+function BranchOwners({ owners, schools, canEdit }: { owners: AuthProfile[]; schools: SchoolSummary[]; canEdit: boolean }) {
+  const [grants, setGrants] = useState<Record<string, string[]>>({});
+  const [editing, setEditing] = useState<AuthProfile | null>(null);
+  const nameOf = (id?: string | null) => schools.find((s) => s.schoolId === id)?.name ?? 'Unknown branch';
+
+  useEffect(() => {
+    owners.forEach((u) => branchAccessApi.grants(u.userId).then((g) => setGrants((m) => ({ ...m, [u.userId]: g.schoolIds }))).catch(() => undefined));
+  }, [owners]);
+
+  return (
+    <section style={{ marginTop: 28 }}>
+      <h3 style={{ margin: 0 }}>Branch owners</h3>
+      <p className="hint" style={{ margin: '0 0 12px' }}>A branch admin or principal who also runs other branches switches between them from the top bar, without signing in again.</p>
+      <div className="table-wrap">
+        <table className="module-table">
+          <thead><tr><th>Name</th><th>Email</th><th>Own branch</th><th>Also runs</th><th /></tr></thead>
+          <tbody>
+            {owners.map((u) => {
+              const extra = grants[u.userId];
+              return (
+                <tr key={u.userId}>
+                  <td data-label="Name">{u.firstName} {u.lastName}</td>
+                  <td data-label="Email">{u.email}</td>
+                  <td data-label="Own branch">{nameOf(u.schoolId)}</td>
+                  <td data-label="Also runs">{!extra ? '…' : extra.length === 0 ? <span className="hint">Only their own</span> : extra.map(nameOf).join(', ')}</td>
+                  <td>{canEdit && u.status === 'ACTIVE' && <button type="button" className="secondary small" onClick={() => setEditing(u)}>Branches</button>}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      {editing && (
+        <OwnerBranchesDialog user={editing} schools={schools.filter((s) => s.schoolId !== editing.schoolId && s.status === 'ACTIVE')}
+          home={nameOf(editing.schoolId)} initial={grants[editing.userId] ?? []}
+          onClose={() => setEditing(null)}
+          onSaved={(ids) => { setGrants((m) => ({ ...m, [editing.userId]: ids })); setEditing(null); }} />
+      )}
+    </section>
+  );
+}
+
+function OwnerBranchesDialog({ user, schools, home, initial, onClose, onSaved }: {
+  user: AuthProfile; schools: SchoolSummary[]; home: string; initial: string[]; onClose: () => void; onSaved: (ids: string[]) => void;
+}) {
+  const [value, setValue] = useState<string[]>(initial);
+  const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  return (
+    <Dialog title={`Branches ${user.firstName} runs`} subtitle={`Their own branch: ${home}`} size="sm" onClose={onClose}
+      footer={<><button type="button" className="secondary" onClick={onClose}>Cancel</button>
+        <button type="button" className="primary" disabled={saving} onClick={async () => {
+          setSaving(true); setError(null);
+          try { onSaved((await branchAccessApi.setGrants(user.userId, value)).schoolIds); }
+          catch (e: any) { setError(e.message || 'Could not save.'); setSaving(false); }
+        }}>{saving ? 'Saving…' : 'Save branches'}</button></>}>
+      <fieldset className="role-picker">
+        <legend>Also runs</legend>
+        {schools.length === 0 && <p className="hint">There are no other open branches.</p>}
+        {schools.map((s) => (
+          <label key={s.schoolId} className="role-option">
+            <input type="checkbox" checked={value.includes(s.schoolId)}
+              onChange={(e) => setValue(e.target.checked ? [...value, s.schoolId] : value.filter((x) => x !== s.schoolId))} />
+            {s.name}{s.city ? `, ${s.city}` : ''}
+          </label>
+        ))}
+      </fieldset>
+      <p className="hint">They get the same admin access there as in their own branch. Removing a branch stops their access to it at once.</p>
+      {error && <p className="error">{error}</p>}
     </Dialog>
   );
 }

@@ -273,7 +273,13 @@ public class ReportService {
 
     /** Attendance and fees received over [from, to] (default: the last 30 days); session totals as before. */
     public FranchiseReport franchiseReport(LocalDate from, LocalDate to) {
-        List<School> schools = tenantExecution.inMaster(schoolRepository::findAllWithSubscriptionPlan);
+        return franchiseReport(from, to, null);
+    }
+
+    /** As above for just these branches (null: all), e.g. the ones an owner runs (#63). */
+    public FranchiseReport franchiseReport(LocalDate from, LocalDate to, java.util.Set<UUID> only) {
+        List<School> schools = tenantExecution.inMaster(schoolRepository::findAllWithSubscriptionPlan).stream()
+            .filter(s -> only == null || only.contains(s.getId())).toList();
         LocalDate today = to != null ? to : LocalDate.now();
         LocalDate start = from != null ? from : today.minusDays(29);
         if (start.isAfter(today)) throw new BusinessLogicException("'from' must be on or before 'to'");

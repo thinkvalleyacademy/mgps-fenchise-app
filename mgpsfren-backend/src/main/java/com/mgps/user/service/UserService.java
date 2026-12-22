@@ -580,6 +580,20 @@ public class UserService {
         return result;
     }
 
+    /**
+     * A fresh session for this user in another branch they run (#63): the branch's own copy of the account, so the
+     * tokens name that branch and refreshing them stays there.
+     */
+    public AuthResponse sessionAt(School school, UUID userId) {
+        if (accessGate != null) accessGate.assertOpen(school.getId());
+        return tenantExecutionService.inTenant(school, () -> {
+            AppUser user = appUserRepository.findById(userId)
+                .filter(u -> u.getStatus() == UserStatus.ACTIVE && school.getId().equals(u.getSchoolId()))
+                .orElseThrow(() -> new ResourceNotFoundException("You don't have access to that branch"));
+            return buildAuthResponse(user);
+        });
+    }
+
     private AuthResponse buildAuthResponse(AppUser user) {
         String tenantId = resolveTenantId(user);
         AuthResponse response = new AuthResponse();

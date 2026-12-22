@@ -1771,6 +1771,21 @@ export const branchApi = {
   endSupport: (id: string): Promise<SupportSessionView> => request(`/head-office/support-sessions/${id}/end`, { method: 'POST' })
 };
 
+// Owners who run several branches (#63).
+export type MyBranch = { schoolId: string; name: string; city?: string | null; open: boolean; home: boolean; current: boolean };
+export const branchAccessApi = {
+  mine: (): Promise<MyBranch[]> => request('/me/branches'),
+  /** A new session in that branch; it replaces this tab's session. */
+  switchTo: async (schoolId: string): Promise<void> => {
+    const res = await request<{ accessToken: string; refreshToken: string; profile: AuthProfile }>('/me/branch', { method: 'POST', body: JSON.stringify({ schoolId }) });
+    saveSession(res);
+  },
+  report: (from?: string, to?: string): Promise<FranchiseReport> => request(`/reports/my-branches${from && to ? `?from=${from}&to=${to}` : ''}`),
+  grants: (userId: string): Promise<{ userId: string; home: string; schoolIds: string[] }> => request(`/head-office/branch-admins/${userId}/branches`),
+  setGrants: (userId: string, schoolIds: string[]): Promise<{ userId: string; home: string; schoolIds: string[] }> =>
+    request(`/head-office/branch-admins/${userId}/branches`, { method: 'PUT', body: JSON.stringify({ schoolIds }) }),
+};
+
 // Head-office circulars and branch help requests (#41).
 export type HoCircularSummary = {
   id: string; title: string; body: string; titleHi?: string | null; bodyHi?: string | null;
