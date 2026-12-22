@@ -162,7 +162,7 @@ const moduleDefinitions: Record<string, { description: string }> = {
     description: 'Manage users, roles, and access permissions within your tenant.'
   },
   'Subscription Management': {
-    description: 'Review and manage subscription plans and billing status.'
+    description: 'Plans, invoices and payments for each branch.'
   },
   'Audit Logs': {
     description: 'Track system activity and user actions across the franchise.'
