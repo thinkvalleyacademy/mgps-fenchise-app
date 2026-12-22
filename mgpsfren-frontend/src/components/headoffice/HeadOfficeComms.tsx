@@ -251,7 +251,7 @@ function HelpRequests({ canReply, openId, onOpen, onCounts }: { canReply: boolea
             {list.map((t) => (
               <tr key={t.id} className="clickable" onClick={() => onOpen(t.id)} tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter') onOpen(t.id); }}>
                 <td data-label="Request"><strong>{t.subject}</strong><div className="hint">{TICKET_CATEGORY[t.category] ?? t.category} · {t.messages} message{t.messages === 1 ? '' : 's'}</div></td>
-                <td data-label="Branch">{t.schoolName}<div className="hint">{t.raisedByName}</div></td>
+                <td data-label="Branch">{t.schoolName}{t.raisedByName ? ` · ${t.raisedByName}` : ''}</td>
                 <td data-label="Status"><span className={`status-pill ${HELP_STATUS[t.status].pill}`}>{HELP_STATUS[t.status].label}</span></td>
                 <td data-label="Last activity">{when(t.updatedAt)}</td>
               </tr>
