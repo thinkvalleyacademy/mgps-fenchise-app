@@ -22,6 +22,12 @@ export function addDays(iso: string, n: number) {
 }
 
 /** Today's weekday as 1 (Mon) … 7 (Sun). */
+/** "LKG" + "A" reads "LKG A"; a section already named "LKG A" is not doubled. */
+export function sectionLabel(s?: { className: string; name: string }) {
+  if (!s) return '';
+  return s.name.toLowerCase().startsWith(s.className.toLowerCase()) ? s.name : `${s.className} ${s.name}`.trim();
+}
+
 export function todayDow() {
   const d = new Date().getDay();
   return d === 0 ? 7 : d;

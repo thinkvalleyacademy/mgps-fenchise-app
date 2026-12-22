@@ -85,7 +85,7 @@ public class TimetableBuilderService {
         jdbc.query("""
             SELECT s.id, c.name AS cname, s.name AS sname FROM academic_sections s JOIN academic_classes c ON c.id = s.class_id
             WHERE s.school_id = ? AND COALESCE(s.is_active, true) ORDER BY c.name, s.name""",
-            rs -> { m.put(rs.getObject("id", UUID.class), rs.getString("cname") + " " + rs.getString("sname")); }, c.schoolId());
+            rs -> { m.put(rs.getObject("id", UUID.class), TimetableRules.sectionLabel(rs.getString("cname"), rs.getString("sname"))); }, c.schoolId());
         return m;
     }
 

@@ -4,7 +4,7 @@ import { timetableApi } from '../../api';
 import type { TtGrid, TtLesson, TtSetup, TtSlot } from '../../api';
 import { ErrorState, SkeletonRows } from '../ui/States';
 import TimetableUploadsModule from '../TimetableUploadsModule';
-import WeekGrid, { DAY_LONG, hm } from './WeekGrid';
+import WeekGrid, { DAY_LONG, hm, sectionLabel } from './WeekGrid';
 import { BellDialog, CellDialog, CopyDialog } from './TimetableDialogs';
 import Substitutions from './Substitutions';
 
@@ -84,7 +84,7 @@ function SectionPicker({ setup, value, onChange, label = 'Class' }: { setup: TtS
   return (
     <label className="tt-picker">{label}
       <select value={value} onChange={(e) => onChange(e.target.value)}>
-        {setup.sections.map((s) => <option key={s.id} value={s.id}>{s.className} {s.name}</option>)}
+        {setup.sections.map((s) => <option key={s.id} value={s.id}>{sectionLabel(s)}</option>)}
       </select>
     </label>
   );
@@ -107,7 +107,7 @@ function Builder({ setup, onSetup }: { setup: TtSetup; onSetup: (s: TtSetup) => 
   const total = periods * setup.days.length;
 
   async function clear() {
-    if (!section || !window.confirm(`Clear every period of ${section.className} ${section.name}? Cover arranged for those lessons goes too.`)) return;
+    if (!section || !window.confirm(`Clear every period of ${sectionLabel(section)}? Cover arranged for those lessons goes too.`)) return;
     setBusy(true);
     try { const r = await timetableApi.clearSection(sectionId); setNote(`Cleared ${r.cleared} period${r.cleared === 1 ? '' : 's'}.`); retry(); }
     catch (e) { setNote(errText(e, 'Could not clear')); }

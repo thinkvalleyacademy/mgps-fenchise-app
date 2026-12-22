@@ -132,4 +132,12 @@ public final class TimetableRules {
         String t = raw.trim().replaceAll("\\s+", " ");
         return t.length() > max ? t.substring(0, max) : t;
     }
+
+    /** "LKG" + "A" reads "LKG A"; a section already named "LKG A" is not doubled. */
+    public static String sectionLabel(String className, String sectionName) {
+        String c = className == null ? "" : className.trim(), n = sectionName == null ? "" : sectionName.trim();
+        if (c.isEmpty()) return n;
+        if (n.isEmpty()) return c;
+        return n.toLowerCase(java.util.Locale.ROOT).startsWith(c.toLowerCase(java.util.Locale.ROOT)) ? n : c + " " + n;
+    }
 }

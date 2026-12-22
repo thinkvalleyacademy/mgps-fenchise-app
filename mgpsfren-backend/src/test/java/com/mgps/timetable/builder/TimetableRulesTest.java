@@ -69,4 +69,11 @@ class TimetableRulesTest {
         assertThrows(BusinessLogicException.class, () -> TimetableRules.checkSubstitutionDate(today.minusDays(8), today.minusDays(8).getDayOfWeek().getValue(), List.of(1, 2, 3, 4, 5, 6, 7), today));
         assertThrows(BusinessLogicException.class, () -> TimetableRules.checkSubstitutionDate(today.plusDays(61), today.plusDays(61).getDayOfWeek().getValue(), List.of(1, 2, 3, 4, 5, 6, 7), today));
     }
+
+    @org.junit.jupiter.api.Test
+    void sectionLabelDoesNotRepeatTheClass() {
+        org.junit.jupiter.api.Assertions.assertEquals("LKG A", TimetableRules.sectionLabel("LKG", "A"));
+        org.junit.jupiter.api.Assertions.assertEquals("LKG A", TimetableRules.sectionLabel("LKG", "LKG A"));
+        org.junit.jupiter.api.Assertions.assertEquals("Nursery", TimetableRules.sectionLabel("Nursery", " "));
+    }
 }
