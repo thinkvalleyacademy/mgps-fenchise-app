@@ -47,8 +47,8 @@ export default function Substitutions() {
         <>
           <div className="tt-leave">
             {data.onLeave.length === 0 ? <p className="muted">Nobody is on approved leave on {pretty}.</p> : (
-              <p><AlertTriangle size={15} aria-hidden /> On leave {pretty}: <strong>{data.onLeave.map((p) => p.name).join(', ')}</strong>.
-                {data.needsCover > 0 ? <> <span className="error-inline">{data.needsCover} lesson{data.needsCover > 1 ? 's' : ''} still need{data.needsCover > 1 ? '' : 's'} cover.</span></> : ' All their lessons are covered.'}</p>
+              <p><AlertTriangle size={15} aria-hidden /> <span>On leave {pretty}: <strong>{data.onLeave.map((p) => p.name).join(', ')}</strong>.</span>
+                {data.needsCover > 0 ? <><span className="error-inline">{data.needsCover} lesson{data.needsCover > 1 ? 's' : ''} still need{data.needsCover > 1 ? '' : 's'} cover.</span></> : ' All their lessons are covered.'}</p>
             )}
             <label className="check"><input type="checkbox" checked={!onlyLeave} onChange={(e) => setOnlyLeave(!e.target.checked)} /> Show every lesson that day</label>
           </div>

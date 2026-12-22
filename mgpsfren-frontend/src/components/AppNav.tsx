@@ -64,7 +64,7 @@ export const MODULE_SUBTITLES: Record<string, string> = {
   'Section Management': 'Sections within each class.',
   'Subject Management': 'Subjects taught in each class.',
   'Houses & Departments': 'Student houses and staff departments.',
-  Timetable: 'Class timetables for teachers and parents.',
+  Timetable: 'Build class weeks, catch teacher clashes and arrange cover for leave.',
   Curriculum: 'Week-by-week lesson plans for every class.',
   Examination: 'Assessments, marks and report cards.',
   Communication: 'Notices for parents, teachers and staff.',

@@ -38,9 +38,10 @@ export function DocPreview({ url, title, contentType, fileName }: { url: string;
   useEffect(() => {
     let live = true;
     setState('checking');
-    fetch(url, { method: 'HEAD' })
-      .then((r) => { if (live) setState(r.ok ? 'ok' : 'missing'); })
-      .catch(() => { if (live) setState('ok'); }); // cross-origin HEAD may be refused; let the viewer try
+    // Ask for one byte: only "not found" counts as missing. Edges may refuse probes the browser itself would be served.
+    fetch(url, { headers: { Range: 'bytes=0-0' } })
+      .then((r) => { if (live) setState(r.status === 404 || r.status === 410 ? 'missing' : 'ok'); })
+      .catch(() => { if (live) setState('ok'); });
     return () => { live = false; };
   }, [url]);
 
