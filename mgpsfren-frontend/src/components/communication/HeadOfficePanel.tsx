@@ -60,7 +60,7 @@ export default function HeadOfficePanel({ lang, helpId, onOpenHelp, onCounts, re
   const waiting = (circulars ?? []).filter((c) => c.needsAck && !c.acknowledgedAt);
 
   return (
-    <div className="layout">
+    <div className="ho-panel">
       {error && <p className="error">{error}</p>}
       <section className="card">
         <h3 style={{ marginTop: 0 }}>Circulars from head office</h3>

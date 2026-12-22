@@ -1784,6 +1784,9 @@ button.tt-cell.filled { border: 1px solid var(--border); }
 .tt-form label.check { display: flex; align-items: flex-start; gap: 8px; }
 
 /* #41 head-office circulars and help requests */
+.ho-panel { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+.ho-panel > .card { min-width: 0; }
+.ho-circular-foot .status-pill { white-space: normal; }
 .ho-circulars { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 .ho-circular { border: 1px solid var(--border, #e5e7eb); border-radius: 10px; padding: 12px 14px; }
 .ho-circular.urgent { border-color: #f59e0b; background: rgba(245, 158, 11, 0.06); }

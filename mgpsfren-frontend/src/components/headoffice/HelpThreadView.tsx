@@ -53,7 +53,6 @@ export default function HelpThreadView({ thread, side, canReply, onReply }: {
       <div className="help-thread-head">
         <span className={`status-pill ${st.pill}`}>{st.label}</span>
         <span className="hint">{TICKET_CATEGORY[thread.category] ?? thread.category}</span>
-        {side === 'head-office' && <span className="hint">{thread.schoolName}</span>}
       </div>
       <ol className="help-messages">
         {thread.thread.map((m) => {
@@ -61,7 +60,7 @@ export default function HelpThreadView({ thread, side, canReply, onReply }: {
           return (
             <li key={m.id} className={`help-msg ${mine ? 'mine' : 'theirs'}`}>
               <div className="help-msg-meta">
-                <strong>{m.fromHeadOffice ? `Head office · ${m.authorName ?? ''}` : `${m.authorName ?? 'Branch'}${side === 'head-office' ? ` · ${thread.schoolName}` : ''}`}</strong>
+                <strong>{m.fromHeadOffice ? `Head office · ${m.authorName ?? ''}` : (m.authorName ?? 'Branch')}</strong>
                 <span className="hint">{when(m.createdAt)}</span>
               </div>
               <p>{m.body}</p>

@@ -91,7 +91,7 @@ function Circulars({ schools, canSend, openId, onOpen }: { schools: SchoolSummar
                 </td>
                 <td data-label="For">{AUDIENCE[c.audience] ?? c.audience}</td>
                 <td data-label="Sent">{when(c.createdAt)}<div className="hint">{c.createdByName}</div></td>
-                <td data-label="Branches">{c.delivered} of {c.branches}{c.failed > 0 && <span className="status-pill unpaid" style={{ marginLeft: 6 }}>{c.failed} failed</span>}<div className="hint">{c.recipients} people</div></td>
+                <td data-label="Branches">{c.delivered} of {c.branches}{c.failed > 0 && <span className="status-pill unpaid" style={{ marginLeft: 6 }}>{c.failed} failed</span>}<div className="hint">{c.recipients} {c.recipients === 1 ? 'person' : 'people'}</div></td>
                 <td data-label="Acknowledged">{c.needsAck ? `${c.acknowledged} of ${c.delivered}` : <span className="hint">Not asked</span>}</td>
               </tr>
             ))}

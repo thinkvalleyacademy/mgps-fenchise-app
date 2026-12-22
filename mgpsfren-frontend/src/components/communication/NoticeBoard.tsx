@@ -171,7 +171,7 @@ function NoticeCard({ a, lang, isNew, audience, onEdit, onPin, onArchive, onDele
       <div className="announcement-foot">
         {a.fromHeadOffice && <span className="status-pill active">Head office</span>}
         {audience && <span className="badge">{audience}</span>}
-        {a.createdByName && <span>{a.createdByName}</span>}
+        {a.createdByName && !a.fromHeadOffice && <span>{a.createdByName}</span>}
         {scheduled && a.publishAt && <span className="status-pill pending"><CalendarClock size={12} aria-hidden /> Sends {when(a.publishAt)}</span>}
         {a.editedAt && <span className="hint">Edited {when(a.editedAt)}</span>}
         {a.expiresAt && <span className="hint">Until {new Date(a.expiresAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>}
