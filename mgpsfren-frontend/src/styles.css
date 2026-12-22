@@ -1668,3 +1668,75 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   body.print-invoice .invoice-sheet, body.print-invoice .invoice-sheet * { visibility: visible !important; }
   body.print-invoice .invoice-sheet { position: absolute; left: 0; top: 0; width: 100%; padding: 24px; }
 }
+
+/* ------------------------------------------------------------------ Timetable builder (#59) */
+.tt-module, .tt-module > * { min-width: 0; }
+.tt-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.tt-toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tt-toolbar-actions button, .tt-subs-bar button { display: inline-flex; align-items: center; gap: 6px; }
+.tt-picker { display: grid; gap: 4px; font-weight: 500; min-width: 200px; }
+.tt-summary { margin: 0 0 12px; }
+.warning-inline { color: var(--warning-text); background: var(--warning-soft); border-radius: var(--radius-sm); padding: 6px 10px; }
+.good-inline { color: var(--good-text); display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+.week-grid { min-width: 0; }
+.tt-weekbar { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px; font-weight: 600; }
+.tt-weekbar button { display: inline-flex; align-items: center; padding: 4px 8px; }
+.tt-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.tt-table { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 720px; }
+.tt-table th, .tt-table td { border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); padding: 4px; vertical-align: top; }
+.tt-table th:last-child, .tt-table td:last-child { border-right: 0; }
+.tt-table thead th { background: var(--surface-2, #f7f8fb); font-size: 0.84rem; text-align: center; padding: 8px 4px; }
+.tt-table .tt-slot-h { width: 110px; text-align: left; font-size: 0.84rem; background: var(--surface-2, #f7f8fb); }
+.tt-table tbody .tt-slot-h span { display: block; }
+.tt-time, .tt-date { display: block; color: var(--muted); font-weight: 400; font-size: 0.76rem; }
+.tt-table .tt-today { background: var(--accent-soft); }
+.tt-table thead th.tt-today { color: var(--accent); }
+.tt-break-row th, .tt-break-row td { background: var(--surface-2, #f7f8fb); padding: 2px 4px; }
+.tt-break { color: var(--muted); font-size: 0.8rem; text-align: center; letter-spacing: 0.02em; padding: 4px; }
+.tt-cell { display: flex; flex-direction: column; gap: 2px; width: 100%; min-height: 58px; padding: 6px 8px; border-radius: 6px; text-align: left; background: transparent; border: 1px dashed transparent; color: var(--text); font: inherit; min-width: 0; }
+button.tt-cell { cursor: pointer; }
+button.tt-cell:hover, button.tt-cell:focus-visible { border-color: var(--accent-line); background: var(--accent-soft); }
+.tt-cell.filled { background: var(--surface); }
+button.tt-cell.filled { border: 1px solid var(--border); }
+.tt-activity { font-size: 0.86rem; line-height: 1.25; overflow-wrap: anywhere; }
+.tt-who { font-size: 0.76rem; color: var(--muted); overflow-wrap: anywhere; }
+.tt-cover { display: inline-flex; align-items: center; gap: 3px; align-self: flex-start; font-size: 0.72rem; font-weight: 600; color: var(--warning-text); background: var(--warning-soft); border-radius: 999px; padding: 1px 7px; margin-top: 2px; }
+.tt-empty { display: inline-flex; align-items: center; gap: 4px; font-size: 0.8rem; color: var(--faint); margin: auto 0; }
+.tt-mobile { display: none; }
+.tt-daychips { flex-wrap: nowrap; overflow-x: auto; margin-bottom: 10px; padding-bottom: 2px; }
+.tt-daylist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.tt-daylist li { display: grid; grid-template-columns: 56px 1fr; gap: 10px; align-items: stretch; }
+.tt-daylist .tt-item-body { min-width: 0; }
+.tt-daylist .tt-cell { border: 1px solid var(--border); min-height: 52px; }
+.tt-daylist .tt-break-item .tt-break { background: var(--surface-2, #f7f8fb); border-radius: 6px; text-align: left; }
+.tt-time-col { display: flex; flex-direction: column; font-size: 0.8rem; padding-top: 6px; }
+.tt-time-col span { color: var(--muted); }
+.tt-covers { margin-top: 16px; }
+.tt-covers h3 { font-size: 0.95rem; margin: 0 0 6px; }
+.tt-covers ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 0.88rem; }
+.tt-form { display: grid; gap: 12px; }
+.tt-form label { display: grid; gap: 4px; }
+.tt-bell input { min-width: 0; }
+.tt-bell td { vertical-align: middle; }
+.tt-copy-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; }
+.tt-subs-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+.tt-date-pick input { width: auto; }
+.tt-leave { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 12px; }
+.tt-leave p { margin: 0; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+@media (max-width: 700px) {
+  .tt-table-wrap { display: none; }
+  .tt-mobile { display: block; }
+  .tt-picker { min-width: 0; width: 100%; }
+  .tt-toolbar-actions { width: 100%; }
+  .tt-toolbar-actions button { flex: 1 1 auto; justify-content: center; }
+  .tt-subs-bar { justify-content: space-between; }
+}
+
+/* Uploaded timetable files (#72) */
+.doc-preview { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2, #f7f8fb); }
+.doc-preview > div:first-of-type { flex: 1 1 200px; min-width: 0; }
+.doc-preview p { margin: 2px 0 0; }
+.doc-preview-links { display: flex; gap: 8px; flex-wrap: wrap; }
+.doc-preview-links a { display: inline-flex; align-items: center; gap: 6px; }
+.doc-preview-error { background: var(--critical-soft); border-color: transparent; color: var(--critical-text); }
+@media (max-width: 600px) { .timetable-doc-head { flex-wrap: wrap; } }

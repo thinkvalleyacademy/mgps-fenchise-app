@@ -1661,3 +1661,53 @@ export const billingApi = {
   voidInvoice: (invoiceId: string, reason: string): Promise<InvoiceDetail> =>
     request(`/billing/invoices/${invoiceId}/void`, { method: 'POST', body: JSON.stringify({ reason }) })
 };
+
+// ------------------------------------------------------------------ Timetable builder (#59)
+
+export type TtSlot = { id: string; position: number; label: string; start: string; end: string; kind: 'PERIOD' | 'BREAK' };
+export type TtSection = { id: string; classId: string; className: string; name: string };
+export type TtPerson = { id: string; name: string };
+export type TtSubstitution = { id: string; date: string; substituteId: string; substituteName?: string; reason?: string };
+export type TtLesson = {
+  id: string; sectionId: string; sectionName?: string; day: number; slotId: string; activity: string;
+  subjectId?: string; subjectName?: string; teacherId?: string; teacherName?: string; room?: string; notes?: string;
+  substitution?: TtSubstitution;
+};
+export type TtSetup = {
+  academicYear: { id: string; name: string }; days: number[]; slots: TtSlot[]; sections: TtSection[]; teachers: TtPerson[];
+  subjects: { id: string; classId: string; name: string }[]; activities: string[]; lessonCount: number; canManage: boolean; today: string;
+};
+export type TtCover = { id: string; date: string; sectionName?: string; slotId: string; activity: string; forTeacherName?: string; reason?: string };
+export type TtGrid = {
+  title: string; sectionId?: string; teacherId?: string; weekOf: string; days: number[]; slots: TtSlot[]; lessons: TtLesson[];
+  canManage: boolean; warnings?: string[]; covers?: TtCover[];
+};
+export type TtSubDay = {
+  date: string; schoolDay: boolean; onLeave: TtPerson[]; needsCover: number; canManage: boolean;
+  lessons: { lessonId: string; sectionName: string; slotId: string; slotLabel: string; time: string; activity: string; teacherId: string; teacherName: string; teacherOnLeave: boolean;
+    substitution?: { id: string; substituteId: string; substituteName?: string; reason?: string; createdBy?: string } }[];
+};
+
+const q = (weekOf?: string) => (weekOf ? `?weekOf=${weekOf}` : '');
+
+export const timetableApi = {
+  setup: (): Promise<TtSetup> => request('/timetable/setup'),
+  saveSlots: (slots: { id?: string; label: string; start: string; end: string; kind: string }[]): Promise<TtSetup> =>
+    request('/timetable/slots', { method: 'PUT', body: JSON.stringify(slots) }),
+  playSchoolDay: (): Promise<TtSetup> => request('/timetable/slots/play-school-day', { method: 'POST' }),
+  saveDays: (days: number[]): Promise<TtSetup> => request('/timetable/days', { method: 'PUT', body: JSON.stringify(days) }),
+  section: (id: string, weekOf?: string): Promise<TtGrid> => request(`/timetable/sections/${id}${q(weekOf)}`),
+  teacher: (id: string, weekOf?: string): Promise<TtGrid> => request(`/timetable/teachers/${id}${q(weekOf)}`),
+  mine: (weekOf?: string): Promise<{ teacher?: TtGrid; children: { studentId: string; studentName: string; grid?: TtGrid }[] }> => request(`/timetable/mine${q(weekOf)}`),
+  saveCell: (sectionId: string, body: { day: number; slotId: string; activity: string; subjectId?: string | null; teacherId?: string | null; room?: string; notes?: string }): Promise<TtGrid> =>
+    request(`/timetable/sections/${sectionId}/cells`, { method: 'PUT', body: JSON.stringify(body) }),
+  deleteLesson: (id: string) => request(`/timetable/lessons/${id}`, { method: 'DELETE' }),
+  clearSection: (id: string): Promise<{ cleared: number }> => request(`/timetable/sections/${id}/lessons`, { method: 'DELETE' }),
+  copy: (from: string, targets: string[], replace: boolean): Promise<{ copied: number; notes: string[]; skippedTeachers: number }> =>
+    request(`/timetable/sections/${from}/copy`, { method: 'POST', body: JSON.stringify({ targets, replace }) }),
+  subDay: (date?: string): Promise<TtSubDay> => request(`/timetable/substitutions${date ? `?date=${date}` : ''}`),
+  free: (date: string, slotId: string): Promise<TtPerson[]> => request(`/timetable/substitutions/free?date=${date}&slotId=${slotId}`),
+  addSub: (body: { lessonId: string; date: string; substituteId: string; reason?: string }): Promise<TtSubDay> =>
+    request('/timetable/substitutions', { method: 'POST', body: JSON.stringify(body) }),
+  removeSub: (id: string): Promise<TtSubDay> => request(`/timetable/substitutions/${id}`, { method: 'DELETE' })
+};

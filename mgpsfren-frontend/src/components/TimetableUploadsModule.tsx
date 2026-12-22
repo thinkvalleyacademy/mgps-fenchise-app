@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Download, ExternalLink, FileWarning, FileText } from 'lucide-react';
 import {
   deleteTimetableDocument,
   fetchTimetableDocuments,
@@ -24,7 +25,77 @@ function readAsDataUrl(file: File): Promise<string> {
  * Simple timetable: the school uploads a picture or PDF of the timetable per class
  * (or one for the whole school); teachers, parents and students just view it.
  */
-export default function TimetableUploadsModule({ schoolId, canManage }: { schoolId: string; canManage: boolean }) {
+/**
+ * A PDF or picture with a way out. Phones and browsers without a PDF viewer get Open and Download
+ * instead of a blank frame (#72), and a file that has gone missing says so.
+ */
+export function DocPreview({ url, title, contentType, fileName, open: startOpen = true }: { url: string; title: string; contentType?: string | null; fileName?: string | null; open?: boolean }) {
+  const [open, setOpen] = useState(startOpen);
+  const isImage = (contentType ?? '').startsWith('image/');
+  const [state, setState] = useState<'checking' | 'ok' | 'missing'>('checking');
+  const inline = typeof navigator !== 'undefined' && (navigator as any).pdfViewerEnabled === true
+    && typeof window !== 'undefined' && !window.matchMedia('(max-width: 700px)').matches;
+
+  useEffect(() => {
+    let live = true;
+    setState('checking');
+    // Ask for one byte: only "not found" counts as missing. Edges may refuse probes the browser itself would be served.
+    fetch(url, { headers: { Range: 'bytes=0-0' } })
+      .then((r) => { if (live) setState(r.status === 404 || r.status === 410 ? 'missing' : 'ok'); })
+      .catch(() => { if (live) setState('ok'); });
+    return () => { live = false; };
+  }, [url]);
+
+  const links = (
+    <div className="doc-preview-links">
+      <a className="secondary small button-link" href={url} target="_blank" rel="noreferrer"><ExternalLink size={14} aria-hidden /> Open</a>
+      <a className="secondary small button-link" href={url} download={fileName || `${title}.pdf`}><Download size={14} aria-hidden /> Download</a>
+    </div>
+  );
+
+  if (state === 'missing') {
+    return (
+      <div className="doc-preview doc-preview-error" role="alert">
+        <FileWarning size={22} aria-hidden />
+        <div><strong>This file can't be found</strong><p className="muted small">It may have been removed. Ask the school office to upload it again.</p></div>
+      </div>
+    );
+  }
+  if (isImage) {
+    return (
+      <a href={url} target="_blank" rel="noreferrer">
+        <img src={url} alt={title} className="timetable-doc-image" onError={() => setState('missing')} />
+      </a>
+    );
+  }
+  const card = (
+    <div className="doc-preview doc-preview-card">
+      <FileText size={22} aria-hidden />
+      <div><strong>{title}</strong><p className="muted small">PDF · open it in your phone's viewer or save a copy.</p></div>
+      {links}
+    </div>
+  );
+  if (!inline || state === 'checking') return card;
+  if (!open) {
+    return (
+      <div className="doc-preview doc-preview-card">
+        <FileText size={22} aria-hidden />
+        <div><strong>{title}</strong><p className="muted small">PDF</p></div>
+        <div className="doc-preview-links">
+          <button type="button" className="secondary small" onClick={() => setOpen(true)}>Preview here</button>
+          {links}
+        </div>
+      </div>
+    );
+  }
+  return (
+    <object data={url} type="application/pdf" className="timetable-doc-pdf" aria-label={title}>
+      {card}
+    </object>
+  );
+}
+
+export default function TimetableUploadsModule({ schoolId, canManage, embedded }: { schoolId: string; canManage: boolean; embedded?: boolean }) {
   const [classes, setClasses] = useState<any[]>([]);
   const [docs, setDocs] = useState<TimetableDocument[]>([]);
   const [filterClassId, setFilterClassId] = useState('');
@@ -99,11 +170,12 @@ export default function TimetableUploadsModule({ schoolId, canManage }: { school
   }
 
   return (
-    <section className="module-panel">
+    <section className={embedded ? 'card' : 'module-panel'}>
       <div className="module-header">
         <div>
-          <p className="section-label">Timetable</p>
-          <h2>{canManage ? 'Upload class timetables' : 'Class timetable'}</h2>
+          {!embedded && <p className="section-label">Timetable</p>}
+          <h2>Timetable files</h2>
+          {embedded && <p className="muted small">Photos or PDFs of printed timetables and date sheets, kept for reference.</p>}
         </div>
         <span className="badge">{docs.length} file{docs.length === 1 ? '' : 's'}</span>
       </div>
@@ -151,9 +223,8 @@ export default function TimetableUploadsModule({ schoolId, canManage }: { school
         </div>
       ) : (
         <div className="timetable-docs">
-          {docs.map((doc) => {
+          {docs.map((doc, i) => {
             const url = resolveLogoUrl(doc.fileUrl);
-            const isImage = (doc.contentType ?? '').startsWith('image/');
             return (
               <article key={doc.id} className="card timetable-doc">
                 <div className="timetable-doc-head">
@@ -171,13 +242,7 @@ export default function TimetableUploadsModule({ schoolId, canManage }: { school
                     )}
                   </div>
                 </div>
-                {isImage ? (
-                  <a href={url} target="_blank" rel="noreferrer">
-                    <img src={url} alt={doc.title} className="timetable-doc-image" />
-                  </a>
-                ) : (
-                  <iframe title={doc.title} src={url} className="timetable-doc-pdf" />
-                )}
+                <DocPreview url={url ?? doc.fileUrl} title={doc.title} contentType={doc.contentType} fileName={(doc as any).fileName} open={i === 0} />
               </article>
             );
           })}
