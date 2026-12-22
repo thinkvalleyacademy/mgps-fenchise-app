@@ -44,7 +44,17 @@ public final class CurriculumDtos {
     // ---- Read models ----
 
     public record WeekSummary(UUID id, int weekNo, String monthName, LocalDate startDate, LocalDate endDate,
-                              String theme, String title, int dayPlans, int completedDayPlans) {
+                              String theme, String title, int dayPlans, int completedDayPlans,
+                              /** Kept from parents by the school (#60). */
+                              boolean hiddenFromParents) {
+    }
+
+    /** Which head-office release this session was loaded from, and the newest one pushed to the branch (#60). */
+    public record CurriculumVersion(Integer appliedVersion, LocalDateTime appliedAt, int availableVersion, String availableTitle,
+                                    boolean updateAvailable) {
+    }
+
+    public record ParentVisibilityRequest(boolean hidden) {
     }
 
     public record PeriodView(UUID id, int periodNo, String subject, String learningDomain, String topic,

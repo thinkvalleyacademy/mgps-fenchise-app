@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouteTab } from '../routes';
 import { calendarApi, fetchAcademicYears, fetchClasses, fetchMyAccess, ChildRef } from '../api';
 import { SkeletonRows, ErrorState } from './ui/States';
@@ -6,6 +6,7 @@ import {
   curriculumApi,
   ClassWeekView,
   CurriculumTrack,
+  CurriculumVersion,
   DAY_SHORT,
   DayDetail,
   DayPlanView,
@@ -48,6 +49,43 @@ function errorText(err: unknown, fallback: string): string {
   } catch {
     return err.message || fallback;
   }
+}
+
+/** Weeks in order, with the breaks between them (a gap of more than a week), named from the school calendar. */
+type PlanRow = { kind: 'week'; week: WeekSummary } | { kind: 'break'; from: string; to: string; weeks: number; label: string };
+
+function addDaysIso(iso: string, days: number): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  return toIsoDate(new Date(y, m - 1, d + days));
+}
+
+function daysBetween(a: string, b: string): number {
+  const [y1, m1, d1] = a.split('-').map(Number);
+  const [y2, m2, d2] = b.split('-').map(Number);
+  return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000);
+}
+
+export function planRows(weeks: WeekSummary[], closures: { title: string; startDate: string; endDate: string }[]): PlanRow[] {
+  const rows: PlanRow[] = [];
+  weeks.forEach((w, i) => {
+    const prev = weeks[i - 1];
+    if (prev) {
+      const gap = Math.floor(daysBetween(prev.startDate, w.startDate) / 7) - 1;
+      if (gap > 0) {
+        const from = addDaysIso(prev.startDate, 7);
+        const to = addDaysIso(w.startDate, -3);
+        const named = closures.filter(c => c.startDate <= to && c.endDate >= from)
+          .sort((a, b) => daysBetween(a.startDate, a.endDate) < daysBetween(b.startDate, b.endDate) ? 1 : -1)[0];
+        rows.push({ kind: 'break', from, to, weeks: gap, label: named?.title ?? 'Break' });
+      }
+    }
+    rows.push({ kind: 'week', week: w });
+  });
+  return rows;
+}
+
+function isCurrent(w: WeekSummary, today = toIsoDate(new Date())): boolean {
+  return w.startDate <= today && today <= addDaysIso(w.startDate, 6);
 }
 
 function currentWeek(weeks: WeekSummary[]): WeekSummary | undefined {
@@ -214,7 +252,9 @@ function TodayView({ schoolId, classId, canManage, isAdmin }: { schoolId: string
         <button type="button" className="secondary small" onClick={() => shiftDate(-1)}>Previous day</button>
         <input type="date" value={date} onChange={e => setDate(e.target.value)} />
         <button type="button" className="secondary small" onClick={() => shiftDate(1)}>Next day</button>
-        <button type="button" className="secondary small" onClick={() => setDate(toIsoDate(new Date()))}>Today</button>
+        {date !== toIsoDate(new Date()) && (
+          <button type="button" className="primary small" onClick={() => setDate(toIsoDate(new Date()))}>Back to today</button>
+        )}
       </div>
 
       {closedReason && (
@@ -330,6 +370,9 @@ function PlannerView({ schoolId, yearId, classes, classId, canManage, isAdmin, c
   const [editingDay, setEditingDay] = useState<DayPlanView | null>(null);
   const [editingTheme, setEditingTheme] = useState(false);
   const [theme, setTheme] = useState('');
+  const [closures, setClosures] = useState<{ title: string; startDate: string; endDate: string }[]>([]);
+  const [version, setVersion] = useState<CurriculumVersion | null>(null);
+  const listRef = useRef<HTMLElement>(null);
 
   const classNames = useMemo(() => Object.fromEntries(classes.map(c => [c.classId, c.name])), [classes]);
 
@@ -342,6 +385,26 @@ function PlannerView({ schoolId, yearId, classes, classId, canManage, isAdmin, c
 
   useEffect(loadWeeks, [loadWeeks]);
 
+  // Names for the breaks between weeks, from the school calendar.
+  useEffect(() => {
+    if (weeks.length === 0) return;
+    calendarApi.range(schoolId, weeks[0].startDate, weeks[weeks.length - 1].endDate)
+      .then(v => setClosures(v.events.filter(e => e.closesSchool)))
+      .catch(() => setClosures([]));
+  }, [schoolId, weeks]);
+
+  useEffect(() => {
+    if (!isAdmin) return;
+    curriculumApi.version(schoolId, yearId).then(setVersion).catch(() => setVersion(null));
+  }, [schoolId, yearId, isAdmin]);
+
+  // Keep the open week in sight in the side list, without scrolling the page.
+  useEffect(() => {
+    const list = listRef.current;
+    const el = list?.querySelector<HTMLElement>('.cur-week.active');
+    if (list && el) list.scrollTop = el.offsetTop - list.offsetTop - list.clientHeight / 2 + el.clientHeight / 2;
+  }, [weekId, weeks]);
+
   const loadWeek = useCallback(() => {
     if (!weekId) { setDetail(null); return; }
     curriculumApi.week(weekId, classId || undefined)
@@ -351,14 +414,24 @@ function PlannerView({ schoolId, yearId, classes, classId, canManage, isAdmin, c
 
   useEffect(loadWeek, [loadWeek]);
 
-  const months = useMemo(() => {
-    const groups: { month: string; weeks: WeekSummary[] }[] = [];
-    weeks.forEach(w => {
-      const last = groups[groups.length - 1];
-      if (last && last.month === w.monthName) last.weeks.push(w); else groups.push({ month: w.monthName, weeks: [w] });
-    });
-    return groups;
-  }, [weeks]);
+  const rows = useMemo(() => planRows(weeks, closures), [weeks, closures]);
+  const thisWeek = useMemo(() => weeks.find(w => isCurrent(w)) ?? null, [weeks]);
+  const index = weeks.findIndex(w => w.id === weekId);
+  const counts = useMemo(() => {
+    const periods = (detail?.classes ?? []).flatMap(c => c.days.flatMap(d => d.periods));
+    return { headOffice: periods.filter(p => p.mandated).length, ours: periods.filter(p => !p.mandated).length };
+  }, [detail]);
+
+  async function toggleParents(hidden: boolean) {
+    if (!detail) return;
+    try {
+      const w = await curriculumApi.setParentVisibility(detail.week.id, hidden);
+      setDetail({ ...detail, week: { ...detail.week, hiddenFromParents: w.hiddenFromParents } });
+      setWeeks(list => list.map(x => (x.id === w.id ? { ...x, hiddenFromParents: w.hiddenFromParents } : x)));
+    } catch (err) {
+      setError(errorText(err, 'Could not change what parents see'));
+    }
+  }
 
   async function saveTheme() {
     if (!detail) return;
@@ -385,24 +458,60 @@ function PlannerView({ schoolId, yearId, classes, classId, canManage, isAdmin, c
 
   return (
     <div className="cur-planner">
-      <aside className="cur-week-list">
-        {months.map(g => (
-          <div key={g.month + g.weeks[0].weekNo}>
-            <p className="cur-month">{g.month}</p>
-            {g.weeks.map(w => (
-              <button key={w.id} type="button" className={w.id === weekId ? 'cur-week active' : 'cur-week'} onClick={() => setWeekId(w.id)}>
-                <span>W{w.weekNo} · {w.title ?? w.theme}</span>
-                <span className="cur-muted">{formatDate(w.startDate)} to {formatDate(w.endDate)}</span>
+      <aside className="cur-week-list" ref={listRef} aria-label="Weeks of the session">
+        {rows.map((row, i) => {
+          if (row.kind === 'break') {
+            return (
+              <div key={`break-${row.from}`} className="cur-break-row">
+                <strong>{row.label}</strong>
+                <span>{formatDate(row.from)} to {formatDate(row.to)} · {row.weeks} week{row.weeks === 1 ? '' : 's'}, no lessons</span>
+              </div>
+            );
+          }
+          const w = row.week;
+          const prevWeek = rows.slice(0, i).reverse().find(r => r.kind === 'week') as { week: WeekSummary } | undefined;
+          const newMonth = !prevWeek || prevWeek.week.monthName !== w.monthName;
+          return (
+            <div key={w.id}>
+              {newMonth && <p className="cur-month">{w.monthName}</p>}
+              <button type="button" className={`cur-week${w.id === weekId ? ' active' : ''}${isCurrent(w) ? ' now' : ''}`}
+                aria-current={w.id === weekId ? 'true' : undefined} onClick={() => setWeekId(w.id)}>
+                <span>W{w.weekNo} · {w.title ?? w.theme}{isCurrent(w) && <span className="cur-now-tag">This week</span>}</span>
+                <span className="cur-muted">{formatDate(w.startDate)} to {formatDate(w.endDate)}{w.hiddenFromParents ? ' · hidden from parents' : ''}</span>
                 {w.dayPlans > 0 && (
                   <span className="cur-progress"><span style={{ width: `${Math.round((100 * w.completedDayPlans) / w.dayPlans)}%` }} /></span>
                 )}
               </button>
-            ))}
-          </div>
-        ))}
+            </div>
+          );
+        })}
       </aside>
 
       <div className="cur-week-detail">
+        <div className="cur-week-nav">
+          <button type="button" className="secondary small" disabled={index <= 0} onClick={() => setWeekId(weeks[index - 1].id)} aria-label="Previous week">‹</button>
+          <select value={weekId} onChange={e => setWeekId(e.target.value)} aria-label="Week">
+            {rows.map(row => row.kind === 'break'
+              ? <option key={`b-${row.from}`} disabled>── {row.label} · {formatDate(row.from)} to {formatDate(row.to)} ──</option>
+              : <option key={row.week.id} value={row.week.id}>W{row.week.weekNo} · {formatDate(row.week.startDate)} · {row.week.title ?? row.week.theme}{isCurrent(row.week) ? ' (this week)' : ''}</option>)}
+          </select>
+          <button type="button" className="secondary small" disabled={index < 0 || index >= weeks.length - 1} onClick={() => setWeekId(weeks[index + 1].id)} aria-label="Next week">›</button>
+          {thisWeek && thisWeek.id !== weekId && (
+            <button type="button" className="primary small" onClick={() => setWeekId(thisWeek.id)}>Back to this week</button>
+          )}
+          {!thisWeek && <span className="cur-muted">No lessons this week{rows.some(r => r.kind === 'break' && r.from <= toIsoDate(new Date()) && toIsoDate(new Date()) <= r.to) ? ' (break)' : ''}.</span>}
+        </div>
+
+        {isAdmin && version && version.appliedVersion !== null && (
+          <p className={version.updateAvailable ? 'notice cur-version update' : 'cur-version'}>
+            {version.appliedVersion > 0 ? `Head office curriculum v${version.appliedVersion}` : 'Built-in curriculum'}
+            {version.appliedAt ? `, loaded ${formatDate(version.appliedAt.slice(0, 10))}` : ''}.
+            {version.updateAvailable
+              ? ` Version ${version.availableVersion} (${version.availableTitle}) is ready: use "Load curriculum" to update. Completed days and your own activities are kept.`
+              : ' Up to date.'}
+          </p>
+        )}
+
         {error && <p className="alert alert-error">{error}</p>}
         {detail && (
           <>
@@ -426,6 +535,17 @@ function PlannerView({ schoolId, yearId, classes, classId, canManage, isAdmin, c
                   <button type="button" className="secondary small" title="Move this week and all later weeks one week earlier" onClick={() => shift(-1)}>Pull back 1 week</button>
                 </div>
               )}
+            </div>
+
+            <div className="cur-legend">
+              <span className="cur-legend-item"><span className="cur-swatch mandated" aria-hidden /> Set by head office ({counts.headOffice})</span>
+              <span className="cur-legend-item"><span className="cur-swatch local" aria-hidden /> Added by your school ({counts.ours})</span>
+              {isAdmin ? (
+                <label className="check cur-parent-toggle">
+                  <input type="checkbox" checked={!detail.week.hiddenFromParents} onChange={e => toggleParents(!e.target.checked)} />
+                  Parents can see this week
+                </label>
+              ) : detail.week.hiddenFromParents ? <span className="cur-muted">Hidden from parents</span> : null}
             </div>
 
             {detail.classes.length === 0 && <p className="cur-empty">This class has no plan for this week. Load the curriculum for it from "Load curriculum".</p>}
