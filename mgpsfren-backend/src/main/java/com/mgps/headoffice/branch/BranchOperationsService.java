@@ -25,11 +25,13 @@ import java.util.function.Supplier;
 public class BranchOperationsService {
     private static final Logger log = LoggerFactory.getLogger(BranchOperationsService.class);
     private static final ZoneId IST = ZoneId.of("Asia/Kolkata");
-    private static final String ACTIVE_STUDENT = "COALESCE(st.is_active, true) AND COALESCE(st.status, 'ADMITTED') NOT IN ('TRANSFERRED', 'WITHDRAWN', 'LEFT', 'ALUMNI')";
+    private static final String ACTIVE_STUDENT = " COALESCE(st.is_active, true) AND COALESCE(st.status, 'ADMITTED') NOT IN ('TRANSFERRED', 'WITHDRAWN', 'LEFT', 'ALUMNI')";
 
     private final JdbcTemplate jdbc;
     private final SchoolRepository schools;
     private final TenantExecutionService tenants;
+    /** The branch being read; each part runs in that branch's database, in its own transaction. */
+    private final ThreadLocal<School> school = new ThreadLocal<>();
 
     public BranchOperationsService(JdbcTemplate jdbc, SchoolRepository schools, TenantExecutionService tenants) {
         this.jdbc = jdbc;
@@ -49,7 +51,8 @@ public class BranchOperationsService {
                    count(*) FILTER (WHERE next_follow_up IS NOT NULL AND next_follow_up < ? AND COALESCE(status, 'NEW') NOT IN ('ADMITTED', 'CLOSED', 'LOST')) AS overdue,
                    count(*) FILTER (WHERE created_at >= ?) AS last30
             FROM enquiries WHERE school_id = ?""", Date.valueOf(today), Date.valueOf(today.minusDays(30)), schoolId))));
-        tenants.inTenant(school, () -> fill(out, schoolId, today));
+        this.school.set(school);
+        try { fill(out, schoolId, today); } finally { this.school.remove(); }
         return out;
     }
 
@@ -152,7 +155,8 @@ public class BranchOperationsService {
 
     private <T> T safe(String part, Supplier<T> read) {
         try {
-            return read.get();
+            School s = school.get();
+            return s == null ? read.get() : tenants.inTenant(s, read);
         } catch (RuntimeException ex) {
             log.warn("Branch operations: could not read {}: {}", part, ex.getMessage());
             return null;
