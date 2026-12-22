@@ -528,7 +528,7 @@ export default function App() {
 
         {canSelectSchool && (
           <div style={{ marginBottom: 20 }}>
-            <select className="secondary" value={selectedSchoolId ?? ''} onChange={(e) => {
+            <select className="secondary" aria-label="Branch" value={selectedSchoolId ?? ''} onChange={(e) => {
               const schoolId = e.target.value || null;
               setSelectedSchoolId(schoolId);
               setSchoolUsers([]);
@@ -654,9 +654,8 @@ export default function App() {
                   <button className="secondary small" type="button" onClick={() => setTwoFactorResetFor(user)}>Reset two-step</button>
                   {rolesOf(user).includes('TEACHER') && <button className="secondary small" type="button" onClick={() => setLinkUser({ ...user, role: 'TEACHER' })}>Classes</button>}
                   {rolesOf(user).includes('PARENT') && <button className="secondary small" type="button" onClick={() => setLinkUser({ ...user, role: 'PARENT' })}>Children</button>}
-                  {user.status !== 'ACTIVE' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'ACTIVE')}>Activate</button>}
-                  {user.status === 'ACTIVE' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'INACTIVE')}>Suspend</button>}
-                  {user.status !== 'LOCKED' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'LOCKED')}>Lock</button>}
+                  {user.status !== 'ACTIVE' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'ACTIVE')}>Reactivate</button>}
+                  {user.status === 'ACTIVE' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'INACTIVE')} title="Stops this person signing in until you reactivate them">Suspend</button>}
                   <button className="secondary small error-text" type="button" onClick={() => setUserToDelete(user)} disabled={user.userId === authProfile?.userId} title={user.userId === authProfile?.userId ? 'You can’t delete your own account' : undefined}>Delete</button>
                 </>}
               />
@@ -1998,7 +1997,7 @@ function SectionManagementModule({ schoolId }: { schoolId: string }) {
           <h2>Class sections</h2>
         </div>
         <div style={{ display: 'flex', gap: 12 }}>
-          <select className="secondary" value={selectedClassId} onChange={e => setSelectedClassId(e.target.value)}>
+          <select className="secondary" aria-label="Class" value={selectedClassId} onChange={e => setSelectedClassId(e.target.value)}>
             <option value="">Select Class</option>
             {classes.map(c => <option key={c.classId} value={c.classId}>{c.name}</option>)}
           </select>
@@ -2093,7 +2092,7 @@ function SubjectManagementModule({ schoolId }: { schoolId: string }) {
           <h2>Class subjects</h2>
         </div>
         <div style={{ display: 'flex', gap: 12 }}>
-          <select className="secondary" value={selectedClassId} onChange={e => setSelectedClassId(e.target.value)}>
+          <select className="secondary" aria-label="Class" value={selectedClassId} onChange={e => setSelectedClassId(e.target.value)}>
             <option value="">Select Class</option>
             {classes.map(c => <option key={c.classId} value={c.classId}>{c.name}</option>)}
           </select>

@@ -65,7 +65,7 @@ public final class ClassLadder {
         if (range == null) return null;
         int age = ageInMonths(dob, sessionStart);
         if (age >= range[0] && age < range[1]) return null;
-        return "Age " + years(age) + " on " + sessionStart.getDayOfMonth() + " " + sessionStart.getMonth().getDisplayName(java.time.format.TextStyle.SHORT, Locale.ENGLISH)
+        return "Age " + years(age) + " on " + sessionStart.getDayOfMonth() + " " + sessionStart.format(com.mgps.common.util.ShortDates.MONTH)
             + " " + sessionStart.getYear() + " does not suit " + c.getName() + " (" + half(range[0]) + " to " + half(range[1]) + " years)";
     }
 }

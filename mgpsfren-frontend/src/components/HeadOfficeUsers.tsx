@@ -60,16 +60,16 @@ export default function HeadOfficeUsers({ schools, currentUserId }: { schools: S
                   <td>{u.email}</td>
                   <td>{LABEL[u.role] ?? u.role}</td>
                   <td>{u.role === 'HO_REGIONAL' ? `${branchCounts[u.userId] ?? '…'} assigned` : 'All'}</td>
-                  <td><span className={`status-pill ${String(u.status).toLowerCase()}`}>{String(u.status).toLowerCase()}</span></td>
+                  <td><span className={`status-pill ${String(u.status).toLowerCase()}`}>{u.status === 'INACTIVE' ? 'Suspended' : String(u.status).charAt(0) + String(u.status).slice(1).toLowerCase()}</span></td>
                   <td>
                     {u.role !== 'SUPER_ADMIN' && u.userId !== currentUserId && (
                       <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
                         {u.role === 'HO_REGIONAL' && <button type="button" className="secondary small" onClick={() => setBranchesFor(u)}>Branches</button>}
-                        <button type="button" className="secondary small" onClick={() => setLinkFor({ user: u, isNew: false })}>Reset link</button>
+                        <button type="button" className="secondary small" onClick={() => setLinkFor({ user: u, isNew: false })}>Password link</button>
                         <button type="button" className="secondary small" onClick={() => setResetFor(u)}>Reset two-step</button>
                         <button type="button" className="secondary small" onClick={() =>
                           updateUserStatus(u.userId, { status: u.status === 'ACTIVE' ? 'INACTIVE' : 'ACTIVE' }).then(reload).catch((e) => setError(e.message))}>
-                          {u.status === 'ACTIVE' ? 'Deactivate' : 'Activate'}
+                          {u.status === 'ACTIVE' ? 'Suspend' : 'Reactivate'}
                         </button>
                         <button type="button" className="secondary small error-text" onClick={() => setDeleting(u)}>Delete</button>
                       </div>

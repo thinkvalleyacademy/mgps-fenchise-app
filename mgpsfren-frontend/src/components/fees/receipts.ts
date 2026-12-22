@@ -8,7 +8,7 @@ export const PAYMENT_MODE_LABEL: Record<string, string> = {
 };
 export const modeLabel = (m?: string | null) => (m ? PAYMENT_MODE_LABEL[m] ?? m.replace(/_/g, ' ').toLowerCase() : '—');
 
-const MONTHS = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
+const MONTHS = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
 /** Session months are numbered from the session start (1 = first month). */
 export function periodLabel(from?: number | null, to?: number | null): string | null {
   if (!from && !to) return null;

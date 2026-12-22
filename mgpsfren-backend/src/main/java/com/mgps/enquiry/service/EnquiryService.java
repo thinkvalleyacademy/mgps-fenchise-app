@@ -51,7 +51,7 @@ public class EnquiryService {
     public static final String LINK = "/enquiries";
     private static final Set<UserRole> BRANCH_WORKERS = Set.of(UserRole.SCHOOL_ADMIN, UserRole.PRINCIPAL);
     private static final Set<UserRole> OWNER_ROLES = Set.of(UserRole.SCHOOL_ADMIN, UserRole.PRINCIPAL, UserRole.STAFF);
-    private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH);
+    private static final DateTimeFormatter DAY = com.mgps.common.util.ShortDates.DAY;
 
     private final EnquiryRepository enquiries;
     private final EnquiryEventRepository events;

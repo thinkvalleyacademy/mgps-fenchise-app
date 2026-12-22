@@ -69,7 +69,7 @@ public class FeeLedgerService {
     static final int CLAIM_MAX_AGE_DAYS = 60;
     static final String PARENT_LINK = "/my-child/fees";
     static final String OFFICE_LINK = "/fees/upi";
-    private static final DateTimeFormatter MONTH = DateTimeFormatter.ofPattern("MMM yyyy", Locale.ENGLISH);
+    private static final DateTimeFormatter MONTH = com.mgps.common.util.ShortDates.MONTH_YEAR;
 
     private final FeeService fees;
     private final StudentFeeRepository studentFees;
@@ -652,7 +652,7 @@ public class FeeLedgerService {
         if (start == null) return "Months " + p.getMonthFrom() + "–" + p.getMonthTo();
         YearMonth a = YearMonth.from(start).plusMonths(p.getMonthFrom() - 1), b = YearMonth.from(start).plusMonths(p.getMonthTo() - 1);
         return a.equals(b) ? a.format(MONTH) : a.getYear() == b.getYear()
-            ? a.format(DateTimeFormatter.ofPattern("MMM", Locale.ENGLISH)) + "–" + b.format(MONTH) : a.format(MONTH) + "–" + b.format(MONTH);
+            ? a.format(com.mgps.common.util.ShortDates.MONTH) + "–" + b.format(MONTH) : a.format(MONTH) + "–" + b.format(MONTH);
     }
 
     private List<ClaimView> claimViews(List<FeePaymentClaim> list) {
