@@ -63,7 +63,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     var session = supportSessions == null ? java.util.Optional.<com.mgps.headoffice.branch.SupportSession>empty()
                         : supportSessions.touch(java.util.UUID.fromString(supportId), request.getRequestURI(), read);
                     if (session.isEmpty()) {
-                        filterChain.doFilter(request, response);
+                        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                        response.setContentType("application/json");
+                        response.getWriter().write("{\"success\":false,\"message\":\"The support view has ended.\",\"error\":{\"code\":\"SUPPORT_ENDED\",\"message\":\"The support view has ended.\"}}");
                         return;
                     }
                     if (!read) {
