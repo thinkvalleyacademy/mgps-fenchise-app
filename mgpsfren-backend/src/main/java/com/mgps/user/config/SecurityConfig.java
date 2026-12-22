@@ -69,6 +69,8 @@ public class SecurityConfig {
                 // (see application-prod.yml); the spec lists routes, never data.
                 .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 .requestMatchers(HttpMethod.POST, "/enquiries").permitAll()
+                // The website's branch picker: names and cities of active branches only.
+                .requestMatchers(HttpMethod.GET, "/enquiries/branches").permitAll()
                 // Plain <img> tags can't send an Authorization header; see the
                 // comment on FileStorageController.download for the tradeoff.
                 .requestMatchers(HttpMethod.GET, "/files/**").permitAll()

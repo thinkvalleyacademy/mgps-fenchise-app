@@ -85,14 +85,14 @@
 .mg-enq__field label span, .mg-enq__field legend span { color: var(--enq-berry); }
 .mg-enq__field em { font-style: normal; color: var(--enq-muted); font-weight: 600; }
 
-.mg-enq__field input, .mg-enq__field textarea {
+.mg-enq__field input, .mg-enq__field textarea, .mg-enq__field select {
   width: 100%; font: inherit; color: var(--enq-ink); background: var(--enq-cream);
   border: 1.5px solid var(--enq-line); border-radius: 14px; padding: 11px 14px;
   transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
 }
 .mg-enq__field textarea { resize: vertical; min-height: 64px; }
 .mg-enq__field input::placeholder, .mg-enq__field textarea::placeholder { color: #a99ea8; }
-.mg-enq__field input:focus, .mg-enq__field textarea:focus {
+.mg-enq__field input:focus, .mg-enq__field textarea:focus, .mg-enq__field select:focus {
   outline: 0; background: #fff; border-color: var(--enq-berry); box-shadow: 0 0 0 4px rgba(194, 64, 122, 0.14);
 }
 .mg-enq__field input[aria-invalid="true"] { border-color: #d64545; background: #fff6f6; }

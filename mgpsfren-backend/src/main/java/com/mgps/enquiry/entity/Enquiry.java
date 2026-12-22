@@ -37,13 +37,62 @@ public class Enquiry {
     @Column(columnDefinition = "TEXT")
     private String query;
 
-    /** Follow-up state: NEW, CONTACTED, VISIT_SCHEDULED, ADMITTED, CLOSED. Null on old rows = NEW. */
+    /** Stage: NEW, CONTACTED, VISIT_SCHEDULED, VISITED, ADMITTED, CLOSED (lost). Null on old rows = NEW. */
     @Column(length = 20)
     private String status;
 
     /** Internal follow-up notes (never shown publicly). */
     @Column(columnDefinition = "TEXT")
     private String notes;
+
+    /** The branch the enquiry belongs to; null = not routed yet (head office assigns it). */
+    @Column(name = "school_id")
+    private UUID schoolId;
+
+    /** WEBSITE, WALK_IN, PHONE, WHATSAPP, REFERRAL, SOCIAL, EVENT, OTHER. Null on old rows = WEBSITE. */
+    @Column(length = 20)
+    private String source;
+
+    @Column(name = "child_name", length = 150)
+    private String childName;
+
+    @Column(name = "child_dob")
+    private java.time.LocalDate childDob;
+
+    /** Who in the branch is following it up. */
+    @Column(name = "owner_user_id")
+    private UUID ownerUserId;
+
+    @Column(name = "owner_name", length = 150)
+    private String ownerName;
+
+    @Column(name = "next_follow_up")
+    private java.time.LocalDate nextFollowUp;
+
+    @Column(name = "lost_reason", length = 300)
+    private String lostReason;
+
+    /** When the branch first spoke to the family (for the first-response time). */
+    @Column(name = "first_contact_at")
+    private LocalDateTime firstContactAt;
+
+    /** An earlier enquiry with the same mobile number, if this one repeats it. */
+    @Column(name = "duplicate_of")
+    private UUID duplicateOf;
+
+    @Column(name = "converted_student_id")
+    private UUID convertedStudentId;
+
+    @Column(name = "converted_at")
+    private LocalDateTime convertedAt;
+
+    /** Last day a follow-up reminder went out, so it goes once a day. */
+    @Column(name = "reminded_on")
+    private java.time.LocalDate remindedOn;
+
+    /** When the branch was told it missed the first-response time. */
+    @Column(name = "sla_alerted_at")
+    private LocalDateTime slaAlertedAt;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
@@ -82,6 +131,34 @@ public class Enquiry {
     public void setStatus(String status) { this.status = status; }
     public String getNotes() { return notes; }
     public void setNotes(String notes) { this.notes = notes; }
+    public UUID getSchoolId() { return schoolId; }
+    public void setSchoolId(UUID schoolId) { this.schoolId = schoolId; }
+    public String getSource() { return source; }
+    public void setSource(String source) { this.source = source; }
+    public String getChildName() { return childName; }
+    public void setChildName(String childName) { this.childName = childName; }
+    public java.time.LocalDate getChildDob() { return childDob; }
+    public void setChildDob(java.time.LocalDate childDob) { this.childDob = childDob; }
+    public UUID getOwnerUserId() { return ownerUserId; }
+    public void setOwnerUserId(UUID ownerUserId) { this.ownerUserId = ownerUserId; }
+    public String getOwnerName() { return ownerName; }
+    public void setOwnerName(String ownerName) { this.ownerName = ownerName; }
+    public java.time.LocalDate getNextFollowUp() { return nextFollowUp; }
+    public void setNextFollowUp(java.time.LocalDate nextFollowUp) { this.nextFollowUp = nextFollowUp; }
+    public String getLostReason() { return lostReason; }
+    public void setLostReason(String lostReason) { this.lostReason = lostReason; }
+    public LocalDateTime getFirstContactAt() { return firstContactAt; }
+    public void setFirstContactAt(LocalDateTime firstContactAt) { this.firstContactAt = firstContactAt; }
+    public UUID getDuplicateOf() { return duplicateOf; }
+    public void setDuplicateOf(UUID duplicateOf) { this.duplicateOf = duplicateOf; }
+    public UUID getConvertedStudentId() { return convertedStudentId; }
+    public void setConvertedStudentId(UUID convertedStudentId) { this.convertedStudentId = convertedStudentId; }
+    public LocalDateTime getConvertedAt() { return convertedAt; }
+    public void setConvertedAt(LocalDateTime convertedAt) { this.convertedAt = convertedAt; }
+    public java.time.LocalDate getRemindedOn() { return remindedOn; }
+    public void setRemindedOn(java.time.LocalDate remindedOn) { this.remindedOn = remindedOn; }
+    public LocalDateTime getSlaAlertedAt() { return slaAlertedAt; }
+    public void setSlaAlertedAt(LocalDateTime slaAlertedAt) { this.slaAlertedAt = slaAlertedAt; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
     public LocalDateTime getUpdatedAt() { return updatedAt; }

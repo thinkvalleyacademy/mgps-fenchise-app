@@ -65,6 +65,9 @@ public class StudentService {
     private com.mgps.alerts.ParentAlertService parentAlerts;
 
     @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.enquiry.service.EnquiryService enquiryService;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
     private com.mgps.student.leave.LeaveService leaveService;
 
     public void setAttendanceTracker(com.mgps.student.attendance.AttendanceTracker tracker) {
@@ -200,6 +203,9 @@ public class StudentService {
 
         validateAcademicRefs(yearId, request.getClassId(), request.getSectionId(), request.getSchoolId());
         validateDetails(request.getDetails());
+        if (request.getEnquiryId() != null && enquiryService != null) {
+            enquiryService.checkConvertible(request.getEnquiryId(), request.getSchoolId());
+        }
         if (request.getFirstName() == null || request.getFirstName().isBlank()) {
             throw new com.mgps.common.exception.BusinessLogicException("Enter the child's first name");
         }
@@ -258,6 +264,12 @@ public class StudentService {
             for (FeeStructure fs : defaults) {
                 feeService.assignFeeToStudent(saved.getId(), fs.getId());
             }
+        }
+
+        // Admitted from an enquiry (#56): link the record and mark the enquiry admitted.
+        if (request.getEnquiryId() != null && enquiryService != null) {
+            enquiryService.markAdmitted(request.getEnquiryId(), saved.getSchoolId(), saved.getId(), admissionNumber,
+                (nullSafe(saved.getFirstName()) + " " + nullSafe(saved.getLastName())).trim());
         }
 
         return map(saved);

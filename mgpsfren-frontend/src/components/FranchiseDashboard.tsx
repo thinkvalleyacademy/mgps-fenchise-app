@@ -16,9 +16,10 @@ function branchName(row: { schoolName: string; city?: string | null }) {
 
 // Enquiry stages are ordered, so they share one hue stepping darker; closed (lost) is neutral.
 const STAGES: { status: string; name: string; color: string; darkInk?: boolean }[] = [
-  { status: 'NEW', name: 'New', color: '#84b9f3', darkInk: true },
-  { status: 'CONTACTED', name: 'Contacted', color: '#519ced', darkInk: true },
-  { status: 'VISIT_SCHEDULED', name: 'Visit booked', color: '#2370cd' },
+  { status: 'NEW', name: 'New', color: '#a6ccf6', darkInk: true },
+  { status: 'CONTACTED', name: 'Contacted', color: '#6aaaf0', darkInk: true },
+  { status: 'VISIT_SCHEDULED', name: 'Visit booked', color: '#3483e0' },
+  { status: 'VISITED', name: 'Visited', color: '#1d63bd' },
   { status: 'ADMITTED', name: 'Admitted', color: '#0f4a96' },
   { status: 'CLOSED', name: 'Closed', color: '#c2c7d0', darkInk: true }
 ];

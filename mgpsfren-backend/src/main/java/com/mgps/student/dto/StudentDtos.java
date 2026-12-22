@@ -22,6 +22,10 @@ public final class StudentDtos {
         public void setDetails(com.mgps.student.dto.StudentDetailsDto details) { this.details = details; }
         public Boolean getAgeOverride() { return ageOverride; }
         public void setAgeOverride(Boolean ageOverride) { this.ageOverride = ageOverride; }
+        /** Set when admitting from an admission enquiry (#56): the enquiry is linked and marked admitted. */
+        private java.util.UUID enquiryId;
+        public java.util.UUID getEnquiryId() { return enquiryId; }
+        public void setEnquiryId(java.util.UUID enquiryId) { this.enquiryId = enquiryId; }
         private UUID schoolId;
         private UUID academicYearId;
         private UUID classId;

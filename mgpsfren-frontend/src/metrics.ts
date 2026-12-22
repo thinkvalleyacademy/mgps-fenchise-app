@@ -54,7 +54,7 @@ export function enquiryCounts(list: Pick<Enquiry, 'status'>[]): EnquiryCounts {
     const s = enquiryStatus(e);
     if (s === 'ADMITTED') c.admitted++;
     else if (s === 'CLOSED') c.closed++;
-    else if (s === 'CONTACTED' || s === 'VISIT_SCHEDULED') c.followUp++;
+    else if (s === 'CONTACTED' || s === 'VISIT_SCHEDULED' || s === 'VISITED') c.followUp++;
     else c.new++;
   }
   return { ...c, open: c.new + c.followUp, total: list.length };

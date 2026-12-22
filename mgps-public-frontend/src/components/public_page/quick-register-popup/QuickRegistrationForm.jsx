@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FaWhatsapp, FaCheck } from "react-icons/fa";
-import { admissionQuery } from "../../../apis/EnquiryService";
+import { admissionQuery, fetchBranches } from "../../../apis/EnquiryService";
 import { WHATSAPP_LINK } from "../../../constants/contactDetails";
 import "./style.css";
 
@@ -13,7 +13,7 @@ const CLASSES = [
   { value: "UKG", label: "UKG", age: "5–6 yrs" },
 ];
 
-const EMPTY = { fullName: "", mobileNumber: "", email: "", class: "", query: "" };
+const EMPTY = { fullName: "", mobileNumber: "", email: "", childName: "", class: "", branchId: "", query: "" };
 
 /** Indian mobile: 10 digits starting 6–9, optionally written with +91 / 0. */
 function normaliseMobile(raw) {
@@ -26,6 +26,9 @@ const QuickRegistrationForm = ({ onClose }) => {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | sending | done
   const [serverError, setServerError] = useState("");
+  // With more than one branch the family picks the nearest; with one, it is routed there automatically.
+  const [branches, setBranches] = useState([]);
+  useEffect(() => { fetchBranches().then(setBranches); }, []);
 
   const set = (name, value) => {
     setForm((f) => ({ ...f, [name]: value }));
@@ -52,6 +55,8 @@ const QuickRegistrationForm = ({ onClose }) => {
       mobileNumber: `+91 ${normaliseMobile(form.mobileNumber)}`,
       email: form.email.trim(),
       class: form.class,
+      childName: form.childName.trim(),
+      branchId: form.branchId,
       query: form.query.trim(),
     });
     if (res && res.success) {
@@ -112,6 +117,12 @@ const QuickRegistrationForm = ({ onClose }) => {
         </div>
       </div>
 
+      <div className="mg-enq__field">
+        <label htmlFor="enq-child">Child&apos;s name <em>(optional)</em></label>
+        <input id="enq-child" type="text" autoComplete="off" value={form.childName}
+          onChange={(e) => set("childName", e.target.value)} placeholder="e.g. Aarav" />
+      </div>
+
       <fieldset className="mg-enq__field">
         <legend>Admission for <span>*</span></legend>
         <div className="mg-enq__chips">
@@ -126,6 +137,16 @@ const QuickRegistrationForm = ({ onClose }) => {
         </div>
         {errors.class && <small className="mg-enq__err">{errors.class}</small>}
       </fieldset>
+
+      {branches.length > 1 && (
+        <div className="mg-enq__field">
+          <label htmlFor="enq-branch">Nearest branch <em>(optional)</em></label>
+          <select id="enq-branch" value={form.branchId} onChange={(e) => set("branchId", e.target.value)}>
+            <option value="">Not sure, please advise</option>
+            {branches.map((b) => <option key={b.id} value={b.id}>{b.city ? `${b.city} · ${b.name}` : b.name}</option>)}
+          </select>
+        </div>
+      )}
 
       <div className="mg-enq__field">
         <label htmlFor="enq-query">Anything you&apos;d like to ask? <em>(optional)</em></label>

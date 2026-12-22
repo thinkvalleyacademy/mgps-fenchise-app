@@ -150,6 +150,26 @@ export interface Enquiry {
   status?: EnquiryStatus;
   notes?: string | null;
   updatedAt?: string;
+  stageLabel?: string;
+  /** The branch it belongs to; null while head office hasn't routed it (#42). */
+  schoolId?: string | null;
+  branchName?: string | null;
+  source?: EnquirySource;
+  childName?: string | null;
+  childDob?: string | null;
+  ownerUserId?: string | null;
+  ownerName?: string | null;
+  nextFollowUp?: string | null;
+  lostReason?: string | null;
+  firstContactAt?: string | null;
+  duplicateOf?: string | null;
+  convertedStudentId?: string | null;
+  convertedAt?: string | null;
+  ageDays?: number;
+  firstResponseOverdue?: boolean;
+  followUpDue?: boolean;
+  responseHours?: number | null;
 }
 
-export type EnquiryStatus = 'NEW' | 'CONTACTED' | 'VISIT_SCHEDULED' | 'ADMITTED' | 'CLOSED';
+export type EnquiryStatus = 'NEW' | 'CONTACTED' | 'VISIT_SCHEDULED' | 'VISITED' | 'ADMITTED' | 'CLOSED';
+export type EnquirySource = 'WEBSITE' | 'WALK_IN' | 'PHONE' | 'WHATSAPP' | 'REFERRAL' | 'SOCIAL' | 'EVENT' | 'OTHER';

@@ -34,11 +34,13 @@ const phoneOk = (v: string) => !v || v.includes('•') || digits(v).length === 1
  * Admission and edit form for the full child record, in a drawer: the child, class and fees,
  * guardians, safety (emergency contact, who may collect), health, and background.
  */
-export default function StudentForm({ schoolId, classes, studentId, onClose, onSaved }: {
+export default function StudentForm({ schoolId, classes, studentId, onClose, onSaved, initial, enquiryId, title }: {
   schoolId: string; classes: any[]; studentId?: string; onClose: () => void; onSaved: (message: string) => void;
+  /** Admission from an enquiry (#56): what the family already told us, so nobody types it again. */
+  initial?: Partial<Record<keyof Form, string>>; enquiryId?: string; title?: string;
 }) {
   const editing = !!studentId;
-  const [form, setForm] = useState<Form>(EMPTY);
+  const [form, setForm] = useState<Form>(() => ({ ...EMPTY, ...(initial ?? {}) }));
   const [loaded, setLoaded] = useState(!editing);
   const [sessionStart, setSessionStart] = useState<string | undefined>();
   const [activeYearId, setActiveYearId] = useState<string | undefined>();
@@ -118,7 +120,7 @@ export default function StudentForm({ schoolId, classes, studentId, onClose, onS
         await updateStudent(studentId!, core);
         onSaved(`Saved ${form.firstName}’s record.`);
       } else {
-        const s = await admitStudent({ ...core, schoolId, classId: form.classId, sectionId: form.sectionId || undefined, feeStructureIds: feeIds, ageOverride });
+        const s = await admitStudent({ ...core, schoolId, classId: form.classId, sectionId: form.sectionId || undefined, feeStructureIds: feeIds, ageOverride, enquiryId });
         onSaved(`Admitted ${form.firstName} as ${s.admissionNumber}.`);
       }
     } catch (e: any) {
@@ -140,7 +142,7 @@ export default function StudentForm({ schoolId, classes, studentId, onClose, onS
   );
 
   return (
-    <Dialog variant="drawer" size="lg" title={editing ? `Edit ${form.firstName || 'child'}` : 'New admission'}
+    <Dialog variant="drawer" size="lg" title={editing ? `Edit ${form.firstName || 'child'}` : title ?? 'New admission'}
       subtitle={editing ? 'Changes are saved to the child’s record.' : 'Fields marked * are needed. The admission number is given automatically.'}
       onClose={saving ? () => {} : onClose}
       footer={<>

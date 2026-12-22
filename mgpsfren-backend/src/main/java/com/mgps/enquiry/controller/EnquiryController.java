@@ -1,74 +1,91 @@
 package com.mgps.enquiry.controller;
 
 import com.mgps.common.dto.ApiResponse;
-import com.mgps.enquiry.dto.EnquiryDTO;
+import com.mgps.enquiry.EnquiryRules;
 import com.mgps.enquiry.dto.EnquiryRequestDTO;
 import com.mgps.enquiry.service.EnquiryService;
 import jakarta.validation.Valid;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDate;
+import java.util.Map;
 import java.util.UUID;
 
 /**
- * Controller for managing enquiries.
- * Public POST endpoint for submission.
- * Secured GET endpoint for super admins.
+ * Admission enquiries (#56, #42). The website form posts here without signing in; everything else is
+ * for the branch office (its own branch) and head office (every branch, or a regional manager's branches).
  */
 @RestController
 @RequestMapping("/enquiries")
 public class EnquiryController {
 
-    private final EnquiryService enquiryService;
+    private final EnquiryService service;
 
-    public EnquiryController(EnquiryService enquiryService) {
-        this.enquiryService = enquiryService;
+    public EnquiryController(EnquiryService service) {
+        this.service = service;
     }
 
-    /**
-     * Submit a new enquiry.
-     * This endpoint is public.
-     */
+    /** Public: the website form. */
     @PostMapping
-    public ResponseEntity<ApiResponse<EnquiryDTO>> submitEnquiry(@Valid @RequestBody EnquiryRequestDTO request) {
-        EnquiryDTO enquiry = enquiryService.createEnquiry(request);
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(ApiResponse.success(enquiry, "Enquiry submitted successfully"));
+    public ResponseEntity<ApiResponse<?>> submit(@Valid @RequestBody EnquiryRequestDTO request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success(service.createEnquiry(request), "Enquiry submitted successfully"));
     }
 
-    /**
-     * Get all enquiries.
-     * Restricted to super admins.
-     */
+    /** Public: branches a family can pick on the website. */
+    @GetMapping("/branches")
+    public ResponseEntity<ApiResponse<?>> branches() {
+        return ResponseEntity.ok(ApiResponse.success(service.publicBranches(), "Branches"));
+    }
+
     @GetMapping
-    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'HO_READONLY')")
-    public ResponseEntity<ApiResponse<Page<EnquiryDTO>>> getAllEnquiries(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "20") int size) {
-        
-        Pageable pageable = PageRequest.of(page, size);
-        Page<EnquiryDTO> enquiries = enquiryService.getAllEnquiries(pageable);
-        
-        return ResponseEntity.ok(ApiResponse.success(enquiries, "Enquiries retrieved successfully"));
+    public ResponseEntity<ApiResponse<?>> list() {
+        return ResponseEntity.ok(ApiResponse.success(service.list(), "Enquiries"));
     }
 
-    /** Follow-up: {"status": "CONTACTED", "notes": "..."} */
+    @GetMapping("/access")
+    public ResponseEntity<ApiResponse<?>> access() {
+        return ResponseEntity.ok(ApiResponse.success(Map.of("access", service.access(), "stages", EnquiryRules.STAGES,
+            "sources", EnquiryRules.SOURCES, "classes", EnquiryRules.CLASSES, "lostReasons", EnquiryRules.LOST_REASONS), "Access"));
+    }
+
+    @GetMapping("/report")
+    public ResponseEntity<ApiResponse<?>> report(@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+                                                 @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to) {
+        return ResponseEntity.ok(ApiResponse.success(service.report(from, to), "Enquiry report"));
+    }
+
+    @GetMapping("/same-number")
+    public ResponseEntity<ApiResponse<?>> sameNumber(@RequestParam String mobile) {
+        return ResponseEntity.ok(ApiResponse.success(service.sameNumber(mobile), "Same number"));
+    }
+
+    @GetMapping("/owners")
+    public ResponseEntity<ApiResponse<?>> owners(@RequestParam UUID schoolId) {
+        return ResponseEntity.ok(ApiResponse.success(service.owners(schoolId), "Office staff"));
+    }
+
+    /** Walk-in, phone or WhatsApp enquiry entered by the office. */
+    @PostMapping("/new")
+    public ResponseEntity<ApiResponse<?>> create(@RequestBody EnquiryService.NewEnquiry body) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success(service.createManual(body), "Enquiry added"));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ApiResponse<?>> detail(@PathVariable UUID id) {
+        return ResponseEntity.ok(ApiResponse.success(service.detail(id), "Enquiry"));
+    }
+
     @PatchMapping("/{id}")
-    @PreAuthorize("hasRole('SUPER_ADMIN')")
-    public ResponseEntity<ApiResponse<EnquiryDTO>> updateFollowUp(@PathVariable UUID id,
-                                                                  @RequestBody java.util.Map<String, String> body) {
-        EnquiryDTO updated = enquiryService.updateFollowUp(id, body.get("status"), body.get("notes"));
-        return ResponseEntity.ok(ApiResponse.success(updated, "Enquiry updated"));
+    public ResponseEntity<ApiResponse<?>> update(@PathVariable UUID id, @RequestBody EnquiryService.Update body) {
+        return ResponseEntity.ok(ApiResponse.success(service.update(id, body), "Enquiry updated"));
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('SUPER_ADMIN')")
     public ResponseEntity<ApiResponse<Void>> delete(@PathVariable UUID id) {
-        enquiryService.delete(id);
+        service.delete(id);
         return ResponseEntity.ok(ApiResponse.success(null, "Enquiry deleted"));
     }
 }
