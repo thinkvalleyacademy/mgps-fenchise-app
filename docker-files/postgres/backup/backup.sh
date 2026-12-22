@@ -10,6 +10,8 @@
 # Usage (cron, as the deploy user):
 #   15 2 * * * /home/mgps01/mgpsv2/repo/docker-files/postgres/backup/backup.sh >> /var/log/mgps/backup.log 2>&1
 set -euo pipefail
+# Dumps hold children's and parents' details: only the backup user may read them.
+umask 077
 
 PG_CONTAINER="${PG_CONTAINER:-mgps-postgres}"
 PG_USER="${PG_USER:-postgres}"
