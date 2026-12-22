@@ -4,7 +4,7 @@ import { jsPDF } from 'jspdf';
 import { Check, CheckCircle2, Download, FilePlus2, FileSpreadsheet, Plus, RotateCcw, Save, ChevronRight, Trophy, Users, Sigma, NotebookPen } from 'lucide-react';
 import autoTable from 'jspdf-autotable';
 import { printAccentRgb, printTableHeadStyles } from '../theme';
-import { reportCardPdf, type ReportCard } from './reportCard';
+import { reportCardPdf, reportCardsPdf, type ReportCard } from './reportCard';
 import {
   createExam,
   createExamPaper,
@@ -52,6 +52,23 @@ function StatusPill({ status }: { status: ExamSummary['status'] }) {
   return <span className={`status-pill ${cls}`}>{label}</span>;
 }
 
+const todayIso = () => new Date().toLocaleDateString('en-CA');
+
+/**
+ * The assessment a teacher or admin most likely wants on opening: the most recent completed one;
+ * failing that, the most recent that has started (and was not cancelled); failing that, the next one coming.
+ * Exams come sorted newest first.
+ */
+export function latestAssessment(exams: ExamSummary[], today = todayIso()): ExamSummary | null {
+  const live = exams.filter((e) => e.status !== 'CANCELLED');
+  const done = live.filter((e) => e.status === 'COMPLETED');
+  const latestDone = [...done].sort((a, b) => (b.endDate ?? b.startDate ?? '').localeCompare(a.endDate ?? a.startDate ?? ''))[0];
+  if (latestDone) return latestDone;
+  const started = live.find((e) => !e.startDate || e.startDate <= today);
+  if (started) return started;
+  return [...live].sort((a, b) => (a.startDate ?? '').localeCompare(b.startDate ?? ''))[0] ?? exams[0] ?? null;
+}
+
 export default function ExamModule({ schoolId, schoolName, canManage = false }: { schoolId: string; schoolName?: string; canManage?: boolean }) {
   const [classes, setClasses] = useState<any[]>([]);
   const [classId, setClassId] = useState(() => sessionStorage.getItem('mgps-exam-class') || '');
@@ -88,9 +105,11 @@ export default function ExamModule({ schoolId, schoolName, canManage = false }: 
   const exam = classExams.find((e) => e.examId === examId) ?? null;
   const className = classes.find((c) => c.classId === classId)?.name ?? '';
 
+  const latestId = useMemo(() => latestAssessment(classExams)?.examId ?? '', [classExams]);
   useEffect(() => {
-    if (!classExams.some((e) => e.examId === examId)) setExamId(classExams[0]?.examId ?? '');
-  }, [classExams, examId]);
+    if (!classExams.some((e) => e.examId === examId)) setExamId(latestId || classExams[0]?.examId || '');
+  }, [classExams, examId, latestId]);
+
 
   /** Re-read the exam so its marks / reports counts match what was just saved. */
   async function refreshExams() {
@@ -128,7 +147,7 @@ export default function ExamModule({ schoolId, schoolName, canManage = false }: 
                 className={`exam-card ${e.examId === examId ? 'on' : ''}`} onClick={() => setExamId(e.examId)}>
                 <strong>{e.name}</strong>
                 <span className="muted">{typeLabel(e.examType)} · {dateRange(e)}</span>
-                <StatusPill status={e.status} />
+                <span className="exam-card-pills"><StatusPill status={e.status} />{e.examId === latestId && <span className="exam-latest-tag">Latest result</span>}</span>
                 {e.marksExpected != null && (e.papers ?? 0) > 0 && (
                   <span className="muted exam-card-progress">Marks {e.marksEntered ?? 0}/{e.marksExpected} · Reports {e.reportsWritten ?? 0}/{e.students ?? 0}</span>
                 )}
@@ -259,6 +278,52 @@ function NewExamDialog({ schoolId, classId, className, onCreated, onClose }: {
 
 /* ------------------------------------------------------------------ Progress reports */
 
+/** What each point of the default scale means, in words a teacher can apply the same way across children. */
+const SCALE_MEANING: Record<string, string> = {
+  'Excellent': 'Does it on their own, most days, and often goes further.',
+  'Good': 'Does it on their own most of the time.',
+  'Developing': 'Does it with a prompt or some help, or only sometimes.',
+  'Needs support': 'Not yet, even with help. Plan what to try next.'
+};
+
+/** What to watch for in each default skill area: things you can see a young child do in class. */
+const AREA_LOOK_FOR: Record<string, string> = {
+  'Language and communication': 'Speaks in sentences, listens to a story, answers “why” and “what next”, knows sounds and letters.',
+  'Early numeracy': 'Counts objects one by one, matches numbers to quantities, sorts by size, shape or colour.',
+  'Fine motor skills': 'Holds a crayon or pencil, colours within lines, tears and pastes, threads beads, uses scissors.',
+  'Gross motor skills': 'Runs, jumps, balances, throws and catches, climbs safely.',
+  'Social and emotional': 'Takes turns, shares, says how they feel, settles after an upset, follows class routines.',
+  'Creativity and expression': 'Draws, sings, moves to music, joins in pretend play, makes something of their own.',
+  'General awareness': 'Names family, colours, animals, seasons; talks about the world around them.'
+};
+
+/** How to write an observational progress report: shown above the class list, open until the first report is saved. */
+function ObservationGuide({ scale, openAtStart }: { scale: string[]; openAtStart: boolean }) {
+  const [open, setOpen] = useState(openAtStart);
+  useEffect(() => { setOpen(openAtStart); }, [openAtStart]);
+  return (
+    <details className="card obs-guide" open={open} onToggle={(e) => setOpen((e.target as HTMLDetailsElement).open)}>
+      <summary><strong>How to write a progress report</strong> <span className="muted">Rate what you have seen the child do, not a single test</span></summary>
+      <div className="obs-guide-body">
+        <ol>
+          <li><strong>Observe over the term.</strong> Base each rating on what the child does in class across several days: activities, play, circle time. One good or bad day should not decide it.</li>
+          <li><strong>Keep a real example.</strong> For each area, think of one thing you saw, such as “counts 10 blocks without help” or “waits for a turn on the slide”. If you have no example, watch for it this week before you rate.</li>
+          <li><strong>Rate against the child, not the class.</strong> Use the scale below the same way for every child. Do not compare children with each other.</li>
+          <li><strong>Write remarks parents can use.</strong> Start with a strength, mention what the child enjoys, and end with one next step the family can try at home. Avoid labels such as “slow” or “naughty”.</li>
+        </ol>
+        {scale.length > 0 && (
+          <dl className="obs-scale">
+            {scale.map((r) => (
+              <div key={r}><dt>{r}</dt><dd>{SCALE_MEANING[r] ?? ''}</dd></div>
+            ))}
+          </dl>
+        )}
+        <p className="muted" style={{ margin: 0 }}>Each skill area below shows what to look for. Areas you leave blank do not appear on the report card.</p>
+      </div>
+    </details>
+  );
+}
+
 function ProgressReportsTab({ exam, students, onError, onSaved }: { exam: ExamSummary; students: any[]; onError: (m: string) => void; onSaved?: () => void }) {
   const locked = exam.status !== 'SCHEDULED';
   const [template, setTemplate] = useState<{ skillAreas: string[]; ratingScale: string[] }>({ skillAreas: [], ratingScale: [] });
@@ -334,6 +399,8 @@ function ProgressReportsTab({ exam, students, onError, onSaved }: { exam: ExamSu
   }
 
   return (
+    <>
+    {!locked && <ObservationGuide scale={template.ratingScale} openAtStart={doneCount === 0} />}
     <div className="exam-split">
       <section className="card exam-roster">
         <div className="exam-roster-head">
@@ -352,7 +419,7 @@ function ProgressReportsTab({ exam, students, onError, onSaved }: { exam: ExamSu
                 <button type="button" className={`roster-item ${s.studentId === studentId ? 'on' : ''}`} onClick={() => pick(s.studentId)}>
                   <span className={`avatar ${done ? 'done' : ''}`} aria-hidden>{done ? <Check size={15} /> : initials(s.firstName, s.lastName)}</span>
                   <span className="roster-name">{studentName(s)}</span>
-                  <span className={done ? 'amount-ok' : 'muted'} style={{ fontSize: '0.78rem' }}>{done ? 'Done' : 'To do'}</span>
+                  <span className={done ? 'amount-ok' : 'muted'} style={{ fontSize: '0.78rem' }}>{done ? 'Done' : locked ? 'Not written' : 'To do'}</span>
                 </button>
               </li>
             );
@@ -364,7 +431,8 @@ function ProgressReportsTab({ exam, students, onError, onSaved }: { exam: ExamSu
         {!student && (
           <div className="empty-state" style={{ margin: 0 }}>
             <strong>Pick a child from the list</strong>
-            {firstTodo ? 'Their report opens here. Reports still to write are marked “To do”.' : 'Every report for this exam is written. Pick a child to read or change theirs.'}
+            {locked ? 'Their report opens here to read. This exam is closed, so reports cannot be changed.'
+              : firstTodo ? 'Their report opens here. Reports still to write are marked “To do”.' : 'Every report for this exam is written. Pick a child to read or change theirs.'}
             {firstTodo && !locked && (
               <div style={{ marginTop: 12 }}>
                 <button type="button" className="primary" onClick={() => pick(firstTodo.studentId)}>Start with {studentName(firstTodo)}</button>
@@ -384,7 +452,7 @@ function ProgressReportsTab({ exam, students, onError, onSaved }: { exam: ExamSu
             <div className="rating-grid">
               {areas.map((area) => (
                 <div key={area} className="rating-row">
-                  <span className="rating-area">{area}</span>
+                  <span className="rating-area">{area}{AREA_LOOK_FOR[area] && !locked && <small className="rating-hint">{AREA_LOOK_FOR[area]}</small>}</span>
                   <div className="chips" role="radiogroup" aria-label={area}>
                     {template.ratingScale.map((r) => (
                       <button key={r} type="button" role="radio" disabled={locked} aria-checked={ratings[area] === r}
@@ -409,6 +477,7 @@ function ProgressReportsTab({ exam, students, onError, onSaved }: { exam: ExamSu
         )}
       </section>
     </div>
+    </>
   );
 }
 
@@ -669,7 +738,7 @@ function ResultsTab({ exam, classId, className, schoolName, students, onError }:
     const result = resultByStudent[student.studentId];
     const report = reports[student.studentId];
     return {
-      schoolName, examName: exam.name, className, studentName: studentName(student), admissionNumber: student.admissionNumber,
+      schoolName, examName: exam.name, examDate: exam.endDate ?? exam.startDate, className, studentName: studentName(student), admissionNumber: student.admissionNumber,
       marksObtained: result?.totalMarksObtained, maxMarks: result?.totalMaxMarks, percentage: result?.percentage,
       grade: result?.grade, rank: result?.rank, ratings: report?.ratings, remarks: report?.overallRemarks
     };
@@ -677,6 +746,13 @@ function ResultsTab({ exam, classId, className, schoolName, students, onError }:
 
   function printReportCard(student: any) {
     reportCardPdf(cardFor(student));
+  }
+
+  /** Children with something to show: marks or a written report. */
+  const printable = rows.filter((s) => reports[s.studentId] || resultByStudent[s.studentId]?.totalMaxMarks);
+  function printAllCards() {
+    const ordered = [...printable].sort((a, b) => studentName(a).localeCompare(studentName(b)));
+    reportCardsPdf(ordered.map(cardFor), `${className}_${exam.name}_report_cards`.replace(/\s+/g, '_').replace(/[^\w-]/g, '') + '.pdf');
   }
 
   /** The whole class in one file: one row per child, plus every report card for the PDF. */
@@ -746,6 +822,8 @@ function ResultsTab({ exam, classId, className, schoolName, students, onError }:
             <div className="report-export">
               <button type="button" className="secondary small" disabled={!loaded} onClick={exportResultsCsv}><FileSpreadsheet size={14} aria-hidden /> Excel (CSV)</button>
               <button type="button" className="secondary small" disabled={!loaded} onClick={exportResultsPdf}><Download size={14} aria-hidden /> Class PDF</button>
+              <button type="button" className="secondary small" disabled={!loaded || printable.length === 0} onClick={printAllCards}
+                title={printable.length === 0 ? 'No marks or reports yet' : `One page per child (${printable.length})`}><Download size={14} aria-hidden /> All report cards</button>
             </div>
           </div>
           <div className="table-wrap">

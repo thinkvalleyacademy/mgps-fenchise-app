@@ -25,9 +25,29 @@ export function reportCardFileName(card: ReportCard): string {
   return `${slug(card.studentName)}_${slug(card.examName)}.pdf`;
 }
 
+const BOTTOM = 270; // lowest line of body text, leaving room for the page edge
+const LINE = 5.5;
+
 /** Builds the PDF; `save` downloads it (tests and callers that only need the document pass false). */
 export function reportCardPdf(card: ReportCard, save = true): jsPDF {
   const doc = new jsPDF();
+  drawCard(doc, card);
+  if (save) doc.save(reportCardFileName(card));
+  return doc;
+}
+
+/** Every card in one file, each child starting on a new page: for printing a whole class at once. */
+export function reportCardsPdf(cards: ReportCard[], fileName: string, save = true): jsPDF {
+  const doc = new jsPDF();
+  cards.forEach((card, i) => {
+    if (i > 0) doc.addPage();
+    drawCard(doc, card);
+  });
+  if (save) doc.save(fileName);
+  return doc;
+}
+
+function drawCard(doc: jsPDF, card: ReportCard) {
   const accent = printAccentRgb();
   let y = 20;
   doc.setFontSize(16);
@@ -69,6 +89,7 @@ export function reportCardPdf(card: ReportCard, save = true): jsPDF {
   }
 
   if (card.ratings && card.ratings.length > 0) {
+    if (y > BOTTOM - 30) { doc.addPage(); y = 20; }
     doc.setFontSize(12);
     doc.text('Skill areas', 20, y);
     autoTable(doc, {
@@ -80,19 +101,24 @@ export function reportCardPdf(card: ReportCard, save = true): jsPDF {
   }
 
   if (card.remarks) {
+    if (y > BOTTOM - 20) { doc.addPage(); y = 20; }
     doc.setFontSize(12);
     doc.text("Teacher's remarks", 20, y); y += 7;
     doc.setFontSize(11);
-    const lines = doc.splitTextToSize(card.remarks, 170);
-    doc.text(lines, 20, y);
-    y += lines.length * 6 + 6;
+    // Long remarks carry on to the next page rather than running off this one.
+    const lines: string[] = doc.splitTextToSize(card.remarks, 170);
+    for (const line of lines) {
+      if (y > BOTTOM) { doc.addPage(); y = 20; }
+      doc.text(line, 20, y);
+      y += LINE;
+    }
+    y += 6;
   }
 
-  y = Math.min(Math.max(y + 20, 250), 285);
+  // Signatures sit at the foot of the last page, never on top of the report.
+  if (y + 20 > 285) { doc.addPage(); y = 40; } else y = Math.max(y + 20, 250);
   doc.setFontSize(11);
   doc.text('Class teacher', 30, y);
   doc.text('Principal', 105, y, { align: 'center' });
   doc.text('Parent', 175, y, { align: 'right' });
-  if (save) doc.save(reportCardFileName(card));
-  return doc;
 }
