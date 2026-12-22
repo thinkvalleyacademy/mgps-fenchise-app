@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Megaphone, Plus } from 'lucide-react';
 import { useRouteRest, useRouteTab } from '../routes';
 import {
@@ -37,6 +37,16 @@ export default function CommunicationModule({ schoolId, canPost, canRunAlerts = 
   const openQueryId = tab === 'queries' ? rest[1] : undefined;
   const openHelpId = tab === 'head-office' && rest[1] === 'help' ? rest[2] : undefined;
   const [hoWaiting, setHoWaiting] = useState(0);
+  // On phones the tab row scrolls sideways: keep the open tab in sight (a link can open the last one).
+  const tabRow = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = tabRow.current;
+    const active = row?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!row || !active) return;
+    const r = row.getBoundingClientRect(), t = active.getBoundingClientRect();
+    if (t.right > r.right) row.scrollLeft += t.right - r.right + 8;
+    else if (t.left < r.left) row.scrollLeft -= r.left - t.left + 8;
+  }, [tab]);
 
   const [inbox, setInbox] = useState<InboxNotification[]>([]);
   const [queryCounts, setQueryCounts] = useState<{ open: number; unread: number }>({ open: 0, unread: 0 });
@@ -128,7 +138,7 @@ export default function CommunicationModule({ schoolId, canPost, canRunAlerts = 
 
       {alertSummary && <p className="muted" style={{ marginBottom: 12 }}>{alertSummary}</p>}
 
-      <div className="tabs comm-tabs" role="tablist" style={{ marginBottom: 16 }}>
+      <div className="tabs comm-tabs" role="tablist" style={{ marginBottom: 16 }} ref={tabRow}>
         {tabs.map((t) => (
           <button key={t} type="button" role="tab" aria-selected={tab === t} className={`tab ${tab === t ? 'active' : ''}`} onClick={() => { setTab(t); }}>
             {label[t]}{badge[t] > 0 && <span className="tab-count" aria-label={`${badge[t]} new`}>{badge[t]}</span>}

@@ -1257,7 +1257,7 @@ kbd { font: inherit; font-size: 0.78em; padding: 1px 5px; border: 1px solid var(
   .query-row { flex-direction: column; gap: 8px; }
   .query-side { justify-items: start; text-align: left; grid-auto-flow: column; justify-content: start; align-items: center; gap: 8px; }
   .comm-tabs { display: flex; width: 100%; }
-  .comm-tabs button { flex: 1 1 auto; padding: 7px 8px; }
+  .comm-tabs button { flex: 1; padding: 7px 8px; }
   .compose .form-row-2 { grid-template-columns: 1fr; }
   .bubble { max-width: 92%; }
 }
