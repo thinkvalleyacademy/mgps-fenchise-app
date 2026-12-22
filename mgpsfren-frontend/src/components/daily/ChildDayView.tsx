@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Thermometer, Pill, Moon, Utensils, Camera, BookOpen, DoorOpen, ShieldAlert } from 'lucide-react';
-import { dailyApi, openPrivateFile, type ChildDay, type HomeworkItem } from '../../api';
+import { dailyApi, openPrivateFile, timetableApi, type ChildDay, type HomeworkItem } from '../../api';
+import { hmRange, todayDow } from '../timetable/WeekGrid';
 import { ErrorState, SkeletonRows } from '../ui/States';
 import { MEAL_LABEL, MOOD_OF, PhotoViewer, PrivateImage, clock, dayLabel, hhmm, isoToday, shiftDay, shortDate } from './shared';
 
@@ -153,6 +154,33 @@ export function ChildHomework({ studentId }: { studentId: string }) {
           </div>
         );
       })}
+    </section>
+  );
+}
+
+/** Today's periods for one child, from the class timetable (#86). Hidden when there are none. */
+export function ChildTodayPeriods({ studentId }: { studentId: string }) {
+  const [periods, setPeriods] = useState<{ time: string; what: string; teacher?: string }[] | null>(null);
+  useEffect(() => {
+    let live = true;
+    Promise.all([timetableApi.mine(), dailyApi.day(studentId, isoToday()).catch(() => null)]).then(([m, day]) => {
+      if (!live) return;
+      if (day?.closed) { setPeriods([]); return; }
+      const g = m.children.find((c) => c.studentId === studentId)?.grid;
+      const dow = todayDow();
+      if (!g || !g.days.includes(dow)) { setPeriods([]); return; }
+      const slots = new Map(g.slots.map((s) => [s.id, s]));
+      setPeriods(g.lessons.filter((l) => l.day === dow && slots.get(l.slotId))
+        .sort((a, b) => slots.get(a.slotId)!.position - slots.get(b.slotId)!.position)
+        .map((l) => { const s = slots.get(l.slotId)!; return { time: hmRange(s.start, s.end), what: l.subjectName || l.activity, teacher: l.substitution?.substituteName ?? l.teacherName }; }));
+    }).catch(() => live && setPeriods([]));
+    return () => { live = false; };
+  }, [studentId]);
+  if (!periods || periods.length === 0) return null;
+  return (
+    <section className="card today-periods" aria-label="Today's timetable">
+      <h3 style={{ margin: 0 }}>Today’s timetable</h3>
+      <ol>{periods.map((p, i) => <li key={i}><span className="nowrap muted">{p.time}</span><strong>{p.what}</strong>{p.teacher ? <span className="muted small">{p.teacher}</span> : null}</li>)}</ol>
     </section>
   );
 }

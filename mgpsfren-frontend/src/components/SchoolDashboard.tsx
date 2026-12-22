@@ -1,6 +1,7 @@
 import MaskedPhone from './ui/MaskedPhone';
 import { ErrorState, SkeletonRows } from './ui/States';
 import { useEffect, useState } from 'react';
+import { navigate, pathFor } from '../routes';
 import { GraduationCap, BriefcaseBusiness, CalendarCheck, Wallet, UserPlus, HandCoins, Megaphone, BarChart3 } from 'lucide-react';
 import { fetchAttendanceReport, fetchFeeReport, type AttendanceReport, type FeeReport } from '../api';
 import type { TenantSchoolOverview } from '../types';
@@ -53,9 +54,9 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, banner, chil
     <div className="layout">
       {banner}
       <div className="quick-actions">
-        <button type="button" className="primary small" onClick={() => onOpen('Fees')}><HandCoins size={16} aria-hidden />Collect fee</button>
-        <button type="button" className="secondary small" onClick={() => onOpen('Student Management')}><UserPlus size={16} aria-hidden />New admission</button>
-        <button type="button" className="secondary small" onClick={() => onOpen('Communication')}><Megaphone size={16} aria-hidden />Post a notice</button>
+        <button type="button" className="primary small" onClick={() => navigate(pathFor('Fees', 'collect'))}><HandCoins size={16} aria-hidden />Collect fee</button>
+        <button type="button" className="secondary small" onClick={() => navigate(pathFor('Student Management', 'new'))}><UserPlus size={16} aria-hidden />New admission</button>
+        <button type="button" className="secondary small" onClick={() => navigate(pathFor('Communication', 'board', 'new'))}><Megaphone size={16} aria-hidden />Post a notice</button>
         <button type="button" className="secondary small" onClick={() => onOpen('Reports')}><BarChart3 size={16} aria-hidden />Reports</button>
       </div>
 
@@ -128,7 +129,7 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, banner, chil
           )}
         </ChartCard>
 
-        <ChartCard className="span-6" title="Highest fee dues" subtitle="Students with the most outstanding"
+        <ChartCard className="span-6" title="Highest fee dues" subtitle="Children with the most still due"
           actions={<button type="button" className="link-button" onClick={() => onOpen('Reports')}>All dues</button>}>
           {feesLoading ? <SkeletonRows rows={5} /> : fees.error ? <ErrorState message={fees.error} onRetry={retry} /> : topDues.length === 0 ? <p className="muted" style={{ margin: 0 }}>{f?.individualsHidden ? 'Children’s individual dues are shown to the school’s own office only.' : 'No outstanding fees.'}</p> : (
             <div className="list-rows">
@@ -138,7 +139,10 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, banner, chil
                     <div>{d.studentName}</div>
                     <div className="sub">{d.className}{d.parentPhone && <> · <MaskedPhone studentId={d.studentId} phone={d.parentPhone} /></>}</div>
                   </div>
-                  <span className="amount" title={`Paid ${inr(d.paid)} of ${inr(d.totalDue)}`}>{inr(d.outstanding)}</span>
+                  <span className="row-end">
+                    <span className="amount" title={`Paid ${inr(d.paid)} of ${inr(d.totalDue)}`}>{inr(d.outstanding)}</span>
+                    <button type="button" className="secondary small" onClick={() => navigate(pathFor('Fees', 'collect'))} aria-label={`Collect fee from ${d.studentName}`}>Collect</button>
+                  </span>
                 </div>
               ))}
             </div>
@@ -155,8 +159,11 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, banner, chil
                     <div>{s.studentName}</div>
                     <div className="sub">{s.className}{s.parentPhone && <> · <MaskedPhone studentId={s.studentId} phone={s.parentPhone} /></>}</div>
                   </div>
+                  <span className="row-end">
                   <span className="amount" style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}>
                     <StatusIcon status={attendanceStatus(s.attendancePercent)} size={14} />{s.attendancePercent}%
+                  </span>
+                  <button type="button" className="secondary small" onClick={() => navigate(pathFor('Student Management', s.studentId))} aria-label={`Open ${s.studentName}’s record`}>Open</button>
                   </span>
                 </div>
               ))}

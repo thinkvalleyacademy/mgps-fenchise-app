@@ -16,7 +16,7 @@ import { initials } from './AppNav';
 import { ErrorState, SkeletonRows } from './ui/States';
 import InboxPrompt from './ui/InboxPrompt';
 import { reportCardFileName, reportCardPdf, type ReportCard } from './reportCard';
-import { ChildHomework, ChildToday } from './daily/ChildDayView';
+import { ChildHomework, ChildToday, ChildTodayPeriods } from './daily/ChildDayView';
 import ParentFees from './fees/ParentFees';
 import { ParentLeaveCard } from './attendance/LeaveRequests';
 
@@ -138,6 +138,8 @@ export default function ParentPortalModule({ schoolName }: { schoolName?: string
     paid: t.paid + Number(f.amountPaid ?? 0),
     balance: t.balance + Number(f.outstandingBalance ?? 0)
   }), { due: 0, paid: 0, balance: 0 });
+  // The oldest unpaid due date, so the card says since when money is owed (#86).
+  const dueSince = (fees ?? []).filter((f) => Number(f.outstandingBalance ?? 0) > 0 && f.dueDate).map((f) => String(f.dueDate)).sort()[0];
   const latest = (progress ?? []).find((p) => p.marksObtained != null && p.maxMarks) ?? (progress ?? [])[0];
   const marked = attendance ? attendance.presentDays + attendance.absentDays + attendance.leaveDays + (attendance.lateDays ?? 0) + (attendance.halfDays ?? 0) : 0;
   const attended = attendance ? attendance.presentDays + (attendance.lateDays ?? 0) + (attendance.halfDays ?? 0) : 0;
@@ -175,7 +177,7 @@ export default function ParentPortalModule({ schoolName }: { schoolName?: string
         </Kpi>
         <Kpi label="Fees" icon={<Wallet size={18} />} loading={fees === null && !feesFailed}
           value={feesFailed ? '—' : fees === null ? '' : feeTotals.balance > 0 ? <span className="amount-due">{inr(feeTotals.balance)}</span> : <span className="amount-ok">Paid up</span>}
-          sub={feesFailed ? 'Could not load' : fees === null ? '' : feeTotals.balance > 0 ? `still due · ${inr(feeTotals.paid)} paid` : `${inr(feeTotals.paid)} paid this session`}>
+          sub={feesFailed ? 'Could not load' : fees === null ? '' : feeTotals.balance > 0 ? (dueSince ? `due since ${new Date(`${dueSince}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })} · ${inr(feeTotals.paid)} paid` : `still due · ${inr(feeTotals.paid)} paid`) : `${inr(feeTotals.paid)} paid this session`}>
           {fees !== null && feeTotals.due > 0 && <Meter value={pct(feeTotals.paid, feeTotals.due)} status={feeTotals.balance > 0 ? undefined : 'good'} label="Fees paid" />}
         </Kpi>
         <Kpi label="Latest result" icon={<GraduationCap size={18} />} loading={progress === null && !progressFailed}
@@ -193,7 +195,7 @@ export default function ParentPortalModule({ schoolName }: { schoolName?: string
 
       {error && tab !== 'attendance' && !attendance && <p className="error" style={{ margin: 0 }}>{error}</p>}
 
-      {tab === 'today' && childId && <ChildToday key={childId} studentId={childId} />}
+      {tab === 'today' && childId && <div className="layout" style={{ gap: 12 }}><ChildTodayPeriods key={`p${childId}`} studentId={childId} /><ChildToday key={childId} studentId={childId} /></div>}
       {tab === 'homework' && childId && <ChildHomework key={childId} studentId={childId} />}
 
       {tab === 'attendance' && (

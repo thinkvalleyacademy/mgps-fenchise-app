@@ -1568,6 +1568,10 @@ function StudentManagementModule({ schoolId, school }: { schoolId: string; schoo
   const setProfileStudent = (s: any | null) => setRoute(s ? [s.studentId] : []);
   // null = closed, '' = new admission, an id = editing that child
   const [formFor, setFormFor] = useState<string | null>(null);
+  // /student-management/new opens the admission form straight away (the dashboard's "New admission").
+  useEffect(() => {
+    if (route[0] === 'new') { setFormFor(''); setRoute([], { replace: true }); }
+  }, [route[0]]); // eslint-disable-line react-hooks/exhaustive-deps
   const [importing, setImporting] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   // Parents' contact change requests waiting for the office.
