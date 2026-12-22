@@ -29,7 +29,8 @@ function readAsDataUrl(file: File): Promise<string> {
  * A PDF or picture with a way out. Phones and browsers without a PDF viewer get Open and Download
  * instead of a blank frame (#72), and a file that has gone missing says so.
  */
-export function DocPreview({ url, title, contentType, fileName }: { url: string; title: string; contentType?: string | null; fileName?: string | null }) {
+export function DocPreview({ url, title, contentType, fileName, open: startOpen = true }: { url: string; title: string; contentType?: string | null; fileName?: string | null; open?: boolean }) {
+  const [open, setOpen] = useState(startOpen);
   const isImage = (contentType ?? '').startsWith('image/');
   const [state, setState] = useState<'checking' | 'ok' | 'missing'>('checking');
   const inline = typeof navigator !== 'undefined' && (navigator as any).pdfViewerEnabled === true
@@ -75,6 +76,18 @@ export function DocPreview({ url, title, contentType, fileName }: { url: string;
     </div>
   );
   if (!inline || state === 'checking') return card;
+  if (!open) {
+    return (
+      <div className="doc-preview doc-preview-card">
+        <FileText size={22} aria-hidden />
+        <div><strong>{title}</strong><p className="muted small">PDF</p></div>
+        <div className="doc-preview-links">
+          <button type="button" className="secondary small" onClick={() => setOpen(true)}>Preview here</button>
+          {links}
+        </div>
+      </div>
+    );
+  }
   return (
     <object data={url} type="application/pdf" className="timetable-doc-pdf" aria-label={title}>
       {card}
@@ -210,7 +223,7 @@ export default function TimetableUploadsModule({ schoolId, canManage, embedded }
         </div>
       ) : (
         <div className="timetable-docs">
-          {docs.map((doc) => {
+          {docs.map((doc, i) => {
             const url = resolveLogoUrl(doc.fileUrl);
             return (
               <article key={doc.id} className="card timetable-doc">
@@ -229,7 +242,7 @@ export default function TimetableUploadsModule({ schoolId, canManage, embedded }
                     )}
                   </div>
                 </div>
-                <DocPreview url={url ?? doc.fileUrl} title={doc.title} contentType={doc.contentType} fileName={(doc as any).fileName} />
+                <DocPreview url={url ?? doc.fileUrl} title={doc.title} contentType={doc.contentType} fileName={(doc as any).fileName} open={i === 0} />
               </article>
             );
           })}
