@@ -45,6 +45,21 @@ public class SubscriptionPlan {
     @Column(nullable = false, columnDefinition = "BOOLEAN DEFAULT true")
     private Boolean isActive = true;
 
+    /** Default billing cycle for branches on this plan (#39): MONTHLY, QUARTERLY, HALF_YEARLY, YEARLY. */
+    @Column(name = "billing_cycle", length = 20)
+    private String billingCycle;
+
+    @Column(name = "trial_days")
+    private Integer trialDays;
+
+    /** GST % added on top of the price. */
+    @Column(name = "gst_rate", precision = 5, scale = 2)
+    private BigDecimal gstRate;
+
+    /** Included app modules, one per line. */
+    @Column(name = "modules", columnDefinition = "TEXT")
+    private String modules;
+
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -132,4 +147,13 @@ public class SubscriptionPlan {
                 features, isActive, createdAt, updatedAt);
         }
     }
+
+    public String getBillingCycle() { return billingCycle; }
+    public void setBillingCycle(String billingCycle) { this.billingCycle = billingCycle; }
+    public Integer getTrialDays() { return trialDays; }
+    public void setTrialDays(Integer trialDays) { this.trialDays = trialDays; }
+    public BigDecimal getGstRate() { return gstRate; }
+    public void setGstRate(BigDecimal gstRate) { this.gstRate = gstRate; }
+    public String getModules() { return modules; }
+    public void setModules(String modules) { this.modules = modules; }
 }

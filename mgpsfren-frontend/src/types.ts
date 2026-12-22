@@ -9,7 +9,15 @@ export interface SubscriptionPlan {
   maxUsers?: number;
   monthlyPrice?: string;
   isActive?: boolean;
+  billingCycle?: BillingCycle;
+  trialDays?: number;
+  gstRate?: string;
+  modules?: string[];
+  features?: string;
+  branchCount?: number;
 }
+
+export type BillingCycle = 'MONTHLY' | 'QUARTERLY' | 'HALF_YEARLY' | 'YEARLY';
 
 export interface SubscriptionPlanDraft {
   planName: string;
@@ -19,6 +27,11 @@ export interface SubscriptionPlanDraft {
   maxUsers?: number;
   monthlyPrice?: string;
   isActive?: boolean;
+  billingCycle?: BillingCycle;
+  trialDays?: number;
+  gstRate?: string;
+  modules?: string[];
+  features?: string;
 }
 
 export interface SchoolSummary {
@@ -221,3 +234,103 @@ export interface Enquiry {
 
 export type EnquiryStatus = 'NEW' | 'CONTACTED' | 'VISIT_SCHEDULED' | 'VISITED' | 'ADMITTED' | 'CLOSED';
 export type EnquirySource = 'WEBSITE' | 'WALK_IN' | 'PHONE' | 'WHATSAPP' | 'REFERRAL' | 'SOCIAL' | 'EVENT' | 'OTHER';
+
+// ------------------------------------------------------------------ Franchise billing (#39)
+
+export type SubscriptionDisplayStatus = 'TRIAL' | 'ACTIVE' | 'OVERDUE' | 'CANCELLED' | 'NOT_SET_UP';
+export type InvoiceStatus = 'DUE' | 'PARTIAL' | 'PAID' | 'VOID' | 'OVERDUE';
+
+export interface BranchBilling {
+  schoolId: string;
+  name: string;
+  code?: string;
+  city?: string;
+  branchStatus: SchoolStatus;
+  gstin?: string;
+  plan: { planId?: string; planName?: string; monthlyPrice?: number; gstRate?: number };
+  subscription: {
+    id?: string;
+    status?: 'TRIAL' | 'ACTIVE' | 'CANCELLED';
+    displayStatus: SubscriptionDisplayStatus;
+    cycle?: BillingCycle;
+    cycleLabel?: string;
+    trialEndsOn?: string;
+    currentPeriodStart?: string;
+    currentPeriodEnd?: string;
+    invoicedThrough?: string;
+    nextInvoiceOn?: string;
+    nextPeriodStart?: string;
+    nextAmount?: number;
+    notes?: string;
+  };
+  usage: { students?: number; staff?: number; users?: number; maxStudents?: number; maxStaff?: number; maxUsers?: number; overLimit?: boolean; unavailable?: boolean };
+  outstanding: number;
+  overdue: number;
+  daysOverdue: number;
+  reminderStage: number;
+  suggestHold: boolean;
+  invoices?: InvoiceSummary[];
+  payments?: BillingPayment[];
+  canManage?: boolean;
+}
+
+export interface BillingOverview {
+  today: string;
+  kpis: {
+    monthlyRecurring: number; outstanding: number; overdue: number; overdueBranches: number;
+    collectedThisMonth: number; trialsEndingSoon: number; renewalsNext30Days: number; overLimitBranches: number;
+  };
+  branches: BranchBilling[];
+  canManage: boolean;
+}
+
+export interface InvoiceSummary {
+  id: string;
+  number: string;
+  schoolId: string;
+  schoolName: string;
+  planName: string;
+  cycle: BillingCycle;
+  periodStart: string;
+  periodEnd: string;
+  issuedOn: string;
+  dueOn: string;
+  taxable: number;
+  total: number;
+  paid: number;
+  outstanding: number;
+  status: InvoiceStatus;
+  displayStatus: InvoiceStatus;
+  daysOverdue: number;
+  voidReason?: string;
+}
+
+export interface InvoiceDetail extends InvoiceSummary {
+  schoolGstin?: string;
+  schoolAddress?: string;
+  gstRate: number;
+  cgst: number;
+  sgst: number;
+  igst: number;
+  createdBy?: string;
+  seller: { name: string; gstin?: string; address?: string; sac?: string };
+  payments: BillingPayment[];
+}
+
+export interface BillingPayment {
+  id: string;
+  invoiceId: string;
+  invoiceNumber?: string;
+  amount: number;
+  paidOn: string;
+  method: 'UPI' | 'BANK' | 'CHEQUE' | 'CASH';
+  methodLabel: string;
+  reference?: string;
+  note?: string;
+  recordedBy?: string;
+}
+
+export interface PlanOptions {
+  modules: string[];
+  cycles: { value: BillingCycle; label: string; months: number }[];
+}

@@ -4,6 +4,11 @@ import type {
   SchoolFacets,
   SchoolPage,
   CodeCheck,
+  BillingOverview,
+  BranchBilling,
+  InvoiceSummary,
+  InvoiceDetail,
+  PlanOptions,
   SubscriptionPlan,
   SubscriptionPlanDraft,
   SuperAdminSetupPayload,
@@ -212,8 +217,12 @@ export async function checkSchoolCode(params: { code?: string; city?: string; na
   return request(`/schools/code-check?${qs.toString()}`);
 }
 
-export async function fetchSubscriptionPlans(): Promise<SubscriptionPlan[]> {
-  return request('/subscription-plans');
+export async function fetchSubscriptionPlans(all = false): Promise<SubscriptionPlan[]> {
+  return request(all ? '/subscription-plans?all=true' : '/subscription-plans');
+}
+
+export async function fetchPlanOptions(): Promise<PlanOptions> {
+  return request('/subscription-plans/modules');
 }
 
 export async function createSubscriptionPlan(payload: SubscriptionPlanDraft): Promise<SubscriptionPlan> {
@@ -1635,4 +1644,20 @@ export const ledgerApi = {
     request<UpiClaim>(`/fee-pay/children/${studentId}/upi-payments`, { method: 'POST', body: JSON.stringify(body) }),
   childQrPath: (studentId: string) => `/fee-pay/children/${studentId}/qr`,
   receipt: (receiptId: string) => request<ReceiptView>(`/fee-pay/receipts/${receiptId}`)
+};
+
+// ------------------------------------------------------------------ Franchise billing (#39)
+
+export const billingApi = {
+  overview: (): Promise<BillingOverview> => request('/billing/overview'),
+  branch: (schoolId: string): Promise<BranchBilling> => request(`/billing/branches/${schoolId}`),
+  invoices: (status?: string): Promise<InvoiceSummary[]> => request(`/billing/invoices${status ? `?status=${encodeURIComponent(status)}` : ''}`),
+  invoice: (id: string): Promise<InvoiceDetail> => request(`/billing/invoices/${id}`),
+  changeSubscription: (schoolId: string, body: { planId?: string; cycle?: string; status?: string; trialEndsOn?: string; notes?: string }): Promise<BranchBilling> =>
+    request(`/billing/branches/${schoolId}/subscription`, { method: 'PUT', body: JSON.stringify(body) }),
+  issueNext: (schoolId: string): Promise<InvoiceDetail> => request(`/billing/branches/${schoolId}/invoices`, { method: 'POST' }),
+  recordPayment: (invoiceId: string, body: { amount: number; paidOn: string; method: string; reference?: string; note?: string }): Promise<InvoiceDetail> =>
+    request(`/billing/invoices/${invoiceId}/payments`, { method: 'POST', body: JSON.stringify(body) }),
+  voidInvoice: (invoiceId: string, reason: string): Promise<InvoiceDetail> =>
+    request(`/billing/invoices/${invoiceId}/void`, { method: 'POST', body: JSON.stringify({ reason }) })
 };

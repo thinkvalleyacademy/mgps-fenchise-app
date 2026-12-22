@@ -15,6 +15,12 @@ public class SubscriptionPlanDTO {
     private Integer maxUsers;
     private String monthlyPrice;
     private Boolean isActive;
+    private String billingCycle;
+    private Integer trialDays;
+    private String gstRate;
+    private java.util.List<String> modules;
+    private String features;
+    private Long branchCount;
 
     public SubscriptionPlanDTO() {
     }
@@ -75,5 +81,39 @@ public class SubscriptionPlanDTO {
         public SubscriptionPlanDTO build() {
             return new SubscriptionPlanDTO(planId, planName, description, maxStudents, maxStaff, maxUsers, monthlyPrice, isActive);
         }
+    }
+
+    public String getBillingCycle() { return billingCycle; }
+    public void setBillingCycle(String v) { this.billingCycle = v; }
+    public Integer getTrialDays() { return trialDays; }
+    public void setTrialDays(Integer v) { this.trialDays = v; }
+    public String getGstRate() { return gstRate; }
+    public void setGstRate(String v) { this.gstRate = v; }
+    public java.util.List<String> getModules() { return modules; }
+    public void setModules(java.util.List<String> v) { this.modules = v; }
+    public String getFeatures() { return features; }
+    public void setFeatures(String v) { this.features = v; }
+    public Long getBranchCount() { return branchCount; }
+    public void setBranchCount(Long v) { this.branchCount = v; }
+
+    /** One mapping for every place a plan is shown (#39). */
+    public static SubscriptionPlanDTO from(com.mgps.school.entity.SubscriptionPlan plan) {
+        SubscriptionPlanDTO d = builder()
+            .planId(plan.getId())
+            .planName(plan.getPlanName())
+            .description(plan.getDescription())
+            .maxStudents(plan.getMaxStudents())
+            .maxStaff(plan.getMaxStaff())
+            .maxUsers(plan.getMaxUsers())
+            .monthlyPrice(plan.getMonthlyPrice() != null ? plan.getMonthlyPrice().toPlainString() : null)
+            .isActive(plan.getIsActive())
+            .build();
+        d.setBillingCycle(plan.getBillingCycle() == null ? "MONTHLY" : plan.getBillingCycle());
+        d.setTrialDays(plan.getTrialDays() == null ? 0 : plan.getTrialDays());
+        d.setGstRate((plan.getGstRate() == null ? com.mgps.billing.BillingRules.DEFAULT_GST : plan.getGstRate()).stripTrailingZeros().toPlainString());
+        d.setModules(plan.getModules() == null || plan.getModules().isBlank() ? java.util.List.of()
+            : java.util.Arrays.stream(plan.getModules().split("\\n")).map(String::trim).filter(x -> !x.isEmpty()).toList());
+        d.setFeatures(plan.getFeatures());
+        return d;
     }
 }
