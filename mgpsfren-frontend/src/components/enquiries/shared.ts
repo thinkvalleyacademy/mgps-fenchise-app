@@ -36,6 +36,13 @@ export const hoursLabel = (h?: number | null) => (h == null ? '—' : h < 1 ? `$
 export const phoneLabel = (m: string) => (/^\d{10}$/.test(m) ? `${m.slice(0, 5)} ${m.slice(5)}` : m);
 export const whatsappLink = (m: string) => `https://wa.me/91${m.replace(/\D/g, '').slice(-10)}`;
 
+/** "Mother's Goose Play School - Sonbhadra" → "Sonbhadra". */
+export function shortBranch(name?: string | null): string {
+  if (!name) return '';
+  const tail = name.split(/\s[-–]\s/).pop()?.trim();
+  return tail || name;
+}
+
 /** Splits "Aarav Kumar Singh" into first and last for the admission form. */
 export function splitName(name?: string | null): { firstName: string; lastName: string } {
   const parts = (name ?? '').trim().split(/\s+/).filter(Boolean);

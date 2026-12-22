@@ -1529,9 +1529,11 @@ details > summary { cursor: pointer; font-weight: 600; margin-bottom: 6px; }
 .warn-inline { color: var(--warning-text); font-size: 0.82rem; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
 .error-inline { display: inline-flex; align-items: center; gap: 4px; }
 .enq-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.enq-toolbar select { padding: 8px 10px; }
+.enq-module, .enq-module > * { min-width: 0; }
+.enq-module .table-wrap { overflow-x: auto; }
+.enq-toolbar select { padding: 8px 10px; width: auto; flex: 0 1 180px; }
 .enq-toolbar .primary { margin-left: auto; }
-.enq-search { display: flex; align-items: center; gap: 6px; flex: 1 1 220px; min-width: 0; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 0 10px; background: var(--surface); color: var(--muted); }
+.enq-search { display: flex; width: auto; margin: 0; align-items: center; gap: 6px; flex: 1 1 220px; min-width: 0; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 0 10px; background: var(--surface); color: var(--muted); }
 .enq-search input { border: 0; outline: 0; padding: 8px 0; flex: 1; min-width: 0; background: transparent; }
 .enq-filters { margin: 14px 0 6px; }
 .enq-table tr.clickable { cursor: pointer; }

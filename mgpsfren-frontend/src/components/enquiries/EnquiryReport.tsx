@@ -3,7 +3,7 @@ import { Inbox, UserCheck, Timer, AlarmClock } from 'lucide-react';
 import { enquiryApi, type EnquiryReport as Report } from '../../api';
 import { Kpi } from '../ui/charts';
 import { ErrorState, SkeletonRows } from '../ui/States';
-import { SOURCE, STAGE, STAGE_ORDER, addDays, hoursLabel, isoToday } from './shared';
+import { SOURCE, STAGE, STAGE_ORDER, addDays, hoursLabel, isoToday, shortBranch } from './shared';
 
 const RANGES: [string, number][] = [['30 days', 29], ['90 days', 89], ['Year', 364]];
 const pct = (v?: number | null) => (v == null ? '—' : `${v}%`);
@@ -60,7 +60,7 @@ export default function EnquiryReport({ headOffice }: { headOffice: boolean }) {
                   <tbody>
                     {r.branches.map((b) => (
                       <tr key={b.schoolId ?? 'none'}>
-                        <td><strong>{b.branchName}</strong></td>
+                        <td className="nowrap"><strong>{shortBranch(b.branchName)}</strong></td>
                         <td className="num">{b.total}</td>
                         {STAGE_ORDER.map((s) => <td key={s} className="num">{b.byStage[s] || <span className="muted">0</span>}</td>)}
                         <td className="num"><strong>{pct(b.conversionPct)}</strong></td>

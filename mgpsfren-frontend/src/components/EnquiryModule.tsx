@@ -7,7 +7,7 @@ import { ErrorState, SkeletonRows } from './ui/States';
 import AddEnquiryDialog from './enquiries/AddEnquiryDialog';
 import EnquiryDrawer from './enquiries/EnquiryDrawer';
 import EnquiryReport from './enquiries/EnquiryReport';
-import { SOURCE, SOURCE_ORDER, STAGE, STAGE_ORDER, ageLabel, dayLabel, isOpen, phoneLabel, stageOf } from './enquiries/shared';
+import { SOURCE, SOURCE_ORDER, STAGE, STAGE_ORDER, ageLabel, dayLabel, isOpen, phoneLabel, shortBranch, stageOf } from './enquiries/shared';
 
 type Tab = 'pipeline' | 'report';
 type Filter = 'OPEN' | 'DUE' | 'LATE' | 'ALL' | (typeof STAGE_ORDER)[number];
@@ -55,7 +55,7 @@ export default function EnquiryModule() {
   if (error && !list) return <ErrorState message={error} onRetry={() => setAttempt((n) => n + 1)} />;
 
   return (
-    <div className="layout">
+    <div className="layout enq-module">
       <div className="tabs" role="tablist" style={{ alignSelf: 'flex-start', justifySelf: 'start' }}>
         <button type="button" role="tab" aria-selected={tab === 'pipeline'} className={tab === 'pipeline' ? 'active' : ''} onClick={() => setTab('pipeline')}>Enquiries</button>
         <button type="button" role="tab" aria-selected={tab === 'report'} className={tab === 'report' ? 'active' : ''} onClick={() => setTab('report')}>Report</button>
@@ -71,7 +71,7 @@ export default function EnquiryModule() {
               <select value={branch} onChange={(e) => setBranch(e.target.value)} aria-label="Branch">
                 <option value="">All branches</option>
                 <option value="none">Not routed yet</option>
-                {meta.access.branches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
+                {meta.access.branches.map((b) => <option key={b.id} value={b.id}>{shortBranch(b.name)}</option>)}
               </select>
             )}
             <select value={cls} onChange={(e) => setCls(e.target.value)} aria-label="Class">
@@ -121,7 +121,7 @@ export default function EnquiryModule() {
                           </div>
                         </td>
                         <td className="nowrap">{phoneLabel(e.mobileNumber)}</td>
-                        {ho && <td>{e.branchName ?? <span className="badge warning">Not routed</span>}</td>}
+                        {ho && <td>{e.branchName ? shortBranch(e.branchName) : <span className="badge warning">Not routed</span>}</td>}
                         <td><span className={`status-pill ${STAGE[st].pill}`}>{STAGE[st].label}</span></td>
                         <td>
                           {e.firstResponseOverdue ? <span className="error-inline"><AlarmClock size={13} aria-hidden /> Call back · waiting {ageLabel(e.ageDays)}</span>

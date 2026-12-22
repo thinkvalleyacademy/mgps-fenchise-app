@@ -5,7 +5,7 @@ import type { EnquirySource, EnquiryStatus } from '../../types';
 import Dialog from '../ui/Dialog';
 import { ErrorState, SkeletonRows } from '../ui/States';
 import StudentForm from '../students/StudentForm';
-import { SOURCE, SOURCE_ORDER, STAGE, STAGE_ORDER, addDays, ageLabel, dateTime, dayLabel, isoToday, phoneLabel, splitName, stageOf, whatsappLink } from './shared';
+import { SOURCE, SOURCE_ORDER, STAGE, shortBranch, addDays, ageLabel, dateTime, dayLabel, isoToday, phoneLabel, splitName, stageOf, whatsappLink } from './shared';
 
 const WORK_STAGES: EnquiryStatus[] = ['NEW', 'CONTACTED', 'VISIT_SCHEDULED', 'VISITED'];
 
@@ -74,7 +74,7 @@ export default function EnquiryDrawer({ id, meta, onClose, onChanged, onOpen }: 
   return (
     <>
     {!admitting && <Dialog variant="drawer" size="md" title={e.fullName}
-      subtitle={`${dayLabel(e.createdAt)} · ${SOURCE[(e.source ?? 'WEBSITE') as EnquirySource]}${e.branchName ? ` · ${e.branchName}` : ' · not routed yet'}`}
+      subtitle={`${dayLabel(e.createdAt)} · ${SOURCE[(e.source ?? 'WEBSITE') as EnquirySource]}${e.branchName ? ` · ${shortBranch(e.branchName)}` : ' · not routed yet'}`}
       onClose={onClose}
       footer={canAdmit ? (
         <button type="button" className="primary" onClick={startAdmission}><UserPlus size={16} aria-hidden /> Admit {e.childName ? splitName(e.childName).firstName : 'the child'}</button>
@@ -194,7 +194,7 @@ export default function EnquiryDrawer({ id, meta, onClose, onChanged, onOpen }: 
             <div className="list-rows">
               {d.repeats.map((r) => (
                 <div key={r.id}>
-                  <span>{dayLabel(r.createdAt)} · {r.fullName}{r.branchName ? ` · ${r.branchName}` : ''}</span>
+                  <span>{dayLabel(r.createdAt)} · {r.fullName}{r.branchName ? ` · ${shortBranch(r.branchName)}` : ''}</span>
                   <button type="button" className="link-button small" onClick={() => onOpen(r.id)}>{STAGE[stageOf(r)].label}</button>
                 </div>
               ))}

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { enquiryApi, type EnquiryAccess } from '../../api';
 import type { Enquiry, EnquirySource } from '../../types';
 import Dialog from '../ui/Dialog';
-import { SOURCE, SOURCE_ORDER, STAGE, addDays, dayLabel, isoToday, stageOf } from './shared';
+import { SOURCE, SOURCE_ORDER, STAGE, addDays, dayLabel, isoToday, shortBranch, stageOf } from './shared';
 
 /** A walk-in, phone call or WhatsApp message, entered by the office. Warns when the number has asked before. */
 export default function AddEnquiryDialog({ meta, onClose, onAdded, onOpenExisting }: {
@@ -52,7 +52,7 @@ export default function AddEnquiryDialog({ meta, onClose, onAdded, onOpenExistin
             <strong>This number has asked before.</strong>
             {same.slice(0, 3).map((x) => (
               <div key={x.id} className="enq-same">
-                {dayLabel(x.createdAt)} · {x.fullName}{x.branchName ? ` · ${x.branchName}` : ''} · {STAGE[stageOf(x)].label}
+                {dayLabel(x.createdAt)} · {x.fullName}{x.branchName ? ` · ${shortBranch(x.branchName)}` : ''} · {STAGE[stageOf(x)].label}
                 <button type="button" className="link-button small" onClick={() => onOpenExisting(x.id)}>Open it</button>
               </div>
             ))}
