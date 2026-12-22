@@ -170,7 +170,8 @@ public class TenantIdentifierImpl implements TenantIdentifier {
             || path.equals("/schools")
             || path.startsWith("/schools/")
             || path.equals("/subscription-plans")
-            || path.startsWith("/subscription-plans/");
+            || path.startsWith("/subscription-plans/")
+            || path.startsWith("/billing/");
     }
 
     private boolean isAnonymousTenantEndpoint(String path) {

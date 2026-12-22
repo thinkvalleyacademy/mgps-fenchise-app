@@ -70,6 +70,9 @@ public class SchoolService {
     private SchoolProfileService profileService;
 
     @Autowired(required = false)
+    private org.springframework.beans.factory.ObjectProvider<com.mgps.billing.BillingService> billingService;
+
+    @Autowired(required = false)
     private SchoolAccessGate accessGate;
 
     @Autowired(required = false)
@@ -193,6 +196,9 @@ public class SchoolService {
                 log.error("Could not open the first session for school {}", savedSchool.getId(), e);
             }
         }
+
+        // Franchise billing (#39): start the trial or the first invoice.
+        if (billingService != null) billingService.ifAvailable(b -> b.onBranchCreated(savedSchool.getId()));
 
         // Return response DTO
         return SchoolCreatedDTO.builder()
@@ -467,16 +473,7 @@ public class SchoolService {
      * Map SubscriptionPlan to SubscriptionPlanDTO
      */
     private SubscriptionPlanDTO mapPlanToDTO(SubscriptionPlan plan) {
-        return SubscriptionPlanDTO.builder()
-            .planId(plan.getId())
-            .planName(plan.getPlanName())
-            .description(plan.getDescription())
-            .maxStudents(plan.getMaxStudents())
-            .maxStaff(plan.getMaxStaff())
-            .maxUsers(plan.getMaxUsers())
-            .monthlyPrice(plan.getMonthlyPrice() != null ? plan.getMonthlyPrice().toPlainString() : null)
-            .isActive(plan.getIsActive())
-            .build();
+        return SubscriptionPlanDTO.from(plan);
     }
     
     /**

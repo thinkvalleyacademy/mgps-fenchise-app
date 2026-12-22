@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useState, createContext, useContext } 
 import { moduleFromPath, navigate, pathFor, segments, usePath, useRouteRest, useRouteTab } from './routes';
 import CreateSchoolForm from './components/CreateSchoolForm';
 import SchoolRegistry, { StatusDialog } from './components/schools/SchoolRegistry';
+import BillingModule from './components/billing/BillingModule';
+import BranchBillingPanel from './components/billing/BranchBillingPanel';
 import LoginModule from './components/LoginModule';
 import SetPasswordPage from './components/SetPasswordPage';
 import { ChangePasswordDialog, PasswordLinkDialog } from './components/PasswordDialogs';
@@ -160,7 +162,7 @@ const moduleDefinitions: Record<string, { description: string }> = {
     description: 'Manage users, roles, and access permissions within your tenant.'
   },
   'Subscription Management': {
-    description: 'Review and manage subscription plans and billing status.'
+    description: 'Plans, invoices and payments for each branch.'
   },
   'Audit Logs': {
     description: 'Track system activity and user actions across the franchise.'
@@ -830,28 +832,7 @@ export default function App() {
                 )}
 
                 {detailTab === 'subscription' && (
-                  <div className="detail-grid">
-                    <div className="detail-item">
-                      <label>Plan</label>
-                      <p><strong>{tenantOverview?.school.subscriptionPlanName ?? 'No plan assigned'}</strong></p>
-                    </div>
-                    <div className="detail-item">
-                      <label>Monthly price</label>
-                      <p>{tenantOverview?.school.monthlyPrice ?? 0}</p>
-                    </div>
-                    <div className="detail-item">
-                      <label>Student limit</label>
-                      <p>{tenantOverview?.school.maxStudents ?? 0}</p>
-                    </div>
-                    <div className="detail-item">
-                      <label>Staff limit</label>
-                      <p>{tenantOverview?.school.maxStaff ?? 0}</p>
-                    </div>
-                    <div className="detail-item">
-                      <label>User limit</label>
-                      <p>{tenantOverview?.school.maxUsers ?? 0}</p>
-                    </div>
-                  </div>
+                  <BranchBillingPanel schoolId={selectedSchool.schoolId} />
                 )}
 
                 {detailTab === 'activity' && (
@@ -943,91 +924,11 @@ export default function App() {
             <div className="module-header">
               <div>
                 <p className="section-label">Subscription Management</p>
-                <h2>Plan assignment and billing</h2>
-              </div>
-              <div style={{ display: 'flex', gap: 8 }}>
-                {canChangeHeadOffice && <button type="button" className="primary small" onClick={() => {
-                  setEditingPlanId(null);
-                  setPlanForm({ planName: '', description: '', maxStudents: 500, maxStaff: 50, maxUsers: 100, monthlyPrice: '4999', isActive: true });
-                  setShowPlanForm((current) => !current || editingPlanId !== null);
-                }}>{showPlanForm && !editingPlanId ? 'Hide form' : 'Create Plan'}</button>}
-                <span className="badge">Subscriptions</span>
+                <h2>Billing</h2>
               </div>
             </div>
-
-            {showPlanForm && (
-              <form onSubmit={handleCreatePlan} style={{ display: 'grid', gap: 12, marginBottom: 20, padding: 16, borderRadius: 12, background: 'var(--surface-2)' }}>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
-                  <label style={{ display: 'grid', gap: 6 }}>
-                    <span>Plan name</span>
-                    <input value={planForm.planName} onChange={(e) => setPlanForm((cur) => ({ ...cur, planName: e.target.value }))} placeholder="FREE / BASIC" required />
-                  </label>
-                  <label style={{ display: 'grid', gap: 6 }}>
-                    <span>Monthly price</span>
-                    <input type="number" value={planForm.monthlyPrice ?? ''} onChange={(e) => setPlanForm((cur) => ({ ...cur, monthlyPrice: e.target.value }))} placeholder="4999" required />
-                  </label>
-                  <label style={{ display: 'grid', gap: 6 }}>
-                    <span>Max students</span>
-                    <input type="number" value={planForm.maxStudents ?? ''} onChange={(e) => setPlanForm((cur) => ({ ...cur, maxStudents: Number(e.target.value) }))} />
-                  </label>
-                  <label style={{ display: 'grid', gap: 6 }}>
-                    <span>Max staff</span>
-                    <input type="number" value={planForm.maxStaff ?? ''} onChange={(e) => setPlanForm((cur) => ({ ...cur, maxStaff: Number(e.target.value) }))} />
-                  </label>
-                  <label style={{ display: 'grid', gap: 6 }}>
-                    <span>Max users</span>
-                    <input type="number" value={planForm.maxUsers ?? ''} onChange={(e) => setPlanForm((cur) => ({ ...cur, maxUsers: Number(e.target.value) }))} />
-                  </label>
-                </div>
-                <label style={{ display: 'grid', gap: 6 }}>
-                  <span>Description</span>
-                  <textarea value={planForm.description ?? ''} onChange={(e) => setPlanForm((cur) => ({ ...cur, description: e.target.value }))} rows={3} placeholder="Describe the plan" />
-                </label>
-                <div style={{ display: 'flex', gap: 8 }}>
-                  <button type="submit" className="primary small" disabled={isSubmitting}>{isSubmitting ? 'Saving...' : editingPlanId ? 'Update plan' : 'Save plan'}</button>
-                  <button type="button" className="secondary small" onClick={() => { setShowPlanForm(false); setEditingPlanId(null); }}>Cancel</button>
-                </div>
-              </form>
-            )}
-
-            <div className="module-card-grid">
-              {plans.map((plan) => (
-                <article key={plan.planId} className="module-card">
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12 }}>
-                    <h4>{plan.planName}</h4>
-                    <span className="badge">{plan.planId.toUpperCase()}</span>
-                  </div>
-                  <p>{plan.description}</p>
-                  <div style={{ margin: '16px 0', borderTop: '1px solid var(--border)', paddingTop: 12 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                      <span>Students</span>
-                      <strong>{plan.maxStudents?.toLocaleString()}</strong>
-                    </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                      <span>Staff</span>
-                      <strong>{plan.maxStaff?.toLocaleString()}</strong>
-                    </div>
-                  </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <strong style={{ fontSize: '1.4rem', color: 'var(--gold)' }}>{plan.monthlyPrice}</strong>
-                    {canChangeHeadOffice && <button className="secondary small" type="button" onClick={() => {
-                      setEditingPlanId(plan.planId);
-                      setPlanForm({
-                        planName: plan.planName,
-                        description: plan.description ?? '',
-                        maxStudents: plan.maxStudents,
-                        maxStaff: plan.maxStaff,
-                        maxUsers: (plan as any).maxUsers,
-                        monthlyPrice: plan.monthlyPrice != null ? String(plan.monthlyPrice) : '',
-                        isActive: (plan as any).isActive ?? true
-                      });
-                      setShowPlanForm(true);
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}>Edit</button>}
-                  </div>
-                </article>
-              ))}
-            </div>
+            <BillingModule canEditPlans={canChangeHeadOffice}
+              onPlansChanged={() => fetchSubscriptionPlans().then((items) => setPlans(items.map((plan) => ({ ...plan, planId: (plan as any).id || plan.planId })))).catch(() => undefined)} />
           </section>
         );
 

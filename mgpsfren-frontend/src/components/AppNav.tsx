@@ -49,7 +49,7 @@ export const MODULE_SUBTITLES: Record<string, string> = {
   Reports: 'Fees, attendance and franchise reports, ready to download.',
   'School Management': 'All franchise branches and their details.',
   Enquiries: 'Every family who asked about admission. Call back, follow up, and admit from here.',
-  'Subscription Management': 'Plans and limits for each branch.',
+  'Subscription Management': 'Plans, invoices and payments for each branch.',
   'Audit Logs': 'Who changed what, and when.',
   'Student Management': 'Admissions, student profiles and class placement.',
   'Staff Management': 'Staff profiles, attendance and leave.',
