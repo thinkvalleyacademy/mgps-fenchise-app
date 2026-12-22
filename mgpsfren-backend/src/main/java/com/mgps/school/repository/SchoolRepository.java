@@ -50,6 +50,8 @@ public interface SchoolRepository extends JpaRepository<School, UUID> {
     Optional<School> findByDatabaseName(String databaseName);
 
     Optional<School> findByDatabaseNameIgnoreCase(String databaseName);
+
+    Optional<School> findByCodeIgnoreCase(String code);
     
     /**
      * Find schools by status

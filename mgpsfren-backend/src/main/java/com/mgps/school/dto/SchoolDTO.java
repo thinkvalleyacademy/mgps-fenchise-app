@@ -12,6 +12,11 @@ import java.util.UUID;
  */
 public class SchoolDTO {
 
+    /** Onboarding details (#43). */
+    private SchoolProfile profile;
+    public SchoolProfile getProfile() { return profile; }
+    public void setProfile(SchoolProfile profile) { this.profile = profile; }
+
     private UUID schoolId;
     private String name;
     private String adminEmail;

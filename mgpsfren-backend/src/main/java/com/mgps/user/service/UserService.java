@@ -255,6 +255,7 @@ public class UserService {
         if (!passwordEncoder.matches(request.getPassword(), user.getPasswordHash())) {
             throw new ResourceNotFoundException("Invalid email or password");
         }
+        assertBranchOpen(user);
 
         if (twoFactorService != null && twoFactorService.isEnabled(user.getId())) {
             // Password right; the authenticator code still has to be shown before any token is issued.
@@ -283,6 +284,7 @@ public class UserService {
             if (user.getStatus() != UserStatus.ACTIVE) {
                 throw new ResourceNotFoundException("User account is not active");
             }
+            assertBranchOpen(user);
             user.setLastLoginAt(LocalDateTime.now());
             appUserRepository.save(user);
             return buildAuthResponse(user);
@@ -296,6 +298,18 @@ public class UserService {
     }
 
     private com.mgps.user.twofactor.TwoFactorService twoFactorService;
+
+    private com.mgps.school.service.SchoolAccessGate accessGate;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    public void setAccessGate(com.mgps.school.service.SchoolAccessGate accessGate) {
+        this.accessGate = accessGate;
+    }
+
+    /** A suspended or inactive branch's staff and parents cannot sign in (#43); head office is unaffected. */
+    private void assertBranchOpen(AppUser user) {
+        if (accessGate != null && user.getSchoolId() != null) accessGate.assertOpen(user.getSchoolId());
+    }
 
     @org.springframework.beans.factory.annotation.Autowired(required = false)
     public void setTwoFactorService(com.mgps.user.twofactor.TwoFactorService twoFactorService) {
@@ -315,6 +329,7 @@ public class UserService {
                 return schoolRepository.findById(UUID.fromString(normalizedCode));
             } catch (IllegalArgumentException ignored) {
                 return schoolRepository.findByDatabaseNameIgnoreCase(normalizedCode)
+                    .or(() -> schoolRepository.findByCodeIgnoreCase(normalizedCode))
                     .or(() -> schoolRepository.findAll().stream()
                         .filter(school -> TenantNamingUtil.generateTenantId(
                             school.getName(), school.getCity(), school.getPostalCode())
@@ -352,6 +367,7 @@ public class UserService {
 
         School school = tenantExecutionService.inMaster(() -> schoolRepository.findById(UUID.fromString(tenantId)))
             .orElseThrow(() -> new ResourceNotFoundException("School not found"));
+        if (accessGate != null) accessGate.assertOpen(school.getId());
         return tenantExecutionService.inTenant(school, () -> buildAuthResponse(loadUserByEmail(email)));
     }
 

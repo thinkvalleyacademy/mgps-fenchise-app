@@ -35,6 +35,50 @@ export interface SchoolSummary {
   subscriptionPlan?: SubscriptionPlan;
   createdAt?: string;
   updatedAt?: string;
+  address?: string;
+  postalCode?: string;
+  profile?: SchoolProfile;
+}
+
+/** Branch onboarding details (#43). Status fields are read-only. */
+export interface SchoolProfile {
+  code?: string;
+  ownerName?: string;
+  ownerPhone?: string;
+  ownerEmail?: string;
+  principalName?: string;
+  territory?: string;
+  gstin?: string;
+  capacity?: number | null;
+  timezone?: string;
+  language?: string;
+  statusReason?: string;
+  statusChangedAt?: string;
+  statusChangedBy?: string;
+}
+
+export interface SchoolFacets {
+  total: number;
+  byStatus: Record<SchoolStatus, number>;
+  cities: string[];
+  plans: { planId: string; planName: string }[];
+  statusMeaning: Record<SchoolStatus, string>;
+}
+
+export interface SchoolPage {
+  content: SchoolSummary[];
+  totalElements: number;
+  totalPages: number;
+  number: number;
+  size: number;
+}
+
+export interface CodeCheck {
+  available: boolean;
+  code?: string;
+  usedBy?: string;
+  problem?: string;
+  suggestion?: string;
 }
 
 export interface SchoolRegistrationPayload {
@@ -49,6 +93,10 @@ export interface SchoolRegistrationPayload {
   /** Brand colour #RRGGBB; empty = default MGPS theme. */
   themeColor?: string;
   subscriptionPlanId: string;
+  profile?: SchoolProfile;
+  /** First session (yyyy-mm-dd); defaults to the April–March session. Create only. */
+  sessionStart?: string;
+  sessionEnd?: string;
 }
 
 export interface AuthResponse {

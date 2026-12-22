@@ -1,6 +1,9 @@
 import type {
   SchoolRegistrationPayload,
   SchoolSummary,
+  SchoolFacets,
+  SchoolPage,
+  CodeCheck,
   SubscriptionPlan,
   SubscriptionPlanDraft,
   SuperAdminSetupPayload,
@@ -183,13 +186,30 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export async function fetchSchools(): Promise<SchoolSummary[]> {
-  const response = await request<{ content?: SchoolSummary[] } | SchoolSummary[]>('/schools');
+  const response = await request<{ content?: SchoolSummary[] } | SchoolSummary[]>('/schools?size=100');
 
   if (Array.isArray(response)) {
     return response;
   }
 
   return response.content ?? [];
+}
+
+/** The branch list (#43): search, filters, sort and paging on the server. */
+export async function searchSchools(params: { q?: string; status?: string; planId?: string; city?: string; sort?: string; page?: number; size?: number }): Promise<SchoolPage> {
+  const qs = new URLSearchParams();
+  Object.entries(params).forEach(([k, v]) => { if (v !== undefined && v !== null && v !== '') qs.set(k, String(v)); });
+  return request(`/schools?${qs.toString()}`);
+}
+
+export async function fetchSchoolFacets(): Promise<SchoolFacets> {
+  return request('/schools/facets');
+}
+
+export async function checkSchoolCode(params: { code?: string; city?: string; name?: string; schoolId?: string }): Promise<CodeCheck> {
+  const qs = new URLSearchParams();
+  Object.entries(params).forEach(([k, v]) => { if (v) qs.set(k, v); });
+  return request(`/schools/code-check?${qs.toString()}`);
 }
 
 export async function fetchSubscriptionPlans(): Promise<SubscriptionPlan[]> {
@@ -258,10 +278,10 @@ export async function updateSchoolTheme(schoolId: string, themeColor: string): P
   return request(`/schools/${schoolId}/theme`, { method: 'PUT', body: JSON.stringify({ themeColor }) });
 }
 
-export async function updateSchoolStatus(schoolId: string, status: SchoolStatus): Promise<SchoolSummary> {
+export async function updateSchoolStatus(schoolId: string, status: SchoolStatus, reason?: string): Promise<SchoolSummary> {
   return request(`/schools/${schoolId}/status`, {
     method: 'PATCH',
-    body: JSON.stringify({ status })
+    body: JSON.stringify({ status, reason })
   });
 }
 

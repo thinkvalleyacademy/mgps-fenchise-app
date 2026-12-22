@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, createContext, useContext } from 'react';
 import { moduleFromPath, navigate, pathFor, segments, usePath, useRouteRest, useRouteTab } from './routes';
 import CreateSchoolForm from './components/CreateSchoolForm';
+import SchoolRegistry, { StatusDialog } from './components/schools/SchoolRegistry';
 import LoginModule from './components/LoginModule';
 import SetPasswordPage from './components/SetPasswordPage';
 import { ChangePasswordDialog, PasswordLinkDialog } from './components/PasswordDialogs';
@@ -460,6 +461,27 @@ export default function App() {
     return schools.find((s) => s.schoolId === selectedSchoolId) ?? null;
   }, [schools, selectedSchoolId]);
 
+  const [schoolsReload, setSchoolsReload] = useState(0);
+  const [statusPending, setStatusPending] = useState<SchoolStatus | null>(null);
+  // Stable while editing, so the form is not reset under the user's fingers.
+  const editInitial = useMemo<SchoolRegistrationPayload | undefined>(() => {
+    if (!selectedSchool) return undefined;
+    return {
+      name: selectedSchool.name,
+      adminEmail: selectedSchool.adminEmail,
+      adminPhone: selectedSchool.adminPhone ?? '',
+      address: selectedSchool.address ?? '',
+      city: selectedSchool.city ?? '',
+      state: selectedSchool.state ?? '',
+      postalCode: selectedSchool.postalCode ?? '',
+      logoUrl: selectedSchool.logoUrl ?? '',
+      themeColor: selectedSchool.themeColor ?? '',
+      subscriptionPlanId: selectedSchool.subscriptionPlan?.planId ?? plans[0]?.planId ?? '',
+      profile: { ...(selectedSchool.profile ?? {}) }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedSchool?.schoolId, selectedSchool?.updatedAt, plans.length]);
+
   const activeUserManagementSchoolId = selectedSchoolId ?? authProfile?.schoolId ?? null;
   // Head-office staff below the super admin read branch data but change nothing.
   const canChangeHeadOffice = rolesOf(authProfile).includes('SUPER_ADMIN');
@@ -680,74 +702,28 @@ export default function App() {
             <div className="module-header">
               <div>
                 <p className="section-label">School Management</p>
-                <h2>{schoolView === 'list' ? 'Franchise school registry' : schoolView === 'create' ? 'Onboard new school' : schoolView === 'edit' ? `Edit ${selectedSchool?.name}` : 'School details'}</h2>
+                <h2>{schoolView === 'list' ? 'Branches' : schoolView === 'create' ? 'Add a branch' : schoolView === 'edit' ? `Edit ${selectedSchool?.name}` : 'School details'}</h2>
               </div>
-              <span className="badge">{schoolView === 'list' ? `${schools.length} schools` : schoolView.toUpperCase()}</span>
+              {schoolView !== 'list' && <span className="badge">{schoolView.toUpperCase()}</span>}
             </div>
 
-            <div style={{ display: 'flex', gap: 12, marginBottom: 12 }}>
-              <button type="button" className={`secondary ${schoolView === 'list' ? 'active' : ''}`} onClick={() => { setSchoolView('list'); setSelectedSchoolId(null); navigate(pathFor('School Management')); }}>
-                List
-              </button>
-              {canChangeHeadOffice && (
-                <button type="button" className={`primary ${schoolView === 'create' ? 'active' : ''}`} onClick={() => { setSchoolView('create'); setSelectedSchoolId(null); }}>
-                  Create School
+            {schoolView !== 'list' && (
+              <div style={{ display: 'flex', gap: 12, marginBottom: 12 }}>
+                <button type="button" className="secondary" onClick={() => { setSchoolView('list'); setSelectedSchoolId(null); navigate(pathFor('School Management')); }}>
+                  ← All branches
                 </button>
-              )}
-            </div>
+              </div>
+            )}
 
             {schoolView === 'list' && (
-              schools.length === 0 ? (
-                <div className="empty-state">
-                  <strong>No schools available yet</strong>
-                  <p>Once schools are registered, they will appear here with status, subscription and admin details.</p>
-                </div>
-              ) : (
-                <div className="table-wrap">
-                  <table className="module-table">
-                    <thead>
-                      <tr>
-                        <th>School</th>
-                        <th>Admin email</th>
-                        <th>Status</th>
-                        <th>Plan</th>
-                        <th>Created</th>
-                        <th>Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {schools.map((school) => (
-                        <tr key={school.schoolId}>
-                          <td>{school.name}</td>
-                          <td>{school.adminEmail}</td>
-                          <td>
-                            <span className={`status-pill ${school.status.toLowerCase()}`}>{school.status}</span>
-                          </td>
-                          <td>{school.subscriptionPlan?.planName ?? 'N/A'}</td>
-                          <td>{formatDate(school.createdAt)}</td>
-                          <td>
-                            <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
-                              <button type="button" className="secondary small" onClick={() => handleViewSchool(school.schoolId)}>View</button>
-                              {canChangeHeadOffice && <>
-                              <button type="button" className="secondary small" onClick={() => handleInitiateEditSchool(school.schoolId)}>Edit</button>
-                              {school.status !== 'ACTIVE' && (
-                                <button type="button" className="secondary small" onClick={() => handleSchoolStatusChange(school.schoolId, 'ACTIVE')}>Activate</button>
-                              )}
-                              {school.status === 'ACTIVE' && (
-                                <button type="button" className="secondary small" onClick={() => handleSchoolStatusChange(school.schoolId, 'SUSPENDED')}>Suspend</button>
-                              )}
-                              {school.status !== 'INACTIVE' && (
-                                <button type="button" className="secondary small" onClick={() => handleSchoolStatusChange(school.schoolId, 'INACTIVE')}>Inactive</button>
-                              )}
-                              </>}
-                            </div>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )
+              <SchoolRegistry
+                canChange={canChangeHeadOffice}
+                reloadKey={schoolsReload}
+                onView={handleViewSchool}
+                onEdit={handleInitiateEditSchool}
+                onCreate={() => { setSchoolView('create'); setSelectedSchoolId(null); }}
+                onChanged={(updated) => setSchools((current) => current.map((x) => (x.schoolId === updated.schoolId ? { ...x, ...updated } : x)))}
+              />
             )}
 
             {schoolView === 'create' && (
@@ -769,19 +745,9 @@ export default function App() {
                 <CreateSchoolForm
                   plans={plans}
                   submitting={isSubmitting}
-                  submitLabel="Update school"
-                  initial={{
-                    name: selectedSchool.name,
-                    adminEmail: selectedSchool.adminEmail,
-                    adminPhone: selectedSchool.adminPhone ?? '',
-                    address: '', // Simplified for now
-                    city: selectedSchool.city ?? '',
-                    state: selectedSchool.state ?? '',
-                    postalCode: '',
-                    logoUrl: selectedSchool.logoUrl ?? '',
-                    themeColor: selectedSchool.themeColor ?? '',
-                    subscriptionPlanId: selectedSchool.subscriptionPlan?.planId ?? plans[0]?.planId ?? ''
-                  }}
+                  submitLabel="Save changes"
+                  schoolId={selectedSchool.schoolId}
+                  initial={editInitial}
                   onSubmit={handleEditSchool}
                   onCancel={() => { setSchoolView('list'); setSelectedSchoolId(null); }}
                 />
@@ -808,6 +774,28 @@ export default function App() {
                       <div className="detail-item">
                         <label>Status</label>
                         <p className={`status-pill ${selectedSchool.status.toLowerCase()}`}>{selectedSchool.status}</p>
+                        {selectedSchool.status !== 'ACTIVE' && selectedSchool.profile?.statusReason && (
+                          <p className="muted small">{selectedSchool.profile.statusReason}{selectedSchool.profile.statusChangedBy ? ` — ${selectedSchool.profile.statusChangedBy}` : ''}{selectedSchool.profile.statusChangedAt ? `, ${formatDate(selectedSchool.profile.statusChangedAt)}` : ''}</p>
+                        )}
+                      </div>
+                      <div className="detail-item">
+                        <label>Code</label>
+                        <p><code>{selectedSchool.profile?.code ?? '—'}</code></p>
+                      </div>
+                      <div className="detail-item">
+                        <label>Owner</label>
+                        <p>{selectedSchool.profile?.ownerName ?? 'Not set'}</p>
+                        {selectedSchool.profile?.ownerPhone && <p>{selectedSchool.profile.ownerPhone}</p>}
+                        {selectedSchool.profile?.ownerEmail && <p>{selectedSchool.profile.ownerEmail}</p>}
+                      </div>
+                      <div className="detail-item">
+                        <label>Principal</label>
+                        <p>{selectedSchool.profile?.principalName ?? 'Not set'}</p>
+                      </div>
+                      <div className="detail-item">
+                        <label>Capacity · GSTIN</label>
+                        <p>{selectedSchool.profile?.capacity ? `${selectedSchool.profile.capacity} children` : 'Capacity not set'}</p>
+                        <p>{selectedSchool.profile?.gstin ?? 'No GSTIN'}</p>
                       </div>
                       <div className="detail-item">
                         <label>Admin Contact</label>
@@ -816,7 +804,8 @@ export default function App() {
                       </div>
                       <div className="detail-item">
                         <label>Location</label>
-                        <p>{selectedSchool.city}, {selectedSchool.state}</p>
+                        <p>{[selectedSchool.city, selectedSchool.state].filter(Boolean).join(', ')}</p>
+                        {selectedSchool.profile?.territory && <p className="muted small">{selectedSchool.profile.territory}</p>}
                       </div>
                       <div className="detail-item">
                         <label>Subscription</label>
@@ -899,16 +888,20 @@ export default function App() {
                       Edit School
                     </button>
                     {selectedSchool.status !== 'ACTIVE' && (
-                      <button type="button" className="secondary" onClick={() => handleSchoolStatusChange(selectedSchool.schoolId, 'ACTIVE')}>
-                        Activate
+                      <button type="button" className="secondary" onClick={() => setStatusPending('ACTIVE')}>
+                        Reactivate
                       </button>
                     )}
                     {selectedSchool.status === 'ACTIVE' && (
-                      <button type="button" className="secondary" onClick={() => handleSchoolStatusChange(selectedSchool.schoolId, 'SUSPENDED')}>
+                      <button type="button" className="secondary" onClick={() => setStatusPending('SUSPENDED')}>
                         Suspend
                       </button>
                     )}
                     </>}
+                    {statusPending && (
+                      <StatusDialog pending={{ school: selectedSchool, to: statusPending }} onClose={() => setStatusPending(null)}
+                        onDone={(updated) => { setStatusPending(null); handleSchoolStatusChanged(updated); }} />
+                    )}
                     <button type="button" className="secondary" onClick={() => navigate(pathFor('School Management'))}>
                       Back to List
                     </button>
@@ -1147,6 +1140,7 @@ export default function App() {
       setSchoolView('list');
       const refreshed = await fetchSchools();
       setSchools(refreshed);
+      setSchoolsReload((n) => n + 1);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to create school');
     } finally {
@@ -1164,6 +1158,7 @@ export default function App() {
       setSelectedSchoolId(null);
       const refreshed = await fetchSchools();
       setSchools(refreshed);
+      setSchoolsReload((n) => n + 1);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to update school');
     } finally {
@@ -1171,18 +1166,13 @@ export default function App() {
     }
   }
 
-  async function handleSchoolStatusChange(schoolId: string, status: SchoolStatus) {
-    setError(null);
-    try {
-      const updated = await updateSchoolStatus(schoolId, status);
-      setSchools((current) => current.map((school) => (
-        school.schoolId === schoolId ? { ...school, ...updated } : school
-      )));
-      if (selectedSchoolId === schoolId) {
-        loadTenantOverview(schoolId);
-      }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to update school status');
+  function handleSchoolStatusChanged(updated: SchoolSummary) {
+    setSchools((current) => current.map((school) => (
+      school.schoolId === updated.schoolId ? { ...school, ...updated } : school
+    )));
+    setSchoolsReload((n) => n + 1);
+    if (selectedSchoolId === updated.schoolId) {
+      loadTenantOverview(updated.schoolId);
     }
   }
 

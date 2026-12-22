@@ -30,6 +30,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         this.tokenRevocationService = tokenRevocationService;
     }
 
+    private com.mgps.school.service.SchoolAccessGate accessGate;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    public void setAccessGate(com.mgps.school.service.SchoolAccessGate accessGate) {
+        this.accessGate = accessGate;
+    }
+
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
         throws ServletException, IOException {
@@ -43,6 +50,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 && SecurityContextHolder.getContext().getAuthentication() == null) {
                 String email = jwtService.extractEmail(token);
                 UserDetails userDetails = userDetailsService.loadUserByUsername(email);
+                if (accessGate != null && userDetails instanceof AuthenticatedUser au
+                    && au.getSchoolId() != null && !accessGate.isOpen(au.getSchoolId())) {
+                    // The branch was suspended or closed after this token was issued (#43).
+                    filterChain.doFilter(request, response);
+                    return;
+                }
                 UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
                     userDetails, null, userDetails.getAuthorities());
                 authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));

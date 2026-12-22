@@ -5,6 +5,11 @@ package com.mgps.school.dto;
  */
 public class SchoolUpdateDTO {
 
+    /** Onboarding details (#43). */
+    private SchoolProfile profile;
+    public SchoolProfile getProfile() { return profile; }
+    public void setProfile(SchoolProfile profile) { this.profile = profile; }
+
     private String name;
     private String adminPhone;
     private String address;

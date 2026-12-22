@@ -7,6 +7,11 @@ import com.mgps.school.entity.SchoolStatus;
  */
 public class SchoolStatusDTO {
 
+    /** Why the branch is being suspended or closed; required for those. */
+    private String reason;
+    public String getReason() { return reason; }
+    public void setReason(String reason) { this.reason = reason; }
+
     private SchoolStatus status;
 
     public SchoolStatusDTO() {

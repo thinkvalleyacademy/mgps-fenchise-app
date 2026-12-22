@@ -71,6 +71,51 @@ public class School {
     @Column(nullable = false, columnDefinition = "VARCHAR(50) DEFAULT 'ACTIVE'")
     private SchoolStatus status = SchoolStatus.ACTIVE;
 
+    /** Short code used at sign-in and on reports, e.g. MGPS-SON. */
+    @Column(name = "code", length = 16, unique = true)
+    private String code;
+
+    /** The franchisee who owns the branch. */
+    @Column(name = "owner_name", length = 150)
+    private String ownerName;
+
+    @Column(name = "owner_phone", length = 20)
+    private String ownerPhone;
+
+    @Column(name = "owner_email", length = 255)
+    private String ownerEmail;
+
+    @Column(name = "principal_name", length = 150)
+    private String principalName;
+
+    /** Region or territory the franchise covers. */
+    @Column(name = "territory", length = 100)
+    private String territory;
+
+    @Column(name = "gstin", length = 15)
+    private String gstin;
+
+    /** Children the branch can take. */
+    @Column(name = "capacity")
+    private Integer capacity;
+
+    @Column(name = "timezone", length = 40)
+    private String timezone;
+
+    /** Default language for the branch: en or hi. */
+    @Column(name = "language", length = 10)
+    private String language;
+
+    /** Why the branch is suspended or inactive. */
+    @Column(name = "status_reason", length = 300)
+    private String statusReason;
+
+    @Column(name = "status_changed_at")
+    private LocalDateTime statusChangedAt;
+
+    @Column(name = "status_changed_by", length = 150)
+    private String statusChangedBy;
+
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -133,6 +178,32 @@ public class School {
     public void setSubscriptionPlan(SubscriptionPlan subscriptionPlan) { this.subscriptionPlan = subscriptionPlan; }
     public SchoolStatus getStatus() { return status; }
     public void setStatus(SchoolStatus status) { this.status = status; }
+    public String getCode() { return code; }
+    public void setCode(String code) { this.code = code; }
+    public String getOwnerName() { return ownerName; }
+    public void setOwnerName(String ownerName) { this.ownerName = ownerName; }
+    public String getOwnerPhone() { return ownerPhone; }
+    public void setOwnerPhone(String ownerPhone) { this.ownerPhone = ownerPhone; }
+    public String getOwnerEmail() { return ownerEmail; }
+    public void setOwnerEmail(String ownerEmail) { this.ownerEmail = ownerEmail; }
+    public String getPrincipalName() { return principalName; }
+    public void setPrincipalName(String principalName) { this.principalName = principalName; }
+    public String getTerritory() { return territory; }
+    public void setTerritory(String territory) { this.territory = territory; }
+    public String getGstin() { return gstin; }
+    public void setGstin(String gstin) { this.gstin = gstin; }
+    public Integer getCapacity() { return capacity; }
+    public void setCapacity(Integer capacity) { this.capacity = capacity; }
+    public String getTimezone() { return timezone; }
+    public void setTimezone(String timezone) { this.timezone = timezone; }
+    public String getLanguage() { return language; }
+    public void setLanguage(String language) { this.language = language; }
+    public String getStatusReason() { return statusReason; }
+    public void setStatusReason(String statusReason) { this.statusReason = statusReason; }
+    public LocalDateTime getStatusChangedAt() { return statusChangedAt; }
+    public void setStatusChangedAt(LocalDateTime statusChangedAt) { this.statusChangedAt = statusChangedAt; }
+    public String getStatusChangedBy() { return statusChangedBy; }
+    public void setStatusChangedBy(String statusChangedBy) { this.statusChangedBy = statusChangedBy; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
     public LocalDateTime getUpdatedAt() { return updatedAt; }

@@ -7,6 +7,19 @@ import java.util.UUID;
  */
 public class SchoolRegistrationDTO {
 
+    /** Onboarding details (#43). */
+    private SchoolProfile profile;
+    public SchoolProfile getProfile() { return profile; }
+    public void setProfile(SchoolProfile profile) { this.profile = profile; }
+
+    /** The first session to open in the new branch; defaults to the current April–March session. */
+    private java.time.LocalDate sessionStart;
+    private java.time.LocalDate sessionEnd;
+    public java.time.LocalDate getSessionStart() { return sessionStart; }
+    public void setSessionStart(java.time.LocalDate sessionStart) { this.sessionStart = sessionStart; }
+    public java.time.LocalDate getSessionEnd() { return sessionEnd; }
+    public void setSessionEnd(java.time.LocalDate sessionEnd) { this.sessionEnd = sessionEnd; }
+
     private String name;
     private String adminEmail;
     private String adminPassword;

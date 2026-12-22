@@ -62,6 +62,9 @@ class SchoolServiceTest {
     @Mock
     private FileStorageService fileStorageService;
 
+    @Mock
+    private SchoolProfileService profileService;
+
     @InjectMocks
     private SchoolService schoolService;
     
@@ -378,7 +381,7 @@ class SchoolServiceTest {
         when(schoolRepository.findByIdWithSubscriptionPlan(schoolId)).thenReturn(Optional.of(suspendedSchool));
         
         // Act
-        SchoolDTO result = schoolService.changeStatus(schoolId, SchoolStatus.SUSPENDED);
+        SchoolDTO result = schoolService.changeStatus(schoolId, SchoolStatus.SUSPENDED, "Franchise fees unpaid", "Head office");
         
         // Assert
         assertThat(result).isNotNull();
