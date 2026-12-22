@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Bell, HelpCircle, KeyRound, Languages, Phone, ShieldCheck, UserRound, Users } from 'lucide-react';
 import {
   fetchAccount, fetchMyChildContacts, requestContactChange, saveAccountPreferences, saveAccountProfile,
-  type Account, type AccountPreferences, type ChildContacts, type ParentContactView
+  hoSettingsApi, type Account, type AccountPreferences, type ChildContacts, type ParentContactView, type HoSettings
 } from '../api';
 import { ROLE_HELP } from '../roles';
 import { ErrorState, SkeletonRows } from './ui/States';
@@ -54,6 +54,9 @@ export default function AccountPage({ onChangePassword, onTwoFactor }: { onChang
     setError(null);
     fetchAccount().then(setAccount).catch((e) => setError(e instanceof Error ? e.message : 'Could not load your account'));
   }, [attempt]);
+  // Branch staff can reach head office (#45); parents go to their school.
+  const [ho, setHo] = useState<HoSettings | null>(null);
+  useEffect(() => { hoSettingsApi.publicView().then(setHo).catch(() => setHo(null)); }, []);
 
   if (error) return <section className="module-panel"><ErrorState message={error} onRetry={() => setAttempt((a) => a + 1)} /></section>;
   if (!account) return <section className="module-panel"><SkeletonRows rows={5} /></section>;
@@ -94,6 +97,7 @@ export default function AccountPage({ onChangePassword, onTwoFactor }: { onChang
         {HOW_TO[mainRole] && <ul className="acct-howto">{HOW_TO[mainRole].map((t) => <li key={t}>{t}</li>)}</ul>}
         <p className="hint hide-narrow">Tip: press <kbd>Ctrl</kbd> <kbd>K</kbd> (<kbd>⌘</kbd> <kbd>K</kbd> on a Mac) to search for any screen{isParent ? '' : ', child or staff member'}.</p>
         {account.school ? (
+          <>
           <div className="acct-contact">
             <Phone size={16} aria-hidden />
             <div>
@@ -104,6 +108,16 @@ export default function AccountPage({ onChangePassword, onTwoFactor }: { onChang
               </p>
             </div>
           </div>
+          {!isParent && ho && (ho.supportPhone || ho.supportEmail) && (
+            <div className="acct-contact">
+              <Phone size={16} aria-hidden />
+              <div>
+                <strong>Head office{ho.organisationName ? ` · ${ho.organisationName}` : ''}</strong>
+                <p className="hint">{[ho.supportPhone, ho.supportEmail].filter(Boolean).join(' · ')}</p>
+              </div>
+            </div>
+          )}
+          </>
         ) : (
           <p className="hint">For anything you can’t do here, ask your super admin.</p>
         )}

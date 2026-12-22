@@ -2,7 +2,7 @@ import type { LucideIcon } from 'lucide-react';
 import {
   LayoutDashboard, Building2, Users, CreditCard, Inbox, ScrollText, BarChart3, CalendarRange, Layers, Rows3,
   BookOpen, Flag, GraduationCap, BriefcaseBusiness, Wallet, Clock, NotebookPen, CalendarCheck, ClipboardList,
-  Megaphone, Baby, LogOut, X, KeyRound, CalendarDays, ShieldCheck,
+  Megaphone, Baby, LogOut, X, KeyRound, CalendarDays, ShieldCheck, Settings2,
   ListChecks, Sun, Send
 } from 'lucide-react';
 
@@ -14,6 +14,7 @@ export const MODULE_ICONS: Record<string, LucideIcon> = {
   Enquiries: Inbox,
   'Subscription Management': CreditCard,
   'Audit Logs': ScrollText,
+  Settings: Settings2,
   'Branch Communication': Send,
   'Student Management': GraduationCap,
   'Staff Management': BriefcaseBusiness,
@@ -37,7 +38,7 @@ export const MODULE_ICONS: Record<string, LucideIcon> = {
 /** Sidebar groups, in display order. A module appears only if the user's roles allow it. */
 const NAV_GROUPS: { label: string; modules: string[] }[] = [
   { label: 'Overview', modules: ['Dashboard', 'My Child', 'Reports'] },
-  { label: 'Franchise', modules: ['School Management', 'Branch Communication', 'Enquiries', 'Subscription Management', 'Audit Logs'] },
+  { label: 'Franchise', modules: ['School Management', 'Branch Communication', 'Enquiries', 'Subscription Management', 'Audit Logs', 'Settings'] },
   { label: 'Daily work', modules: ['Attendance', 'Daily Diary', 'Fees', 'Examination', 'Communication'] },
   { label: 'People', modules: ['Enquiries', 'Student Management', 'Staff Management', 'User Management'] },
   { label: 'Teaching', modules: ['Curriculum', 'Timetable', 'School Calendar'] },
@@ -52,6 +53,7 @@ export const MODULE_SUBTITLES: Record<string, string> = {
   Enquiries: 'Every family who asked about admission. Call back, follow up, and admit from here.',
   'Subscription Management': 'Plans, invoices and payments for each branch.',
   'Audit Logs': 'Who changed what, and when.',
+  Settings: 'Franchise-wide details and the defaults branches inherit.',
   'Branch Communication': 'Circulars to branches, and their requests for help.',
   'Student Management': 'Admissions, student profiles and class placement.',
   'Staff Management': 'Staff profiles, attendance and leave.',
@@ -93,7 +95,12 @@ export function Sidebar({ modules, badges, selected, onSelect, brand, user, onLo
   const allowed = new Set(modules);
   // Branch staff have Enquiries but no franchise screens: it sits with People for them, with Franchise for head office.
   const seen = new Set<string>();
-  const grouped = NAV_GROUPS
+  // Parents get one plain list in the order they use it, without the staff group headings (#87).
+  const familyOnly = allowed.has('My Child') && !allowed.has('Student Management') && !allowed.has('Attendance');
+  const groups = familyOnly
+    ? [{ label: 'For your family', modules: ['My Child', 'Communication', 'Daily Diary', 'Curriculum', 'Timetable', 'School Calendar'] }]
+    : NAV_GROUPS;
+  const grouped = groups
     .filter((g) => g.label !== 'Franchise' || allowed.has('School Management'))
     .map((g) => ({ ...g, modules: g.modules.filter((m) => allowed.has(m) && !seen.has(m) && (seen.add(m), true)) }))
     .filter((g) => g.modules.length > 0);

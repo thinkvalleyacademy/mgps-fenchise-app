@@ -57,7 +57,7 @@ export default function FeeOverview({ schoolId, yearId, yearName, onCollect, onO
           {report && <Meter value={report.collected} max={report.expected || 1} label="Share collected" />}
         </Kpi>
         <Kpi loading={loading} label="Still due" icon={<AlertCircle size={17} />} value={report ? <span className={report.outstanding > 0 ? 'amount-due' : ''}>{inr(report.outstanding)}</span> : '—'}
-          sub={report ? `${report.studentsWithDues} student${report.studentsWithDues === 1 ? '' : 's'} owe fees` : undefined} />
+          sub={report ? `${report.studentsWithDues} child${report.studentsWithDues === 1 ? ' has' : 'ren have'} fees due` : undefined} />
         <Kpi loading={loading} label="Discounts given" icon={<BadgePercent size={17} />} value={report ? inr(report.discounted) : '—'}
           sub={report && report.fines > 0 ? `${inr(report.fines)} late fees added` : 'Waivers and scholarships'} />
       </div>
@@ -66,7 +66,7 @@ export default function FeeOverview({ schoolId, yearId, yearName, onCollect, onO
         <ChartCard className="span-7" title="Collection by class" subtitle="Collected and still due, per class"
           legend={<Legend items={[{ name: 'Collected', color: SERIES[0] }, { name: 'Still due', color: SERIES[1] }]} />}
           table={{
-            columns: ['Class', 'Students', 'Expected', 'Collected', 'Still due', 'Collected %'],
+            columns: ['Class', 'Children', 'Expected', 'Collected', 'Still due', 'Collected %'],
             numeric: [false, true, true, true, true, true],
             rows: classes.map((c) => [c.className, c.students, inr(c.expected), inr(c.collected), inr(c.outstanding), `${pct(c.collected, c.expected)}%`])
           }}>

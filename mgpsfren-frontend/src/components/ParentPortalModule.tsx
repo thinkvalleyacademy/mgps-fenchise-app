@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useRouteTab } from '../routes';
+import { useRouteRest, useRouteTab } from '../routes';
 import { CalendarCheck, ChevronLeft, ChevronRight, Download, GraduationCap, Wallet, Check, X, Clock, Quote, Share2 } from 'lucide-react';
 import {
   fetchMyChildren,
@@ -49,7 +49,13 @@ const DAY_STATUS = ATT;
 export default function ParentPortalModule({ schoolName }: { schoolName?: string } = {}) {
   const [children, setChildren] = useState<ChildRef[] | null>(null);
   const [childId, setChildId] = useState('');
-  const [tab, setTab] = useRouteTab<Tab>(TABS, 'today');
+  const [tab] = useRouteTab<Tab>(TABS, 'today');
+  // The address names the tab and the child (by admission number), so a link opens the right page (#87).
+  const [rest, setRest] = useRouteRest();
+  const childKey = rest[1];
+  const keyOf = (id: string) => children?.find((c) => c.studentId === id)?.admissionNumber ?? undefined;
+  const setTab = (t: Tab) => setRest([t, keyOf(childId)]);
+  const pickChild = (id: string) => { setChildId(id); setRest([tab, keyOf(id)], { replace: true }); };
   const [month, setMonth] = useState(currentMonth());
   const [attendance, setAttendance] = useState<PortalAttendance | null>(null);
   const [fees, setFees] = useState<any[] | null>(null);
@@ -87,7 +93,7 @@ export default function ParentPortalModule({ schoolName }: { schoolName?: string
 
   useEffect(() => {
     fetchMyChildren()
-      .then((list) => { setChildren(list); if (list.length > 0) setChildId(list[0].studentId); })
+      .then((list) => { setChildren(list); if (list.length > 0) setChildId((list.find((c) => c.admissionNumber && c.admissionNumber === childKey) ?? list[0]).studentId); })
       .catch((err) => { setChildren([]); setError(err instanceof Error ? err.message : 'Could not load your children'); });
   }, []);
 
@@ -152,7 +158,7 @@ export default function ParentPortalModule({ schoolName }: { schoolName?: string
           <div className="chips child-switch" role="radiogroup" aria-label="Child">
             {children.map((c) => (
               <button key={c.studentId} type="button" role="radio" aria-checked={c.studentId === childId}
-                className={`chip ${c.studentId === childId ? 'on' : ''}`} onClick={() => setChildId(c.studentId)}>
+                className={`chip ${c.studentId === childId ? 'on' : ''}`} onClick={() => pickChild(c.studentId)}>
                 {c.studentName.split(' ')[0]}
               </button>
             ))}
@@ -279,13 +285,13 @@ export default function ParentPortalModule({ schoolName }: { schoolName?: string
                   )}
                   {(p.subjects ?? []).length > 0 && (
                     <table className="subject-marks keep-table">
-                      <thead><tr><th>Subject</th><th className="num">Marks</th><th>Teacher’s note</th></tr></thead>
+                      <thead><tr><th>Subject</th><th className="num">Marks</th>{p.subjects!.some((x) => x.remarks) && <th>Teacher’s note</th>}</tr></thead>
                       <tbody>
                         {p.subjects!.map((x) => (
                           <tr key={x.subject}>
                             <td>{x.subject}</td>
                             <td className="num nowrap">{x.absent ? <span className="muted">Absent</span> : <><strong>{x.marks ?? '—'}</strong>{x.maxMarks != null ? ` / ${x.maxMarks}` : ''}</>}</td>
-                            <td className="muted">{x.remarks || ''}</td>
+                            {p.subjects!.some((y) => y.remarks) && <td className="muted">{x.remarks || ''}</td>}
                           </tr>
                         ))}
                       </tbody>

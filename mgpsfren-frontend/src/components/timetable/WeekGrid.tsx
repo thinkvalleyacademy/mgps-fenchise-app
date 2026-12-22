@@ -6,9 +6,16 @@ export const DAY_SHORT = ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 export const DAY_LONG = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 /** 09:30 → 9:30 */
+/** "13:30" → "1:30 pm". */
 export const hm = (t: string) => {
   const [h, m] = t.split(':').map(Number);
-  return `${h > 12 ? h - 12 : h}:${String(m).padStart(2, '0')}`;
+  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
+};
+
+/** "9:00–9:40 am", or "11:40 am–12:20 pm" when the range crosses noon. */
+export const hmRange = (a: string, b: string) => {
+  const [x, y] = [hm(a), hm(b)];
+  return x.slice(-2) === y.slice(-2) ? `${x.slice(0, -3)}–${y}` : `${x}–${y}`;
 };
 
 export function isoDay(d: Date) {
@@ -98,7 +105,7 @@ export default function WeekGrid({ grid, show, onCell, onWeek }: {
               <tbody>
                 {grid.slots.map((s) => (
                   <tr key={s.id} className={s.kind === 'BREAK' ? 'tt-break-row' : ''}>
-                    <th className="tt-slot-h"><span>{s.label}</span><span className="tt-time">{hm(s.start)}–{hm(s.end)}</span></th>
+                    <th className="tt-slot-h"><span>{s.label}</span><span className="tt-time">{hmRange(s.start, s.end)}</span></th>
                     {s.kind === 'BREAK'
                       ? <td colSpan={grid.days.length}><div className="tt-break">{s.label}</div></td>
                       : grid.days.map((d) => <td key={d} className={thisWeek && d === todayDow() ? 'tt-today' : ''}>{cell(d, s)}</td>)}

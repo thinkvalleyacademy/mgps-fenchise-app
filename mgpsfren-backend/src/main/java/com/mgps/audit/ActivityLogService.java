@@ -79,6 +79,12 @@ public class ActivityLogService {
      * case-insensitive prefix (e.g. "USER_" for all user events).
      */
     public List<ActivityLogRecord> search(UUID schoolId, String action, int limit) {
+        return search(schoolId, action, null, null, null, limit);
+    }
+
+    /** As above, within [from, to) and, for paging, older than {@code before}. */
+    public List<ActivityLogRecord> search(UUID schoolId, String action, LocalDateTime from, LocalDateTime to,
+                                          LocalDateTime before, int limit) {
         ensureTable();
         int safeLimit = Math.max(1, Math.min(limit, 500));
         StringBuilder sql = new StringBuilder("""
@@ -96,6 +102,9 @@ public class ActivityLogService {
             sql.append(" AND UPPER(action) LIKE ?");
             args.add(action.trim().toUpperCase().replace("%", "").replace("_", "\\_") + "%");
         }
+        if (from != null) { sql.append(" AND created_at >= ?"); args.add(java.sql.Timestamp.valueOf(from)); }
+        if (to != null) { sql.append(" AND created_at < ?"); args.add(java.sql.Timestamp.valueOf(to)); }
+        if (before != null) { sql.append(" AND created_at < ?"); args.add(java.sql.Timestamp.valueOf(before)); }
         sql.append(" ORDER BY created_at DESC LIMIT ?");
         args.add(safeLimit);
         return jdbcTemplate.query(sql.toString(), (rs, rowNum) -> new ActivityLogRecord(
@@ -133,9 +142,30 @@ public class ActivityLogService {
 
     private String toJson(Map<String, ?> details) {
         try {
-            return objectMapper.writeValueAsString(details == null ? Map.of() : details);
+            Map<String, Object> out = new java.util.LinkedHashMap<>();
+            if (details != null) out.putAll(details);
+            String ip = clientIp();
+            if (ip != null && !out.containsKey("ip")) out.put("ip", ip);
+            return objectMapper.writeValueAsString(out);
         } catch (JsonProcessingException ex) {
             throw new IllegalArgumentException("Unable to serialize activity details", ex);
+        }
+    }
+
+    /** Where the request came from: Cloudflare's header first, then the first forwarded address. */
+    static String clientIp() {
+        try {
+            var attrs = org.springframework.web.context.request.RequestContextHolder.getRequestAttributes();
+            if (!(attrs instanceof org.springframework.web.context.request.ServletRequestAttributes sra)) return null;
+            var req = sra.getRequest();
+            String ip = req.getHeader("CF-Connecting-IP");
+            if (ip == null || ip.isBlank()) {
+                String fwd = req.getHeader("X-Forwarded-For");
+                ip = fwd != null && !fwd.isBlank() ? fwd.split(",")[0].trim() : req.getRemoteAddr();
+            }
+            return ip == null || ip.length() > 64 ? null : ip;
+        } catch (RuntimeException e) {
+            return null;
         }
     }
 

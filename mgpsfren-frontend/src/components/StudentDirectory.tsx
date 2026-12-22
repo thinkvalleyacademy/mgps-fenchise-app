@@ -144,7 +144,7 @@ export default function StudentDirectory({ schoolId, students, loading, error, c
               </thead>
               <tbody>
                 {slice.length === 0 ? (
-                  <tr><td colSpan={7} className="muted">{students.length === 0 ? 'No students admitted yet. Use “New Admission” to add the first child.' : 'No children match. Try a different search or clear the filters.'}</td></tr>
+                  <tr><td colSpan={7} className="muted">{students.length === 0 ? 'No students admitted yet. Use “New admission” to add the first child.' : 'No children match. Try a different search or clear the filters.'}</td></tr>
                 ) : slice.map((s) => (
                   <tr key={s.studentId} className={selected.has(s.studentId) ? 'row-selected' : undefined}>
                     <td><input type="checkbox" checked={selected.has(s.studentId)} onChange={() => toggle(s.studentId)} aria-label={`Select ${nameOf(s)}`} /></td>

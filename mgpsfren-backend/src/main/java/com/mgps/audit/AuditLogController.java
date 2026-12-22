@@ -57,8 +57,13 @@ public class AuditLogController {
     @GetMapping("/logs")
     public ResponseEntity<ApiResponse<?>> logs(@RequestParam(required = false) UUID schoolId,
                                                @RequestParam(required = false) String action,
-                                               @RequestParam(defaultValue = "100") int limit) {
+                                               @RequestParam(defaultValue = "100") int limit,
+                                               @RequestParam(required = false) @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE) java.time.LocalDate from,
+                                               @RequestParam(required = false) @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE) java.time.LocalDate to,
+                                               @RequestParam(required = false) @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE_TIME) java.time.LocalDateTime before) {
         int safeLimit = Math.max(1, Math.min(limit, 500));
+        java.time.LocalDateTime start = from != null ? from.atStartOfDay() : null;
+        java.time.LocalDateTime end = to != null ? to.plusDays(1).atStartOfDay() : null;
         Optional<Set<UUID>> visible = headOffice.visibleSchools();
         if (visible.isPresent() && schoolId != null && !visible.get().contains(schoolId)) {
             throw new AccessDeniedException("This branch is not assigned to you");
@@ -71,14 +76,14 @@ public class AuditLogController {
 
         List<ActivityLogRecord> all = new ArrayList<>();
         if (visible.isEmpty()) {
-            all.addAll(tenants.inMaster(() -> activityLogService.search(schoolId, action, safeLimit)));
+            all.addAll(tenants.inMaster(() -> activityLogService.search(schoolId, action, start, end, before, safeLimit)));
         } else {
             for (School s : branches) {
-                all.addAll(tenants.inMaster(() -> activityLogService.search(s.getId(), action, safeLimit)));
+                all.addAll(tenants.inMaster(() -> activityLogService.search(s.getId(), action, start, end, before, safeLimit)));
             }
         }
         for (School s : branches) {
-            all.addAll(branchLog(s, action, safeLimit));
+            all.addAll(branchLog(s, action, start, end, before, safeLimit));
         }
 
         // Some actions are written to both databases: keep one of each.
@@ -90,12 +95,13 @@ public class AuditLogController {
     }
 
     /** A branch's own log; rows written before the school id was recorded get it filled in. */
-    private List<ActivityLogRecord> branchLog(School s, String action, int limit) {
+    private List<ActivityLogRecord> branchLog(School s, String action, java.time.LocalDateTime start, java.time.LocalDateTime end,
+                                             java.time.LocalDateTime before, int limit) {
         try {
             if (s.getDatabaseName() == null || !Boolean.TRUE.equals(tenants.inMaster(() -> databases.databaseExists(s.getDatabaseName())))) {
                 return List.of();
             }
-            return tenants.inTenant(s, () -> activityLogService.search(null, action, limit)).stream()
+            return tenants.inTenant(s, () -> activityLogService.search(null, action, start, end, before, limit)).stream()
                 .map(r -> r.schoolId() != null ? r : new ActivityLogRecord(r.id(), s.getId(), r.actorUserId(), r.actorEmail(),
                     r.action(), r.entityType(), r.entityId(), r.details(), r.createdAt()))
                 .filter(r -> s.getId().equals(r.schoolId()))

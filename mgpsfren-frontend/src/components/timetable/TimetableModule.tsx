@@ -4,7 +4,7 @@ import { timetableApi } from '../../api';
 import type { TtGrid, TtLesson, TtSetup, TtSlot } from '../../api';
 import { ErrorState, SkeletonRows } from '../ui/States';
 import TimetableUploadsModule from '../TimetableUploadsModule';
-import WeekGrid, { DAY_LONG, hm, sectionLabel } from './WeekGrid';
+import WeekGrid, { DAY_LONG, hmRange, sectionLabel } from './WeekGrid';
 import { BellDialog, CellDialog, CopyDialog } from './TimetableDialogs';
 import Substitutions from './Substitutions';
 
@@ -138,7 +138,7 @@ function Builder({ setup, onSetup }: { setup: TtSetup; onSetup: (s: TtSetup) => 
       ) : (
         <>
           <p className="muted small tt-summary">
-            {setup.days.map((d) => DAY_LONG[d].slice(0, 3)).join(', ')} · {hm(setup.slots[0].start)}–{hm(setup.slots[setup.slots.length - 1].end)} · {periods} periods a day
+            {setup.days.map((d) => DAY_LONG[d].slice(0, 3)).join(', ')} · {hmRange(setup.slots[0].start, setup.slots[setup.slots.length - 1].end)} · {periods} periods a day
             {grid && <> · <strong>{filled}</strong> of {total} filled</>}. Click a period to set what happens and who teaches it.
           </p>
           {note && <p className="hint" role="status">{note}</p>}
@@ -207,7 +207,7 @@ function Covers({ grid }: { grid: TtGrid }) {
           return (
             <li key={c.id}>
               <strong>{new Date(`${c.date}T00:00:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })}</strong>
-              {' · '}{s ? `${s.label} ${hm(s.start)}–${hm(s.end)}` : ''} · {c.sectionName} · {c.activity}
+              {' · '}{s ? `${s.label} ${hmRange(s.start, s.end)}` : ''} · {c.sectionName} · {c.activity}
               {c.forTeacherName && <span className="muted"> for {c.forTeacherName}</span>}
             </li>
           );

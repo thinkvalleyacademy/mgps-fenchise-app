@@ -89,7 +89,7 @@ export function DocPreview({ url, title, contentType, fileName, open: startOpen 
     );
   }
   return (
-    <object data={url} type="application/pdf" className="timetable-doc-pdf" aria-label={title}>
+    <object data={`${url}#toolbar=0&navpanes=0`} type="application/pdf" className="timetable-doc-pdf" aria-label={title}>
       {card}
     </object>
   );

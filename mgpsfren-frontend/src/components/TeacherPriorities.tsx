@@ -6,7 +6,7 @@ import { navigate } from '../routes';
 import { publishInbox } from '../inbox';
 import Dialog from './ui/Dialog';
 import { SkeletonRows } from './ui/States';
-import { hm, todayDow } from './timetable/WeekGrid';
+import { hm, hmRange, todayDow } from './timetable/WeekGrid';
 
 type Mine = { teacher?: TtGrid };
 const fmt = (iso?: string) => (iso ? new Date(`${iso.slice(0, 10)}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '');
@@ -118,7 +118,7 @@ export default function TeacherPriorities({ schoolId, closed }: { schoolId: stri
             <ol className="prio-periods">
               {periods.map((p) => (
                 <li key={p.id} className={p.cover ? 'is-cover' : p.note ? 'is-covered' : ''}>
-                  <span className="prio-time">{p.slot ? `${hm(p.slot.start)}–${hm(p.slot.end)}` : ''}</span>
+                  <span className="prio-time">{p.slot ? `${hmRange(p.slot.start, p.slot.end)}` : ''}</span>
                   <span className="prio-text"><strong>{p.what}</strong><small>{p.where}{p.room ? ` · ${p.room}` : ''}</small></span>
                   {p.note && <span className={`status-pill ${p.cover ? 'pending' : 'inactive'}`}>{p.cover && <Repeat size={11} aria-hidden />} {p.note}</span>}
                 </li>

@@ -233,14 +233,14 @@ export default function ReportsModule({ role, schoolId, schools, schoolName, myB
       {
         id: 'fee-class',
         title: 'Class-wise collection',
-        head: ['Class', 'Students', 'Due till date', 'Collected', 'Discount', 'Fines', 'Outstanding'],
+        head: ['Class', 'Children', 'Due till date', 'Collected', 'Discount', 'Late fees', 'Still due'],
         rows: [...r.classes].sort(byClassName).map((c) => [c.className, c.students, plainMoney(c.expected), plainMoney(c.collected), plainMoney(c.discounted), plainMoney(c.fines), plainMoney(c.outstanding)]),
         money: [2, 3, 4, 5, 6], num: [1]
       },
       ...(r.individualsHidden ? [] : [{
         id: 'fee-dues',
         title: `Students with dues (${r.dues.length})`,
-        head: ['Student', 'Adm. no', 'Class', 'Parent', 'Phone', 'Due', 'Paid', 'Fine', 'Outstanding', 'Oldest due'],
+        head: ['Child', 'Adm. no', 'Class', 'Parent', 'Phone', 'Due', 'Paid', 'Late fee', 'Still due', 'Oldest due'],
         rows: r.dues.map((d) => [d.studentName, d.admissionNumber ?? '', d.className, d.parentName ?? '', d.parentPhone ?? '', plainMoney(d.totalDue), plainMoney(d.paid), plainMoney(d.fine), plainMoney(d.outstanding), d.oldestDueDate ?? '']),
         money: [5, 6, 7, 8]
       }])
@@ -259,13 +259,13 @@ export default function ReportsModule({ role, schoolId, schools, schoolName, myB
       ...(r.individualsHidden ? [] : [{
         id: 'att-streak',
         title: `Absent ${STREAK_DAYS}+ school days in a row (${(r.absentStreaks ?? []).length})`,
-        head: ['Student', 'Adm. no', 'Class', 'Parent phone', 'Longest run', 'Absent now', 'Absent', 'Attendance %'],
+        head: ['Child', 'Adm. no', 'Class', 'Parent phone', 'Longest run', 'Absent now', 'Absent', 'Attendance %'],
         rows: (r.absentStreaks ?? []).map((s) => [s.studentName, s.admissionNumber ?? '', s.className, s.parentPhone ?? '', s.longestAbsentStreak ?? 0, s.currentAbsentStreak ? `${s.currentAbsentStreak} days` : '', s.absent, s.attendancePercent]),
         num: [4, 6, 7]
       }, {
         id: 'att-low',
         title: `Below ${r.threshold}% (${r.lowAttendance.length})`,
-        head: ['Student', 'Adm. no', 'Class', 'Parent phone', 'Present', 'Absent', 'Leave', 'Longest run', 'Attendance %'],
+        head: ['Child', 'Adm. no', 'Class', 'Parent phone', 'Present', 'Absent', 'Leave', 'Longest run', 'Attendance %'],
         rows: r.lowAttendance.map((s) => [s.studentName, s.admissionNumber ?? '', s.className, s.parentPhone ?? '', s.present, s.absent, s.leave, s.longestAbsentStreak ?? 0, s.attendancePercent]),
         num: [4, 5, 6, 7, 8]
       }])
@@ -492,7 +492,7 @@ export default function ReportsModule({ role, schoolId, schools, schoolName, myB
             <Kpi label="Collected" icon={<Wallet size={18} />} value={inr(feeReport.collected)} sub={`${pct(feeReport.collected, feeReport.expected)}% of due`}>
               <Meter value={pct(feeReport.collected, feeReport.expected)} label="Collected share" />
             </Kpi>
-            <Kpi label="Still due" icon={<AlertCircle size={18} />} value={<span className="amount-due">{inr(feeReport.outstanding)}</span>} sub={`${feeReport.studentsWithDues} children owe fees`} />
+            <Kpi label="Still due" icon={<AlertCircle size={18} />} value={<span className="amount-due">{inr(feeReport.outstanding)}</span>} sub={`${feeReport.studentsWithDues} children have fees due`} />
             <Kpi label="Discounts · late fines" icon={<TrendingUp size={18} />} value={inr(feeReport.discounted)} sub={`${inr(feeReport.fines)} in late fines`} />
           </div>
           <ChartCard title="Collection by class" subtitle="Collected and still due, per class"

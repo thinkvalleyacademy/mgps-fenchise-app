@@ -245,14 +245,20 @@ public class UserService {
     }
 
     private AuthResponse loginAgainstCurrentDataSource(LoginRequest request) {
-        AppUser user = appUserRepository.findByEmail(normalizeEmail(request.getEmail()))
-            .orElseThrow(() -> new ResourceNotFoundException("Invalid email or password"));
+        String email = normalizeEmail(request.getEmail());
+        AppUser user = appUserRepository.findByEmail(email).orElse(null);
+        if (user == null) {
+            auditSignIn(null, email, false, "unknown email");
+            throw new ResourceNotFoundException("Invalid email or password");
+        }
 
         if (user.getStatus() != UserStatus.ACTIVE) {
+            auditSignIn(user, email, false, "login not active");
             throw new ResourceNotFoundException("User account is not active");
         }
 
         if (!passwordEncoder.matches(request.getPassword(), user.getPasswordHash())) {
+            auditSignIn(user, email, false, "wrong password");
             throw new ResourceNotFoundException("Invalid email or password");
         }
         assertBranchOpen(user);
@@ -270,6 +276,7 @@ public class UserService {
         user.setLastLoginAt(LocalDateTime.now());
         appUserRepository.save(user);
         copySignInStamp(user);
+        auditSignIn(user, email, true, null);
         return buildAuthResponse(user);
     }
 
@@ -329,6 +336,7 @@ public class UserService {
             user.setLastLoginAt(LocalDateTime.now());
             appUserRepository.save(user);
             copySignInStamp(user);
+            auditSignIn(user, user.getEmail(), true, "two-step");
             return buildAuthResponse(user);
         };
         if (c.schoolId() != null) {
@@ -497,8 +505,37 @@ public class UserService {
     private UserProfile updateCurrentDataSourceStatus(UUID userId, UserStatusRequest request) {
         AppUser user = appUserRepository.findById(userId)
             .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+        UserStatus before = user.getStatus();
         user.setStatus(request.getStatus());
-        return toProfile(appUserRepository.save(user));
+        UserProfile saved = toProfile(appUserRepository.save(user));
+        if (before != request.getStatus()) {
+            audit(user.getSchoolId(), "USER_STATUS_CHANGED", userId, Map.of(
+                "user", PiiMasking.maskEmail(user.getEmail()),
+                "before", String.valueOf(before), "after", String.valueOf(request.getStatus())));
+        }
+        return saved;
+    }
+
+    /** Audit in the current database; never lets a failed write undo the change. */
+    private void audit(UUID schoolId, String action, UUID entityId, Map<String, ?> details) {
+        if (activityLogService != null) {
+            activityLogService.recordByCurrentUser(schoolId, action, "APP_USER", entityId, details);
+        }
+    }
+
+    /** Sign-ins, good and bad, go to the head-office log in their own transaction (a failed one rolls back). */
+    private void auditSignIn(AppUser user, String email, boolean ok, String why) {
+        if (activityLogService == null) return;
+        try {
+            Map<String, Object> details = new java.util.LinkedHashMap<>();
+            details.put("email", PiiMasking.maskEmail(email));
+            if (why != null) details.put("reason", why);
+            tenantExecutionService.inMaster(() -> activityLogService.record(user != null ? user.getSchoolId() : null,
+                user != null ? user.getId() : null, email, ok ? "SIGNED_IN" : "SIGN_IN_FAILED", "APP_USER",
+                user != null ? user.getId() : null, details));
+        } catch (RuntimeException e) {
+            log.warn("Could not audit sign-in: {}", e.getMessage());
+        }
     }
 
     public UserProfile updateUser(UUID userId, UserUpdateRequest request) {
@@ -530,9 +567,16 @@ public class UserService {
         if (request.getLastName() != null) user.setLastName(request.getLastName());
         if (request.getEmail() != null) user.setEmail(request.getEmail().toLowerCase().trim());
         if (request.getPhone() != null) user.setPhone(request.getPhone());
+        String rolesBefore = String.valueOf(user.getRoles());
         if (request.getRole() != null) user.setRole(request.getRole());
         if (request.getAdditionalRoles() != null) user.setAdditionalRoles(request.getAdditionalRoles());
-        return toProfile(appUserRepository.save(user));
+        UserProfile saved = toProfile(appUserRepository.save(user));
+        String rolesAfter = String.valueOf(user.getRoles());
+        Map<String, Object> details = new java.util.LinkedHashMap<>();
+        details.put("user", PiiMasking.maskEmail(user.getEmail()));
+        if (!rolesBefore.equals(rolesAfter)) { details.put("rolesBefore", rolesBefore); details.put("rolesAfter", rolesAfter); }
+        audit(user.getSchoolId(), rolesBefore.equals(rolesAfter) ? "USER_UPDATED" : "USER_ROLES_CHANGED", userId, details);
+        return saved;
     }
 
     public void deleteUser(UUID userId) {

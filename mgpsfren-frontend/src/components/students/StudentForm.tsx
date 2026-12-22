@@ -147,7 +147,7 @@ export default function StudentForm({ schoolId, classes, studentId, onClose, onS
       onClose={saving ? () => {} : onClose}
       footer={<>
         <button type="button" className="secondary" onClick={onClose} disabled={saving}>Cancel</button>
-        <button type="button" className="primary" onClick={save} disabled={saving || !loaded}>{saving ? 'Saving…' : editing ? 'Save changes' : 'Admit child'}</button>
+        <button type="button" className="primary" onClick={save} disabled={saving || !loaded}>{saving ? 'Saving…' : editing ? 'Save changes' : 'Save admission'}</button>
       </>}>
       {!loaded ? <SkeletonRows rows={8} label="Loading the child’s record" /> : <div className="student-form">
         <fieldset>

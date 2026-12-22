@@ -3,7 +3,7 @@ import { Plus, Trash2 } from 'lucide-react';
 import { timetableApi } from '../../api';
 import type { TtGrid, TtLesson, TtSetup, TtSlot } from '../../api';
 import Dialog from '../ui/Dialog';
-import { DAY_LONG, hm, sectionLabel } from './WeekGrid';
+import { DAY_LONG, hm, hmRange, sectionLabel } from './WeekGrid';
 
 /** Edit one period of one section's week. Clashes come back from the server and are shown here. */
 export function CellDialog({ setup, sectionId, day, slot, lesson, onClose, onSaved }: {
@@ -38,7 +38,7 @@ export function CellDialog({ setup, sectionId, day, slot, lesson, onClose, onSav
   }
 
   return (
-    <Dialog title={`${sectionLabel(section)} · ${DAY_LONG[day]}`} subtitle={`${slot.label}, ${hm(slot.start)}–${hm(slot.end)}`} size="sm" onClose={onClose}
+    <Dialog title={`${sectionLabel(section)} · ${DAY_LONG[day]}`} subtitle={`${slot.label}, ${hmRange(slot.start, slot.end)}`} size="sm" onClose={onClose}
       footer={<>
         {lesson && <button type="button" className="secondary" disabled={busy} onClick={clear}><Trash2 size={15} aria-hidden /> Clear</button>}
         <button type="button" className="secondary" onClick={onClose}>Cancel</button>

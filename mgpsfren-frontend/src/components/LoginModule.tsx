@@ -49,7 +49,6 @@ export default function LoginModule({
       </section>
     );
   }
-  const [loginMode, setLoginMode] = useState<'client' | 'partner'>('partner');
 
   if (view === 'forgot-password') {
     // There is no email service, so we don't pretend to send one. The school admin
@@ -80,70 +79,21 @@ export default function LoginModule({
     <section className="card form-panel">
       <div className="card-header">
         <div>
-          <h2>{loginMode === 'client' ? 'Head office sign in' : 'School sign in'}</h2>
-          <p className="hint" style={{ marginTop: 4 }}>Use the email and password your school gave you.</p>
+          <h2>Sign in</h2>
+          <p className="hint" style={{ marginTop: 4 }}>Use the email and password your school or head office gave you.</p>
         </div>
       </div>
 
       <form onSubmit={handleLoginSubmit}>
         <div className="form-grid">
-          <label className="full">
-            Access mode
-            <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }}>
-              <button
-                type="button"
-                className={loginMode === 'client' ? 'primary' : 'secondary'}
-                onClick={() => {
-                  setLoginMode('client');
-                  updateLoginField('schoolCode', 'THINKVALLEY_ACADEMY_FREN');
-                }}
-                style={{ flex: 1 }}
-              >
-                Client / Super Admin
-              </button>
-              <button
-                type="button"
-                className={loginMode === 'partner' ? 'primary' : 'secondary'}
-                onClick={() => {
-                  setLoginMode('partner');
-                  if (loginForm.schoolCode === 'THINKVALLEY_ACADEMY_FREN') {
-                    updateLoginField('schoolCode', '');
-                  }
-                }}
-                style={{ flex: 1 }}
-              >
-                Partner / Tenant
-              </button>
-            </div>
-            <p className="hint" style={{ marginTop: '6px' }}>
-              {loginMode === 'client'
-                ? 'Client login uses the fixed super-admin tenant THINKVALLEY_ACADEMY_FREN.'
-                : 'Partner login uses the school-specific tenant database.'}
-            </p>
-          </label>
-
-          <label className="full">
-            School Code (Optional)
-            <input
-              value={loginForm.schoolCode}
-              onChange={(event) => updateLoginField('schoolCode', event.target.value)}
-              placeholder={loginMode === 'client' ? 'THINKVALLEY_ACADEMY_FREN' : 'e.g. MGPS-PUNE-01'}
-              disabled={loginMode === 'client'}
-            />
-            {loginForm.schoolCode && (
-              <p className="hint" style={{ color: 'var(--accent)', marginTop: '4px' }}>
-                Logging in to: <strong>Verified School Partition</strong>
-              </p>
-            )}
-          </label>
-
           <label>
-            Email / Username
+            Email
             <input
-              type="text"
+              type="email"
+              autoComplete="username"
               value={loginForm.email}
               onChange={(event) => updateLoginField('email', event.target.value)}
-              placeholder="user@mgps.example"
+              placeholder="name@example.com"
               required
             />
           </label>
@@ -152,9 +102,9 @@ export default function LoginModule({
             Password
             <input
               type="password"
+              autoComplete="current-password"
               value={loginForm.password}
               onChange={(event) => updateLoginField('password', event.target.value)}
-              placeholder="••••••••"
               required
             />
           </label>
@@ -164,26 +114,11 @@ export default function LoginModule({
 
         <div className="actions">
           <button type="submit" className="primary" disabled={isLoggingIn}>
-            {isLoggingIn ? 'Verifying...' : 'Sign In'}
+            {isLoggingIn ? 'Signing in…' : 'Sign in'}
           </button>
           <button type="button" className="secondary" onClick={() => setView('forgot-password')}>
             Forgot password?
           </button>
-          {loginMode === 'client' && (
-            <button
-              type="button"
-              className="secondary"
-              onClick={() => { window.location.href = '/setup/superadmin'; }}
-            >
-              Sign Up
-            </button>
-          )}
-        </div>
-
-        <div style={{ marginTop: '24px', padding: '16px', borderRadius: '12px', background: 'var(--surface-2)', border: '1px solid var(--border)' }}>
-          <p className="hint" style={{ margin: 0, fontSize: '0.8rem' }}>
-            <strong>Security Notice:</strong> This session is encrypted. If you are an admin of a franchise school, please provide your school code for direct access.
-          </p>
         </div>
       </form>
     </section>

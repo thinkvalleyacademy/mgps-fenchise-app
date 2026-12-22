@@ -54,7 +54,7 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, banner, chil
       {banner}
       <div className="quick-actions">
         <button type="button" className="primary small" onClick={() => onOpen('Fees')}><HandCoins size={16} aria-hidden />Collect fee</button>
-        <button type="button" className="secondary small" onClick={() => onOpen('Student Management')}><UserPlus size={16} aria-hidden />Admit student</button>
+        <button type="button" className="secondary small" onClick={() => onOpen('Student Management')}><UserPlus size={16} aria-hidden />New admission</button>
         <button type="button" className="secondary small" onClick={() => onOpen('Communication')}><Megaphone size={16} aria-hidden />Post a notice</button>
         <button type="button" className="secondary small" onClick={() => onOpen('Reports')}><BarChart3 size={16} aria-hidden />Reports</button>
       </div>
@@ -81,10 +81,10 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, banner, chil
           className="span-7"
           title="Fee collection by class"
           subtitle={f ? `${inr(f.outstanding)} still due from ${f.studentsWithDues} student${f.studentsWithDues === 1 ? '' : 's'}` : fees.error ? 'Not available' : 'Loading…'}
-          legend={<Legend items={[{ name: 'Collected', color: SERIES[0] }, { name: 'Outstanding', color: SERIES[1] }]} />}
+          legend={<Legend items={[{ name: 'Collected', color: SERIES[0] }, { name: 'Still due', color: SERIES[1] }]} />}
           actions={<button type="button" className="link-button" onClick={() => onOpen('Fees')}>Open fees</button>}
           table={f ? {
-            columns: ['Class', 'Students', 'Expected', 'Collected', 'Outstanding', 'Collected %'],
+            columns: ['Class', 'Children', 'Expected', 'Collected', 'Still due', 'Collected %'],
             numeric: [false, true, true, true, true, true],
             rows: classesByFee.map((c) => [c.className, c.students, inr(c.expected), inr(c.collected), inr(c.outstanding), `${pct(c.collected, c.expected)}%`])
           } : undefined}
@@ -94,7 +94,7 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, banner, chil
             items={classesByFee.map((c) => ({
               key: c.classId, name: c.className, parts: [c.collected, c.outstanding],
               label: `${pct(c.collected, c.expected)}%`,
-              tip: `${c.className}\nCollected ${inr(c.collected)}\nOutstanding ${inr(c.outstanding)}\nExpected ${inr(c.expected)}`
+              tip: `${c.className}\nCollected ${inr(c.collected)}\nStill due ${inr(c.outstanding)}\nExpected ${inr(c.expected)}`
             }))}
           />}
         </ChartCard>
@@ -105,7 +105,7 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, banner, chil
           subtitle="Last 30 days · 90%+ good, below 75% low"
           actions={<button type="button" className="link-button" onClick={() => onOpen('Attendance')}>Open attendance</button>}
           table={a ? {
-            columns: ['Class', 'Students', 'Days marked', 'Present', 'Absent', 'Attendance'],
+            columns: ['Class', 'Children', 'Days marked', 'Present', 'Absent', 'Attendance'],
             numeric: [false, true, true, true, true, true],
             rows: a.classes.map((c) => [c.className, c.students, c.daysMarked, c.present, c.absent, c.daysMarked ? `${c.attendancePercent}%` : '—'])
           } : undefined}
@@ -167,7 +167,7 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, banner, chil
 
       {f && (f.discounted > 0 || f.fines > 0) && (
         <p className="muted" style={{ margin: 0, fontSize: '0.82rem' }}>
-          This session: {inrShort(f.discounted)} in discounts and {inrShort(f.fines)} in late fees.
+          This session: {inr(f.discounted)} in discounts and {inr(f.fines)} in late fees.
         </p>
       )}
 

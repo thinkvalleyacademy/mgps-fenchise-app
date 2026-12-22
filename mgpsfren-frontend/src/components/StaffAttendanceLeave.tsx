@@ -109,7 +109,7 @@ export function StaffAttendanceRegister({ schoolId }: { schoolId: string }) {
           </div>
         </section>
       ) : loading ? <SkeletonRows rows={5} label="Loading register" /> : rows.length === 0 ? (
-        <div className="empty-state"><strong>No staff yet.</strong><p>Onboard staff in the Directory tab first.</p></div>
+        <div className="empty-state"><strong>No staff yet.</strong><p>Add staff in the Directory tab first.</p></div>
       ) : (
         <>
           <div className="actions" style={{ marginBottom: 12 }}>

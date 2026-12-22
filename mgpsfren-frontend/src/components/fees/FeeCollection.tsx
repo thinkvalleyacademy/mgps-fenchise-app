@@ -165,7 +165,7 @@ export default function FeeCollection({ schoolId, schoolName, yearId, focusStude
             );
           })}
         </div>
-        <div className="pick-count">{loading ? 'Loading…' : `${visible.length} of ${students.length} students${duesKnown && dues.size ? ` · ${dues.size} owe fees` : ''}`}</div>
+        <div className="pick-count">{loading ? 'Loading…' : `${visible.length} of ${students.length} children${duesKnown && dues.size ? ` · ${dues.size} have fees due` : ''}`}</div>
       </aside>
 
       {/* ------------------------------------------------ selected student */}
@@ -175,7 +175,7 @@ export default function FeeCollection({ schoolId, schoolName, yearId, focusStude
           <div className="empty-state" style={{ padding: 48 }}>
             <Users size={28} aria-hidden style={{ color: 'var(--faint)', marginBottom: 8 }} />
             <strong>Pick a student</strong>
-            Students who owe fees are listed first, with the amount due. Search by name, admission number or parent’s phone.
+            Children with fees due are listed first, with the amount due. Search by name, admission number or parent’s phone.
           </div>
         ) : (
           <div className="chart-card">
@@ -239,7 +239,7 @@ export default function FeeCollection({ schoolId, schoolName, yearId, focusStude
                             <td className="num">{inr(m.paid)}</td>
                             <td className="num">
                               <button type="button" className="link-button" onClick={() => setDiscountFor(sf)} title={sf.discountReason || 'Give a discount'}>
-                                {m.discount > 0 ? <>−{inr(m.discount)}</> : <><BadgePercent size={14} aria-hidden style={{ verticalAlign: -2 }} /> Add</>}
+                                {m.discount > 0 ? <>−{inr(m.discount)}</> : <><BadgePercent size={14} aria-hidden style={{ verticalAlign: -2 }} /> Give discount</>}
                               </button>
                               {m.discount > 0 && sf.discountReason && <div className="fee-line-sub" style={{ textAlign: 'right' }}>{sf.discountReason}</div>}
                             </td>
