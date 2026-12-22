@@ -12,7 +12,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.Date;
 import java.time.LocalDate;
@@ -147,7 +146,7 @@ public class TeacherWorkService {
         return out;
     }
 
-    @Transactional
+    /** Not one transaction: the request is saved (and committed) first, so the list returned includes it. */
     public Map<String, Object> askLeave(String type, LocalDate start, LocalDate end, String reason) {
         AuthenticatedUser u = me();
         UUID staffId = myStaffId(u);
