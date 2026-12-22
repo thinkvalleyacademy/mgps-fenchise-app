@@ -416,6 +416,12 @@ function PlannerView({ schoolId, yearId, classes, classId, canManage, isAdmin, c
 
   const rows = useMemo(() => planRows(weeks, closures), [weeks, closures]);
   const thisWeek = useMemo(() => weeks.find(w => isCurrent(w)) ?? null, [weeks]);
+  // In a break there's no "this week": the jump goes to the week lessons restart.
+  const nowWeek = useMemo(() => thisWeek ?? currentWeek(weeks) ?? null, [thisWeek, weeks]);
+  const breakNow = useMemo(() => {
+    const today = toIsoDate(new Date());
+    return thisWeek ? null : rows.find(r => r.kind === 'break' && r.from <= today && today <= addDaysIso(r.to, 2)) as Extract<PlanRow, { kind: 'break' }> | undefined;
+  }, [thisWeek, rows]);
   const index = weeks.findIndex(w => w.id === weekId);
   const counts = useMemo(() => {
     const periods = (detail?.classes ?? []).flatMap(c => c.days.flatMap(d => d.periods));
@@ -496,10 +502,12 @@ function PlannerView({ schoolId, yearId, classes, classId, canManage, isAdmin, c
               : <option key={row.week.id} value={row.week.id}>W{row.week.weekNo} · {formatDate(row.week.startDate)} · {row.week.title ?? row.week.theme}{isCurrent(row.week) ? ' (this week)' : ''}</option>)}
           </select>
           <button type="button" className="secondary small" disabled={index < 0 || index >= weeks.length - 1} onClick={() => setWeekId(weeks[index + 1].id)} aria-label="Next week">›</button>
-          {thisWeek && thisWeek.id !== weekId && (
-            <button type="button" className="primary small" onClick={() => setWeekId(thisWeek.id)}>Back to this week</button>
+          {nowWeek && nowWeek.id !== weekId && (
+            <button type="button" className="primary small" onClick={() => setWeekId(nowWeek.id)}>{thisWeek ? 'Back to this week' : 'Back to next lessons'}</button>
           )}
-          {!thisWeek && <span className="cur-muted">No lessons this week{rows.some(r => r.kind === 'break' && r.from <= toIsoDate(new Date()) && toIsoDate(new Date()) <= r.to) ? ' (break)' : ''}.</span>}
+          {!thisWeek && nowWeek && (
+            <span className="cur-muted">{breakNow ? `${breakNow.label} this week.` : 'No lessons this week.'} Lessons restart {formatDate(nowWeek.startDate)}.</span>
+          )}
         </div>
 
         {isAdmin && version && version.appliedVersion !== null && (
