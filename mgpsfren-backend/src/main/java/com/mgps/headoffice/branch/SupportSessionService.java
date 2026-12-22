@@ -184,15 +184,20 @@ public class SupportSessionService {
         m.put("userName", s.getUserName());
         m.put("reason", s.getReason());
         m.put("minutes", s.getMinutes());
-        m.put("startedAt", s.getStartedAt());
-        m.put("expiresAt", s.getExpiresAt());
-        m.put("endedAt", s.getEndedAt());
+        m.put("startedAt", at(s.getStartedAt()));
+        m.put("expiresAt", at(s.getExpiresAt()));
+        m.put("endedAt", at(s.getEndedAt()));
         m.put("endReason", s.getEndReason());
         m.put("active", SupportRules.active(s.getEndedAt(), s.getExpiresAt(), now()));
         m.put("requests", s.getRequests());
         m.put("blockedWrites", s.getBlockedWrites());
-        m.put("lastSeenAt", s.getLastSeenAt());
+        m.put("lastSeenAt", at(s.getLastSeenAt()));
         return m;
+    }
+
+    /** Times carry their offset, so a browser in any time zone reads them right. */
+    private static java.time.OffsetDateTime at(LocalDateTime t) {
+        return t == null ? null : t.atZone(IST).toOffsetDateTime();
     }
 
     private static String clientIp(HttpServletRequest r) {

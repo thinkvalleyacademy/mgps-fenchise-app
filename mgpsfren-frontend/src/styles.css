@@ -1781,3 +1781,4 @@ button.tt-cell.filled { border: 1px solid var(--border); }
 .support-banner { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--warning-soft); color: var(--warning-text); border: 1px solid rgba(138, 90, 0, 0.25); }
 .support-banner > span { flex: 1 1 240px; display: grid; gap: 2px; min-width: 0; }
 .support-banner small { color: var(--warning-text); opacity: 0.85; overflow-wrap: anywhere; }
+.tt-form label.check { display: flex; align-items: flex-start; gap: 8px; }
