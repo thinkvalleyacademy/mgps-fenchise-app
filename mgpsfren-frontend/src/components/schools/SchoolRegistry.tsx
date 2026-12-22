@@ -269,7 +269,7 @@ export function StatusDialog({ pending, meaning, onClose, onDone }: {
       </label>
       {needCode && (
         <label>
-          Type <strong>{code}</strong> to confirm
+          <span>Type <strong>{code}</strong> to confirm</span>
           <input value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" aria-label={`Type ${code} to confirm`} />
         </label>
       )}

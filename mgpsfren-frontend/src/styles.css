@@ -1596,3 +1596,7 @@ details > summary { cursor: pointer; font-weight: 600; margin-bottom: 6px; }
   .school-actions { justify-content: flex-start; }
   .school-chiprow .chips { flex-wrap: nowrap; overflow-x: auto; }
 }
+.school-registry .enq-search { flex: 1 1 220px; }
+.school-registry .enq-toolbar select { flex: 0 1 150px; }
+.school-form label > small.hint { display: inline; margin: 0 0 0 4px; }
+.school-form .form-grid { align-items: start; }

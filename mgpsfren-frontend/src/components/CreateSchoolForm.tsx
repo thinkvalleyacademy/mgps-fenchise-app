@@ -30,7 +30,7 @@ function sessionLabel(start?: string, end?: string) {
   return a === b ? a : `${a}-${b.slice(2)}`;
 }
 
-export default function CreateSchoolForm({ initial, schoolId, plans, submitting, submitLabel = 'Create school', onCancel, onSubmit, onCreatePlan }: Props) {
+export default function CreateSchoolForm({ initial, schoolId, plans, submitting, submitLabel = 'Add branch', onCancel, onSubmit, onCreatePlan }: Props) {
   const editing = Boolean(initial);
   const blank = (): SchoolRegistrationPayload => {
     const [s, e] = currentSession();
