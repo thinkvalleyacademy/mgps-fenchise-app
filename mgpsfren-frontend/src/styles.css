@@ -1782,3 +1782,21 @@ button.tt-cell.filled { border: 1px solid var(--border); }
 .support-banner > span { flex: 1 1 240px; display: grid; gap: 2px; min-width: 0; }
 .support-banner small { color: var(--warning-text); opacity: 0.85; overflow-wrap: anywhere; }
 .tt-form label.check { display: flex; align-items: flex-start; gap: 8px; }
+
+/* #41 head-office circulars and help requests */
+.ho-circulars { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.ho-circular { border: 1px solid var(--border, #e5e7eb); border-radius: 10px; padding: 12px 14px; }
+.ho-circular.urgent { border-color: #f59e0b; background: rgba(245, 158, 11, 0.06); }
+.ho-circular p { margin: 8px 0; }
+.ho-circular-head, .ho-circular-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: space-between; }
+.help-thread-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.help-messages { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 10px; }
+.help-msg { max-width: 85%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border, #e5e7eb); }
+.help-msg.mine { justify-self: end; background: rgba(37, 99, 235, 0.06); }
+.help-msg.theirs { justify-self: start; }
+.help-msg p { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.help-msg-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; justify-content: space-between; }
+.help-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+@media (max-width: 600px) { .help-msg { max-width: 100%; } }
+.module-table tr.clickable { cursor: pointer; }
+.module-table tr.clickable:hover td, .module-table tr.clickable:focus-visible td { background: var(--surface-3); }

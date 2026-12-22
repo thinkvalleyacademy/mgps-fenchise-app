@@ -696,6 +696,8 @@ export type Announcement = {
   recipients?: number | null;
   readCount?: number | null;
   canManage?: boolean;
+  /** Sent by head office (#41): read-only for the branch. */
+  fromHeadOffice?: boolean;
 };
 
 export type InboxNotification = {
@@ -1767,6 +1769,48 @@ export const branchApi = {
   startSupport: (schoolId: string, reason: string, minutes: number): Promise<{ session: SupportSessionView; accessToken: string; expiresIn: number; profile: AuthProfile }> =>
     request(`/head-office/branches/${schoolId}/support-sessions`, { method: 'POST', body: JSON.stringify({ reason, minutes }) }),
   endSupport: (id: string): Promise<SupportSessionView> => request(`/head-office/support-sessions/${id}/end`, { method: 'POST' })
+};
+
+// Head-office circulars and branch help requests (#41).
+export type HoCircularSummary = {
+  id: string; title: string; body: string; titleHi?: string | null; bodyHi?: string | null;
+  category: string; audience: string; needsAck: boolean; createdByName?: string; createdAt: string;
+  branches: number; delivered: number; failed: number; acknowledged: number; recipients: number;
+};
+export type HoCircularDetail = HoCircularSummary & {
+  rows: { schoolId: string; schoolName: string; recipients: number; deliveredAt?: string | null; error?: string | null;
+    acknowledgedAt?: string | null; acknowledgedByName?: string | null; read?: number | null }[];
+};
+export type BranchCircular = {
+  id: string; title: string; body: string; titleHi?: string | null; bodyHi?: string | null; category: string; audience: string;
+  needsAck: boolean; sentAt: string; sentByName?: string; recipients: number; acknowledgedAt?: string | null; acknowledgedByName?: string | null;
+};
+export type HelpRequest = {
+  id: string; schoolId: string; schoolName: string; subject: string; category: string; status: 'OPEN' | 'ANSWERED' | 'CLOSED';
+  raisedByName?: string; createdAt: string; updatedAt: string; closedAt?: string | null; messages?: number; lastFromHeadOffice?: boolean;
+};
+export type HelpThread = HelpRequest & { thread: { id: string; fromHeadOffice: boolean; authorName?: string; body: string; createdAt: string }[] };
+export type SendCircular = { title: string; body: string; titleHi?: string; bodyHi?: string; category: string; audience: string; needsAck: boolean; schoolIds: string[] };
+
+export const hoCommsApi = {
+  circulars: (): Promise<HoCircularSummary[]> => request('/head-office/circulars'),
+  circular: (id: string): Promise<HoCircularDetail> => request(`/head-office/circulars/${id}`),
+  send: (body: SendCircular): Promise<HoCircularDetail> => request('/head-office/circulars', { method: 'POST', body: JSON.stringify(body) }),
+  requests: (status?: string): Promise<HelpRequest[]> => request(`/head-office/help-requests${status ? `?status=${status}` : ''}`),
+  request: (id: string): Promise<HelpThread> => request(`/head-office/help-requests/${id}`),
+  reply: (id: string, body: string, close = false): Promise<HelpThread> =>
+    request(`/head-office/help-requests/${id}/reply`, { method: 'POST', body: JSON.stringify({ body, close }) }),
+};
+
+export const branchHoApi = {
+  circulars: (): Promise<BranchCircular[]> => request('/branch/circulars'),
+  acknowledge: (id: string): Promise<{ acknowledgedAt: string; acknowledgedByName: string }> => request(`/branch/circulars/${id}/acknowledge`, { method: 'POST' }),
+  requests: (): Promise<HelpRequest[]> => request('/branch/help-requests'),
+  request: (id: string): Promise<HelpThread> => request(`/branch/help-requests/${id}`),
+  raise: (subject: string, category: string, body: string): Promise<HelpThread> =>
+    request('/branch/help-requests', { method: 'POST', body: JSON.stringify({ subject, category, body }) }),
+  reply: (id: string, body: string, close = false): Promise<HelpThread> =>
+    request(`/branch/help-requests/${id}/reply`, { method: 'POST', body: JSON.stringify({ body, close }) }),
 };
 
 // While a support view is open, the head office session waits here and the read-only support token is in use.

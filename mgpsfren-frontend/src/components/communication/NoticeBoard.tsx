@@ -169,6 +169,7 @@ function NoticeCard({ a, lang, isNew, audience, onEdit, onPin, onArchive, onDele
         </button>
       )}
       <div className="announcement-foot">
+        {a.fromHeadOffice && <span className="status-pill active">Head office</span>}
         {audience && <span className="badge">{audience}</span>}
         {a.createdByName && <span>{a.createdByName}</span>}
         {scheduled && a.publishAt && <span className="status-pill pending"><CalendarClock size={12} aria-hidden /> Sends {when(a.publishAt)}</span>}

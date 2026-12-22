@@ -78,6 +78,8 @@ public final class CommunicationDtos {
         private Integer recipients;
         private Integer readCount;
         private boolean canManage;
+        /** Sent by head office (#41). */
+        private boolean fromHeadOffice;
 
         public String getTitleHi() { return titleHi; }
         public void setTitleHi(String titleHi) { this.titleHi = titleHi; }
@@ -105,6 +107,8 @@ public final class CommunicationDtos {
         public void setReadCount(Integer readCount) { this.readCount = readCount; }
         public boolean isCanManage() { return canManage; }
         public void setCanManage(boolean canManage) { this.canManage = canManage; }
+        public boolean isFromHeadOffice() { return fromHeadOffice; }
+        public void setFromHeadOffice(boolean fromHeadOffice) { this.fromHeadOffice = fromHeadOffice; }
 
         public UUID getAnnouncementId() { return announcementId; }
         public void setAnnouncementId(UUID announcementId) { this.announcementId = announcementId; }
