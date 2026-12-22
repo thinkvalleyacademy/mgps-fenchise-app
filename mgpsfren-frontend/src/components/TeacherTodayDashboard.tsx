@@ -4,7 +4,7 @@ import { fetchClassAttendance, fetchVisibleClasses, type ClassAttendanceSheet } 
 import { curriculumApi, type DayDetail } from '../curriculumApi';
 import { Kpi, Meter, SegmentedBar } from './ui/charts';
 import { ErrorState, SkeletonRows } from './ui/States';
-import InboxPrompt from './ui/InboxPrompt';
+import TeacherPriorities from './TeacherPriorities';
 
 function todayIso(): string {
   const now = new Date();
@@ -65,7 +65,7 @@ export default function TeacherTodayDashboard({ schoolId, onOpen }: { schoolId: 
 
   return (
     <div className="layout" style={{ gap: 16 }}>
-      <InboxPrompt />
+      <TeacherPriorities schoolId={schoolId} closed={weekend ? closedReason : undefined} />
       {error && <ErrorState message={error} onRetry={() => { setClasses(null); setAttempt((n) => n + 1); }} />}
       {!classes && !error && (
         <>

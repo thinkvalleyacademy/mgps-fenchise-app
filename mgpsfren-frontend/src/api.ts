@@ -1711,3 +1711,17 @@ export const timetableApi = {
     request('/timetable/substitutions', { method: 'POST', body: JSON.stringify(body) }),
   removeSub: (id: string): Promise<TtSubDay> => request(`/timetable/substitutions/${id}`, { method: 'DELETE' })
 };
+
+// ------------------------------------------------------------------ Teacher priorities (#73)
+
+export type TeacherWorkItem = { examId: string; examName: string; classId: string; className: string; status: string; startDate?: string; endDate?: string; done: number; expected: number };
+export type TeacherWork = { classes: number; marks: TeacherWorkItem[]; reports: TeacherWorkItem[]; examsComplete: number };
+export type MyLeaveItem = { leaveId: string; leaveType: string; startDate: string; endDate: string; reason?: string; status: 'PENDING' | 'APPROVED' | 'REJECTED'; approvedBy?: string; remarks?: string; createdAt?: string };
+export type MyLeave = { linked: boolean; today: string; types: string[]; items: MyLeaveItem[] };
+
+export const teacherApi = {
+  work: (): Promise<TeacherWork> => request('/teacher/work'),
+  myLeave: (): Promise<MyLeave> => request('/staff/me/leave'),
+  askLeave: (body: { leaveType: string; startDate: string; endDate: string; reason: string }): Promise<MyLeave> =>
+    request('/staff/me/leave', { method: 'POST', body: JSON.stringify(body) })
+};
