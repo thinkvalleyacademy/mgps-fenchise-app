@@ -564,9 +564,19 @@ public class TimetableBuilderService {
     @Transactional
     public Map<String, Object> removeSubstitution(UUID id) {
         Ctx c = ctx();
-        List<LocalDate> d = jdbc.queryForList("SELECT on_date FROM timetable_substitutions WHERE id = ? AND school_id = ?", LocalDate.class, id, c.schoolId());
-        if (d.isEmpty()) throw new ResourceNotFoundException("Cover not found");
+        List<Map<String, Object>> rows = jdbc.queryForList("""
+            SELECT t.on_date, t.substitute_user_id, l.section_id, l.activity FROM timetable_substitutions t
+            JOIN timetable_lessons l ON l.id = t.lesson_id WHERE t.id = ? AND t.school_id = ?""", id, c.schoolId());
+        if (rows.isEmpty()) throw new ResourceNotFoundException("Cover not found");
+        Map<String, Object> r = rows.get(0);
+        LocalDate date = ((java.sql.Date) r.get("on_date")).toLocalDate();
         jdbc.update("DELETE FROM timetable_substitutions WHERE id = ?", id);
-        return substitutionDay(d.get(0));
+        if (notifications != null && r.get("substitute_user_id") != null) {
+            try {
+                notifications.notify(new NotificationMessage(c.schoolId(), (UUID) r.get("substitute_user_id"), "Cover cancelled " + date,
+                    "You no longer need to take " + sectionNames(c).get((UUID) r.get("section_id")) + " — " + r.get("activity") + " on " + date + ".", CATEGORY, "/timetable"));
+            } catch (RuntimeException ignored) { }
+        }
+        return substitutionDay(date);
     }
 }
