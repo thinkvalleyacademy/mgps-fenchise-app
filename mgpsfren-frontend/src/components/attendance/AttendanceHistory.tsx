@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, Printer, AlertTriangle } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Printer, AlertTriangle, FileSpreadsheet } from 'lucide-react';
 import {
   attendanceApi, fetchVisibleClasses,
   type AbsenceReason, type AttendanceStatus, type ChildAttendanceHistory, type ClassAttendanceRow, type ClassMonth
@@ -142,6 +142,24 @@ export function ClassMonthView({ schoolId }: { schoolId: string }) {
   const days = useMemo(() => (data?.days ?? []).filter((d) => d.date <= today || !d.open), [data, today]);
   const watch = (data?.rows ?? []).filter((r) => r.absentRun >= 3 || (r.marked >= 5 && r.percent < 75));
 
+  /** The month register as a spreadsheet: one row per child, one column per day, totals first. */
+  function exportCsv() {
+    if (!data) return;
+    const cell = (v: unknown) => { const t = String(v ?? ''); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+    const className = classes.find((c) => c.classId === classId)?.name ?? data.className ?? '';
+    const head = ['Child', 'Adm. no', 'Attendance %', 'Present', 'Late', 'Half day', 'Absent', 'Leave',
+      ...days.map((d) => new Date(`${d.date}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }))];
+    const body = data.rows.map((r) => [r.name, r.admissionNumber ?? '', r.marked ? r.percent : '', r.present, r.late, r.halfDay, r.absent, r.leave,
+      ...days.map((d) => (d.open ? (r.marks[d.date] ? ATT[r.marks[d.date]].short : '') : 'Closed'))]);
+    const key = ['Key: ' + ATT_ORDER.map((st) => `${ATT[st].short} = ${ATT[st].label}`).join(', ')];
+    const csv = '\ufeff' + [[`${className} attendance, ${monthLabel(month)}`], head, ...body, [], key].map((r) => r.map(cell).join(',')).join('\n');
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = `${className}_attendance_${month}.csv`.replace(/\s+/g, '_');
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
   return (
     <div className="layout" style={{ gap: 12 }}>
       <section className="card reg-toolbar month-toolbar">
@@ -155,7 +173,10 @@ export function ClassMonthView({ schoolId }: { schoolId: string }) {
           <strong>{monthLabel(month)}</strong>
           <button type="button" className="icon-button" aria-label="Next month" disabled={month >= monthNow()} onClick={() => setMonth((m) => shiftMonth(m, 1))}><ChevronRight size={18} /></button>
         </div>
-        <button type="button" className="secondary small hide-narrow" onClick={() => window.print()}><Printer size={14} aria-hidden /> Print</button>
+        <div className="actions" style={{ margin: 0, gap: 8 }}>
+          <button type="button" className="secondary small" disabled={!data || data.rows.length === 0} onClick={exportCsv}><FileSpreadsheet size={14} aria-hidden /> Excel</button>
+          <button type="button" className="secondary small hide-narrow" onClick={() => window.print()}><Printer size={14} aria-hidden /> Print</button>
+        </div>
       </section>
       {error ? <ErrorState message={error} onRetry={() => setAttempt((n) => n + 1)} /> : !data ? <section className="card"><SkeletonRows rows={8} height={22} label="Loading the month" /></section> : (
         <>

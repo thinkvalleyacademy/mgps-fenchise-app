@@ -5,6 +5,7 @@ import { curriculumApi, type DayDetail } from '../curriculumApi';
 import { Kpi, Meter, SegmentedBar } from './ui/charts';
 import { ErrorState, SkeletonRows } from './ui/States';
 import TeacherPriorities from './TeacherPriorities';
+import { reopenLabel, useReopenDate } from './reopen';
 
 function todayIso(): string {
   const now = new Date();
@@ -60,6 +61,10 @@ export default function TeacherTodayDashboard({ schoolId, onOpen }: { schoolId: 
   const registersDone = withKids.filter((c) => c.attendance!.unmarkedCount === 0).length;
   const present = list.reduce((n, c) => n + (c.attendance?.presentCount ?? 0), 0);
   const children = list.reduce((n, c) => n + (c.attendance?.rows.length ?? 0), 0);
+  // "0 of 24 present" reads like nobody came; before any register is taken, say so instead.
+  const marked = list.reduce((n, c) => n + ((c.attendance?.rows.length ?? 0) - (c.attendance?.unmarkedCount ?? 0)), 0);
+  const reopens = useReopenDate(schoolId, today, weekend);
+  const closedLine = `School closed today · ${closedReason}.${reopens ? ` Reopens ${reopenLabel(reopens)}.` : ''}`;
   const periods = list.flatMap((c) => c.plan?.day.periods ?? []);
   const lessonsDone = periods.filter((p) => p.done).length;
 
@@ -89,13 +94,15 @@ export default function TeacherTodayDashboard({ schoolId, onOpen }: { schoolId: 
 
       {classes && classes.length > 0 && (
         <>
-          {weekend && <p className="note info" style={{ margin: 0 }}>School closed today · {closedReason}. No register or lessons.</p>}
+          {weekend && <p className="note info" style={{ margin: 0 }}>{closedLine} No register or lessons{reopens ? " until then" : ""}.</p>}
           <div className="kpi-row">
             <Kpi label="Registers taken" icon={<ClipboardCheck size={18} />} value={weekend ? '—' : `${registersDone} of ${withKids.length}`}
               sub={weekend ? `School closed · ${closedReason}` : withKids.length === 0 ? 'No children in your classes yet' : registersDone === withKids.length ? 'All done for today' : `${withKids.length - registersDone} class${withKids.length - registersDone === 1 ? '' : 'es'} to mark`}>
               {withKids.length > 0 && !weekend && <Meter value={registersDone} max={withKids.length} status={registersDone === withKids.length ? 'good' : undefined} label="Registers taken" />}
             </Kpi>
-            <Kpi label="Present today" icon={<Users size={18} />} value={weekend ? '—' : `${present} of ${children}`} sub={`across ${list.length} class${list.length === 1 ? '' : 'es'}`} />
+            <Kpi label="Present today" icon={<Users size={18} />} value={weekend || marked === 0 ? '—' : `${present} of ${children}`}
+              sub={weekend ? (reopens ? `Reopens ${reopenLabel(reopens)}` : 'No register today') : marked === 0 ? (children ? 'Registers not yet taken' : 'No children yet')
+                : marked < children ? `${children - marked} not marked yet` : `across ${list.length} class${list.length === 1 ? '' : 'es'}`} />
             <Kpi label="Lessons done" icon={<BookOpenCheck size={18} />} value={periods.length ? `${lessonsDone} of ${periods.length}` : '—'}
               sub={periods.length ? 'from today’s plans' : 'No lessons planned today'}>
               {periods.length > 0 && <Meter value={lessonsDone} max={periods.length} status={lessonsDone === periods.length ? 'good' : undefined} label="Lessons done" />}
