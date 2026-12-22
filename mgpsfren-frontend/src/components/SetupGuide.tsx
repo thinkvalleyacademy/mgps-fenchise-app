@@ -22,6 +22,7 @@ function useSetupStatus(schoolId: string) {
 function progressText(step: SetupStep) {
   if (step.key === 'session') return step.done ? 'Active session set' : 'No active session';
   if (step.key === 'classes') return step.done ? `${step.complete} classes` : 'No classes yet';
+  if (step.key === 'sizes') return step.blocked ? 'Add sections first' : `${step.complete} of ${step.total} sections sized`;
   return `${step.complete} of ${step.total} classes`;
 }
 

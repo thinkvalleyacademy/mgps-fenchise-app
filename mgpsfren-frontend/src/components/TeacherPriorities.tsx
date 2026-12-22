@@ -6,7 +6,7 @@ import { navigate } from '../routes';
 import { publishInbox } from '../inbox';
 import Dialog from './ui/Dialog';
 import { SkeletonRows } from './ui/States';
-import { hm, todayDow } from './timetable/WeekGrid';
+import { hm, hmRange, todayDow } from './timetable/WeekGrid';
 
 type Mine = { teacher?: TtGrid };
 const fmt = (iso?: string) => (iso ? new Date(`${iso.slice(0, 10)}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '');
@@ -118,7 +118,7 @@ export default function TeacherPriorities({ schoolId, closed }: { schoolId: stri
             <ol className="prio-periods">
               {periods.map((p) => (
                 <li key={p.id} className={p.cover ? 'is-cover' : p.note ? 'is-covered' : ''}>
-                  <span className="prio-time">{p.slot ? `${hm(p.slot.start)}–${hm(p.slot.end)}` : ''}</span>
+                  <span className="prio-time">{p.slot ? `${hmRange(p.slot.start, p.slot.end)}` : ''}</span>
                   <span className="prio-text"><strong>{p.what}</strong><small>{p.where}{p.room ? ` · ${p.room}` : ''}</small></span>
                   {p.note && <span className={`status-pill ${p.cover ? 'pending' : 'inactive'}`}>{p.cover && <Repeat size={11} aria-hidden />} {p.note}</span>}
                 </li>
@@ -152,7 +152,18 @@ function LeaveSummary({ items, today }: { items: MyLeaveItem[]; today: string })
   const past = items.filter((l) => !current.includes(l)).slice(0, Math.max(0, 3 - current.length));
   const list = [...current.sort((a, b) => a.startDate.localeCompare(b.startDate)), ...past];
   if (list.length === 0) return <p className="muted"><CalendarClock size={15} aria-hidden /> No leave asked for. Use "Ask for leave" and the office is told straight away.</p>;
+  // Days of approved leave taken this calendar year, by type (#74).
+  const year = today.slice(0, 4);
+  const taken = new Map<string, number>();
+  items.filter((l) => l.status === 'APPROVED' && l.startDate.slice(0, 4) === year).forEach((l) => {
+    const d = Math.round((Date.parse(l.endDate) - Date.parse(l.startDate)) / 86400000) + 1;
+    taken.set(l.leaveType, (taken.get(l.leaveType) ?? 0) + d);
+  });
   return (
+    <>
+    {taken.size > 0 && (
+      <p className="muted small" style={{ margin: '0 0 6px' }}>Taken in {year}: {[...taken.entries()].map(([t, d]) => `${t.charAt(0) + t.slice(1).toLowerCase()} ${plural(d, 'day')}`).join(' · ')}</p>
+    )}
     <ul className="prio-leave">
       {list.map((l) => (
         <li key={l.leaveId}>
@@ -162,6 +173,7 @@ function LeaveSummary({ items, today }: { items: MyLeaveItem[]; today: string })
         </li>
       ))}
     </ul>
+    </>
   );
 }
 

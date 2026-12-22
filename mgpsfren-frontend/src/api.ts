@@ -137,14 +137,22 @@ type ApiResponse<T> = {
 };
 
 /** The API wraps errors as {"message": "..."}; show that sentence, not the raw JSON. */
-function errorMessage(text: string, status: number): string {
+/** A sentence for people, never a raw server body, code (NOT_FOUND) or stack. */
+export function errorMessage(text: string, status: number): string {
+  let parsed = false;
   try {
     const body = JSON.parse(text);
+    parsed = true;
     const message = body?.message || body?.error?.message || (typeof body?.error === 'string' ? body.error : null);
-    if (typeof message === 'string' && message.trim()) return message;
+    // Codes like NOT_FOUND or Bad Request are not sentences.
+    if (typeof message === 'string' && message.trim() && !/^[A-Z_]+$/.test(message.trim()) && !/^(Bad Request|Not Found|Forbidden|Internal Server Error|Unauthorized)$/i.test(message.trim())) return message;
   } catch { /* not JSON */ }
   if (status === 403) return 'You don’t have permission to do that.';
-  return text && text.length < 300 ? text : `Something went wrong (error ${status}). Please try again.`;
+  if (status === 404) return 'That could not be found. It may have been removed.';
+  if (status === 429) return 'Too many tries. Wait a minute and try again.';
+  if (status >= 500) return 'The server had a problem. Please try again in a moment.';
+  const plain = !parsed && text && text.length < 200 && !/[<{]/.test(text) ? text : null;
+  return plain ?? `Something went wrong (error ${status}). Please try again.`;
 }
 
 function unwrapResponse<T>(payload: ApiResponse<T> | T): T {
@@ -343,6 +351,12 @@ export type PasswordLink = { token: string; expiresAt: string; firstName?: strin
 export function passwordLinkUrl(token: string): string {
   return `${window.location.origin}/set-password?token=${encodeURIComponent(token)}`;
 }
+
+export type FamilyCoverage = {
+  children: number; withParentLogin: number; parentSignedIn: number; parentActive30Days: number;
+  withoutParentLogin: { studentId: string; studentName: string; admissionNumber?: string | null; classId?: string | null; className?: string | null }[];
+};
+export const familyCoverage = (schoolId: string) => request<FamilyCoverage>(`/access/family-coverage?schoolId=${schoolId}`);
 
 export async function createPasswordLink(userId: string, schoolId?: string | null): Promise<PasswordLink> {
   // Head-office logins belong to no school: the link is made without one.
@@ -820,10 +834,13 @@ export type AuditLogEntry = {
   createdAt: string;
 };
 
-export async function fetchAuditLogs(params: { schoolId?: string; action?: string; limit?: number }): Promise<AuditLogEntry[]> {
+export async function fetchAuditLogs(params: { schoolId?: string; action?: string; limit?: number; from?: string; to?: string; before?: string }): Promise<AuditLogEntry[]> {
   const q = new URLSearchParams();
   if (params.schoolId) q.set('schoolId', params.schoolId);
   if (params.action) q.set('action', params.action);
+  if (params.from) q.set('from', params.from);
+  if (params.to) q.set('to', params.to);
+  if (params.before) q.set('before', params.before);
   q.set('limit', String(params.limit ?? 100));
   return request(`/audit/logs?${q.toString()}`);
 }
@@ -885,6 +902,8 @@ export type PortalProgress = {
   examId: string; examName: string; examDate?: string | null; overallRemarks?: string | null;
   ratings: { skillArea: string; rating: string }[];
   marksObtained?: number | null; maxMarks?: number | null; grade?: string | null;
+  examType?: string | null; percentage?: number | null;
+  subjects?: { subject: string; marks?: number | null; maxMarks?: number | null; absent: boolean; remarks?: string | null }[];
 };
 
 export async function fetchMyChildren(): Promise<ChildRef[]> {
@@ -1258,6 +1277,21 @@ export async function fetchFeeReport(schoolId: string, academicYearId?: string, 
   const cls = classId ? `&classId=${classId}` : '';
   return request(`/reports/fees?schoolId=${schoolId}${year}${cls}`);
 }
+
+export type PeopleReport = {
+  from: string; to: string; children: number; boys: number; girls: number; joined: number; left: number;
+  classes: { className: string; children: number; boys: number; girls: number; joined: number; left: number }[];
+  months: { month: string; admitted: number; left: number; enquiries: number }[];
+  enquiries: number; enquiriesAdmitted: number; enquiriesLost: number; conversionPercent: number;
+  stages: { stage: string; label: string; count: number }[];
+  sources: { source: string; enquiries: number; admitted: number }[];
+  lostReasons: Record<string, number>;
+  staff: number; staffActive: number; staffByDesignation: Record<string, number>;
+  staffRows: { name: string; designation?: string | null; status?: string | null; present: number; halfDay: number; absent: number; onLeave: number; leaveDaysApproved: number }[];
+  staffDaysMarked: number; staffPresencePercent: number; leaveDaysByType: Record<string, number>; pendingLeave: number;
+};
+export const fetchPeopleReport = (schoolId: string, from: string, to: string) =>
+  request<PeopleReport>(`/reports/people?schoolId=${schoolId}&from=${from}&to=${to}`);
 
 export async function fetchAttendanceReport(schoolId: string, from: string, to: string, threshold: number, classId?: string): Promise<AttendanceReport> {
   return request(`/reports/attendance?schoolId=${schoolId}&from=${from}&to=${to}&threshold=${threshold}${classId ? `&classId=${classId}` : ''}`);
@@ -1864,3 +1898,14 @@ export async function endSupport(): Promise<SupportInfo | null> {
   if (info) { try { await branchApi.endSupport(info.session.id); } catch { /* it ends by itself when time runs out */ } }
   return info;
 }
+
+// ---------------------------------------------------------------- head-office settings (#45)
+export type HoSettings = {
+  organisationName?: string | null; supportPhone?: string | null; supportEmail?: string | null;
+  sellerGstin?: string | null; sellerAddress?: string | null; sac?: string | null; defaultThemeColor?: string | null;
+};
+export const hoSettingsApi = {
+  all: () => request<HoSettings>('/head-office/settings'),
+  update: (changes: Record<string, string>) => request<HoSettings>('/head-office/settings', { method: 'PUT', body: JSON.stringify(changes) }),
+  publicView: () => request<HoSettings>('/head-office/settings/public')
+};

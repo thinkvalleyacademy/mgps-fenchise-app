@@ -80,7 +80,7 @@ export default function BillingModule({ canEditPlans, onPlansChanged }: { canEdi
           ) : (
             <div className="table-wrap">
               <table className="module-table billing-table">
-                <thead><tr><th>Branch</th><th>Plan</th><th>Subscription</th><th>Next invoice</th><th>Usage</th><th className="num">Outstanding</th></tr></thead>
+                <thead><tr><th>Branch</th><th>Plan</th><th>Subscription</th><th>Next invoice</th><th>Usage</th><th className="num">Still due</th></tr></thead>
                 <tbody>
                   {rows.map((b) => {
                     const s = b.subscription;
@@ -96,7 +96,7 @@ export default function BillingModule({ canEditPlans, onPlansChanged }: { canEdi
                         </td>
                         <td>
                           <div>{b.plan.planName ?? '—'}</div>
-                          <div className="muted small">{b.plan.monthlyPrice ? `${rupeesShort(b.plan.monthlyPrice)}/mo · ${s.cycle ? CYCLE[s.cycle].label.toLowerCase() : ''}` : 'Free'}</div>
+                          <div className="muted small">{b.plan.monthlyPrice ? `${rupeesShort(b.plan.monthlyPrice)} a month · ${s.cycle ? CYCLE[s.cycle].label.toLowerCase() : ''}` : 'Free'}</div>
                         </td>
                         <td>
                           <span className={`status-pill ${st.pill}`}>{st.label}</span>

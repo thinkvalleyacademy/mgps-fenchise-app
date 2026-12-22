@@ -17,6 +17,8 @@ export type ReportCard = {
   rank?: number | null;
   ratings?: { skillArea: string; rating: string }[];
   remarks?: string | null;
+  /** Marks per subject, when the exam had papers. */
+  subjects?: { subject: string; marks?: number | null; maxMarks?: number | null; absent?: boolean }[];
 };
 
 const slug = (s: string) => s.trim().replace(/\s+/g, '_').replace(/[^\w-]/g, '');
@@ -86,6 +88,19 @@ function drawCard(doc: jsPDF, card: ReportCard) {
     doc.setFontSize(11);
     doc.text(`Grade: ${card.grade}`, 20, y);
     y += 12;
+  }
+
+  if (card.subjects && card.subjects.length > 0) {
+    if (y > BOTTOM - 30) { doc.addPage(); y = 20; }
+    doc.setFontSize(12);
+    doc.text('Subjects', 20, y);
+    autoTable(doc, {
+      startY: y + 3, margin: { left: 20, right: 20 },
+      head: [['Subject', 'Marks', 'Out of']],
+      body: card.subjects.map((x) => [x.subject, x.absent ? 'Absent' : String(x.marks ?? '-'), x.maxMarks != null ? String(x.maxMarks) : '']),
+      styles: { fontSize: 10 }, headStyles: printTableHeadStyles()
+    });
+    y = ((doc as any).lastAutoTable?.finalY ?? y) + 10;
   }
 
   if (card.ratings && card.ratings.length > 0) {

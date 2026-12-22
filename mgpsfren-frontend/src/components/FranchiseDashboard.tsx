@@ -74,7 +74,7 @@ export default function FranchiseDashboard({ schools, onOpen, canOpen = () => tr
 
       {error && <ErrorState message={error} onRetry={() => { setReport(null); setAttempt((n) => n + 1); }} />}
       {failing.length > 0 && (
-        <p className="error">Couldn't read data for: {failing.map((r) => r.schoolName).join(', ')}. Check those school databases.</p>
+        <p className="error">Couldn't read data for: {failing.map((r) => r.schoolName).join(', ')}. Try again in a minute; if it keeps happening, contact support.</p>
       )}
 
       <div className="kpi-row">
@@ -95,9 +95,9 @@ export default function FranchiseDashboard({ schools, onOpen, canOpen = () => tr
           className="span-7"
           title="Fee collection by branch"
           subtitle="Collected and still due, this academic year"
-          legend={<Legend items={[{ name: 'Collected', color: SERIES[0] }, { name: 'Outstanding', color: SERIES[1] }]} />}
+          legend={<Legend items={[{ name: 'Collected', color: SERIES[0] }, { name: 'Still due', color: SERIES[1] }]} />}
           table={{
-            columns: ['Branch', 'Collected', 'Outstanding', 'Collected %'],
+            columns: ['Branch', 'Collected', 'Still due', 'Collected %'],
             numeric: [false, true, true, true],
             rows: byFees.map((r) => [branchName(r), inr(r.feeCollected), inr(r.feeOutstanding), `${pct(r.feeCollected, r.feeCollected + r.feeOutstanding)}%`])
           }}
@@ -107,7 +107,7 @@ export default function FranchiseDashboard({ schools, onOpen, canOpen = () => tr
             items={byFees.map((r) => ({
               key: r.schoolId, name: branchName(r), parts: [r.feeCollected, r.feeOutstanding],
               label: `${pct(r.feeCollected, r.feeCollected + r.feeOutstanding)}%`,
-              tip: `${r.schoolName}\nCollected ${inr(r.feeCollected)}\nOutstanding ${inr(r.feeOutstanding)}`
+              tip: `${r.schoolName}\nCollected ${inr(r.feeCollected)}\nStill due ${inr(r.feeOutstanding)}`
             }))}
           />
         </ChartCard>
@@ -175,7 +175,7 @@ export default function FranchiseDashboard({ schools, onOpen, canOpen = () => tr
           <div className="table-wrap">
             <table className="module-table">
               <thead>
-                <tr><th>Branch</th><th>Status</th><th>Plan</th><th className="num">Children</th><th className="num">Collected</th><th className="num">Outstanding</th><th className="num">Attendance (30d)</th></tr>
+                <tr><th>Branch</th><th>Status</th><th>Plan</th><th className="num">Children</th><th className="num">Collected</th><th className="num">Still due</th><th className="num">Attendance (30d)</th></tr>
               </thead>
               <tbody>
                 {report.rows.map((r) => (

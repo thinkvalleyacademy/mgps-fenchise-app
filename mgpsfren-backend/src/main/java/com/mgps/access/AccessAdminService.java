@@ -190,4 +190,46 @@ public class AccessAdminService {
     private static String trimToNull(String value) {
         return value == null || value.isBlank() ? null : value.trim();
     }
+
+    /** Children in this school (admitted or active) against their parents' logins. */
+    @Transactional(readOnly = true)
+    public FamilyCoverage familyCoverage(UUID schoolId) {
+        tenantGuard.assertSchoolAccessible(schoolId);
+        List<Student> children = studentRepository.findBySchoolIdAndStatusIn(schoolId,
+            List.of(com.mgps.student.entity.StudentStatus.ACTIVE, com.mgps.student.entity.StudentStatus.ADMITTED));
+        List<UUID> ids = children.stream().map(Student::getId).toList();
+        Map<UUID, List<UUID>> parentsOf = parentStudentRepository.findByStudentIdIn(ids).stream()
+            .collect(Collectors.groupingBy(ParentStudentLink::getStudentId,
+                Collectors.mapping(ParentStudentLink::getParentUserId, Collectors.toList())));
+        Set<UUID> parentIds = parentsOf.values().stream().flatMap(List::stream).collect(Collectors.toSet());
+        Map<UUID, AppUser> parents = appUserRepository.findAllById(parentIds).stream()
+            .filter(u -> u.getStatus() == null || u.getStatus() == com.mgps.user.entity.UserStatus.ACTIVE)
+            .collect(Collectors.toMap(AppUser::getId, Function.identity()));
+        java.time.LocalDateTime monthAgo = java.time.LocalDateTime.now().minusDays(30);
+        Map<UUID, String> classNames = classRepository.findAllById(children.stream().map(Student::getClassId)
+                .filter(java.util.Objects::nonNull).collect(Collectors.toSet())).stream()
+            .collect(Collectors.toMap(AcademicClass::getId, AcademicClass::getName, (a, b) -> a));
+
+        int withLogin = 0, signedIn = 0, recent = 0;
+        List<ChildRef> missing = new ArrayList<>();
+        for (Student child : children) {
+            List<AppUser> theirs = parentsOf.getOrDefault(child.getId(), List.of()).stream()
+                .map(parents::get).filter(java.util.Objects::nonNull).toList();
+            if (theirs.isEmpty()) {
+                missing.add(new ChildRef(child.getId(), studentName(child), child.getAdmissionNumber(), child.getClassId(),
+                    classNames.get(child.getClassId()), null));
+                continue;
+            }
+            withLogin++;
+            if (theirs.stream().anyMatch(u -> u.getLastLoginAt() != null)) signedIn++;
+            if (theirs.stream().anyMatch(u -> u.getLastLoginAt() != null && u.getLastLoginAt().isAfter(monthAgo))) recent++;
+        }
+        missing.sort(java.util.Comparator.comparing((ChildRef c) -> c.className() == null ? "" : c.className())
+            .thenComparing(ChildRef::studentName));
+        return new FamilyCoverage(children.size(), withLogin, signedIn, recent, missing);
+    }
+
+    private static String studentName(Student s) {
+        return ((s.getFirstName() == null ? "" : s.getFirstName()) + " " + (s.getLastName() == null ? "" : s.getLastName())).trim();
+    }
 }

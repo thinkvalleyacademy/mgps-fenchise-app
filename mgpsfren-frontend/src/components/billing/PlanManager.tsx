@@ -44,7 +44,7 @@ export default function PlanManager({ canEdit, onPlansChanged }: { canEdit: bool
                 {p.isActive === false ? <span className="status-pill inactive">Retired</span> : <span className="muted small">{p.branchCount ?? 0} {p.branchCount === 1 ? 'branch' : 'branches'}</span>}
               </div>
               <div className="plan-price">
-                {price === 0 ? <strong>Free</strong> : <><strong>{rupeesShort(price)}</strong><span className="muted"> / month + {p.gstRate}% GST</span></>}
+                {price === 0 ? <strong>Free</strong> : <><strong>{rupeesShort(price)}</strong><span className="muted"> a month + {p.gstRate}% GST</span></>}
               </div>
               {price > 0 && <div className="muted small">Billed {cyc.label.toLowerCase()}{cyc.months > 1 ? ` · ${rupees(price * cyc.months)} per ${cyc.per}` : ''}{p.trialDays ? ` · ${p.trialDays}-day free trial` : ''}</div>}
               {p.description && <p className="plan-desc">{p.description}</p>}

@@ -46,4 +46,11 @@ public class AccessController {
     public ResponseEntity<ApiResponse<?>> setParentStudents(@PathVariable UUID userId, @RequestBody ParentStudentsRequest request) {
         return ResponseEntity.ok(ApiResponse.success(accessAdminService.setParentStudents(userId, request), "Linked students updated successfully"));
     }
+
+    /** Adoption: which enrolled children have a parent who can sign in, and has. School office only. */
+    @GetMapping("/family-coverage")
+    @PreAuthorize("hasAuthority('USER_UPDATE')")
+    public ResponseEntity<ApiResponse<?>> familyCoverage(@RequestParam UUID schoolId) {
+        return ResponseEntity.ok(ApiResponse.success(accessAdminService.familyCoverage(schoolId), "Family coverage"));
+    }
 }

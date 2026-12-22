@@ -52,7 +52,7 @@ public class ParentAlertService {
     static final String LINK_ATTENDANCE = "/my-child/attendance";
 
     private static final Set<StudentStatus> CURRENT = EnumSet.of(StudentStatus.ADMITTED, StudentStatus.ACTIVE);
-    private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH);
+    private static final DateTimeFormatter DAY = com.mgps.common.util.ShortDates.DAY;
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("h:mm a", Locale.ENGLISH);
     /** When the daily run sends absence notices (alerts.cron default, IST). */
     public static final java.time.LocalTime DAILY_RUN = java.time.LocalTime.of(11, 0);

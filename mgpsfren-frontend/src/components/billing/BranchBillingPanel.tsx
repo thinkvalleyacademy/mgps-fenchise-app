@@ -72,7 +72,7 @@ export default function BranchBillingPanel({ schoolId, onChanged }: { schoolId: 
             <span className={`status-pill ${st.pill}`}>{st.label}</span>
           </div>
           <dl className="bb-facts">
-            <div><dt>Plan</dt><dd>{b.plan.planName ?? '—'} {b.plan.monthlyPrice != null && <span className="muted">· {free ? 'free' : `${rupeesShort(b.plan.monthlyPrice)}/month + ${b.plan.gstRate}% GST`}</span>}</dd></div>
+            <div><dt>Plan</dt><dd>{b.plan.planName ?? '—'} {b.plan.monthlyPrice != null && <span className="muted">· {free ? 'free' : `${rupeesShort(b.plan.monthlyPrice)} a month + ${b.plan.gstRate}% GST`}</span>}</dd></div>
             <div><dt>Billed</dt><dd>{s.cycle ? CYCLE[s.cycle].label : '—'}</dd></div>
             {s.displayStatus === 'TRIAL' ? <div><dt>Trial ends</dt><dd>{day(s.trialEndsOn)}</dd></div>
               : <div><dt>Current period</dt><dd>{period(s.currentPeriodStart, s.currentPeriodEnd)}</dd></div>}
@@ -177,7 +177,7 @@ function SubscriptionForm({ b, onCancel, onSaved }: { b: BranchBilling; onCancel
       <div className="form-grid">
         <label>Plan
           <select value={planId} onChange={(e) => setPlanId(e.target.value)}>
-            {plans.map((p) => <option key={p.planId} value={p.planId}>{p.planName} — {Number(p.monthlyPrice) ? `${rupeesShort(p.monthlyPrice)}/month` : 'free'}</option>)}
+            {plans.map((p) => <option key={p.planId} value={p.planId}>{p.planName} — {Number(p.monthlyPrice) ? `${rupeesShort(p.monthlyPrice)} a month` : 'free'}</option>)}
           </select>
         </label>
         <label>Billed

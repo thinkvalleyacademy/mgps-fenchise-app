@@ -18,7 +18,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -123,6 +125,7 @@ public class SchoolSetupService {
                 people.module(), people.feeds(), people.blocked());
         }
         steps.add(people);
+        steps.add(classSizes(schoolId, cls, hasClasses));
 
         int done = (int) steps.stream().filter(Step::done).count();
         double fraction = steps.stream().mapToDouble(s -> s.total() == 0 ? 0 : (double) s.complete() / s.total()).sum() / steps.size();
@@ -137,5 +140,41 @@ public class SchoolSetupService {
         int complete = cls.size() - missing.size();
         boolean done = !cls.isEmpty() && missing.isEmpty();
         return new Step(key, title, why, done, complete, Math.max(cls.size(), 1), missing, module, feeds, blocked);
+    }
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.student.repository.StudentRepository studentsForSizes;
+
+    /**
+     * Class sizes (#92): each section should say how many children it takes, and none should be over.
+     * Over-full sections are listed first, then sections with no size set.
+     */
+    private Step classSizes(UUID schoolId, List<AcademicClass> cls, boolean hasClasses) {
+        Map<UUID, String> classNames = new HashMap<>();
+        cls.forEach(c -> classNames.put(c.getId(), c.getName()));
+        List<com.mgps.academic.entity.AcademicSection> secs = sections.findBySchoolId(schoolId).stream()
+            .filter(x -> classNames.containsKey(x.getClassId()) && !Boolean.FALSE.equals(x.getIsActive())).toList();
+        Map<UUID, Long> enrolled = new HashMap<>();
+        if (studentsForSizes != null) {
+            studentsForSizes.findBySchoolIdAndStatusIn(schoolId, List.of(com.mgps.student.entity.StudentStatus.ACTIVE, com.mgps.student.entity.StudentStatus.ADMITTED))
+                .stream().filter(st -> st.getSectionId() != null)
+                .forEach(st -> enrolled.merge(st.getSectionId(), 1L, Long::sum));
+        }
+        List<String> over = new ArrayList<>();
+        List<String> unset = new ArrayList<>();
+        for (var sec : secs) {
+            String label = classNames.get(sec.getClassId()) + " " + sec.getName();
+            long n = enrolled.getOrDefault(sec.getId(), 0L);
+            if (sec.getCapacity() == null || sec.getCapacity() <= 0) unset.add(label + " (no size set)");
+            else if (n > sec.getCapacity()) over.add(label + " (" + n + " children, " + sec.getCapacity() + " places)");
+        }
+        List<String> missing = new ArrayList<>(over);
+        missing.addAll(unset);
+        int total = Math.max(secs.size(), 1);
+        boolean done = !secs.isEmpty() && missing.isEmpty();
+        return new Step("sizes", "Class sizes",
+            "Each section says how many children it takes, so admissions stop when it is full.",
+            done, secs.size() - missing.size() < 0 ? 0 : secs.size() - missing.size(), total, missing,
+            "Section Management", List.of("Admissions", "Reports"), !hasClasses || secs.isEmpty());
     }
 }

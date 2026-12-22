@@ -53,6 +53,10 @@ export default function CommunicationModule({ schoolId, canPost, canRunAlerts = 
   const [classes, setClasses] = useState<{ classId: string; name: string }[]>([]);
   const [lang, setLang] = useState<'en' | 'hi'>('en');
   const [composeOpen, setComposeOpen] = useState(false);
+  // /communication/board/new opens the notice form straight away (the dashboard's "Post a notice").
+  useEffect(() => {
+    if (tab === 'board' && rest[1] === 'new' && canPost) { setComposeOpen(true); setRest(['board'], { replace: true }); }
+  }, [tab, rest[1]]); // eslint-disable-line react-hooks/exhaustive-deps
   const [error, setError] = useState<string | null>(null);
   const [alertSummary, setAlertSummary] = useState<string | null>(null);
   const [runningAlerts, setRunningAlerts] = useState(false);

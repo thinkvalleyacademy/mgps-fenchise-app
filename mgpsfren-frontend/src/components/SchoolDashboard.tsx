@@ -1,6 +1,7 @@
 import MaskedPhone from './ui/MaskedPhone';
 import { ErrorState, SkeletonRows } from './ui/States';
 import { useEffect, useState } from 'react';
+import { navigate, pathFor } from '../routes';
 import { GraduationCap, BriefcaseBusiness, CalendarCheck, Wallet, UserPlus, HandCoins, Megaphone, BarChart3 } from 'lucide-react';
 import { fetchAttendanceReport, fetchFeeReport, type AttendanceReport, type FeeReport } from '../api';
 import type { TenantSchoolOverview } from '../types';
@@ -53,9 +54,9 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, banner, chil
     <div className="layout">
       {banner}
       <div className="quick-actions">
-        <button type="button" className="primary small" onClick={() => onOpen('Fees')}><HandCoins size={16} aria-hidden />Collect fee</button>
-        <button type="button" className="secondary small" onClick={() => onOpen('Student Management')}><UserPlus size={16} aria-hidden />Admit student</button>
-        <button type="button" className="secondary small" onClick={() => onOpen('Communication')}><Megaphone size={16} aria-hidden />Post a notice</button>
+        <button type="button" className="primary small" onClick={() => navigate(pathFor('Fees', 'collect'))}><HandCoins size={16} aria-hidden />Collect fee</button>
+        <button type="button" className="secondary small" onClick={() => navigate(pathFor('Student Management', 'new'))}><UserPlus size={16} aria-hidden />New admission</button>
+        <button type="button" className="secondary small" onClick={() => navigate(pathFor('Communication', 'board', 'new'))}><Megaphone size={16} aria-hidden />Post a notice</button>
         <button type="button" className="secondary small" onClick={() => onOpen('Reports')}><BarChart3 size={16} aria-hidden />Reports</button>
       </div>
 
@@ -80,11 +81,11 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, banner, chil
         <ChartCard
           className="span-7"
           title="Fee collection by class"
-          subtitle={f ? `${inr(f.outstanding)} still due from ${f.studentsWithDues} student${f.studentsWithDues === 1 ? '' : 's'}` : fees.error ? 'Not available' : 'Loading…'}
-          legend={<Legend items={[{ name: 'Collected', color: SERIES[0] }, { name: 'Outstanding', color: SERIES[1] }]} />}
+          subtitle={f ? `${inr(f.outstanding)} still due from ${f.studentsWithDues} child${f.studentsWithDues === 1 ? "" : "ren"}` : fees.error ? 'Not available' : 'Loading…'}
+          legend={<Legend items={[{ name: 'Collected', color: SERIES[0] }, { name: 'Still due', color: SERIES[1] }]} />}
           actions={<button type="button" className="link-button" onClick={() => onOpen('Fees')}>Open fees</button>}
           table={f ? {
-            columns: ['Class', 'Students', 'Expected', 'Collected', 'Outstanding', 'Collected %'],
+            columns: ['Class', 'Children', 'Expected', 'Collected', 'Still due', 'Collected %'],
             numeric: [false, true, true, true, true, true],
             rows: classesByFee.map((c) => [c.className, c.students, inr(c.expected), inr(c.collected), inr(c.outstanding), `${pct(c.collected, c.expected)}%`])
           } : undefined}
@@ -94,7 +95,7 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, banner, chil
             items={classesByFee.map((c) => ({
               key: c.classId, name: c.className, parts: [c.collected, c.outstanding],
               label: `${pct(c.collected, c.expected)}%`,
-              tip: `${c.className}\nCollected ${inr(c.collected)}\nOutstanding ${inr(c.outstanding)}\nExpected ${inr(c.expected)}`
+              tip: `${c.className}\nCollected ${inr(c.collected)}\nStill due ${inr(c.outstanding)}\nExpected ${inr(c.expected)}`
             }))}
           />}
         </ChartCard>
@@ -105,7 +106,7 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, banner, chil
           subtitle="Last 30 days · 90%+ good, below 75% low"
           actions={<button type="button" className="link-button" onClick={() => onOpen('Attendance')}>Open attendance</button>}
           table={a ? {
-            columns: ['Class', 'Students', 'Days marked', 'Present', 'Absent', 'Attendance'],
+            columns: ['Class', 'Children', 'Days marked', 'Present', 'Absent', 'Attendance'],
             numeric: [false, true, true, true, true, true],
             rows: a.classes.map((c) => [c.className, c.students, c.daysMarked, c.present, c.absent, c.daysMarked ? `${c.attendancePercent}%` : '—'])
           } : undefined}
@@ -128,7 +129,7 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, banner, chil
           )}
         </ChartCard>
 
-        <ChartCard className="span-6" title="Highest fee dues" subtitle="Students with the most outstanding"
+        <ChartCard className="span-6" title="Highest fee dues" subtitle="Children with the most still due"
           actions={<button type="button" className="link-button" onClick={() => onOpen('Reports')}>All dues</button>}>
           {feesLoading ? <SkeletonRows rows={5} /> : fees.error ? <ErrorState message={fees.error} onRetry={retry} /> : topDues.length === 0 ? <p className="muted" style={{ margin: 0 }}>{f?.individualsHidden ? 'Children’s individual dues are shown to the school’s own office only.' : 'No outstanding fees.'}</p> : (
             <div className="list-rows">
@@ -138,7 +139,10 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, banner, chil
                     <div>{d.studentName}</div>
                     <div className="sub">{d.className}{d.parentPhone && <> · <MaskedPhone studentId={d.studentId} phone={d.parentPhone} /></>}</div>
                   </div>
-                  <span className="amount" title={`Paid ${inr(d.paid)} of ${inr(d.totalDue)}`}>{inr(d.outstanding)}</span>
+                  <span className="row-end">
+                    <span className="amount" title={`Paid ${inr(d.paid)} of ${inr(d.totalDue)}`}>{inr(d.outstanding)}</span>
+                    <button type="button" className="secondary small" onClick={() => navigate(pathFor('Fees', 'collect'))} aria-label={`Collect fee from ${d.studentName}`}>Collect</button>
+                  </span>
                 </div>
               ))}
             </div>
@@ -155,8 +159,11 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, banner, chil
                     <div>{s.studentName}</div>
                     <div className="sub">{s.className}{s.parentPhone && <> · <MaskedPhone studentId={s.studentId} phone={s.parentPhone} /></>}</div>
                   </div>
+                  <span className="row-end">
                   <span className="amount" style={{ display: 'inline-flex', gap: 4, alignItems: 'center' }}>
                     <StatusIcon status={attendanceStatus(s.attendancePercent)} size={14} />{s.attendancePercent}%
+                  </span>
+                  <button type="button" className="secondary small" onClick={() => navigate(pathFor('Student Management', s.studentId))} aria-label={`Open ${s.studentName}’s record`}>Open</button>
                   </span>
                 </div>
               ))}
@@ -167,7 +174,7 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, banner, chil
 
       {f && (f.discounted > 0 || f.fines > 0) && (
         <p className="muted" style={{ margin: 0, fontSize: '0.82rem' }}>
-          This session: {inrShort(f.discounted)} in discounts and {inrShort(f.fines)} in late fees.
+          This session: {inr(f.discounted)} in discounts and {inr(f.fines)} in late fees.
         </p>
       )}
 

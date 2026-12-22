@@ -54,6 +54,14 @@ public class ParentPortalService {
     @org.springframework.beans.factory.annotation.Autowired(required = false)
     private com.mgps.calendar.SchoolCalendarService calendar;
 
+    /** Per-subject marks; optional so plain unit tests can build the service without them. */
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.examination.repository.ExamMarkRepository markRepository;
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.examination.repository.ExamScheduleRepository scheduleRepository;
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.academic.repository.AcademicSubjectRepository subjectRepository;
+
     public void setCalendar(com.mgps.calendar.SchoolCalendarService calendar) {
         this.calendar = calendar;
     }
@@ -112,28 +120,71 @@ public class ParentPortalService {
         return feeService.getStudentFees(studentId, null);
     }
 
+    /**
+     * Every assessment with something for this child: a written progress report, or marks in a
+     * completed exam (term history, newest first), with the marks per subject.
+     * Marks in an exam still being run stay with the teacher until it is completed.
+     */
     public List<PortalProgress> progress(UUID studentId) {
         requireMyChild(studentId);
         List<ExamProgressReport> reports = progressReportRepository.findByStudentId(studentId);
-        Map<UUID, Exam> exams = examRepository.findAllById(
-                reports.stream().map(ExamProgressReport::getExamId).collect(Collectors.toSet())).stream()
+        Map<UUID, ExamProgressReport> reportByExam = reports.stream()
+            .collect(Collectors.toMap(ExamProgressReport::getExamId, Function.identity(), (a, b) -> a));
+        List<com.mgps.examination.entity.ExamMark> myMarks = markRepository == null ? List.of() : markRepository.findByStudentId(studentId);
+        java.util.Set<UUID> examIds = new java.util.HashSet<>(reportByExam.keySet());
+        myMarks.forEach(m -> examIds.add(m.getExamId()));
+        Map<UUID, Exam> exams = examRepository.findAllById(examIds).stream()
             .collect(Collectors.toMap(Exam::getId, Function.identity()));
+
+        Map<UUID, String> subjectNames = new java.util.HashMap<>();
+        if (subjectRepository != null) {
+            subjectRepository.findAllById(myMarks.stream().map(com.mgps.examination.entity.ExamMark::getSubjectId)
+                    .filter(java.util.Objects::nonNull).collect(Collectors.toSet()))
+                .forEach(sub -> subjectNames.put(sub.getId(), sub.getName()));
+        }
+        Map<UUID, com.mgps.examination.entity.ExamSchedule> schedules = new java.util.HashMap<>();
+        if (scheduleRepository != null) {
+            scheduleRepository.findAllById(myMarks.stream().map(com.mgps.examination.entity.ExamMark::getExamScheduleId)
+                    .filter(java.util.Objects::nonNull).collect(Collectors.toSet()))
+                .forEach(sc -> schedules.put(sc.getId(), sc));
+        }
+
         List<PortalProgress> result = new ArrayList<>();
-        for (ExamProgressReport report : reports) {
-            Exam exam = exams.get(report.getExamId());
-            if (exam == null) {
+        for (Exam exam : exams.values()) {
+            ExamProgressReport report = reportByExam.get(exam.getId());
+            boolean completed = exam.getStatus() == com.mgps.examination.entity.ExamStatus.COMPLETED;
+            if (report == null && !completed) {
                 continue;
             }
-            StudentResultResponse marks = marksService.getExamResult(exam.getId(), studentId);
-            boolean hasMarks = marks != null && marks.getTotalMaxMarks() != null
-                && marks.getTotalMaxMarks().signum() > 0;
+            List<PortalSubjectMark> subjects = new ArrayList<>();
+            if (completed) {
+                for (com.mgps.examination.entity.ExamMark m : myMarks) {
+                    if (!exam.getId().equals(m.getExamId())) continue;
+                    com.mgps.examination.entity.ExamSchedule sc = schedules.get(m.getExamScheduleId());
+                    subjects.add(new PortalSubjectMark(subjectNames.getOrDefault(m.getSubjectId(), "Subject"),
+                        m.isAbsent() ? null : m.getMarksObtained(), sc != null ? sc.getMaxMarks() : null, m.isAbsent(), m.getRemarks()));
+                }
+                subjects.sort(Comparator.comparing(PortalSubjectMark::subject));
+            }
+            StudentResultResponse marks = null;
+            if (completed) {
+                try {
+                    marks = marksService.getExamResult(exam.getId(), studentId);
+                } catch (AccessDeniedException e) {
+                    // An exam from a class the child has since left: show the subjects without a total.
+                }
+            }
+            boolean hasMarks = marks != null && marks.getTotalMaxMarks() != null && marks.getTotalMaxMarks().signum() > 0;
             result.add(new PortalProgress(
                 exam.getId(), exam.getName(), exam.getStartDate(),
-                report.getOverallRemarks(),
-                report.getRatings().stream().map(r -> new PortalRating(r.getSkillArea(), r.getRating())).collect(Collectors.toList()),
+                report != null ? report.getOverallRemarks() : null,
+                report != null ? report.getRatings().stream().map(r -> new PortalRating(r.getSkillArea(), r.getRating())).collect(Collectors.toList()) : List.of(),
                 hasMarks ? marks.getTotalMarksObtained() : null,
                 hasMarks ? marks.getTotalMaxMarks() : null,
-                hasMarks ? marks.getGrade() : null));
+                hasMarks ? marks.getGrade() : null,
+                exam.getExamType() == null ? null : exam.getExamType().toString(),
+                hasMarks ? marks.getPercentage() : null,
+                subjects));
         }
         result.sort(Comparator.comparing(PortalProgress::examDate, Comparator.nullsLast(Comparator.reverseOrder())));
         return result;
@@ -166,6 +217,15 @@ public class ParentPortalService {
 
     public record PortalProgress(UUID examId, String examName, LocalDate examDate, String overallRemarks,
                                  List<PortalRating> ratings, java.math.BigDecimal marksObtained,
-                                 java.math.BigDecimal maxMarks, String grade) {
+                                 java.math.BigDecimal maxMarks, String grade, String examType,
+                                 java.math.BigDecimal percentage, List<PortalSubjectMark> subjects) {
+        public PortalProgress(UUID examId, String examName, LocalDate examDate, String overallRemarks,
+                              List<PortalRating> ratings, java.math.BigDecimal marksObtained,
+                              java.math.BigDecimal maxMarks, String grade) {
+            this(examId, examName, examDate, overallRemarks, ratings, marksObtained, maxMarks, grade, null, null, List.of());
+        }
+    }
+
+    public record PortalSubjectMark(String subject, java.math.BigDecimal marks, java.math.BigDecimal maxMarks, boolean absent, String remarks) {
     }
 }

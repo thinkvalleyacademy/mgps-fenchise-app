@@ -234,8 +234,8 @@ export default function CreateSchoolForm({ initial, schoolId, plans, submitting,
                 {plans.map((plan) => (
                   <button key={plan.planId} type="button" className={`plan-option ${plan.planId === form.subscriptionPlanId ? 'active' : ''}`} onClick={() => updateField('subscriptionPlanId', plan.planId)}>
                     <strong>{plan.planName}</strong>
-                    <span>{plan.monthlyPrice}</span>
-                    <small>{plan.maxStudents?.toLocaleString('en-IN')} students</small>
+                    <span>{Number(plan.monthlyPrice) ? `₹${Math.round(Number(plan.monthlyPrice)).toLocaleString('en-IN')} a month` : 'Free'}</span>
+                    <small>Up to {plan.maxStudents?.toLocaleString('en-IN')} children</small>
                   </button>
                 ))}
               </div>

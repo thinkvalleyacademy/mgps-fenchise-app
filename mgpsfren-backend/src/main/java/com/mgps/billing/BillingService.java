@@ -71,6 +71,18 @@ public class BillingService {
     @Value("${billing.seller-address:}") private String sellerAddress;
     @Value("${billing.sac:}") private String sac;
 
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.headoffice.settings.HoSettingsService hoSettings;
+
+    private String setting(String key) {
+        return hoSettings == null ? null : hoSettings.get(key);
+    }
+
+    private static String firstSet(String a, String b) {
+        if (a != null && !a.isBlank()) return a;
+        return b == null || b.isBlank() ? null : b;
+    }
+
     public BillingService(BranchSubscriptionRepository subs, BillingInvoiceRepository invoices, BillingPaymentRepository payments,
                           SchoolRepository schools, SubscriptionPlanRepository plans, TenantExecutionService tenants,
                           HeadOfficeAccess access, AppUserRepository users, JdbcTemplate jdbc) {
@@ -598,10 +610,11 @@ public class BillingService {
         m.put("igst", i.getIgst());
         m.put("createdBy", i.getCreatedBy());
         Map<String, Object> seller = new LinkedHashMap<>();
-        seller.put("name", sellerName);
-        seller.put("gstin", sellerGstin == null || sellerGstin.isBlank() ? null : sellerGstin);
-        seller.put("address", sellerAddress == null || sellerAddress.isBlank() ? null : sellerAddress);
-        seller.put("sac", sac == null || sac.isBlank() ? null : sac);
+        // Head office settings (#45) first; the server configuration is the fallback.
+        seller.put("name", firstSet(setting("organisationName"), sellerName));
+        seller.put("gstin", firstSet(setting("sellerGstin"), sellerGstin));
+        seller.put("address", firstSet(setting("sellerAddress"), sellerAddress));
+        seller.put("sac", firstSet(setting("sac"), sac));
         m.put("seller", seller);
         List<BillingInvoice> self = List.of(i);
         m.put("payments", payments.findByInvoiceIdOrderByPaidOnAscCreatedAtAsc(i.getId()).stream().map(p -> paymentView(p, self)).toList());

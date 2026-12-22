@@ -250,7 +250,7 @@ function TodayView({ schoolId, classId, canManage, isAdmin }: { schoolId: string
     <div className="cur-today">
       <div className="cur-date-bar">
         <button type="button" className="secondary small" onClick={() => shiftDate(-1)}>Previous day</button>
-        <input type="date" value={date} onChange={e => setDate(e.target.value)} />
+        <input type="date" aria-label="Day" value={date} onChange={e => setDate(e.target.value)} />
         <button type="button" className="secondary small" onClick={() => shiftDate(1)}>Next day</button>
         {date !== toIsoDate(new Date()) && (
           <button type="button" className="primary small" onClick={() => setDate(toIsoDate(new Date()))}>Back to today</button>

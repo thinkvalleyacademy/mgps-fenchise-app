@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { useRouteTab } from '../routes';
-import { CalendarCheck, ChevronLeft, ChevronRight, Download, GraduationCap, Wallet, Check, X, Clock, Quote } from 'lucide-react';
+import { useRouteRest, useRouteTab } from '../routes';
+import { CalendarCheck, ChevronLeft, ChevronRight, Download, GraduationCap, Wallet, Check, X, Clock, Quote, Share2 } from 'lucide-react';
 import {
   fetchMyChildren,
   fetchChildAttendance,
@@ -10,13 +10,14 @@ import {
   type PortalAttendance,
   type PortalProgress
 } from '../api';
+import { ledgerApi } from '../api';
 import { ATT, timeLabel } from './attendance/status';
 import { Kpi, Meter, StatusIcon, STATUS_LABEL, attendanceStatus, inr, pct } from './ui/charts';
 import { initials } from './AppNav';
 import { ErrorState, SkeletonRows } from './ui/States';
 import InboxPrompt from './ui/InboxPrompt';
-import { reportCardPdf } from './reportCard';
-import { ChildHomework, ChildToday } from './daily/ChildDayView';
+import { reportCardFileName, reportCardPdf, type ReportCard } from './reportCard';
+import { ChildHomework, ChildToday, ChildTodayPeriods } from './daily/ChildDayView';
 import ParentFees from './fees/ParentFees';
 import { ParentLeaveCard } from './attendance/LeaveRequests';
 
@@ -49,7 +50,13 @@ const DAY_STATUS = ATT;
 export default function ParentPortalModule({ schoolName }: { schoolName?: string } = {}) {
   const [children, setChildren] = useState<ChildRef[] | null>(null);
   const [childId, setChildId] = useState('');
-  const [tab, setTab] = useRouteTab<Tab>(TABS, 'today');
+  const [tab] = useRouteTab<Tab>(TABS, 'today');
+  // The address names the tab and the child (by admission number), so a link opens the right page (#87).
+  const [rest, setRest] = useRouteRest();
+  const childKey = rest[1];
+  const keyOf = (id: string) => children?.find((c) => c.studentId === id)?.admissionNumber ?? undefined;
+  const setTab = (t: Tab) => setRest([t, keyOf(childId)]);
+  const pickChild = (id: string) => { setChildId(id); setRest([tab, keyOf(id)], { replace: true }); };
   const [month, setMonth] = useState(currentMonth());
   const [attendance, setAttendance] = useState<PortalAttendance | null>(null);
   const [fees, setFees] = useState<any[] | null>(null);
@@ -58,13 +65,36 @@ export default function ParentPortalModule({ schoolName }: { schoolName?: string
   // A failed load is not the same as "nothing to show": keep them apart.
   const [feesFailed, setFeesFailed] = useState(false);
   const [progressFailed, setProgressFailed] = useState(false);
+
+  function cardOf(p: PortalProgress): ReportCard {
+    const c = (children ?? []).find((x) => x.studentId === childId);
+    return {
+      schoolName, examName: p.examName, examDate: p.examDate, className: c?.className, studentName: c?.studentName ?? 'Child',
+      admissionNumber: c?.admissionNumber, marksObtained: p.marksObtained, maxMarks: p.maxMarks, percentage: p.percentage, grade: p.grade,
+      ratings: p.ratings, remarks: p.overallRemarks,
+      subjects: (p.subjects ?? []).map((x) => ({ subject: x.subject, marks: x.marks, maxMarks: x.maxMarks, absent: x.absent }))
+    };
+  }
+
+  /** Share the PDF through the phone's share sheet (WhatsApp, email…); where that isn't possible, download it. */
+  async function shareCard(p: PortalProgress) {
+    const card = cardOf(p);
+    const doc = reportCardPdf(card, false);
+    const file = new File([doc.output('blob')], reportCardFileName(card), { type: 'application/pdf' });
+    const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean };
+    if (nav.share && nav.canShare?.({ files: [file] })) {
+      try { await nav.share({ files: [file], title: `${card.studentName}: ${card.examName}` }); } catch { /* closed the sheet */ }
+      return;
+    }
+    doc.save(reportCardFileName(card));
+  }
   const [attempt, setAttempt] = useState(0);
   const retry = () => setAttempt((n) => n + 1);
   const [error, setError] = useState('');
 
   useEffect(() => {
     fetchMyChildren()
-      .then((list) => { setChildren(list); if (list.length > 0) setChildId(list[0].studentId); })
+      .then((list) => { setChildren(list); if (list.length > 0) setChildId((list.find((c) => c.admissionNumber && c.admissionNumber === childKey) ?? list[0]).studentId); })
       .catch((err) => { setChildren([]); setError(err instanceof Error ? err.message : 'Could not load your children'); });
   }, []);
 
@@ -91,6 +121,19 @@ export default function ParentPortalModule({ schoolName }: { schoolName?: string
       .finally(() => setLoadingAtt(false));
   }, [childId, month, attempt]);
 
+  // Oldest instalment still unpaid and past its date, from the fee ledger.
+  const [dueSince, setDueSince] = useState<string | undefined>();
+  useEffect(() => {
+    setDueSince(undefined);
+    if (!childId) return;
+    let live = true;
+    ledgerApi.myChild(childId).then((l) => {
+      const dates = l.lines.flatMap((x) => x.schedule).filter((i) => i.status === 'OVERDUE' || i.status === 'PART').map((i) => i.dueDate).filter((d): d is string => !!d).sort();
+      if (live) setDueSince(dates[0]);
+    }).catch(() => {});
+    return () => { live = false; };
+  }, [childId, attempt]);
+
   if (children === null) return <div className="card"><SkeletonRows rows={4} label="Loading your child’s details" /></div>;
 
   if (children.length === 0) {
@@ -109,6 +152,7 @@ export default function ParentPortalModule({ schoolName }: { schoolName?: string
     paid: t.paid + Number(f.amountPaid ?? 0),
     balance: t.balance + Number(f.outstandingBalance ?? 0)
   }), { due: 0, paid: 0, balance: 0 });
+  // The oldest unpaid due date, so the card says since when money is owed (#86).
   const latest = (progress ?? []).find((p) => p.marksObtained != null && p.maxMarks) ?? (progress ?? [])[0];
   const marked = attendance ? attendance.presentDays + attendance.absentDays + attendance.leaveDays + (attendance.lateDays ?? 0) + (attendance.halfDays ?? 0) : 0;
   const attended = attendance ? attendance.presentDays + (attendance.lateDays ?? 0) + (attendance.halfDays ?? 0) : 0;
@@ -129,7 +173,7 @@ export default function ParentPortalModule({ schoolName }: { schoolName?: string
           <div className="chips child-switch" role="radiogroup" aria-label="Child">
             {children.map((c) => (
               <button key={c.studentId} type="button" role="radio" aria-checked={c.studentId === childId}
-                className={`chip ${c.studentId === childId ? 'on' : ''}`} onClick={() => setChildId(c.studentId)}>
+                className={`chip ${c.studentId === childId ? 'on' : ''}`} onClick={() => pickChild(c.studentId)}>
                 {c.studentName.split(' ')[0]}
               </button>
             ))}
@@ -146,7 +190,7 @@ export default function ParentPortalModule({ schoolName }: { schoolName?: string
         </Kpi>
         <Kpi label="Fees" icon={<Wallet size={18} />} loading={fees === null && !feesFailed}
           value={feesFailed ? '—' : fees === null ? '' : feeTotals.balance > 0 ? <span className="amount-due">{inr(feeTotals.balance)}</span> : <span className="amount-ok">Paid up</span>}
-          sub={feesFailed ? 'Could not load' : fees === null ? '' : feeTotals.balance > 0 ? `still due · ${inr(feeTotals.paid)} paid` : `${inr(feeTotals.paid)} paid this session`}>
+          sub={feesFailed ? 'Could not load' : fees === null ? '' : feeTotals.balance > 0 ? (dueSince ? `due since ${new Date(`${dueSince}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })} · ${inr(feeTotals.paid)} paid` : `still due · ${inr(feeTotals.paid)} paid`) : `${inr(feeTotals.paid)} paid this session`}>
           {fees !== null && feeTotals.due > 0 && <Meter value={pct(feeTotals.paid, feeTotals.due)} status={feeTotals.balance > 0 ? undefined : 'good'} label="Fees paid" />}
         </Kpi>
         <Kpi label="Latest result" icon={<GraduationCap size={18} />} loading={progress === null && !progressFailed}
@@ -164,7 +208,7 @@ export default function ParentPortalModule({ schoolName }: { schoolName?: string
 
       {error && tab !== 'attendance' && !attendance && <p className="error" style={{ margin: 0 }}>{error}</p>}
 
-      {tab === 'today' && childId && <ChildToday key={childId} studentId={childId} />}
+      {tab === 'today' && childId && <div className="layout" style={{ gap: 12 }}><ChildTodayPeriods key={`p${childId}`} studentId={childId} /><ChildToday key={childId} studentId={childId} /></div>}
       {tab === 'homework' && childId && <ChildHomework key={childId} studentId={childId} />}
 
       {tab === 'attendance' && (
@@ -210,7 +254,25 @@ export default function ParentPortalModule({ schoolName }: { schoolName?: string
         <div className="layout" style={{ gap: 12 }}>
           {progressFailed ? <ErrorState message="Could not load progress reports." onRetry={retry} /> : progress === null ? <div className="card"><SkeletonRows rows={4} label="Loading reports" /></div>
             : progress.length === 0 ? <div className="empty-state"><strong>No reports yet</strong>Progress reports and results appear here once the teacher publishes them.</div>
-            : progress.map((p) => {
+            : <>
+            {progress.filter((p) => p.marksObtained != null && p.maxMarks).length > 1 && (
+              <section className="card term-history" aria-label="Results over the year">
+                <h3 style={{ margin: 0 }}>Over the year</h3>
+                <ol>
+                  {[...progress].filter((p) => p.marksObtained != null && p.maxMarks).reverse().map((p) => {
+                    const sc = pct(p.marksObtained!, p.maxMarks!);
+                    return (
+                      <li key={p.examId}>
+                        <span className="term-name">{p.examName}</span>
+                        <Meter value={sc} label={`${p.examName} score`} />
+                        <span className="nowrap"><strong>{sc}%</strong>{p.grade ? ` · ${p.grade}` : ''}</span>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </section>
+            )}
+            {progress.map((p) => {
               const score = p.marksObtained != null && p.maxMarks ? pct(p.marksObtained, p.maxMarks) : null;
               return (
                 <section key={p.examId} className="card progress-card">
@@ -222,11 +284,11 @@ export default function ParentPortalModule({ schoolName }: { schoolName?: string
                     <div className="progress-card-actions">
                       {p.grade && <span className="grade-badge lg">{p.grade}</span>}
                       <button type="button" className="secondary small" aria-label={`Download the ${p.examName} report card`}
-                        onClick={() => { const c = (children ?? []).find((x) => x.studentId === childId); reportCardPdf({
-                          schoolName, examName: p.examName, examDate: p.examDate, className: c?.className, studentName: c?.studentName ?? 'Child',
-                          admissionNumber: c?.admissionNumber, marksObtained: p.marksObtained, maxMarks: p.maxMarks, grade: p.grade,
-                          ratings: p.ratings, remarks: p.overallRemarks }); }}>
+                        onClick={() => reportCardPdf(cardOf(p))}>
                         <Download size={14} aria-hidden /> <span className="hide-narrow">Report card</span>
+                      </button>
+                      <button type="button" className="secondary small" aria-label={`Share the ${p.examName} report card`} onClick={() => void shareCard(p)}>
+                        <Share2 size={14} aria-hidden /> <span className="hide-narrow">Share</span>
                       </button>
                     </div>
                   </div>
@@ -235,6 +297,20 @@ export default function ParentPortalModule({ schoolName }: { schoolName?: string
                       <Meter value={score} label="Score" />
                       <span className="nowrap"><strong>{p.marksObtained}</strong> / {p.maxMarks} · {score}%</span>
                     </div>
+                  )}
+                  {(p.subjects ?? []).length > 0 && (
+                    <table className="subject-marks keep-table">
+                      <thead><tr><th>Subject</th><th className="num">Marks</th>{p.subjects!.some((x) => x.remarks) && <th>Teacher’s note</th>}</tr></thead>
+                      <tbody>
+                        {p.subjects!.map((x) => (
+                          <tr key={x.subject}>
+                            <td>{x.subject}</td>
+                            <td className="num nowrap">{x.absent ? <span className="muted">Absent</span> : <><strong>{x.marks ?? '—'}</strong>{x.maxMarks != null ? ` / ${x.maxMarks}` : ''}</>}</td>
+                            {p.subjects!.some((y) => y.remarks) && <td className="muted">{x.remarks || ''}</td>}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
                   )}
                   {p.ratings.length > 0 && (
                     <ul className="rating-list">
@@ -247,6 +323,7 @@ export default function ParentPortalModule({ schoolName }: { schoolName?: string
                 </section>
               );
             })}
+            </>}
         </div>
       )}
     </div>

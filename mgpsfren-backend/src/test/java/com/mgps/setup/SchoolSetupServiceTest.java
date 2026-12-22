@@ -57,7 +57,7 @@ class SchoolSetupServiceTest {
         assertThat(s.percent()).isZero();
         assertThat(s.nextStep()).isEqualTo("session");
         assertThat(s.steps()).extracting(SchoolSetupService.Step::key)
-            .containsExactly("session", "classes", "sections", "subjects", "fees", "people");
+            .containsExactly("session", "classes", "sections", "subjects", "fees", "people", "sizes");
         assertThat(s.steps().get(1).blocked()).isTrue();
         assertThat(s.steps().get(2).blocked()).isTrue();
     }
@@ -96,8 +96,9 @@ class SchoolSetupServiceTest {
         assertThat(byKey.get("fees").missing()).containsExactly("LKG", "UKG");
         assertThat(byKey.get("people").missing()).containsExactly("LKG");
         assertThat(s.nextStep()).isEqualTo("sections");
-        // session 1 + classes 1 + sections .5 + subjects 1 + fees 0 + people .5 = 4 of 6
-        assertThat(s.percent()).isEqualTo(67);
+        // session 1 + classes 1 + sections .5 + subjects 1 + fees 0 + people .5 + sizes 0 (no sizes set) = 4 of 7
+        assertThat(s.percent()).isEqualTo(57);
+        assertThat(byKey.get("sizes").done()).isFalse();
         assertThat(s.stepsDone()).isEqualTo(3);
     }
 

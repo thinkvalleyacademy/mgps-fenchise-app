@@ -70,4 +70,16 @@ public class ReportController {
         }
         return ResponseEntity.ok(ApiResponse.success(report, "Franchise report generated"));
     }
+
+    @org.springframework.beans.factory.annotation.Autowired
+    private PeopleReportService peopleReportService;
+
+    /** Admissions, enquiries, class strength and staff over a range (the last six months by default). */
+    @GetMapping("/people")
+    @PreAuthorize("hasAnyRole('SCHOOL_ADMIN', 'PRINCIPAL', 'SUPER_ADMIN', 'HO_READONLY', 'HO_REGIONAL')")
+    public ResponseEntity<ApiResponse<?>> people(@RequestParam UUID schoolId,
+                                                 @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+                                                 @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to) {
+        return ResponseEntity.ok(ApiResponse.success(peopleReportService.report(schoolId, from, to), "People report generated"));
+    }
 }

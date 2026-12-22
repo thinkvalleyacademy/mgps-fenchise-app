@@ -29,6 +29,9 @@ import TimetableModule from './components/timetable/TimetableModule';
 import BranchOperations from './components/schools/BranchOperations';
 import SupportBanner from './components/schools/SupportBanner';
 import SchoolThemeCard from './components/SchoolThemeCard';
+import SignInCoverage, { DashboardCoverage } from './components/SignInCoverage';
+import WelcomeCard from './components/WelcomeCard';
+import HeadOfficeSettings from './components/headoffice/HeadOfficeSettings';
 import SchoolDashboard from './components/SchoolDashboard';
 import SetupGuide, { SetupBanner } from './components/SetupGuide';
 import DailyDiaryModule from './components/daily/DailyDiaryModule';
@@ -79,7 +82,7 @@ import { HeadOfficeCurriculum } from './components/HeadOfficeCurriculum';
 import HeadOfficeComms from './components/headoffice/HeadOfficeComms';
 import BranchSwitcher from './components/BranchSwitcher';
 import { SchoolCalendarModule } from './components/SchoolCalendarModule';
-import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, loginWithCode, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, registerUser, setPersonalDataAllowed, fetchUsers, updateUser, updateUserStatus, deleteUser, saveSession, restoreSession, logoutSession, onSessionChange, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl, updateSubscriptionPlan, fetchContactChangeCount, dailyApi, endSupport, supportInfo, branchAccessApi, type MyBranch } from './api';
+import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, loginWithCode, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, registerUser, setPersonalDataAllowed, fetchUsers, updateUser, updateUserStatus, deleteUser, saveSession, restoreSession, logoutSession, onSessionChange, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl, updateSubscriptionPlan, fetchContactChangeCount, dailyApi, endSupport, supportInfo, branchAccessApi, hoSettingsApi, type MyBranch } from './api';
 import type {
   AuthProfile,
   SchoolRegistrationPayload,
@@ -161,7 +164,7 @@ const moduleDefinitions: Record<string, { description: string }> = {
     description: 'View, filter, and manage franchise school records.'
   },
   'User Management': {
-    description: 'Manage users, roles, and access permissions within your tenant.'
+    description: 'Logins, roles and access for staff and parents.'
   },
   'Subscription Management': {
     description: 'Plans, invoices and payments for each branch.'
@@ -171,6 +174,9 @@ const moduleDefinitions: Record<string, { description: string }> = {
   },
   'Audit Logs': {
     description: 'Track system activity and user actions across the franchise.'
+  },
+  Settings: {
+    description: 'Franchise name, support contacts, invoice details and the branch default colour.'
   },
   Reports: {
     description: 'Access system reports and generate operational insights.'
@@ -417,6 +423,13 @@ export default function App() {
     return () => onSessionChange(null);
   }, []);
 
+  // Head office's branch default colour, inherited by any branch without its own (#45).
+  const [hoDefaultColor, setHoDefaultColor] = useState<string | null>(null);
+  useEffect(() => {
+    if (!authProfile?.schoolId) { setHoDefaultColor(null); return; }
+    hoSettingsApi.publicView().then((s) => setHoDefaultColor(s.defaultThemeColor ?? null)).catch(() => setHoDefaultColor(null));
+  }, [authProfile?.schoolId]);
+
   useEffect(() => {
     // Colour the portal with the user's own school theme (never the theme of a school a
     // super admin happens to be inspecting). Cached so the next visit doesn't flash.
@@ -425,11 +438,12 @@ export default function App() {
       applySchoolTheme(null);
       localStorage.removeItem('mgps-theme');
     } else if (own) {
-      applySchoolTheme(tenantOverview?.school.themeColor);
-      if (tenantOverview?.school.themeColor) localStorage.setItem('mgps-theme', tenantOverview.school.themeColor);
+      const color = tenantOverview?.school.themeColor || hoDefaultColor;
+      applySchoolTheme(color);
+      if (color) localStorage.setItem('mgps-theme', color);
       else localStorage.removeItem('mgps-theme');
     }
-  }, [authProfile?.schoolId, tenantOverview]);
+  }, [authProfile?.schoolId, tenantOverview, hoDefaultColor]);
 
   useEffect(() => {
     if (selectedModule === 'User Management' && authProfile?.schoolId) {
@@ -448,9 +462,9 @@ export default function App() {
   function getModulesForRoles(roles: string[]) {
     const schoolAdmin = ['Dashboard', 'Setup Guide', 'Academic Session', 'School Calendar', 'Class Management', 'Section Management', 'Subject Management', 'Houses & Departments', 'User Management', 'Enquiries', 'Student Management', 'Staff Management', 'Fees', 'Timetable', 'Curriculum', 'Attendance', 'Daily Diary', 'Examination', 'Communication', 'Reports'];
     const moduleMap: Record<string, string[]> = {
-      SUPER_ADMIN: ['Dashboard', 'School Management', 'Branch Communication', 'User Management', 'Curriculum', 'Subscription Management', 'Enquiries', 'Audit Logs', 'Reports'],
-      HO_READONLY: ['Dashboard', 'School Management', 'Branch Communication', 'Enquiries', 'Audit Logs', 'Reports'],
-      HO_FINANCE: ['Dashboard', 'School Management', 'Subscription Management', 'Reports'],
+      SUPER_ADMIN: ['Dashboard', 'School Management', 'Branch Communication', 'User Management', 'Curriculum', 'Subscription Management', 'Enquiries', 'Audit Logs', 'Reports', 'Settings'],
+      HO_READONLY: ['Dashboard', 'School Management', 'Branch Communication', 'Enquiries', 'Audit Logs', 'Reports', 'Settings'],
+      HO_FINANCE: ['Dashboard', 'School Management', 'Subscription Management', 'Reports', 'Settings'],
       HO_REGIONAL: ['Dashboard', 'School Management', 'Branch Communication', 'Enquiries', 'Audit Logs', 'Reports'],
       SCHOOL_ADMIN: schoolAdmin,
       PRINCIPAL: schoolAdmin,
@@ -510,12 +524,11 @@ export default function App() {
             <p className="section-label">User Management</p>
             <h2>Manage user roles and access</h2>
           </div>
-          <span className="badge">Permissions</span>
         </div>
 
         {canSelectSchool && (
           <div style={{ marginBottom: 20 }}>
-            <select className="secondary" value={selectedSchoolId ?? ''} onChange={(e) => {
+            <select className="secondary" aria-label="Branch" value={selectedSchoolId ?? ''} onChange={(e) => {
               const schoolId = e.target.value || null;
               setSelectedSchoolId(schoolId);
               setSchoolUsers([]);
@@ -540,17 +553,18 @@ export default function App() {
         ) : !activeUserManagementSchoolId ? (
           <div className="empty-state">
             <strong>Select a school to manage users.</strong>
-            <p>Tenant users will appear after a school is selected.</p>
+            <p>Its staff and parent logins appear here.</p>
           </div>
         ) : (
           <>
+            {!showUserForm && <div style={{ marginBottom: 20 }}><SignInCoverage schoolId={activeUserManagementSchoolId} users={schoolUsers} /></div>}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
               <h3>Users</h3>
               {!showUserForm && (
                 <button className="primary small" onClick={() => {
                   resetUserForm();
                   setShowUserForm(true);
-                }}>Add User</button>
+                }}>Add login</button>
               )}
             </div>
 
@@ -619,7 +633,7 @@ export default function App() {
                 error={usersError}
                 onRetry={() => activeUserManagementSchoolId && loadSchoolUsers(activeUserManagementSchoolId)}
                 noun={['login', 'logins']}
-                emptyText="No logins yet. Use “Add User” to create the first one."
+                emptyText="No logins yet. Use “Add login” to create the first one."
                 searchPlaceholder="Name or email"
                 matches={(u, q) => `${u.firstName ?? ''} ${u.lastName ?? ''} ${u.email ?? ''}`.toLowerCase().includes(q)}
                 defaultSort={{ key: 'name', dir: 'asc' }}
@@ -640,9 +654,8 @@ export default function App() {
                   <button className="secondary small" type="button" onClick={() => setTwoFactorResetFor(user)}>Reset two-step</button>
                   {rolesOf(user).includes('TEACHER') && <button className="secondary small" type="button" onClick={() => setLinkUser({ ...user, role: 'TEACHER' })}>Classes</button>}
                   {rolesOf(user).includes('PARENT') && <button className="secondary small" type="button" onClick={() => setLinkUser({ ...user, role: 'PARENT' })}>Children</button>}
-                  {user.status !== 'ACTIVE' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'ACTIVE')}>Activate</button>}
-                  {user.status === 'ACTIVE' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'INACTIVE')}>Suspend</button>}
-                  {user.status !== 'LOCKED' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'LOCKED')}>Lock</button>}
+                  {user.status !== 'ACTIVE' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'ACTIVE')}>Reactivate</button>}
+                  {user.status === 'ACTIVE' && <button className="secondary small" type="button" onClick={() => handleUserStatusChange(user.userId, 'INACTIVE')} title="Stops this person signing in until you reactivate them">Suspend</button>}
                   <button className="secondary small error-text" type="button" onClick={() => setUserToDelete(user)} disabled={user.userId === authProfile?.userId} title={user.userId === authProfile?.userId ? 'You can’t delete your own account' : undefined}>Delete</button>
                 </>}
               />
@@ -679,7 +692,18 @@ export default function App() {
       case 'My Account':
         return <AccountPage onChangePassword={() => setShowChangePassword(true)} onTwoFactor={() => setShowTwoFactor(true)} />;
       case 'Setup Guide':
-        return <SetupGuide schoolId={schoolId!} onOpen={setSelectedModule} showHouses={showHouses} onShowHouses={setShowHouses} />;
+        return (
+          <>
+            <SetupGuide schoolId={schoolId!} onOpen={setSelectedModule} showHouses={showHouses} onShowHouses={setShowHouses} />
+            {schoolId && myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL'].includes(r)) && (
+              <SchoolThemeCard
+                schoolId={schoolId}
+                themeColor={tenantOverview?.school.themeColor}
+                onSaved={(color) => setTenantOverview((cur) => cur ? { ...cur, school: { ...cur.school, themeColor: color } } : cur)}
+              />
+            )}
+          </>
+        );
       case 'Academic Session':
         return <AcademicSessionModule schoolId={schoolId!} />;
       case 'Class Management':
@@ -822,14 +846,10 @@ export default function App() {
                       <div className="detail-item">
                         <label>Subscription</label>
                         <p><strong>{selectedSchool.subscriptionPlan?.planName}</strong></p>
-                        <p>{selectedSchool.subscriptionPlan?.monthlyPrice} / month</p>
+                        <p>{Number(selectedSchool.subscriptionPlan?.monthlyPrice) ? `₹${Math.round(Number(selectedSchool.subscriptionPlan?.monthlyPrice)).toLocaleString('en-IN')} a month` : 'Free'}</p>
                       </div>
                       <div className="detail-item">
-                        <label>Database</label>
-                        <p><code>{selectedSchool.databaseName}</code></p>
-                      </div>
-                      <div className="detail-item">
-                        <label>Created Date</label>
+                        <label>Created</label>
                         <p>{formatDate(selectedSchool.createdAt)}</p>
                       </div>
                     </div>
@@ -862,7 +882,7 @@ export default function App() {
                       </thead>
                       <tbody>
                         {(tenantOverview?.activity ?? []).length === 0 ? (
-                          <tr><td colSpan={4}>No tenant activity recorded.</td></tr>
+                          <tr><td colSpan={4}>No activity recorded yet.</td></tr>
                         ) : tenantOverview?.activity.map(activity => (
                           <tr key={activity.id}>
                             <td>{formatDate(activity.createdAt)}</td>
@@ -916,13 +936,7 @@ export default function App() {
           return (
             <SchoolDashboard schoolId={authProfile.schoolId} counts={tenantOverview?.dashboard} onOpen={setSelectedModule}
               banner={canManage ? <SetupBanner schoolId={authProfile.schoolId} onOpen={setSelectedModule} /> : undefined}>
-              {canManage && (
-                <SchoolThemeCard
-                  schoolId={authProfile.schoolId}
-                  themeColor={tenantOverview?.school.themeColor}
-                  onSaved={(color) => setTenantOverview((cur) => cur ? { ...cur, school: { ...cur.school, themeColor: color } } : cur)}
-                />
-              )}
+              {canManage && <DashboardCoverage schoolId={authProfile.schoolId} onOpenUsers={() => setSelectedModule('User Management')} />}
             </SchoolDashboard>
           );
         }
@@ -948,6 +962,9 @@ export default function App() {
 
       case 'Audit Logs':
         return <AuditLogModule schools={schools} />;
+
+      case 'Settings':
+        return <HeadOfficeSettings canEdit={myRoles.includes('SUPER_ADMIN')} />;
 
       case 'Reports':
         return <ReportsModule role={HEAD_OFFICE_ROLES.includes(authProfile?.role ?? '') ? 'SUPER_ADMIN' : authProfile?.role ?? ''} schoolId={schoolId} schools={schools} schoolName={tenantOverview?.school.schoolName} myBranches={myBranches.length > 1} />;
@@ -1477,6 +1494,9 @@ export default function App() {
 
           <main className="module-shell">
             <SupportBanner />
+            {(selectedModule === 'Dashboard' || selectedModule === 'My Child') && (
+              <WelcomeCard userId={authProfile.userId} firstName={authProfile.firstName} roles={rolesOf(authProfile)} onOpenHelp={() => setSelectedModule('My Account')} />
+            )}
             {renderModuleContent()}
           </main>
         </div>
@@ -1489,8 +1509,8 @@ function TenantDashboardCards({ dashboard }: { dashboard?: TenantSchoolOverview[
   if (!dashboard) {
     return (
       <div className="empty-state">
-        <strong>Loading tenant dashboard</strong>
-        <p>Counts will appear after the tenant database responds.</p>
+        <strong>Loading your school</strong>
+        <p>This takes a moment.</p>
       </div>
     );
   }
@@ -1547,6 +1567,10 @@ function StudentManagementModule({ schoolId, school }: { schoolId: string; schoo
   const setProfileStudent = (s: any | null) => setRoute(s ? [s.studentId] : []);
   // null = closed, '' = new admission, an id = editing that child
   const [formFor, setFormFor] = useState<string | null>(null);
+  // /student-management/new opens the admission form straight away (the dashboard's "New admission").
+  useEffect(() => {
+    if (route[0] === 'new') { setFormFor(''); setRoute([], { replace: true }); }
+  }, [route[0]]); // eslint-disable-line react-hooks/exhaustive-deps
   const [importing, setImporting] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   // Parents' contact change requests waiting for the office.
@@ -1592,7 +1616,7 @@ function StudentManagementModule({ schoolId, school }: { schoolId: string; schoo
             Contact changes{pendingContacts ? <span className="count-badge" aria-label={`${pendingContacts} waiting`}>{pendingContacts}</span> : null}
           </button>
           <button className="secondary small" type="button" onClick={() => setImporting(true)}>Import from spreadsheet</button>
-          <button className="primary small" type="button" onClick={() => setFormFor('')}>New Admission</button>
+          <button className="primary small" type="button" onClick={() => setFormFor('')}>New admission</button>
         </div>
       </div>
       {notice && <p className="notice" role="status" style={{ marginBottom: 12 }}>{notice} <button type="button" className="link-button" onClick={() => setNotice(null)}>Dismiss</button></p>}
@@ -1720,7 +1744,7 @@ function StaffManagementModule({ schoolId }: { schoolId: string }) {
         error={staffError}
         onRetry={loadStaff}
         noun={['staff member', 'staff']}
-        emptyText="No staff added yet. Use “Onboard Staff” to add the first person."
+        emptyText="No staff added yet. Use “Add staff” to add the first person."
         searchPlaceholder="Name, employee ID, designation or email"
         matches={(s: any, q) => [`${s.firstName ?? ''} ${s.lastName ?? ''}`, s.employeeCode, s.designation, s.email, s.departmentName]
           .some((v) => (v ?? '').toLowerCase().includes(q))}
@@ -1973,7 +1997,7 @@ function SectionManagementModule({ schoolId }: { schoolId: string }) {
           <h2>Class sections</h2>
         </div>
         <div style={{ display: 'flex', gap: 12 }}>
-          <select className="secondary" value={selectedClassId} onChange={e => setSelectedClassId(e.target.value)}>
+          <select className="secondary" aria-label="Class" value={selectedClassId} onChange={e => setSelectedClassId(e.target.value)}>
             <option value="">Select Class</option>
             {classes.map(c => <option key={c.classId} value={c.classId}>{c.name}</option>)}
           </select>
@@ -2068,7 +2092,7 @@ function SubjectManagementModule({ schoolId }: { schoolId: string }) {
           <h2>Class subjects</h2>
         </div>
         <div style={{ display: 'flex', gap: 12 }}>
-          <select className="secondary" value={selectedClassId} onChange={e => setSelectedClassId(e.target.value)}>
+          <select className="secondary" aria-label="Class" value={selectedClassId} onChange={e => setSelectedClassId(e.target.value)}>
             <option value="">Select Class</option>
             {classes.map(c => <option key={c.classId} value={c.classId}>{c.name}</option>)}
           </select>
