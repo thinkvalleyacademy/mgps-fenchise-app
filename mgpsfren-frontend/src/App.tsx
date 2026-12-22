@@ -77,8 +77,9 @@ function formatRole(role: string): string {
 import { CurriculumModule } from './components/CurriculumModule';
 import { HeadOfficeCurriculum } from './components/HeadOfficeCurriculum';
 import HeadOfficeComms from './components/headoffice/HeadOfficeComms';
+import BranchSwitcher from './components/BranchSwitcher';
 import { SchoolCalendarModule } from './components/SchoolCalendarModule';
-import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, loginWithCode, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, registerUser, setPersonalDataAllowed, fetchUsers, updateUser, updateUserStatus, deleteUser, saveSession, restoreSession, logoutSession, onSessionChange, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl, updateSubscriptionPlan, fetchContactChangeCount, dailyApi, endSupport, supportInfo } from './api';
+import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, loginWithCode, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, registerUser, setPersonalDataAllowed, fetchUsers, updateUser, updateUserStatus, deleteUser, saveSession, restoreSession, logoutSession, onSessionChange, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl, updateSubscriptionPlan, fetchContactChangeCount, dailyApi, endSupport, supportInfo, branchAccessApi, type MyBranch } from './api';
 import type {
   AuthProfile,
   SchoolRegistrationPayload,
@@ -281,6 +282,13 @@ export default function App() {
   });
 
   const [schools, setSchools] = useState<SchoolSummary[]>([]);
+  // The branches this person runs (#63): more than one shows the branch switcher and the "My branches" report.
+  const [myBranches, setMyBranches] = useState<MyBranch[]>([]);
+  useEffect(() => {
+    setMyBranches([]);
+    if (!authProfile?.schoolId || !rolesOf(authProfile).some((r) => ['SCHOOL_ADMIN', 'PRINCIPAL'].includes(r))) return;
+    branchAccessApi.mine().then(setMyBranches).catch(() => undefined);
+  }, [authProfile?.schoolId, authProfile?.userId]);
   const [plans, setPlans] = useState<SubscriptionPlan[]>([]);
   const [plansError, setPlansError] = useState<string | null>(null);
   const [showPlanForm, setShowPlanForm] = useState(false);
@@ -942,7 +950,7 @@ export default function App() {
         return <AuditLogModule schools={schools} />;
 
       case 'Reports':
-        return <ReportsModule role={HEAD_OFFICE_ROLES.includes(authProfile?.role ?? '') ? 'SUPER_ADMIN' : authProfile?.role ?? ''} schoolId={schoolId} schools={schools} schoolName={tenantOverview?.school.schoolName} />;
+        return <ReportsModule role={HEAD_OFFICE_ROLES.includes(authProfile?.role ?? '') ? 'SUPER_ADMIN' : authProfile?.role ?? ''} schoolId={schoolId} schools={schools} schoolName={tenantOverview?.school.schoolName} myBranches={myBranches.length > 1} />;
 
       case 'Enquiries':
         return <EnquiryModule />;
@@ -1449,16 +1457,13 @@ export default function App() {
                     : MODULE_SUBTITLES[selectedModule] ?? moduleDefinitions[selectedModule]?.description}
                 </p>
                 {/* On phones the branch/session replaces the subtitle, so context is never off-screen. */}
-                <p className="page-context">{contextLabel}</p>
+                <BranchSwitcher label={contextLabel} branches={myBranches} variant="line" />
               </div>
             </div>
             <div className="topbar-meta">
               <GlobalSearchButton modules={availableModules} describe={describeModule}
                 schoolId={authProfile.schoolId} schools={schools} />
-              <span className="context-pill" title={contextLabel}>
-                <Building2 size={14} aria-hidden />
-                <span>{contextLabel}</span>
-              </span>
+              <BranchSwitcher label={contextLabel} branches={myBranches} variant="pill" />
               {availableModules.includes('Communication') && (
                 <button type="button" className="icon-button inbox-bell" onClick={openInbox}
                   aria-label={unreadCount ? `Inbox, ${unreadCount} unread` : 'Inbox'} title={unreadCount ? `${unreadCount} unread in your inbox` : 'Inbox'}>

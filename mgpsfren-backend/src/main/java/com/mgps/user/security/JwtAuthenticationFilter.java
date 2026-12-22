@@ -83,7 +83,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     return;
                 }
                 String email = jwtService.extractEmail(token);
-                UserDetails userDetails = userDetailsService.loadUserByUsername(email);
+                UserDetails userDetails = userDetailsService.loadForToken(email, jwtService.extractSchoolIdAsString(token));
+                if (userDetails == null || !userDetails.isEnabled()) {
+                    // Switched off since the token was issued (or their access to this branch was removed, #63).
+                    filterChain.doFilter(request, response);
+                    return;
+                }
                 if (accessGate != null && userDetails instanceof AuthenticatedUser au
                     && au.getSchoolId() != null && !accessGate.isOpen(au.getSchoolId())) {
                     // The branch was suspended or closed after this token was issued (#43).

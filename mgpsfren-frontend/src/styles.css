@@ -1803,3 +1803,14 @@ button.tt-cell.filled { border: 1px solid var(--border); }
 @media (max-width: 600px) { .help-msg { max-width: 100%; } }
 .module-table tr.clickable { cursor: pointer; }
 .module-table tr.clickable:hover td, .module-table tr.clickable:focus-visible td { background: var(--surface-3); }
+
+/* #63 branch switcher */
+button.context-pill.switchable { border: 0; cursor: pointer; font: inherit; font-weight: 600; font-size: 0.8rem; }
+button.context-pill.switchable:hover { filter: brightness(0.96); }
+button.page-context.switchable { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; font-weight: 600; font-size: 0.82rem; color: var(--accent); display: none; align-items: center; gap: 4px; max-width: 100%; }
+@media (max-width: 960px) { button.page-context.switchable { display: inline-flex; } }
+.branch-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.branch-option { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border, #e5e7eb); background: var(--surface); cursor: pointer; font: inherit; color: var(--text); }
+.branch-option > span { display: grid; gap: 2px; }
+.branch-option.current { border-color: var(--accent); background: var(--accent-soft); }
+.branch-option:disabled:not(.current) { opacity: 0.55; cursor: not-allowed; }
