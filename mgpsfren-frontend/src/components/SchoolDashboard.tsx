@@ -81,7 +81,7 @@ export default function SchoolDashboard({ schoolId, counts, onOpen, banner, chil
         <ChartCard
           className="span-7"
           title="Fee collection by class"
-          subtitle={f ? `${inr(f.outstanding)} still due from ${f.studentsWithDues} student${f.studentsWithDues === 1 ? '' : 's'}` : fees.error ? 'Not available' : 'Loading…'}
+          subtitle={f ? `${inr(f.outstanding)} still due from ${f.studentsWithDues} child${f.studentsWithDues === 1 ? "" : "ren"}` : fees.error ? 'Not available' : 'Loading…'}
           legend={<Legend items={[{ name: 'Collected', color: SERIES[0] }, { name: 'Still due', color: SERIES[1] }]} />}
           actions={<button type="button" className="link-button" onClick={() => onOpen('Fees')}>Open fees</button>}
           table={f ? {

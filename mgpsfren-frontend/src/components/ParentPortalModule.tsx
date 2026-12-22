@@ -10,6 +10,7 @@ import {
   type PortalAttendance,
   type PortalProgress
 } from '../api';
+import { ledgerApi } from '../api';
 import { ATT, timeLabel } from './attendance/status';
 import { Kpi, Meter, StatusIcon, STATUS_LABEL, attendanceStatus, inr, pct } from './ui/charts';
 import { initials } from './AppNav';
@@ -120,6 +121,19 @@ export default function ParentPortalModule({ schoolName }: { schoolName?: string
       .finally(() => setLoadingAtt(false));
   }, [childId, month, attempt]);
 
+  // Oldest instalment still unpaid and past its date, from the fee ledger.
+  const [dueSince, setDueSince] = useState<string | undefined>();
+  useEffect(() => {
+    setDueSince(undefined);
+    if (!childId) return;
+    let live = true;
+    ledgerApi.myChild(childId).then((l) => {
+      const dates = l.lines.flatMap((x) => x.schedule).filter((i) => i.status === 'OVERDUE' || i.status === 'PART').map((i) => i.dueDate).filter((d): d is string => !!d).sort();
+      if (live) setDueSince(dates[0]);
+    }).catch(() => {});
+    return () => { live = false; };
+  }, [childId, attempt]);
+
   if (children === null) return <div className="card"><SkeletonRows rows={4} label="Loading your child’s details" /></div>;
 
   if (children.length === 0) {
@@ -139,7 +153,6 @@ export default function ParentPortalModule({ schoolName }: { schoolName?: string
     balance: t.balance + Number(f.outstandingBalance ?? 0)
   }), { due: 0, paid: 0, balance: 0 });
   // The oldest unpaid due date, so the card says since when money is owed (#86).
-  const dueSince = (fees ?? []).filter((f) => Number(f.outstandingBalance ?? 0) > 0 && f.dueDate).map((f) => String(f.dueDate)).sort()[0];
   const latest = (progress ?? []).find((p) => p.marksObtained != null && p.maxMarks) ?? (progress ?? [])[0];
   const marked = attendance ? attendance.presentDays + attendance.absentDays + attendance.leaveDays + (attendance.lateDays ?? 0) + (attendance.halfDays ?? 0) : 0;
   const attended = attendance ? attendance.presentDays + (attendance.lateDays ?? 0) + (attendance.halfDays ?? 0) : 0;
