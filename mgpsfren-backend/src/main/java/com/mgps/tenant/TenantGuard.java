@@ -10,6 +10,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -76,6 +77,11 @@ public class TenantGuard {
             throw new AccessDeniedException("This branch is not assigned to you");
         }
 
+        Set<UUID> extra = ALSO_ALLOWED.get();
+        if (extra != null && extra.contains(schoolId)) {
+            return;
+        }
+
         UUID callerSchool = currentSchoolId();
         if (callerSchool == null) {
             log.warn("Rejecting request for school {}: caller has no school binding", schoolId);
@@ -85,6 +91,22 @@ public class TenantGuard {
         if (!callerSchool.equals(schoolId)) {
             log.warn("Cross-tenant access denied | callerSchool={} requestedSchool={}", callerSchool, schoolId);
             throw new AccessDeniedException("Not permitted to access another school's data");
+        }
+    }
+
+    private static final ThreadLocal<Set<UUID>> ALSO_ALLOWED = new ThreadLocal<>();
+
+    /**
+     * Runs {@code action} with these schools also allowed, then forgets them. For reads the caller is entitled to
+     * across several branches, such as an owner's roll-up of the branches they run (#63). Nothing else widens.
+     */
+    public static <T> T alsoAllowing(Set<UUID> schoolIds, java.util.function.Supplier<T> action) {
+        Set<UUID> before = ALSO_ALLOWED.get();
+        ALSO_ALLOWED.set(Set.copyOf(schoolIds));
+        try {
+            return action.get();
+        } finally {
+            if (before == null) ALSO_ALLOWED.remove(); else ALSO_ALLOWED.set(before);
         }
     }
 

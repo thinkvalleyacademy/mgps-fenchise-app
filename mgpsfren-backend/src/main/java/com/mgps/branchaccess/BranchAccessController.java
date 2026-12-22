@@ -40,7 +40,9 @@ public class BranchAccessController {
     @PreAuthorize("hasAnyRole('SCHOOL_ADMIN', 'PRINCIPAL')")
     public ResponseEntity<ApiResponse<?>> report(@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
                                                  @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to) {
-        return ResponseEntity.ok(ApiResponse.success(reports.franchiseReport(from, to, access.myBranchIds()), "OK"));
+        java.util.Set<UUID> mine = access.myBranchIds();
+        return ResponseEntity.ok(ApiResponse.success(
+            com.mgps.tenant.TenantGuard.alsoAllowing(mine, () -> reports.franchiseReport(from, to, mine)), "OK"));
     }
 
     @GetMapping("/head-office/branch-admins/{userId}/branches")
