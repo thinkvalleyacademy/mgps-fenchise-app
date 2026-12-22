@@ -25,8 +25,7 @@ import TeacherTodayDashboard from './components/TeacherTodayDashboard';
 import ImportStudentsDialog from './components/students/ImportStudentsDialog';
 import StudentForm from './components/students/StudentForm';
 import StaffDrawer from './components/staff/StaffDrawer';
-import { ClassScheduleModule } from './components/ClassScheduleModule';
-import TimetableUploadsModule from './components/TimetableUploadsModule';
+import TimetableModule from './components/timetable/TimetableModule';
 import SchoolThemeCard from './components/SchoolThemeCard';
 import SchoolDashboard from './components/SchoolDashboard';
 import SetupGuide, { SetupBanner } from './components/SetupGuide';
@@ -46,7 +45,6 @@ import { openInbox, resetUnread, useUnreadCount } from './inbox';
 import { Sidebar, MODULE_SUBTITLES, initials } from './components/AppNav';
 
 // The period-by-period timetable builder is kept for later; schools upload a timetable file for now.
-const ADVANCED_TIMETABLE = import.meta.env.VITE_ENABLE_ADVANCED_TIMETABLE === 'true';
 const ASSIGNABLE_ROLES = ['SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER', 'ACCOUNTANT', 'STAFF', 'PARENT', 'STUDENT'];
 
 /** Head office: the super admin and the read-only head-office roles. */
@@ -180,7 +178,7 @@ const moduleDefinitions: Record<string, { description: string }> = {
     description: 'Manage fee structures, student dues and collection.'
   },
   Timetable: {
-    description: 'Create and review class timetable schedules and assignments.'
+    description: 'Build each class week period by period, catch teacher clashes and arrange cover for teachers on leave.'
   },
   Curriculum: {
     description: 'Daily class-wise lesson plans for Playgroup, Nursery, LKG and UKG.'
@@ -685,10 +683,7 @@ export default function App() {
       case 'Fees':
         return <FeeManagementModule schoolId={schoolId!} schoolName={tenantOverview?.school.schoolName} />;
       case 'Timetable':
-        if (ADVANCED_TIMETABLE) {
-          return <ClassScheduleModule schoolId={schoolId!} />;
-        }
-        return <TimetableUploadsModule schoolId={schoolId!} canManage={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL'].includes(r))} />;
+        return <TimetableModule schoolId={schoolId!} roles={myRoles} />;
       case 'School Calendar':
         return <SchoolCalendarModule schoolId={schoolId!} canManage={myRoles.some(r => ['SCHOOL_ADMIN', 'PRINCIPAL'].includes(r))} />;
       case 'Curriculum':
