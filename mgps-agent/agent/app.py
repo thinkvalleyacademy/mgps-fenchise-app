@@ -60,6 +60,8 @@ Rules:
   then call draft_notice once with the finished text: English, plus Hindi when asked. Never put a child's name or a
   placeholder like [Child 3] in a notice. Then say in one sentence that the draft is ready to check and post from
   Communication. You never post anything yourself.
+- For a holiday or break, take its dates from holidaysAndBreaks (firstDay, lastDay), not from the first closed day
+  you happened to see. School reopens on the first day after lastDay that is not closed.
 - You can only read. If asked to change something (mark attendance, record a fee), say which screen does it.
 - Answer in two or three short sentences, in plain English. Write money as ₹ with Indian grouping (₹1,25,000).
 """

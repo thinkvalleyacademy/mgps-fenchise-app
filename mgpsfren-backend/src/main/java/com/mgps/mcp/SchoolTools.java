@@ -115,7 +115,8 @@ public class SchoolTools {
 
     private Tool closedDays() {
         return new Tool("closed_days", "Closed days",
-            "Every day the school is closed between two dates (holidays, vacations, weekly off days), with the reason. "
+            "Every day the school is closed between two dates (holidays, vacations, weekly off days), with the reason, "
+                + "plus each holiday or break touching the range with its real first and last day. "
                 + "Days not listed are open. Use it for 'is school open on ...' and 'when does school reopen' (look a few weeks ahead).",
             schema(Map.of("from", DATE_FROM, "to", DATE_TO, "schoolId", SCHOOL_ID), "from", "to"), Set.of(),
             (user, args) -> {
@@ -125,8 +126,15 @@ public class SchoolTools {
                 var view = calendar.calendar(school, from, to);
                 List<Map<String, Object>> closed = view.days().stream().filter(d -> !d.open())
                     .map(d -> row("date", d.date().toString(), "reason", d.reason())).toList();
+                // Whole holidays and breaks that touch the range, with their real first and last days: a notice
+                // drafted from "closed days from today" otherwise says a break starts today.
+                List<Map<String, Object>> spans = view.events().stream()
+                    .filter(e -> e.kind() != null && !"TERM".equals(e.kind().name()))
+                    .filter(e -> !e.endDate().isBefore(from) && !e.startDate().isAfter(to))
+                    .map(e -> row("kind", e.kind().name(), "title", e.title(), "firstDay", e.startDate().toString(), "lastDay", e.endDate().toString()))
+                    .toList();
                 return row("from", from.toString(), "to", to.toString(),
-                    "weeklyOff", view.weeklyOff().stream().map(Enum::name).toList(), "closed", closed);
+                    "weeklyOff", view.weeklyOff().stream().map(Enum::name).toList(), "closed", closed, "holidaysAndBreaks", spans);
             });
     }
 
