@@ -89,3 +89,45 @@ Lessons:
 - Authorization belongs in the server, not in the prompt. The model never decides which branch someone may see.
 - Writing the tools turned up a real bug: calendar reads for head office went to the master database,
   so every day looked open to them. It is now fixed.
+
+## Step 3: the agent service, Ask in Search, name swapping and budget tracking
+
+```
+browser ──/api/ai/ask──▶ backend ──/ask──▶ agent (ADK + Gemini) ──/api/mcp──▶ backend tools
+            caps, budget,                     swaps names in tool         same sign-in as
+            names out of the question,        results, puts them back     the person asking
+            usage row (counts only)           in the answer
+```
+
+- **Agent service** (`mgps-agent/agent/app.py`): FastAPI and Google ADK 2.17. `McpToolset` connects to the
+  backend's MCP server with the asker's own `Authorization` header, so the tools see only what that person
+  may see. It uses the lite model first and moves to the next model when one is busy (429/503), with no waiting.
+  It allows at most 6 model calls per question. It runs as the `agent` container on the internal network, with
+  no published port. It never logs the question or the answer.
+- **Name swapping** works in two places:
+  1. The backend swaps the branch's children, parents and staff out of the question
+     (`NameShield.java`: `[Child n]` and `[Person n]`).
+  2. The agent swaps every name in tool results (`shield.py`, ADK `after_tool_callback`) and puts the
+     names back in the answer.
+
+  Head-office questions are not checked against every branch's roster yet, so Search says not to type names.
+- **Gate** (`AiAssistantService.java`): the assistant is off until head office turns it on in Settings,
+  then only for the branches ticked. It is for staff only for now (no parents or students). It has
+  per-person and total daily caps, and an optional monthly budget measured against the paid-tier estimate.
+- **Usage** (`ai_usage` table, master database): one row per question with the model, tokens (input, output
+  and thinking), tool calls, busy retries, names hidden and time. There is no question or answer column.
+  Head office sees today and this month, 30 days of questions per day, questions per branch, and what the
+  same use would cost on the paid tier once the prices are filled in.
+- **Turning it on:** Settings → AI assistant → tick "Turn the assistant on", tick the branches, Save. The server
+  needs `GEMINI_API_KEY` in `.env` (already set).
+
+Live results (23 Dec, free tier, gemini-3.5-flash-lite): questions took 3–20 s and used about 3 model calls
+and 2,600–7,000 input tokens each. At $0.10 / $0.40 per million tokens, 4 questions came to about $0.002.
+
+Lessons:
+
+- Most input tokens are the tool schemas and tool results that are sent again on every model call, not the
+  question. Fewer, tighter tools are the cheapest optimisation.
+- The model calls `whoami` first even when it doesn't need to. A short "today and your branch" note in the
+  instruction could save one call per question (try it in step 6, with evals to prove it).
+- ADK's instruction text treats `{name}` as session state: literal braces in a prompt need care.

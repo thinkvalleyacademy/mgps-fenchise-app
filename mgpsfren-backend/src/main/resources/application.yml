@@ -95,6 +95,9 @@ management:
 
 # Application-specific Configuration
 app:
+  ai:
+    # The agent service (mgps-agent). Empty keeps the assistant off.
+    agent-url: ${AI_AGENT_URL:}
   mail:
     from: ${MAIL_FROM:}
     from-name: ${MAIL_FROM_NAME:MGPS School Portal}

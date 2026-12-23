@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Building2, GraduationCap, LayoutGrid, Search, UserRound } from 'lucide-react';
+import { Building2, GraduationCap, LayoutGrid, Search, Sparkles, UserRound } from 'lucide-react';
 import Dialog from './ui/Dialog';
-import { fetchStaff, fetchStudents } from '../api';
+import { aiApi, fetchStaff, fetchStudents, type AiAnswer, type AiStatus } from '../api';
 import { navigate, pathFor } from '../routes';
 
-type Hit = { key: string; kind: 'Screen' | 'Child' | 'Staff' | 'Branch'; title: string; sub?: string; path: string };
+type Hit = { key: string; kind: 'Ask' | 'Screen' | 'Child' | 'Staff' | 'Branch'; title: string; sub?: string; path: string };
 
-const ICON = { Screen: LayoutGrid, Child: GraduationCap, Staff: UserRound, Branch: Building2 } as const;
+const ICON = { Ask: Sparkles, Screen: LayoutGrid, Child: GraduationCap, Staff: UserRound, Branch: Building2 } as const;
 const PER_GROUP = 6;
-const GROUP = { Screen: 'Screens', Child: 'Children', Staff: 'Staff', Branch: 'Branches' } as const;
+// Typed like a question: the Ask entry goes first instead of last.
+const QUESTION = /\?\s*$|^(how|what|when|which|who|whose|why|where|is|are|was|were|do|does|did|can|show|list|tell|give|compare)\b/i;
+const GROUP = { Ask: 'Assistant', Screen: 'Screens', Child: 'Children', Staff: 'Staff', Branch: 'Branches' } as const;
 
 /**
  * One search box for the whole app (Ctrl/⌘ K): screens this login has, and — where the login
@@ -52,12 +54,15 @@ function SearchDialog({ modules, describe, schoolId, schools, onClose }: {
   const [students, setStudents] = useState<any[] | null>(null);
   const [staff, setStaff] = useState<any[] | null>(null);
   const [active, setActive] = useState(0);
+  const [ai, setAi] = useState<AiStatus | null>(null);
+  const [asked, setAsked] = useState<{ question: string; loading: boolean; result?: AiAnswer; error?: string } | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const canStudents = !!schoolId && modules.includes('Student Management');
   const canStaff = !!schoolId && modules.includes('Staff Management');
   const canBranches = modules.includes('School Management') && !!schools?.length;
 
   useEffect(() => { input.current?.focus(); }, []);
+  useEffect(() => { aiApi.status().then(setAi).catch(() => setAi(null)); }, []);
   // Loaded once when the box opens; a login without access simply gets no people results.
   useEffect(() => {
     if (canStudents) fetchStudents(schoolId!).then(setStudents).catch(() => setStudents([]));
@@ -71,6 +76,9 @@ function SearchDialog({ modules, describe, schoolId, schools, onClose }: {
       .filter((m) => !term || has(m, describe(m)))
       .map((m) => ({ key: 'm:' + m, kind: 'Screen' as const, title: m, sub: describe(m), path: pathFor(m) }));
     if (!term) return screens.slice(0, 8);
+    const ask: Hit[] = ai?.available && term.length >= 3
+      ? [{ key: 'ask', kind: 'Ask', title: `Ask: “${q.trim()}”`, sub: 'The assistant answers from your school’s figures', path: '' }]
+      : [];
     const people: Hit[] = [];
     for (const s of students ?? []) {
       const name = `${s.firstName ?? ''} ${s.lastName ?? ''}`.trim();
@@ -94,19 +102,35 @@ function SearchDialog({ modules, describe, schoolId, schools, onClose }: {
       ? (schools ?? []).filter((b) => has(b.name, b.schoolName, b.city)).slice(0, PER_GROUP)
           .map((b) => ({ key: 'b:' + b.schoolId, kind: 'Branch' as const, title: b.name ?? b.schoolName ?? 'Branch', sub: b.city, path: pathFor('School Management', b.schoolId) }))
       : [];
-    return [...screens.slice(0, PER_GROUP), ...people, ...team, ...branches];
-  }, [q, modules, describe, students, staff, schools, canBranches]);
+    const found = [...screens.slice(0, PER_GROUP), ...people, ...team, ...branches];
+    return QUESTION.test(q.trim()) || !found.length ? [...ask, ...found] : [...found, ...ask];
+  }, [q, modules, describe, students, staff, schools, canBranches, ai]);
 
   useEffect(() => { setActive(0); }, [q]);
 
+  async function askNow(question: string) {
+    setAsked({ question, loading: true });
+    try {
+      const result = await aiApi.ask(question);
+      setAsked({ question, loading: false, result });
+      setAi((a) => (a ? { ...a, usedToday: result.usedToday, dailyLimit: result.dailyLimit } : a));
+    } catch (e) {
+      setAsked({ question, loading: false, error: e instanceof Error ? e.message : 'The assistant could not answer.' });
+    }
+  }
+
   function go(hit: Hit) {
+    if (hit.kind === 'Ask') { void askNow(q.trim()); return; }
     onClose();
     navigate(hit.path);
     window.scrollTo({ top: 0 });
   }
 
   const loadingPeople = q.trim() && ((canStudents && !students) || (canStaff && !staff));
-  const placeholder = canStudents ? 'Search screens, children, staff…' : canBranches ? 'Search screens and branches…' : 'Search screens…';
+  const basePlaceholder = canStudents ? 'Search screens, children, staff…' : canBranches ? 'Search screens and branches…' : 'Search screens…';
+  const placeholder = ai?.available ? basePlaceholder.replace('…', ', or ask a question…') : basePlaceholder;
+  const showAnswer = !!asked && asked.question === q.trim();
+  const left = ai ? Math.max(ai.dailyLimit - ai.usedToday, 0) : 0;
 
   return (
     <Dialog title="Search" onClose={onClose} size="md">
@@ -118,10 +142,25 @@ function SearchDialog({ modules, describe, schoolId, schools, onClose }: {
             onKeyDown={(e) => {
               if (e.key === 'ArrowDown') { e.preventDefault(); setActive((i) => Math.min(i + 1, hits.length - 1)); }
               if (e.key === 'ArrowUp') { e.preventDefault(); setActive((i) => Math.max(i - 1, 0)); }
+              if (e.key === 'Enter' && showAnswer) { e.preventDefault(); return; }
               if (e.key === 'Enter' && hits[active]) { e.preventDefault(); go(hits[active]); }
             }} />
         </label>
-        <ul id="gsearch-results" className="gsearch-list" role="listbox">
+        {showAnswer && asked && (
+          <div className="gsearch-answer" role="status" aria-live="polite">
+            <p className="gsearch-group"><Sparkles size={14} aria-hidden /> Assistant</p>
+            {asked.loading ? <p className="muted">Looking at the figures… this can take up to half a minute.</p>
+              : asked.error ? <p className="error" style={{ margin: 0 }}>{asked.error}</p>
+              : <p className={asked.result?.status === 'OK' ? 'gsearch-answer-text' : 'muted'}>{asked.result?.answer}</p>}
+            {!asked.loading && (
+              <p className="hint" style={{ margin: 0 }}>
+                {left} of {ai?.dailyLimit ?? 0} questions left today. Answers can be wrong: check the screen before you act on one.
+                Names are swapped out before a question leaves the school’s server.
+              </p>
+            )}
+          </div>
+        )}
+        {!showAnswer && <ul id="gsearch-results" className="gsearch-list" role="listbox">
           {hits.map((h, i) => {
             const Icon = ICON[h.kind];
             const showHead = i === 0 || hits[i - 1].kind !== h.kind;
@@ -136,9 +175,9 @@ function SearchDialog({ modules, describe, schoolId, schools, onClose }: {
               </li>
             );
           })}
-        </ul>
-        {!hits.length && !loadingPeople && <p className="hint" style={{ margin: '8px 4px' }}>Nothing matches “{q}”.</p>}
-        {loadingPeople && <p className="hint" style={{ margin: '8px 4px' }}>Looking through records…</p>}
+        </ul>}
+        {!showAnswer && !hits.length && !loadingPeople && <p className="hint" style={{ margin: '8px 4px' }}>Nothing matches “{q}”.</p>}
+        {!showAnswer && loadingPeople && <p className="hint" style={{ margin: '8px 4px' }}>Looking through records…</p>}
       </div>
     </Dialog>
   );

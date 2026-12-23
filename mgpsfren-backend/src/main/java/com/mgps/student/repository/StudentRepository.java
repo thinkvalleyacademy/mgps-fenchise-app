@@ -11,6 +11,11 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface StudentRepository extends JpaRepository<Student, UUID> {
+
+    /** First name, last name and parent name of every child: the AI assistant swaps these out of questions. */
+    @org.springframework.data.jpa.repository.Query("select s.firstName, s.lastName, s.parentName from Student s where s.schoolId = :schoolId")
+    List<Object[]> namesForAssistant(@org.springframework.data.repository.query.Param("schoolId") UUID schoolId);
+
     boolean existsByAdmissionNumber(String admissionNumber);
     Optional<Student> findByAdmissionNumber(String admissionNumber);
     Optional<Student> findBySchoolIdAndAdmissionNumber(UUID schoolId, String admissionNumber);
