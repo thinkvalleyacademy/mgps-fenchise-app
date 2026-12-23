@@ -34,7 +34,8 @@ and Timetable → Cover helps arrange cover for a teacher on leave.
 
 Fees → Collect fees (or "Collect" next to a name in Dues). Search the child, choose "Take a payment", enter the
 amount and how it was paid (cash, UPI, card, cheque or bank transfer). Any amount settles what is due first, oldest first.
-Then download or share the receipt.
+Then download or share the receipt. If the parent already paid through their app by UPI, don't record it again
+here: check it in Fees → UPI payments instead (see "Parents paying by UPI").
 
 ## Parents paying by UPI
 
