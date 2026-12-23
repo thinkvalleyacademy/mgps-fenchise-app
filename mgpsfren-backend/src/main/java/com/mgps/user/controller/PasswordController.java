@@ -37,6 +37,31 @@ public class PasswordController {
         return ResponseEntity.ok(ApiResponse.success(passwordService.createLink(userId, schoolId), "Set-password link created"));
     }
 
+    /** Emails a set-password link straight to the person (needs email set up). */
+    @PostMapping("/users/{userId}/password-link/email")
+    @PreAuthorize("hasAuthority('USER_UPDATE')")
+    public ResponseEntity<ApiResponse<?>> emailLink(@PathVariable UUID userId, @RequestParam(required = false) UUID schoolId,
+                                                    @RequestParam(defaultValue = "false") boolean isNew) {
+        var sent = passwordService.emailLink(userId, schoolId, isNew);
+        return ResponseEntity.ok(ApiResponse.success(sent, "Email sent to " + sent.sentTo()));
+    }
+
+    public record ForgotRequest(String email) {}
+
+    /** Public: whether the sign-in page should offer "Forgot password". */
+    @org.springframework.web.bind.annotation.GetMapping("/auth/password/forgot")
+    public ResponseEntity<ApiResponse<?>> forgotAvailable() {
+        return ResponseEntity.ok(ApiResponse.success(java.util.Map.of("available", passwordService.emailEnabled()), "Checked"));
+    }
+
+    /** Public: emails a reset link if the address has an active login. Always answers the same. */
+    @PostMapping("/auth/password/forgot")
+    public ResponseEntity<ApiResponse<?>> forgot(@RequestBody ForgotRequest request) {
+        passwordService.forgot(request == null ? null : request.email());
+        return ResponseEntity.ok(ApiResponse.success(null,
+            "If that email has a login, a reset link is on its way. It works for 1 hour."));
+    }
+
     /** Public: tells the set-password page whether its link still works. */
     @PostMapping("/auth/password/link-status")
     public ResponseEntity<ApiResponse<?>> linkStatus(@RequestBody SetPasswordRequest request) {

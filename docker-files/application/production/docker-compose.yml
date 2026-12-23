@@ -25,6 +25,14 @@ services:
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
       APP_JWT_SECRET_KEY: ${JWT_SECRET:?Set JWT_SECRET in .env}
       APP_ENCRYPTION_KEY: ${ENCRYPTION_KEY:?Set ENCRYPTION_KEY in .env}
+      # Outgoing email (Brevo SMTP relay). Leave MAIL_HOST empty to keep email off.
+      MAIL_HOST: ${MAIL_HOST:-}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-MGPS School Portal}
+      APP_PUBLIC_URL: ${APP_PUBLIC_URL:-https://mgpsfren.thinkvalleysoftwares.in}
       SETUP_TOKEN: ${SETUP_TOKEN:?Set SETUP_TOKEN in .env}
       APP_CORS_ALLOWED_ORIGINS: ${APP_CORS_ALLOWED_ORIGINS:-https://mgpsfren.thinkvalleysoftwares.in,https://mothersgoose.in,https://www.mothersgoose.in}
       APP_TENANT_IGNORED_SUBDOMAINS: ${APP_TENANT_IGNORED_SUBDOMAINS:-www,api,mgpsfren}

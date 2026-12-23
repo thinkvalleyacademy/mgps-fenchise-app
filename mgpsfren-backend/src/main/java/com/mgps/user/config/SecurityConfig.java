@@ -62,7 +62,8 @@ public class SecurityConfig {
                     "/auth/logout",
                     // One-time set-password links (the token is the credential).
                     "/auth/password/link-status",
-                    "/auth/password/set"
+                    "/auth/password/set",
+                    "/auth/password/forgot"
                 ).permitAll()
                 .requestMatchers("/setup/superadmin").permitAll()
                 // API docs. Disabled entirely in prod unless SPRINGDOC_ENABLED=true

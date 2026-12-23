@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Copy, MessageCircle } from 'lucide-react';
+import { Copy, Mail, MessageCircle } from 'lucide-react';
 import Dialog from './ui/Dialog';
-import { changeOwnPassword, createPasswordLink, passwordLinkUrl, type PasswordLink } from '../api';
+import { changeOwnPassword, createPasswordLink, emailEnabled, emailPasswordLink, passwordLinkUrl, type PasswordLink } from '../api';
 import { passwordProblem } from './SetPasswordPage';
 
 /** Any signed-in user changes their own password. */
@@ -72,10 +72,33 @@ export function PasswordLinkDialog({ user, schoolId, isNewUser = false, onClose 
   const [link, setLink] = useState<PasswordLink | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  // With email on, the admin first picks how to send: emailing never shows the link to anyone but its owner.
+  const [mode, setMode] = useState<'checking' | 'choose' | 'link' | 'sending' | 'emailed'>('checking');
+  const [sentTo, setSentTo] = useState('');
 
   useEffect(() => {
+    let live = true;
+    emailEnabled().then((on) => { if (live) setMode(on && user.email ? 'choose' : 'link'); });
+    return () => { live = false; };
+  }, [user.email]);
+
+  useEffect(() => {
+    if (mode !== 'link' || link) return;
     createPasswordLink(user.userId, schoolId).then(setLink).catch((e) => setError(e.message));
-  }, [user.userId, schoolId]);
+  }, [mode, link, user.userId, schoolId]);
+
+  async function sendEmail() {
+    setMode('sending');
+    setError(null);
+    try {
+      const r = await emailPasswordLink(user.userId, schoolId, isNewUser);
+      setSentTo(r.sentTo);
+      setMode('emailed');
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'The email could not be sent');
+      setMode('choose');
+    }
+  }
 
   const url = link ? passwordLinkUrl(link.token) : '';
   const expires = link ? new Date(link.expiresAt).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '';
@@ -97,7 +120,24 @@ export function PasswordLinkDialog({ user, schoolId, isNewUser = false, onClose 
     <Dialog title={isNewUser ? 'User created: send a password link' : 'Send a password link'}
       subtitle={`${user.firstName} ${user.lastName ?? ''} · ${user.email}`} size="md" onClose={onClose}
       footer={<button type="button" className="primary" onClick={onClose}>Done</button>}>
-      {error ? <p className="error" style={{ margin: 0 }}>{error}</p> : !link ? <p className="muted">Creating link…</p> : (
+      {mode === 'checking' ? <p className="muted">One moment…</p>
+        : mode === 'choose' || mode === 'sending' ? (
+          <div style={{ display: 'grid', gap: 12 }}>
+            <p style={{ margin: 0 }}>How should {user.firstName} get the link to choose their password? It works once and expires in 3 days.</p>
+            {error && <p className="error" style={{ margin: 0 }}>{error}</p>}
+            <div className="actions" style={{ justifyContent: 'flex-start', marginTop: 0 }}>
+              <button type="button" className="primary" onClick={sendEmail} disabled={mode === 'sending'}>
+                <Mail size={16} aria-hidden /> {mode === 'sending' ? 'Sending…' : `Email it to ${user.email}`}
+              </button>
+              <button type="button" className="secondary" onClick={() => setMode('link')} disabled={mode === 'sending'}>Get a link to share</button>
+            </div>
+            <p className="hint" style={{ margin: 0 }}>Email is safest: only {user.firstName} sees the link.</p>
+          </div>
+        )
+        : mode === 'emailed' ? (
+          <p className="notice" role="status" style={{ margin: 0 }}>Email sent to <strong>{sentTo}</strong>. {user.firstName} can open it and choose a password. Any earlier link no longer works.</p>
+        )
+        : error ? <p className="error" style={{ margin: 0 }}>{error}</p> : !link ? <p className="muted">Creating link…</p> : (
         <div style={{ display: 'grid', gap: 12 }}>
           <p style={{ margin: 0 }}>
             Share this link with {user.firstName} so they can choose their own password. It works once and expires on <strong>{expires}</strong>.

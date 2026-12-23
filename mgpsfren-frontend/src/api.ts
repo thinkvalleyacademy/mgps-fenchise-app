@@ -363,6 +363,39 @@ export async function createPasswordLink(userId: string, schoolId?: string | nul
   return request(schoolId ? `/users/${userId}/password-link?schoolId=${schoolId}` : `/users/${userId}/password-link`, { method: 'POST' });
 }
 
+/** Emails the set-password link straight to the person; the admin never sees it. */
+export async function emailPasswordLink(userId: string, schoolId: string | null | undefined, isNew = false): Promise<{ sent: boolean; sentTo: string; expiresAt: string }> {
+  const q = new URLSearchParams({ isNew: String(isNew) });
+  if (schoolId) q.set('schoolId', schoolId);
+  return request(`/users/${userId}/password-link/email?${q}`, { method: 'POST' });
+}
+
+/** Public: asks for a reset email. The answer is the same whether or not the address has a login. */
+export async function requestPasswordReset(email: string): Promise<void> {
+  await request('/auth/password/forgot', { method: 'POST', body: JSON.stringify({ email }) });
+}
+
+/** Public: whether the server can send email (offers "Forgot password" by email). */
+export async function passwordResetAvailable(): Promise<boolean> {
+  try { return !!(await request<{ available: boolean }>('/auth/password/forgot')).available; } catch { return false; }
+}
+
+let emailEnabledPromise: Promise<boolean> | null = null;
+/** For signed-in screens: whether "Send by email" can be offered. Asked once per page load. */
+export function emailEnabled(): Promise<boolean> {
+  if (!emailEnabledPromise) {
+    emailEnabledPromise = request<{ emailEnabled?: boolean }>('/head-office/settings/public')
+      .then((v) => !!v.emailEnabled).catch(() => false);
+  }
+  return emailEnabledPromise;
+}
+
+export const hoEmailApi = {
+  status: () => request<{ enabled: boolean }>('/head-office/email'),
+  test: () => request<{ sentTo: string }>('/head-office/email/test', { method: 'POST' }),
+  monthlyNow: (month?: string) => request<{ branchEmails: number; headOfficeEmails: number }>(`/head-office/email/monthly-report${month ? `?month=${month}` : ''}`, { method: 'POST' })
+};
+
 export async function fetchRegionalBranches(userId: string): Promise<string[]> {
   return request(`/head-office/users/${userId}/branches`);
 }
