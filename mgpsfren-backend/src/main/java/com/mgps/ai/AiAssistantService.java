@@ -48,7 +48,15 @@ public class AiAssistantService {
     public record Status(boolean available, String reason, long usedToday, int dailyLimit) {
     }
 
-    public record Answer(String status, String answer, long usedToday, int dailyLimit) {
+    /** A notice the assistant drafted: shown to the person, who can open it in Communication to check and post. */
+    public record Draft(String kind, String audience, String title, String body, String titleHi, String bodyHi) {
+    }
+
+    public record Answer(String status, String answer, long usedToday, int dailyLimit, List<Draft> drafts) {
+    }
+
+    /** One suggested question for the Ask box (from the MCP prompts this person may use). */
+    public record Suggestion(String name, String title, String question) {
     }
 
     private final HoSettingsService settings;
@@ -134,6 +142,7 @@ public class AiAssistantService {
         AiUsage row = new AiUsage();
         String status = "ERROR";
         String answer = "The assistant had a problem. Please try again.";
+        List<Draft> drafts = new ArrayList<>();
         try {
             Map<String, Object> body = Map.of("question", shielded.text(), "names", shielded.pairs());
             HttpRequest req = HttpRequest.newBuilder(URI.create(agentUrl + "/ask"))
@@ -147,6 +156,11 @@ public class AiAssistantService {
                 JsonNode out = json.readTree(res.body());
                 status = out.path("status").asText("ERROR");
                 answer = out.path("answer").asText(answer);
+                for (JsonNode d : out.path("drafts")) {
+                    if (drafts.size() >= 3) break;
+                    drafts.add(new Draft("notice", clip(d.path("audience").asText(""), 20), clip(d.path("title").asText(""), 150),
+                        clip(d.path("body").asText(""), 3000), clip(d.path("titleHi").asText(""), 150), clip(d.path("bodyHi").asText(""), 3000)));
+                }
                 JsonNode u = out.path("usage");
                 row.model = u.path("model").asText(null);
                 row.modelCalls = u.path("modelCalls").asInt();
@@ -174,7 +188,7 @@ public class AiAssistantService {
         };
         record(user, st, row);
         long used = tenants.inMaster(() -> usage.countAskedBy(user.getUserId(), today()));
-        return new Answer(st.name(), answer, used, limit);
+        return new Answer(st.name(), answer, used, limit, st == AiUsage.Status.OK ? drafts : List.of());
     }
 
     private void record(AuthenticatedUser user, AiUsage.Status status, AiUsage row) {
@@ -296,6 +310,10 @@ public class AiAssistantService {
             }
         }
         return out;
+    }
+
+    private static String clip(String v, int max) {
+        return v == null ? "" : v.length() > max ? v.substring(0, max) : v;
     }
 
     static int whole(String v, int fallback) {

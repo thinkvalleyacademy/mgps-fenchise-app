@@ -29,6 +29,25 @@ function localNow(offsetMinutes = 0): string {
   return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 }
 
+const DRAFT_KEY = 'mgps.noticeDraft';
+
+/** The assistant hands a draft over here; the next new notice form opens with it filled in. */
+export function stashNoticeDraft(d: { audience: string; title: string; body: string; titleHi?: string; bodyHi?: string }) {
+  try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch { /* private mode: the form just opens empty */ }
+}
+
+export function hasNoticeDraft(): boolean {
+  try { return !!sessionStorage.getItem(DRAFT_KEY); } catch { return false; }
+}
+
+// Read here, cleared once the form is on screen (React may run a state initialiser twice).
+function peekNoticeDraft(): { audience?: string; title?: string; body?: string; titleHi?: string; bodyHi?: string } | null {
+  try {
+    const raw = sessionStorage.getItem(DRAFT_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch { return null; }
+}
+
 /** Write or edit a notice: template, Hindi version, who it goes to, when, until when, pin and one file. */
 export default function ComposeNotice({ schoolId, schoolWide, classes, editing, onClose, onSaved }: {
   schoolId: string; schoolWide: boolean; classes: { classId: string; name: string }[];
@@ -40,11 +59,14 @@ export default function ComposeNotice({ schoolId, schoolWide, classes, editing, 
     hindi: !!(editing.titleHi || editing.bodyHi), audienceRole: editing.audienceRole ?? '', classId: editing.classId ?? '',
     later: editing.published === false, publishAt: editing.publishAt?.slice(0, 16) ?? '', expiresOn: editing.expiresAt?.slice(0, 10) ?? '',
     pinned: !!editing.pinned
-  } : {
-    title: '', body: '', titleHi: '', bodyHi: '', hindi: false,
-    audienceRole: schoolWide ? '' : 'PARENT', classId: schoolWide ? '' : classes[0]?.classId ?? '',
+  } : ((d) => ({
+    title: d?.title ?? '', body: d?.body ?? '', titleHi: d?.titleHi ?? '', bodyHi: d?.bodyHi ?? '', hindi: !!(d?.titleHi || d?.bodyHi),
+    // Teachers post to their class's parents; school-wide posters keep the audience the draft suggests.
+    audienceRole: schoolWide ? (d?.audience ?? '') : 'PARENT', classId: schoolWide ? '' : classes[0]?.classId ?? '',
     later: false, publishAt: '', expiresOn: '', pinned: false
-  });
+  }))(editing ? null : peekNoticeDraft()));
+  const [fromAssistant] = useState(() => !editing && !!form.title);
+  useEffect(() => { if (!editing) { try { sessionStorage.removeItem(DRAFT_KEY); } catch { /* nothing to clear */ } } }, [editing]);
   const [file, setFile] = useState<FileUpload | null>(null);
   const [dropFile, setDropFile] = useState(false);
   const [saved, setSaved] = useState<MessageTemplate[]>([]);
@@ -137,7 +159,8 @@ export default function ComposeNotice({ schoolId, schoolWide, classes, editing, 
 
   return (
     <Dialog title={editing ? 'Edit notice' : 'New notice'} onClose={onClose} size="lg"
-      subtitle={sent ? 'Changes show on the board and in everyone’s copy. Nobody is alerted again.' : undefined}
+      subtitle={sent ? 'Changes show on the board and in everyone’s copy. Nobody is alerted again.'
+        : fromAssistant ? 'Drafted by the assistant. Check every word, date and amount before you post.' : undefined}
       footer={(
         <>
           {templateName === null

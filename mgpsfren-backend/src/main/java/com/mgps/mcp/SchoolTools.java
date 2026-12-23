@@ -46,12 +46,12 @@ public class SchoolTools {
         }
     }
 
-    private static final Set<UserRole> HEAD_OFFICE = EnumSet.of(UserRole.SUPER_ADMIN, UserRole.HO_READONLY, UserRole.HO_FINANCE, UserRole.HO_REGIONAL);
+    static final Set<UserRole> HEAD_OFFICE = EnumSet.of(UserRole.SUPER_ADMIN, UserRole.HO_READONLY, UserRole.HO_FINANCE, UserRole.HO_REGIONAL);
     // Same roles as GET /reports/attendance and /reports/people.
-    private static final Set<UserRole> REPORT_READERS = EnumSet.of(UserRole.SCHOOL_ADMIN, UserRole.PRINCIPAL, UserRole.SUPER_ADMIN,
+    static final Set<UserRole> REPORT_READERS = EnumSet.of(UserRole.SCHOOL_ADMIN, UserRole.PRINCIPAL, UserRole.SUPER_ADMIN,
         UserRole.HO_READONLY, UserRole.HO_REGIONAL);
     // GET /reports/fees: FEE_MANAGE (branch admin, accountant) or head office.
-    private static final Set<UserRole> FEE_READERS = EnumSet.of(UserRole.SCHOOL_ADMIN, UserRole.ACCOUNTANT, UserRole.SUPER_ADMIN,
+    static final Set<UserRole> FEE_READERS = EnumSet.of(UserRole.SCHOOL_ADMIN, UserRole.ACCOUNTANT, UserRole.SUPER_ADMIN,
         UserRole.HO_READONLY, UserRole.HO_FINANCE, UserRole.HO_REGIONAL);
     private static final int MAX_RANGE_DAYS = 400;
 
@@ -115,7 +115,8 @@ public class SchoolTools {
 
     private Tool closedDays() {
         return new Tool("closed_days", "Closed days",
-            "Every day the school is closed between two dates (holidays, vacations, weekly off days), with the reason. "
+            "Every day the school is closed between two dates (holidays, vacations, weekly off days), with the reason, "
+                + "plus each holiday or break touching the range with its real first and last day. "
                 + "Days not listed are open. Use it for 'is school open on ...' and 'when does school reopen' (look a few weeks ahead).",
             schema(Map.of("from", DATE_FROM, "to", DATE_TO, "schoolId", SCHOOL_ID), "from", "to"), Set.of(),
             (user, args) -> {
@@ -125,8 +126,15 @@ public class SchoolTools {
                 var view = calendar.calendar(school, from, to);
                 List<Map<String, Object>> closed = view.days().stream().filter(d -> !d.open())
                     .map(d -> row("date", d.date().toString(), "reason", d.reason())).toList();
+                // Whole holidays and breaks that touch the range, with their real first and last days: a notice
+                // drafted from "closed days from today" otherwise says a break starts today.
+                List<Map<String, Object>> spans = view.events().stream()
+                    .filter(e -> e.kind() != null && !"TERM".equals(e.kind().name()))
+                    .filter(e -> !e.endDate().isBefore(from) && !e.startDate().isAfter(to))
+                    .map(e -> row("kind", e.kind().name(), "title", e.title(), "firstDay", e.startDate().toString(), "lastDay", e.endDate().toString()))
+                    .toList();
                 return row("from", from.toString(), "to", to.toString(),
-                    "weeklyOff", view.weeklyOff().stream().map(Enum::name).toList(), "closed", closed);
+                    "weeklyOff", view.weeklyOff().stream().map(Enum::name).toList(), "closed", closed, "holidaysAndBreaks", spans);
             });
     }
 
@@ -278,6 +286,23 @@ public class SchoolTools {
         return s;
     }
 
+    /**
+     * Head office asked about one branch without saying which. The MCP server turns this into a
+     * branch picker for clients that support elicitation; others read the message and call list_branches.
+     */
+    public static class BranchNeeded extends BusinessLogicException {
+        public BranchNeeded() {
+            super("Say which branch: call list_branches and pass its schoolId.");
+        }
+    }
+
+    /** The branches this head-office user can see, as (schoolId, name) pairs, for a picker. */
+    List<Map<String, Object>> branchChoices(AuthenticatedUser user) {
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> rows = (List<Map<String, Object>>) ((Map<String, Object>) listBranches().handler().apply(user, Map.of())).get("branches");
+        return rows;
+    }
+
     /** The branch a call is about: the caller's own, or (head office) the one asked for and visible to them. */
     UUID school(AuthenticatedUser user, Map<String, Object> args) {
         String asked = text(args, "schoolId");
@@ -288,7 +313,7 @@ public class SchoolTools {
             return user.getSchoolId();
         }
         if (asked == null) {
-            throw new BusinessLogicException("Say which branch: call list_branches and pass its schoolId.");
+            throw new BranchNeeded();
         }
         UUID id;
         try {

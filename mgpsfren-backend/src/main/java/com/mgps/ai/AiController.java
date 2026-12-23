@@ -13,9 +13,21 @@ import java.util.Map;
 public class AiController {
 
     private final AiAssistantService assistant;
+    private final com.mgps.mcp.SchoolPrompts prompts;
 
-    public AiController(AiAssistantService assistant) {
+    public AiController(AiAssistantService assistant, com.mgps.mcp.SchoolPrompts prompts) {
         this.assistant = assistant;
+        this.prompts = prompts;
+    }
+
+    /** Suggested questions for the Ask box: the MCP prompts this person may use, filled in with their defaults. */
+    @GetMapping("/ai/suggestions")
+    public ResponseEntity<ApiResponse<?>> suggestions(@AuthenticationPrincipal AuthenticatedUser user) {
+        var list = prompts.allowedFor(user).stream()
+            .filter(p -> p.args().stream().noneMatch(com.mgps.mcp.SchoolPrompts.Arg::required))
+            .map(p -> new AiAssistantService.Suggestion(p.name(), p.title(), p.render(Map.of())))
+            .toList();
+        return ResponseEntity.ok(ApiResponse.success(list, "Suggestions"));
     }
 
     /** Whether this person may ask, and how many questions they have left today: the screens show the Ask box from this. */

@@ -56,6 +56,12 @@ Rules:
 - For "how do I..." questions about using the app, and for questions about the curriculum library (themes, topics,
   activities, outcomes for a class and week), call search_knowledge and answer only from what it returns, naming
   the screen to use. If it returns nothing that fits, say you don't know.
+- To draft a notice or message (for example a fee reminder or a holiday notice), get the facts with the tools first,
+  then call draft_notice once with the finished text: English, plus Hindi when asked. Never put a child's name or a
+  placeholder like [Child 3] in a notice. Then say in one sentence that the draft is ready to check and post from
+  Communication. You never post anything yourself.
+- For a holiday or break, take its dates from holidaysAndBreaks (firstDay, lastDay), not from the first closed day
+  you happened to see. School reopens on the first day after lastDay that is not closed.
 - You can only read. If asked to change something (mark attendance, record a fee), say which screen does it.
 - Answer in two or three short sentences, in plain English. Write money as ₹ with Indian grouping (₹1,25,000).
 """
@@ -153,11 +159,13 @@ async def ask(body: AskIn, authorization: str = Header(...)) -> dict[str, Any]:
     toolset = McpToolset(connection_params=StreamableHTTPConnectionParams(
         url=MCP_URL, headers={"Authorization": authorization}, timeout=10, sse_read_timeout=TIMEOUT_SECONDS))
     status, answer = "ERROR", "The assistant had a problem. Please try again."
+    drafts: list[dict[str, str]] = []
     try:
         for i, model in enumerate(MODELS):
             usage.model = model
             try:
-                text = await asyncio.wait_for(run_once(model, toolset, shield, body.question, usage), TIMEOUT_SECONDS)
+                drafts.clear()
+                text = await asyncio.wait_for(run_once(model, toolset, shield, body.question, usage, drafts), TIMEOUT_SECONDS)
                 status, answer = "OK", shield.reveal(text).strip() or "I could not find an answer to that."
                 break
             except errors.APIError as e:
@@ -181,10 +189,41 @@ async def ask(body: AskIn, authorization: str = Header(...)) -> dict[str, Any]:
     ms = int((time.monotonic() - started) * 1000)
     log.info("ask %s model=%s calls=%d tools=%s in=%d out=%d names=%d %dms", status, usage.model, usage.model_calls,
              ",".join(usage.tools), usage.input_tokens, usage.output_tokens, shield.count, ms)
-    return {"status": status, "answer": answer, "durationMs": ms, "usage": usage.as_dict()}
+    shown = [{k: shield.reveal(v) for k, v in d.items()} for d in drafts] if status == "OK" else []
+    return {"status": status, "answer": answer, "durationMs": ms, "usage": usage.as_dict(), "drafts": shown}
 
 
-async def run_once(model: str, toolset: McpToolset, shield: Shield, question: str, usage: Usage) -> str:
+AUDIENCES = {"PARENT", "TEACHER", "STAFF", "ALL"}
+
+
+def notice_drafter(drafts: list[dict[str, str]]):
+    """A draft_notice tool for one request: it only collects the draft; a person posts it."""
+    def draft_notice(audience: str, title: str, body: str, title_hi: str = "", body_hi: str = "") -> dict[str, Any]:
+        """Prepares a notice for a person to check and post from Communication. Nothing is sent or saved.
+
+        Args:
+            audience: Who it is for: "PARENT", "TEACHER", "STAFF" or "ALL".
+            title: A short English title, under 80 characters.
+            body: The English notice, a few short sentences.
+            title_hi: The Hindi title, when a Hindi version was asked for.
+            body_hi: The Hindi notice, when a Hindi version was asked for.
+
+        Returns:
+            Whether the draft was kept.
+        """
+        if len(drafts) >= 3:
+            return {"kept": False, "note": "Three drafts already; finish with those."}
+        if not title.strip() or not body.strip():
+            return {"kept": False, "note": "A draft needs a title and a body."}
+        a = audience.strip().upper().rstrip("S")
+        drafts.append({"audience": "" if a == "ALL" or a not in AUDIENCES else a, "title": title.strip()[:150],
+                       "body": body.strip()[:3000], "titleHi": title_hi.strip()[:150], "bodyHi": body_hi.strip()[:3000]})
+        return {"kept": True, "note": "The person will see the draft with a button to open it in Communication."}
+    return draft_notice
+
+
+async def run_once(model: str, toolset: McpToolset, shield: Shield, question: str, usage: Usage,
+                   drafts: list[dict[str, str]]) -> str:
     def after_tool(tool, args, tool_context, tool_response):  # noqa: ANN001 - ADK callback signature
         usage.tools.append(tool.name)
         return shield.hide(tool_response)
@@ -194,7 +233,7 @@ async def run_once(model: str, toolset: McpToolset, shield: Shield, question: st
         # One attempt per model: a busy model moves on to the next instead of waiting.
         model=Gemini(model=model, retry_options=types.HttpRetryOptions(attempts=1)),
         instruction=INSTRUCTION.replace("{today}", date.today().isoformat()),
-        tools=[toolset, search_knowledge],
+        tools=[toolset, search_knowledge, notice_drafter(drafts)],
         after_tool_callback=after_tool,
         generate_content_config=types.GenerateContentConfig(temperature=0.2, max_output_tokens=1024),
     )

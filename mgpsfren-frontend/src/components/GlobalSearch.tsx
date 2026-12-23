@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Building2, GraduationCap, LayoutGrid, Search, Sparkles, UserRound } from 'lucide-react';
+import { Building2, Copy, FileText, GraduationCap, LayoutGrid, Search, Sparkles, UserRound } from 'lucide-react';
 import Dialog from './ui/Dialog';
-import { aiApi, fetchStaff, fetchStudents, type AiAnswer, type AiStatus } from '../api';
+import { aiApi, fetchStaff, fetchStudents, type AiAnswer, type AiDraft, type AiStatus, type AiSuggestion } from '../api';
+import { stashNoticeDraft } from './communication/ComposeNotice';
 import { navigate, pathFor } from '../routes';
 
-type Hit = { key: string; kind: 'Ask' | 'Screen' | 'Child' | 'Staff' | 'Branch'; title: string; sub?: string; path: string };
+type Hit = { key: string; kind: 'Ask' | 'Screen' | 'Child' | 'Staff' | 'Branch'; title: string; sub?: string; path: string; question?: string };
 
 const ICON = { Ask: Sparkles, Screen: LayoutGrid, Child: GraduationCap, Staff: UserRound, Branch: Building2 } as const;
 const PER_GROUP = 6;
@@ -55,6 +56,7 @@ function SearchDialog({ modules, describe, schoolId, schools, onClose }: {
   const [staff, setStaff] = useState<any[] | null>(null);
   const [active, setActive] = useState(0);
   const [ai, setAi] = useState<AiStatus | null>(null);
+  const [suggestions, setSuggestions] = useState<AiSuggestion[]>([]);
   const [asked, setAsked] = useState<{ question: string; loading: boolean; result?: AiAnswer; error?: string } | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const canStudents = !!schoolId && modules.includes('Student Management');
@@ -62,7 +64,12 @@ function SearchDialog({ modules, describe, schoolId, schools, onClose }: {
   const canBranches = modules.includes('School Management') && !!schools?.length;
 
   useEffect(() => { input.current?.focus(); }, []);
-  useEffect(() => { aiApi.status().then(setAi).catch(() => setAi(null)); }, []);
+  useEffect(() => {
+    aiApi.status().then((s) => {
+      setAi(s);
+      if (s.available) aiApi.suggestions().then(setSuggestions).catch(() => setSuggestions([]));
+    }).catch(() => setAi(null));
+  }, []);
   // Loaded once when the box opens; a login without access simply gets no people results.
   useEffect(() => {
     if (canStudents) fetchStudents(schoolId!).then(setStudents).catch(() => setStudents([]));
@@ -75,7 +82,13 @@ function SearchDialog({ modules, describe, schoolId, schools, onClose }: {
     const screens: Hit[] = modules
       .filter((m) => !term || has(m, describe(m)))
       .map((m) => ({ key: 'm:' + m, kind: 'Screen' as const, title: m, sub: describe(m), path: pathFor(m) }));
-    if (!term) return screens.slice(0, 8);
+    if (!term) {
+      // An empty box offers the assistant's ready-made questions (the MCP prompts for this role) first.
+      const tries: Hit[] = ai?.available
+        ? suggestions.slice(0, 4).map((x) => ({ key: 'try:' + x.name, kind: 'Ask' as const, title: x.title, sub: x.question, path: '', question: x.question }))
+        : [];
+      return [...tries, ...screens.slice(0, tries.length ? 5 : 8)];
+    }
     const ask: Hit[] = ai?.available && term.length >= 3
       ? [{ key: 'ask', kind: 'Ask', title: `Ask: “${q.trim()}”`, sub: 'The assistant answers from your school’s figures', path: '' }]
       : [];
@@ -104,7 +117,7 @@ function SearchDialog({ modules, describe, schoolId, schools, onClose }: {
       : [];
     const found = [...screens.slice(0, PER_GROUP), ...people, ...team, ...branches];
     return QUESTION.test(q.trim()) || !found.length ? [...ask, ...found] : [...found, ...ask];
-  }, [q, modules, describe, students, staff, schools, canBranches, ai]);
+  }, [q, modules, describe, students, staff, schools, canBranches, ai, suggestions]);
 
   useEffect(() => { setActive(0); }, [q]);
 
@@ -120,7 +133,12 @@ function SearchDialog({ modules, describe, schoolId, schools, onClose }: {
   }
 
   function go(hit: Hit) {
-    if (hit.kind === 'Ask') { void askNow(q.trim()); return; }
+    if (hit.kind === 'Ask') {
+      const question = hit.question ?? q.trim();
+      if (hit.question) setQ(question);
+      void askNow(question);
+      return;
+    }
     onClose();
     navigate(hit.path);
     window.scrollTo({ top: 0 });
@@ -152,6 +170,13 @@ function SearchDialog({ modules, describe, schoolId, schools, onClose }: {
             {asked.loading ? <p className="muted">Looking at the figures… this can take up to half a minute.</p>
               : asked.error ? <p className="error" style={{ margin: 0 }}>{asked.error}</p>
               : <p className={asked.result?.status === 'OK' ? 'gsearch-answer-text' : 'muted'}>{asked.result?.answer}</p>}
+            {!asked.loading && asked.result?.drafts?.map((d, i) => (
+              <DraftCard key={i} draft={d} canOpen={modules.includes('Communication')} onOpen={() => {
+                stashNoticeDraft(d);
+                onClose();
+                navigate(pathFor('Communication', 'board', 'new'));
+              }} />
+            ))}
             {!asked.loading && (
               <p className="hint" style={{ margin: 0 }}>
                 {left} of {ai?.dailyLimit ?? 0} questions left today. Answers can be wrong: check the screen before you act on one.
@@ -180,5 +205,28 @@ function SearchDialog({ modules, describe, schoolId, schools, onClose }: {
         {!showAnswer && loadingPeople && <p className="hint" style={{ margin: '8px 4px' }}>Looking through records…</p>}
       </div>
     </Dialog>
+  );
+}
+
+const AUDIENCE_LABEL: Record<string, string> = { PARENT: 'parents', TEACHER: 'teachers', STAFF: 'staff', '': 'everyone' };
+
+/** A notice the assistant drafted. It is never posted from here: the person opens it in Communication, checks it, and posts. */
+function DraftCard({ draft, canOpen, onOpen }: { draft: AiDraft; canOpen: boolean; onOpen: () => void }) {
+  const [copied, setCopied] = useState(false);
+  const text = [draft.title, draft.body, draft.titleHi, draft.bodyHi].filter(Boolean).join('\n\n');
+  return (
+    <div className="gsearch-draft">
+      <p className="gsearch-group"><FileText size={14} aria-hidden /> Draft notice for {AUDIENCE_LABEL[draft.audience] ?? 'everyone'}</p>
+      <strong>{draft.title}</strong>
+      <p>{draft.body}</p>
+      {(draft.titleHi || draft.bodyHi) && <p lang="hi"><strong>{draft.titleHi}</strong>{draft.titleHi && <br />}{draft.bodyHi}</p>}
+      <div className="actions" style={{ justifyContent: 'flex-start', margin: 0 }}>
+        {canOpen && <button type="button" className="primary small" onClick={onOpen}>Open in Communication</button>}
+        <button type="button" className="secondary small" onClick={() => {
+          navigator.clipboard?.writeText(text).then(() => setCopied(true)).catch(() => setCopied(false));
+        }}><Copy size={14} aria-hidden /> {copied ? 'Copied' : 'Copy'}</button>
+      </div>
+      <p className="hint" style={{ margin: 0 }}>Nothing has been sent. Check it, then post it yourself.</p>
+    </div>
   );
 }
