@@ -39,7 +39,7 @@ CREDS_FILE = os.path.expanduser("~/mgpsv2/demo-credentials.txt")
 ADMIN_EMAIL = os.environ.get("MGPS_ADMIN_EMAIL", "demo.superadmin@example.com")
 SONBHADRA = "561491cd-8701-46bf-bd38-fe6bbabf03b8"
 # Free tier: the newest model is sometimes "busy" (503). Try these in order.
-MODELS = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash,gemini-3.5-flash,gemini-3.5-flash-lite").split(",")
+MODELS = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite,gemini-3.8-flash,gemini-3.5-flash").split(",")
 
 
 # --------------------------------------------------------------------------- plumbing

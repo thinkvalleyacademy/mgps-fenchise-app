@@ -42,3 +42,4 @@ Things to try:
 - Make a tool description vaguer and see the model pick the wrong tool, or none.
 - Set `GEMINI_MODEL` to another model (or a comma-separated list) and compare speed and tokens.
 - Lesson already learned: a one-day calendar tool made the model call it six times in one turn; a range tool needs one call. Tool shape drives cost.
+- Lesson from the model comparison (same question, same correct answer): gemini-3.8-flash took ~104 s with 504 output tokens (it "thinks" first); gemini-3.5-flash-lite took ~8 s with 116. Quick lookups want the light model; keep the bigger ones for harder questions.
