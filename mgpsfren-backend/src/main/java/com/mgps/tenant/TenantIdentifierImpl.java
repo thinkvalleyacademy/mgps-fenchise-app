@@ -164,6 +164,7 @@ public class TenantIdentifierImpl implements TenantIdentifier {
             || path.endsWith("/auth/refresh")
             || path.endsWith("/auth/password/link-status")
             || path.endsWith("/auth/password/set")
+            || path.endsWith("/auth/password/forgot")
             || path.contains("/setup/")
             || path.startsWith("/head-office/")
             || path.equals("/schools")

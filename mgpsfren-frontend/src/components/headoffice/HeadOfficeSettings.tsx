@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Building2, Palette, Receipt, Save } from 'lucide-react';
-import { hoSettingsApi, type HoSettings } from '../../api';
+import { Building2, Mail, Palette, Receipt, Save } from 'lucide-react';
+import { hoEmailApi, hoSettingsApi, type HoSettings } from '../../api';
 import ThemeColorPicker from '../ThemeColorPicker';
 import { ErrorState, SkeletonRows } from '../ui/States';
 
@@ -80,6 +80,7 @@ export default function HeadOfficeSettings({ canEdit }: { canEdit: boolean }) {
           : <p style={{ margin: 0 }}>{saved.defaultThemeColor ? <><span className="swatch" style={{ background: saved.defaultThemeColor }} /> {saved.defaultThemeColor}</> : 'Not set: the app’s standard blue.'}</p>}
         {canEdit && draft.defaultThemeColor && <button type="button" className="link-button" style={{ justifySelf: 'start' }} onClick={() => setDraft({ ...draft, defaultThemeColor: '' })}>Use the standard colour</button>}
       </section>
+      {canEdit && <EmailCard />}
       {canEdit && (
         <div className="actions" style={{ justifyContent: 'flex-start', alignItems: 'center', margin: 0 }}>
           <button type="button" className="primary" disabled={busy || changed.length === 0} onClick={save}><Save size={16} aria-hidden /> {busy ? 'Saving…' : changed.length ? `Save ${changed.length} change${changed.length === 1 ? '' : 's'}` : 'No changes'}</button>
@@ -88,5 +89,50 @@ export default function HeadOfficeSettings({ canEdit }: { canEdit: boolean }) {
         </div>
       )}
     </div>
+  );
+}
+
+/** Whether the server can send email, with a test and the monthly summary on demand. */
+function EmailCard() {
+  const [enabled, setEnabled] = useState<boolean | null>(null);
+  const [busy, setBusy] = useState<'' | 'test' | 'monthly'>('');
+  const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
+  useEffect(() => { hoEmailApi.status().then((r) => setEnabled(r.enabled)).catch(() => setEnabled(false)); }, []);
+
+  async function run(kind: 'test' | 'monthly') {
+    setBusy(kind);
+    setResult(null);
+    try {
+      if (kind === 'test') {
+        const r = await hoEmailApi.test();
+        setResult({ ok: true, text: `Test email sent to ${r.sentTo}. Check the inbox (and spam) in a minute.` });
+      } else {
+        const r = await hoEmailApi.monthlyNow();
+        setResult({ ok: true, text: `Last month’s summary sent: ${r.branchEmails} to branches, ${r.headOfficeEmails} to head office.` });
+      }
+    } catch (e) {
+      setResult({ ok: false, text: e instanceof Error ? e.message : 'Could not send' });
+    } finally {
+      setBusy('');
+    }
+  }
+
+  return (
+    <section className="card ho-settings-card">
+      <h3><Mail size={18} aria-hidden /> Email</h3>
+      {enabled === null ? <p className="muted" style={{ margin: 0 }}>Checking…</p> : enabled ? <>
+        <p className="muted" style={{ margin: 0 }}>
+          Email is on. Password links and invites can go by email, people can reset a forgotten password themselves,
+          branch admins get invoice notices, and on the 1st of each month branches and head office get a short summary of the month before (totals only, no names).
+        </p>
+        <div className="actions" style={{ justifyContent: 'flex-start', marginTop: 0 }}>
+          <button type="button" className="secondary" disabled={!!busy} onClick={() => run('test')}>{busy === 'test' ? 'Sending…' : 'Send me a test email'}</button>
+          <button type="button" className="secondary" disabled={!!busy} onClick={() => run('monthly')}>{busy === 'monthly' ? 'Sending…' : 'Send last month’s summaries now'}</button>
+        </div>
+      </> : (
+        <p className="muted" style={{ margin: 0 }}>Email is off. Password links are shared on WhatsApp or copied. Your technical contact turns email on in the server settings.</p>
+      )}
+      {result && <p className={result.ok ? 'notice' : 'error'} role="status" style={{ margin: 0 }}>{result.text}</p>}
+    </section>
   );
 }

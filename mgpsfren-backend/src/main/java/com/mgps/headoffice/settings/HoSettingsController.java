@@ -12,6 +12,9 @@ public class HoSettingsController {
 
     private final HoSettingsService settings;
 
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private com.mgps.mail.MailService mail;
+
     public HoSettingsController(HoSettingsService settings) {
         this.settings = settings;
     }
@@ -31,6 +34,9 @@ public class HoSettingsController {
     /** Franchise name, support contacts and the colour branches inherit: for every signed-in user. */
     @GetMapping("/head-office/settings/public")
     public ResponseEntity<ApiResponse<?>> publicView() {
-        return ResponseEntity.ok(ApiResponse.success(settings.publicView(), "Settings"));
+        java.util.Map<String, Object> view = new java.util.LinkedHashMap<>(settings.publicView());
+        // Lets screens offer "Send by email" and "Forgot password" only when email works.
+        view.put("emailEnabled", mail != null && mail.enabled());
+        return ResponseEntity.ok(ApiResponse.success(view, "Settings"));
     }
 }

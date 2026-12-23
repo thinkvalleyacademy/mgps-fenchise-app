@@ -1,5 +1,8 @@
 package com.mgps.user.service;
 
+import com.mgps.common.util.PiiMasking;
+import com.mgps.mail.MailService;
+
 import com.mgps.audit.ActivityLogService;
 import com.mgps.common.exception.BusinessLogicException;
 import com.mgps.common.exception.ResourceNotFoundException;
@@ -49,6 +52,12 @@ public class PasswordService {
     private static final Logger log = LoggerFactory.getLogger(PasswordService.class);
     static final Duration LINK_TTL = Duration.ofHours(72);
     static final int MIN_LENGTH = 8;
+    static final Duration FORGOT_TTL = Duration.ofHours(1);
+    /** One forgot-password email per address per few minutes, whatever the caller does. */
+    static final Duration FORGOT_GAP = Duration.ofMinutes(3);
+    private final java.util.concurrent.ConcurrentHashMap<String, Long> lastForgot = new java.util.concurrent.ConcurrentHashMap<>();
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private MailService mailService;
 
     private final AppUserRepository appUserRepository;
     private final SchoolRepository schoolRepository;
@@ -125,11 +134,18 @@ public class PasswordService {
             throw new BusinessLogicException("Only a super admin can reset a super admin's password");
         }
 
+        AuthenticatedUser actor = currentPrincipal();
+        return issue(user, schoolId, LINK_TTL, actor != null ? actor.getUserId() : null, actor != null ? actor.getUsername() : null,
+            "PASSWORD_LINK_CREATED");
+    }
+
+    /** Creates a one-time link (cancelling older ones) and records who asked for it. */
+    private SetPasswordLink issue(AppUser user, UUID schoolId, Duration ttl, UUID actorId, String actorEmail, String action) {
         byte[] raw = new byte[32];
         random.nextBytes(raw);
         String token = Base64.getUrlEncoder().withoutPadding().encodeToString(raw);
-        LocalDateTime expiresAt = LocalDateTime.now().plus(LINK_TTL);
-        AuthenticatedUser actor = currentPrincipal();
+        LocalDateTime expiresAt = LocalDateTime.now().plus(ttl);
+        UUID userId = user.getId();
 
         tenantExecutionService.inMaster(() -> {
             ensureTable();
@@ -140,11 +156,76 @@ public class PasswordService {
                 INSERT INTO password_set_tokens (token_hash, user_id, school_id, expires_at, created_by, created_at)
                 VALUES (?, ?, ?, ?, ?, ?)
                 """, sha256(token), userId, schoolId, Timestamp.valueOf(expiresAt),
-                actor != null ? actor.getUserId() : null, Timestamp.valueOf(LocalDateTime.now()));
+                actorId, Timestamp.valueOf(LocalDateTime.now()));
         });
-        audit(schoolId, actor != null ? actor.getUserId() : null, actor != null ? actor.getUsername() : null,
-            "PASSWORD_LINK_CREATED", userId, Map.of("role", user.getRole().name()));
+        audit(schoolId, actorId, actorEmail, action, userId, Map.of("role", user.getRole().name()));
         return new SetPasswordLink(token, expiresAt, user.getFirstName(), user.getEmail());
+    }
+
+    // ---------------------------------------------------------------- by email
+
+    public boolean emailEnabled() {
+        return mailService != null && mailService.enabled();
+    }
+
+    public record EmailedLink(boolean sent, String sentTo, LocalDateTime expiresAt) {}
+
+    /** Creates a set-password link and emails it to the person. The admin never sees the link. */
+    public EmailedLink emailLink(UUID userId, UUID schoolId, boolean isNew) {
+        if (mailService == null || !mailService.enabled()) {
+            throw new BusinessLogicException("Email is not set up yet. Copy the link or send it on WhatsApp instead.");
+        }
+        SetPasswordLink link = createLink(userId, schoolId);
+        if (!MailService.looksLikeEmail(link.email())) {
+            throw new BusinessLogicException("This login has no email address to send to. Copy the link instead.");
+        }
+        String school = schoolOf(schoolId).map(School::getName).orElse("MGPS head office");
+        String hello = "Hello" + (link.firstName() != null && !link.firstName().isBlank() ? " " + link.firstName() : "") + ",";
+        List<String> body = isNew
+            ? List.of(hello, "A login has been made for you on the " + school + " portal. Choose your password with the button below, then sign in with this email address.",
+                "The link works once and expires in 3 days.")
+            : List.of(hello, "Use the button below to choose a new password for the " + school + " portal.",
+                "The link works once and expires in 3 days. If you did not expect this, you can ignore this email.");
+        boolean sent = mailService.send(link.email(), isNew ? "Your " + school + " login" : "Set your password",
+            body, "Choose my password", setPasswordUrl(link.token()));
+        if (!sent) {
+            throw new BusinessLogicException("The email could not be sent just now. Copy the link or send it on WhatsApp instead.");
+        }
+        return new EmailedLink(true, PiiMasking.maskEmail(link.email()), link.expiresAt());
+    }
+
+    /**
+     * Public "forgot password": emails a one-hour link if the address belongs to an active login.
+     * Says nothing either way, so the page cannot be used to find out who has a login.
+     */
+    public void forgot(String email) {
+        if (mailService == null || !mailService.enabled() || !MailService.looksLikeEmail(email)) return;
+        String key = email.trim().toLowerCase(java.util.Locale.ROOT);
+        Long last = lastForgot.get(key);
+        long now = System.currentTimeMillis();
+        if (last != null && now - last < FORGOT_GAP.toMillis()) return;
+        lastForgot.put(key, now);
+        if (lastForgot.size() > 10_000) lastForgot.clear();
+
+        Optional<AppUser> found = tenantExecutionService.inMaster(() -> appUserRepository.findByEmail(key)
+            .or(() -> appUserRepository.findByEmail(email.trim())));
+        if (found.isEmpty() || found.get().getStatus() != com.mgps.user.entity.UserStatus.ACTIVE) {
+            log.info("Forgot-password request for an address with no active login");
+            return;
+        }
+        AppUser user = found.get();
+        UUID schoolId = user.getSchoolId();
+        if (schoolId != null && schoolOf(schoolId).isEmpty()) return;
+        SetPasswordLink link = issue(user, schoolId, FORGOT_TTL, user.getId(), user.getEmail(), "PASSWORD_RESET_REQUESTED");
+        mailService.send(user.getEmail(), "Reset your password", List.of(
+                "Hello" + (user.getFirstName() != null ? " " + user.getFirstName() : "") + ",",
+                "Someone asked to reset the password for this email address on the MGPS school portal. Use the button below to choose a new one.",
+                "The link works once and expires in 1 hour. If you did not ask for this, ignore this email: your password stays the same."),
+            "Choose a new password", setPasswordUrl(link.token()));
+    }
+
+    private String setPasswordUrl(String token) {
+        return mailService.url("/set-password?token=" + java.net.URLEncoder.encode(token, StandardCharsets.UTF_8));
     }
 
     public LinkStatus checkLink(String token) {

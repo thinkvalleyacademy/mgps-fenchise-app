@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { passwordResetAvailable, requestPasswordReset } from '../api';
 
 interface LoginModuleProps {
   loginForm: { schoolCode: string; email: string; password: string };
@@ -24,6 +25,17 @@ export default function LoginModule({
 }: LoginModuleProps) {
   const [view, setView] = useState<'login' | 'forgot-password'>('login');
   const [code, setCode] = useState('');
+  // Reset by email when the server can send it; otherwise the school office shares a link.
+  const [canEmail, setCanEmail] = useState<boolean | null>(null);
+  const [resetEmail, setResetEmail] = useState('');
+  const [resetState, setResetState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  useEffect(() => { if (view === 'forgot-password' && canEmail === null) passwordResetAvailable().then(setCanEmail); }, [view, canEmail]);
+
+  async function sendReset(e: React.FormEvent) {
+    e.preventDefault();
+    setResetState('sending');
+    try { await requestPasswordReset(resetEmail.trim()); setResetState('sent'); } catch { setResetState('error'); }
+  }
 
   if (twoFactorPending) {
     return (
@@ -50,9 +62,49 @@ export default function LoginModule({
     );
   }
 
+  if (view === 'forgot-password' && canEmail) {
+    return (
+      <section className="card form-panel">
+        <div className="card-header">
+          <div>
+            <p className="section-label">Sign-in help</p>
+            <h3>Forgot your password?</h3>
+          </div>
+        </div>
+        {resetState === 'sent' ? (
+          <p className="notice" role="status" style={{ margin: 0 }}>
+            If <strong>{resetEmail.trim()}</strong> has a login, an email with a reset link is on its way. The link works for 1 hour.
+            No email after a few minutes? Check spam, or ask your school office for a password link.
+          </p>
+        ) : (
+          <form onSubmit={sendReset}>
+            <label style={{ display: 'grid', gap: 6 }}>
+              Your sign-in email
+              <input type="email" autoComplete="username" autoFocus required value={resetEmail}
+                onChange={(e) => setResetEmail(e.target.value)} placeholder="name@example.com" />
+            </label>
+            {resetState === 'error' && <p className="error">Could not send just now. Try again in a minute, or ask your school office for a password link.</p>}
+            <div className="actions">
+              <button type="submit" className="primary" disabled={resetState === 'sending'}>{resetState === 'sending' ? 'Sending…' : 'Email me a reset link'}</button>
+              <button type="button" className="secondary" onClick={() => { setView('login'); setResetState('idle'); }}>Back to sign in</button>
+            </div>
+          </form>
+        )}
+        {resetState === 'sent' && (
+          <div className="actions">
+            <button type="button" className="primary" onClick={() => { setView('login'); setResetState('idle'); }}>Back to sign in</button>
+          </div>
+        )}
+      </section>
+    );
+  }
+
+  if (view === 'forgot-password' && canEmail === null) {
+    return <section className="card form-panel"><p className="muted" style={{ margin: 0 }}>One moment…</p></section>;
+  }
+
   if (view === 'forgot-password') {
-    // There is no email service, so we don't pretend to send one. The school admin
-    // creates a one-time set-password link from User Management and shares it.
+    // No email service: the school admin creates a one-time set-password link and shares it.
     return (
       <section className="card form-panel">
         <div className="card-header">

@@ -62,6 +62,7 @@ public class BillingService {
     private final JdbcTemplate jdbc;
 
     @Autowired(required = false) private NotificationService notifications;
+    @Autowired(required = false) private com.mgps.mail.MailService mail;
     @Autowired(required = false) private com.mgps.audit.ActivityLogService activityLog;
 
     @Value("${billing.home-state-code:09}") private String homeCode;
@@ -668,10 +669,16 @@ public class BillingService {
         try {
             School school = schools.findById(schoolId).orElse(null);
             if (school == null) return;
-            List<UUID> to = users.findBySchoolId(schoolId).stream()
-                .filter(u -> u.getStatus() == UserStatus.ACTIVE && u.hasRole(UserRole.SCHOOL_ADMIN)).map(AppUser::getId).toList();
-            if (to.isEmpty()) return;
+            List<AppUser> admins = users.findBySchoolId(schoolId).stream()
+                .filter(u -> u.getStatus() == UserStatus.ACTIVE && u.hasRole(UserRole.SCHOOL_ADMIN)).toList();
+            if (admins.isEmpty()) return;
+            List<UUID> to = admins.stream().map(AppUser::getId).toList();
             tenants.inTenant(school, () -> to.forEach(u -> notifications.notify(new NotificationMessage(schoolId, u, title, body, CATEGORY, "/"))));
+            // The same notice by email, so an unpaid invoice is not missed by someone who rarely signs in.
+            if (mail != null && mail.enabled()) {
+                admins.forEach(a -> mail.send(a.getEmail(), title + " · " + school.getName(),
+                    List.of(body, "Open the portal to see the invoice and how to pay."), "Open the portal", mail.url("/")));
+            }
         } catch (RuntimeException ex) {
             log.warn("Billing notice to branch {} failed: {}", schoolId, ex.getMessage());
         }

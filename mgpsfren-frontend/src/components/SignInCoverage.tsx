@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { BellRing, Copy, MessageCircle, Send, Smartphone, UserPlus } from 'lucide-react';
-import { createPasswordLink, familyCoverage, fetchUsers, passwordLinkUrl, type FamilyCoverage } from '../api';
+import { BellRing, Copy, Mail, MessageCircle, Send, Smartphone, UserPlus } from 'lucide-react';
+import { createPasswordLink, emailEnabled, emailPasswordLink, familyCoverage, fetchUsers, passwordLinkUrl, type FamilyCoverage } from '../api';
 import type { AuthProfile } from '../types';
 import Dialog from './ui/Dialog';
 import { Meter } from './ui/charts';
@@ -108,9 +108,27 @@ function CoverageRow({ label, users }: { label: string; users: AuthProfile[] }) 
 /** One-time set-password links for everyone picked, each ready to copy or send on WhatsApp. */
 function InviteDialog({ schoolId, users, onClose }: { schoolId: string; users: AuthProfile[]; onClose: () => void }) {
   const [picked, setPicked] = useState<Set<string>>(() => new Set(users.map((u) => u.userId)));
-  const [links, setLinks] = useState<Record<string, { url: string; expires: string } | { error: string }>>({});
+  const [links, setLinks] = useState<Record<string, { url: string; expires: string } | { error: string } | { emailed: string }>>({});
   const [busy, setBusy] = useState(false);
+  const [canEmail, setCanEmail] = useState(false);
+  useEffect(() => { emailEnabled().then(setCanEmail); }, []);
   const made = Object.keys(links).length > 0;
+
+  // Email each person their own link: nobody else ever sees it.
+  async function emailAll() {
+    setBusy(true);
+    const out: typeof links = {};
+    for (const u of users.filter((x) => picked.has(x.userId))) {
+      try {
+        const r = await emailPasswordLink(u.userId, schoolId, true);
+        out[u.userId] = { emailed: r.sentTo };
+      } catch (e: any) {
+        out[u.userId] = { error: e.message || 'Could not send' };
+      }
+      setLinks({ ...out });
+    }
+    setBusy(false);
+  }
 
   async function create() {
     setBusy(true);
@@ -134,7 +152,8 @@ function InviteDialog({ schoolId, users, onClose }: { schoolId: string; users: A
     <Dialog title="Invite people who haven’t signed in" subtitle={`${users.length} ${users.length === 1 ? 'login' : 'logins'} never used`} size="lg" onClose={onClose}
       footer={made ? <button type="button" className="primary" onClick={onClose}>Done</button> : <>
         <button type="button" className="secondary" onClick={onClose}>Cancel</button>
-        <button type="button" className="primary" disabled={busy || picked.size === 0} onClick={create}><Send size={15} aria-hidden /> {busy ? 'Creating links…' : `Create ${picked.size} invite link${picked.size === 1 ? '' : 's'}`}</button>
+        {canEmail && <button type="button" className="primary" disabled={busy || picked.size === 0} onClick={emailAll}><Mail size={15} aria-hidden /> {busy ? 'Sending…' : `Email ${picked.size} invite${picked.size === 1 ? '' : 's'}`}</button>}
+        <button type="button" className={canEmail ? 'secondary' : 'primary'} disabled={busy || picked.size === 0} onClick={create}><Send size={15} aria-hidden /> {busy && !canEmail ? 'Creating links…' : `Create ${picked.size} link${picked.size === 1 ? '' : 's'} to share`}</button>
       </>}>
       <p style={{ marginTop: 0 }}>Each person gets a one-time link to choose their own password. Send each link only to that person, never in a group.</p>
       <ul className="invite-list">
@@ -147,7 +166,7 @@ function InviteDialog({ schoolId, users, onClose }: { schoolId: string; users: A
                   onChange={(e) => setPicked((s) => { const n = new Set(s); e.target.checked ? n.add(u.userId) : n.delete(u.userId); return n; })} />
                   <span><strong>{fullName(u)}</strong> <span className="muted">· {roleWord(u)}</span></span></label>
               ) : <span><strong>{fullName(u)}</strong> <span className="muted">· {roleWord(u)}</span></span>}
-              {l && ('error' in l ? <span className="error">{l.error}</span> : (
+              {l && ('error' in l ? <span className="error">{l.error}</span> : 'emailed' in l ? <span className="muted"><Mail size={14} aria-hidden /> Emailed to {l.emailed}</span> : (
                 <span className="invite-actions">
                   <button type="button" className="secondary small" onClick={() => navigator.clipboard?.writeText(message(u, l.url, l.expires))}><Copy size={14} aria-hidden /> Copy message</button>
                   {waNumber(u.phone) && <a className="button secondary small" target="_blank" rel="noopener noreferrer"
@@ -165,7 +184,7 @@ function InviteDialog({ schoolId, users, onClose }: { schoolId: string; users: A
 /** A nudge for people who signed in before but not for a month: no new password, just the address. */
 function RemindDialog({ users, onClose }: { users: AuthProfile[]; onClose: () => void }) {
   const message = (u: AuthProfile) =>
-    `Hello ${u.firstName}, a reminder from school: updates, attendance and notices are on the school app at ${portalUrl()}. Sign in with ${u.email}. If you have forgotten your password, ask the school office for a new link.`;
+    `Hello ${u.firstName}, a reminder from school: updates, attendance and notices are on the school app at ${portalUrl()}. Sign in with ${u.email}. If you have forgotten your password, use “Forgot password?” on the sign-in page or ask the school office for a new link.`;
   const sorted = useMemo(() => [...users].sort((a, b) => (a.lastLoginAt ?? '').localeCompare(b.lastLoginAt ?? '')), [users]);
   return (
     <Dialog title="Remind people who have been away" subtitle="Signed in before, but not in the last 30 days" size="lg" onClose={onClose}
