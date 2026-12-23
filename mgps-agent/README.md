@@ -58,7 +58,7 @@ the usual `X-Tenant-Id`. Without a token the request is refused (403), like ever
 | `list_branches` | head office | branches this person may see (regional managers: their own only) |
 | `closed_days` | everyone signed in | holidays and weekly offs in a date range |
 | `attendance_summary` | admin, principal, head office | totals per class; names only for branch staff, never phones |
-| `fee_summary` | admin, accountant, head office (not regional-limited roles outside their branches) | session totals per class; top 10 still due for branch staff |
+| `fee_summary` | admin, accountant, head office (read-only, finance, regional) | session totals per class; top 10 still due for branch staff |
 | `admissions_summary` | admin, principal, head office | enquiries, admissions and leavers per month |
 | `franchise_overview` | head office | one row per visible branch |
 
