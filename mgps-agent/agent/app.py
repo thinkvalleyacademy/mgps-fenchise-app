@@ -123,12 +123,14 @@ def health() -> dict[str, Any]:
             "knowledge": KNOWLEDGE_STATE}
 
 
-async def search_knowledge(query: str, source: str = "any") -> dict[str, Any]:
+async def search_knowledge(query: str, source: str = "any", track: str = "", week: int = 0) -> dict[str, Any]:
     """Searches the app's how-to notes and the franchise curriculum library.
 
     Args:
-        query: What to look for, in a few words, e.g. "record a UPI payment" or "UKG week 7 Hindi letters".
+        query: What to look for, in a few words, e.g. "record a UPI payment" or "Hindi letters".
         source: "help" for how to use the app, "curriculum" for lesson plans, or "any".
+        track: For the curriculum only: "PLAY_NURSERY" (Playgroup and Nursery), "LKG" or "UKG". Empty for any.
+        week: For the curriculum only: the teaching week, 1 to 38, when the question names one. 0 for any.
 
     Returns:
         Up to four matching passages, best first, each with a title and its text.
@@ -136,7 +138,7 @@ async def search_knowledge(query: str, source: str = "any") -> dict[str, Any]:
     if not knowledge.configured():
         return {"results": [], "note": "The knowledge library is not set up on this server."}
     try:
-        results = await asyncio.to_thread(knowledge.search, genai_client(), query, source)
+        results = await asyncio.to_thread(knowledge.search, genai_client(), query, source, track or None, week or None)
     except Exception as e:  # noqa: BLE001
         log.warning("knowledge search failed: %s", type(e).__name__)
         return {"results": [], "note": "The knowledge library could not be searched just now."}

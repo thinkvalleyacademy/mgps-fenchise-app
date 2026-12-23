@@ -26,8 +26,9 @@ log = logging.getLogger("mgps-agent.knowledge")
 EMBED_MODEL = os.environ.get("EMBED_MODEL", "gemini-embedding-001")
 DIM = 768
 KNOWLEDGE_DIR = Path(os.environ.get("KNOWLEDGE_DIR", "/app/knowledge"))
-MIN_SCORE = float(os.environ.get("KNOWLEDGE_MIN_SCORE", "0.55"))
+MIN_SCORE = float(os.environ.get("KNOWLEDGE_MIN_SCORE", "0.6"))
 BATCH = 50
+PACE_SECONDS = float(os.environ.get("EMBED_PACE_SECONDS", "35"))
 TRACKS = {"PLAY_NURSERY": "Playgroup and Nursery", "LKG": "LKG", "UKG": "UKG"}
 DAYS = {"MONDAY": "Monday", "TUESDAY": "Tuesday", "WEDNESDAY": "Wednesday", "THURSDAY": "Thursday",
         "FRIDAY": "Friday", "SATURDAY": "Saturday"}
@@ -39,6 +40,9 @@ class Chunk:
     source: str
     title: str
     body: str
+    # Metadata for exact filters: embeddings match meaning, not "week 7".
+    track: str | None = None
+    week: int | None = None
 
     @property
     def hash(self) -> str:
@@ -74,7 +78,7 @@ def curriculum_chunks(root: Path) -> list[Chunk]:
                        "Days: " + "; ".join(f"{DAYS.get(d['day'], d['day'])}: {d.get('title', '')}" for d in days) + ".",
                        f"Note: {w['trackNote']}" if w.get("trackNote") else ""]
             out.append(Chunk(f"cur:{track_dir.name}:{n:02d}", "curriculum", f"{where}: {w.get('title', '')}",
-                             " ".join(s for s in summary if s)))
+                             " ".join(s for s in summary if s), track_dir.name, n))
             for d in days:
                 periods = []
                 for p in d.get("periods") or []:
@@ -84,7 +88,7 @@ def curriculum_chunks(root: Path) -> list[Chunk]:
                                    f"Check: {p.get('assessment', '')}")
                 body = " ".join(periods) + (f" Home connection: {d['homeConnection']}" if d.get("homeConnection") else "")
                 out.append(Chunk(f"cur:{track_dir.name}:{n:02d}:{d['day']}", "curriculum",
-                                 f"{where}, {DAYS.get(d['day'], d['day'])}: {d.get('title', '')}", body))
+                                 f"{where}, {DAYS.get(d['day'], d['day'])}: {d.get('title', '')}", body, track_dir.name, n))
     return out
 
 
@@ -130,6 +134,8 @@ def sync(client) -> dict[str, int]:
         conn.execute(f"""CREATE TABLE IF NOT EXISTS knowledge (
             id text PRIMARY KEY, source text NOT NULL, title text NOT NULL, body text NOT NULL,
             hash text NOT NULL, embedding vector({DIM}), updated_at timestamptz NOT NULL DEFAULT now())""")
+        conn.execute("ALTER TABLE knowledge ADD COLUMN IF NOT EXISTS track text")
+        conn.execute("ALTER TABLE knowledge ADD COLUMN IF NOT EXISTS week int")
         conn.execute("CREATE INDEX IF NOT EXISTS knowledge_embedding ON knowledge USING hnsw (embedding vector_cosine_ops)")
         have = dict(conn.execute("SELECT id, hash FROM knowledge WHERE embedding IS NOT NULL").fetchall())
         wanted = {c.id for c in chunks}
@@ -158,6 +164,11 @@ def sync(client) -> dict[str, int]:
                                    hash = EXCLUDED.hash, embedding = EXCLUDED.embedding, updated_at = now()""",
                                 (c.id, c.source, c.title, c.body, c.hash, _vector(v)))
             done += len(batch)
+            if start + BATCH < len(todo):
+                time.sleep(PACE_SECONDS)  # the free tier allows about 100 texts a minute
+        # Metadata is not part of the embedding: refresh it for every chunk, no model call needed.
+        with conn.cursor() as cur:
+            cur.executemany("UPDATE knowledge SET track = %s, week = %s WHERE id = %s", [(c.track, c.week, c.id) for c in chunks])
     return {"chunks": len(chunks), "embedded": done, "left": 0, "removed": len(gone)}
 
 
@@ -166,15 +177,24 @@ def _vector(values: list[float]):
     return np.array(values, dtype=np.float32)
 
 
-def search(client, query: str, source: str = "any", k: int = 4) -> list[dict[str, Any]]:
+def search(client, query: str, source: str = "any", track: str | None = None, week: int | None = None,
+           k: int = 4) -> list[dict[str, Any]]:
     [v] = _embed(client, [query], None, "RETRIEVAL_QUERY")
     sql = "SELECT title, body, source, 1 - (embedding <=> %s) AS score FROM knowledge WHERE embedding IS NOT NULL"
     args: list[Any] = [_vector(v)]
     if source in ("help", "curriculum"):
         sql += " AND source = %s"
         args.append(source)
+    if track in TRACKS:
+        sql += " AND track = %s"
+        args.append(track)
+    if week:
+        sql += " AND week = %s"
+        args.append(int(week))
     sql += " ORDER BY embedding <=> %s LIMIT %s"
     args += [_vector(v), k]
     with _connect() as conn:
         rows = conn.execute(sql, args).fetchall()
-    return [{"title": t, "text": b, "source": s, "score": round(float(sc), 3)} for t, b, s, sc in rows if sc >= MIN_SCORE]
+    # With an exact track or week filter the rows already fit, so the score floor is relaxed.
+    floor = MIN_SCORE - 0.1 if (track in TRACKS or week) else MIN_SCORE
+    return [{"title": t, "text": b, "source": s, "score": round(float(sc), 3)} for t, b, s, sc in rows if sc >= floor]
