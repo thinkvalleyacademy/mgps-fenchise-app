@@ -131,3 +131,38 @@ Lessons:
 - The model calls `whoami` first even when it doesn't need to. A short "today and your branch" note in the
   instruction could save one call per question (try it in step 6, with evals to prove it).
 - ADK's instruction text treats `{name}` as session state: literal braces in a prompt need care.
+
+## Step 4: answers from our own documents (RAG over pgvector)
+
+- **Sources** (no personal data):
+  - `mgps-agent/knowledge/help.md`: short how-to notes per screen, written from the app's own labels.
+  - The franchise curriculum library (`mgpsfren-backend/src/main/resources/curriculum/mgps`).
+- **Chunks** (`agent/knowledge.py`): 706 in all.
+  - One per help section: 22.
+  - One per track-week (theme, outcome, checklist, the days): 118.
+  - One per track-week-day (the periods): 566.
+- **Embedding:** `gemini-embedding-001` at 768 dimensions. Documents use `RETRIEVAL_DOCUMENT`, questions `RETRIEVAL_QUERY`.
+- **Store:** a separate `vector` container (`pgvector/pgvector:pg17`, HNSW cosine index), kept apart from the
+  school databases. It holds only rebuildable text, so it needs no backup: the agent re-embeds it if the volume is lost.
+- **Incremental indexing:** each chunk stores a hash of its text, and only new or changed chunks are embedded.
+  The first run embedded 706 chunks in about 7 minutes. After a one-line help change, the next deploy embedded 1.
+  It runs in the background at agent start, paced to the free tier's per-minute limit. A run cut short
+  carries on at the next start.
+- **Tool:** `search_knowledge(query, source, track, week)` is a plain Python function that ADK turns into a tool,
+  used next to the MCP tools. It returns up to 4 passages above a score floor (0.6), or "nothing matches".
+
+Live results (7/7): how-to answers that name the screen; the UKG week 7 theme and its Hindi letters (त, थ, द);
+an activity idea; an off-topic question refused; and a mixed question answered from MCP figures plus the how-to
+notes in one turn. A how-to question takes about 2 model calls and 2,000–3,300 input tokens.
+
+Lessons:
+
+- **Embeddings match meaning, not numbers.** "Hindi letters UKG week 7" returned weeks 6, 33, 15 and 37. Storing
+  track and week as columns and filtering on them before ranking (metadata filtering) fixed it.
+  Hybrid search beats pure vectors for codes, dates and numbers.
+- **The notes decide the answer.** The first UPI answer told the office to record a payment the parent had
+  already made in the app: a double entry. One sentence in the notes fixed it. In RAG, fixing the content
+  is often the real fix.
+- **Free-tier embedding limits are per text, not per request.** A batch of 50 counts as 50, so pace the batches.
+- **Check before calling it a hallucination.** "My Home and Good Habits" looked like a made-up blend of two weeks,
+  but it is the calendar theme for weeks 7 to 9.

@@ -15,6 +15,7 @@ It never logs or stores the question or the answer.
 from __future__ import annotations
 
 import asyncio
+import functools
 import logging
 import os
 import time
@@ -31,6 +32,7 @@ from google.adk.tools.mcp_tool.mcp_toolset import McpToolset
 from google.genai import errors, types
 from pydantic import BaseModel, Field
 
+import knowledge
 from shield import Shield
 
 MCP_URL = os.environ.get("MCP_URL", "http://backend:8080/api/mcp")
@@ -51,6 +53,9 @@ Rules:
   and suggest the screen in the app where they can look.
 - Head office must name a branch: if the question is about one branch and you do not know its id, call list_branches.
 - Children and other people appear as placeholders like [Child 3] or [Person 2]. Copy them exactly as written; never invent a name.
+- For "how do I..." questions about using the app, and for questions about the curriculum library (themes, topics,
+  activities, outcomes for a class and week), call search_knowledge and answer only from what it returns, naming
+  the screen to use. If it returns nothing that fits, say you don't know.
 - You can only read. If asked to change something (mark attendance, record a fee), say which screen does it.
 - Answer in two or three short sentences, in plain English. Write money as ₹ with Indian grouping (₹1,25,000).
 """
@@ -84,11 +89,60 @@ class Usage:
 
 
 app = FastAPI(title="mgps-agent", docs_url=None, redoc_url=None, openapi_url=None)
+KNOWLEDGE_STATE: dict[str, Any] = {"status": "off" if not knowledge.configured() else "starting"}
+
+
+@functools.cache
+def genai_client():
+    from google import genai
+    return genai.Client()
+
+
+@app.on_event("startup")
+async def index_knowledge() -> None:
+    """Embeds new or changed chunks in the background; the service answers meanwhile."""
+    if not knowledge.configured():
+        return
+
+    async def run() -> None:
+        try:
+            KNOWLEDGE_STATE.update(status="indexing")
+            result = await asyncio.to_thread(knowledge.sync, genai_client())
+            KNOWLEDGE_STATE.update(status="ready" if result["left"] == 0 else "partial", **result)
+            log.info("knowledge %s", KNOWLEDGE_STATE)
+        except Exception as e:  # noqa: BLE001
+            KNOWLEDGE_STATE.update(status="error", error=type(e).__name__)
+            log.exception("knowledge indexing failed")
+
+    asyncio.create_task(run())
 
 
 @app.get("/health")
 def health() -> dict[str, Any]:
-    return {"status": "UP", "models": MODELS, "keySet": bool(os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY"))}
+    return {"status": "UP", "models": MODELS, "keySet": bool(os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")),
+            "knowledge": KNOWLEDGE_STATE}
+
+
+async def search_knowledge(query: str, source: str = "any", track: str = "", week: int = 0) -> dict[str, Any]:
+    """Searches the app's how-to notes and the franchise curriculum library.
+
+    Args:
+        query: What to look for, in a few words, e.g. "record a UPI payment" or "Hindi letters".
+        source: "help" for how to use the app, "curriculum" for lesson plans, or "any".
+        track: For the curriculum only: "PLAY_NURSERY" (Playgroup and Nursery), "LKG" or "UKG". Empty for any.
+        week: For the curriculum only: the teaching week, 1 to 38, when the question names one. 0 for any.
+
+    Returns:
+        Up to four matching passages, best first, each with a title and its text.
+    """
+    if not knowledge.configured():
+        return {"results": [], "note": "The knowledge library is not set up on this server."}
+    try:
+        results = await asyncio.to_thread(knowledge.search, genai_client(), query, source, track or None, week or None)
+    except Exception as e:  # noqa: BLE001
+        log.warning("knowledge search failed: %s", type(e).__name__)
+        return {"results": [], "note": "The knowledge library could not be searched just now."}
+    return {"results": results} if results else {"results": [], "note": "Nothing in the notes or the curriculum matches."}
 
 
 @app.post("/ask")
@@ -140,7 +194,7 @@ async def run_once(model: str, toolset: McpToolset, shield: Shield, question: st
         # One attempt per model: a busy model moves on to the next instead of waiting.
         model=Gemini(model=model, retry_options=types.HttpRetryOptions(attempts=1)),
         instruction=INSTRUCTION.replace("{today}", date.today().isoformat()),
-        tools=[toolset],
+        tools=[toolset, search_knowledge],
         after_tool_callback=after_tool,
         generate_content_config=types.GenerateContentConfig(temperature=0.2, max_output_tokens=1024),
     )

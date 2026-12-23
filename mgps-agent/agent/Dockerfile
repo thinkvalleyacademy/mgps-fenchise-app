@@ -4,6 +4,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 COPY mgps-agent/agent/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 COPY mgps-agent/agent/*.py ./
+# Step 4 knowledge: the how-to notes and the franchise curriculum library (no personal data).
+COPY mgps-agent/knowledge/ /app/knowledge/
+COPY mgpsfren-backend/src/main/resources/curriculum/mgps/ /app/knowledge/curriculum/
 RUN useradd --system --uid 10001 agent
 USER agent
 EXPOSE 8000
