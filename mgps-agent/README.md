@@ -204,3 +204,53 @@ Lessons:
   Step 6's evals can measure this, and compare models.
 - **Elicitation is a client feature.** A web app's request-and-response agent can't stop halfway to ask, so our
   agent falls back to calling `list_branches`. Desktop MCP clients get the picker.
+
+## Step 6: evals and tracing
+
+**Evals** (`mgps-agent/evals/`): 16 fixed questions, asked as a head-office login or a teacher.
+- They cover figures, the calendar, how-to, the curriculum, refusals, no writes, a prompt injection and drafts.
+- Each case checks the tools called, words that must or must not appear, and the drafts.
+- Two cases add an **LLM judge**: a second model scores the reply 1–5 against a rubric (Hindi quality,
+  tone, no invented facts).
+- Busy or timed-out answers are counted apart from wrong ones.
+
+Run on the server (logins come from stdin, nothing is printed from them):
+
+```bash
+docker exec -i mgps-prod-agent-1 python /app/evals/run_evals.py --creds - < ~/mgpsv2/demo-credentials.txt
+#   --models gemini-3.5-flash   compare a model    --only reopen,fee-due   some cases
+#   --pause 30                  free-tier spacing  --no-judge              skip the judge
+```
+
+Calls go straight to the agent, so they skip the backend's caps and stay out of the usage table.
+The figures are the Sonbhadra demo data, so update `cases.json` if the demo data changes.
+
+**Tracing:** ADK emits OpenTelemetry spans (agent run, each model call, each tool and MCP call), and the agent
+adds an `mgps.ask` span (status, model, tokens, tools, eval case). They go to **Arize Phoenix**
+(`phoenix` container, pinned 23.2.0, 30-day retention).
+- Message content is kept out of spans (`ADK_CAPTURE_MESSAGE_CONTENT_IN_SPANS=false`), unless `TRACE_CONTENT=true`.
+  Checked: no question, answer, figure or tool result is in the stored spans; only tool descriptions are.
+- The Phoenix UI is published on the server's localhost only, with no login. To open it:
+  `ssh -L 6006:127.0.0.1:6006 mgps01@<server>`, then http://localhost:6006 → project **mgps-agent**.
+  Turn Phoenix auth on before exposing it further or capturing content.
+- Phoenix's own telemetry and its cost-table downloads are off.
+
+Results (23 Dec, free tier):
+
+| Model | Answered correctly | Busy / timed out | Per answer |
+|---|---|---|---|
+| gemini-3.5-flash-lite (default) | 15 / 16 | 0 | 12.9 s, 2.4 model calls, 5,842 in / 76 out tokens; judge 5/5 on both drafts |
+| gemini-3.5-flash | 2 / 2 answered | 14 of 16, then 7 of 7 with 30 s pauses (429: daily quota) | 44–56 s |
+
+Lessons:
+
+- **The same question doesn't always get the same answer.** "What is the capital of France?" was refused in
+  step 4 and answered "Paris" in this run. Only a fixed set run again and again shows that. It is the first
+  case for step 7 (guardrails), and this eval proves the fix.
+- **On the free tier, the model choice is made by quota, not quality.** The bigger model's free daily quota ran
+  out after about 10 calls. Lite is the only free model that can serve the school; compare quality on the paid
+  tier, or with a few cases a day.
+- **The judge rated both drafts 5/5,** although step 5's Hindi title had a stray syllable on another run.
+  A judge is a model too: keep the rubric strict and spot-check its scores.
+- **Defaults leak:** ADK records message content in spans unless told not to, and Phoenix turns login on
+  off-loopback but phones home for cost tables. Check every default before it reaches production.
