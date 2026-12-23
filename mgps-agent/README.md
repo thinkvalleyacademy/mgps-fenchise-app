@@ -166,3 +166,41 @@ Lessons:
 - **Free-tier embedding limits are per text, not per request.** A batch of 50 counts as 50, so pace the batches.
 - **Check before calling it a hallucination.** "My Home and Good Habits" looked like a made-up blend of two weeks,
   but it is the calendar theme for weeks 7 to 9.
+
+## Step 5: MCP prompts, notice drafts, and a branch picker through elicitation
+
+- **MCP prompts** (`SchoolPrompts.java`): `attendance_review`, `fee_followup`, `holiday_notice`, `branch_comparison`
+  and `how_do_i`, each for the roles whose screens it covers.
+  - Any MCP client lists them with `prompts/list` and fills one in with `prompts/get`.
+  - `prompts/list` has no per-person filter in the SDK, so filling a prompt in checks the role.
+  - The Ask box shows the same prompts, filled with their defaults, as suggestions when Search is empty.
+- **Notice drafts** (agent `draft_notice` tool): the model gets the facts with the tools first, then hands over
+  a finished notice, in English plus Hindi when asked. Nothing is posted.
+  - Search shows the draft with "Open in Communication", which opens the new-notice form filled in and
+    marked "Drafted by the assistant. Check every word, date and amount before you post."
+  - Asked to "post a notice", the assistant drafts it and says where to post it.
+- **Elicitation** (`McpServerConfig.askForBranch`): head office sometimes asks about one branch without naming it.
+  - If the client said it supports elicitation, the server sends a form with one field: a picker of the
+    branches this person may see. It waits for the answer, then runs the tool for that branch.
+  - Declining, or using a client without elicitation (like our ADK agent), gives the plain
+    "say which branch" message, and the model calls `list_branches` itself.
+
+Live results (18/18):
+- `prompts/list` and `prompts/get`, including the role refusal;
+- elicitation: the picker lists the 4 branches, accepting runs the tool, declining reads nothing;
+- suggestions per role;
+- a winter-break notice in English and Hindi with the right dates;
+- a fee reminder with no names;
+- "post a notice" gives only a draft.
+
+Lessons:
+
+- **A draft is only as true as the tool behind it.** The first holiday notice said the break "starts 23 December"
+  (today), because `closed_days` only returned closed days from today on. The break really began on 21 December.
+  The fix went into the tool, which now returns whole holidays and breaks with their real first and last days,
+  not into the prompt.
+- **Free-tier "lite" Hindi needs a human eye.** The drafts had a stray repeated syllable and an English month
+  left in. That's why drafts never post themselves: the person checks every word before posting.
+  Step 6's evals can measure this, and compare models.
+- **Elicitation is a client feature.** A web app's request-and-response agent can't stop halfway to ask, so our
+  agent falls back to calling `list_branches`. Desktop MCP clients get the picker.
