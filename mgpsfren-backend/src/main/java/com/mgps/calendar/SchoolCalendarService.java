@@ -75,6 +75,11 @@ public class SchoolCalendarService {
 
     @Autowired(required = false)
     private ActivityLogService activityLog;
+    // Head-office logins work on the head-office database: reads must switch to the branch's own.
+    @Autowired(required = false)
+    private com.mgps.tenant.TenantExecutionService tenantExecution;
+    @Autowired(required = false)
+    private com.mgps.school.repository.SchoolRepository schoolRepository;
 
     public SchoolCalendarService(SchoolCalendarEventRepository eventRepository,
                                  SchoolCalendarSettingsRepository settingsRepository,
@@ -241,9 +246,9 @@ public class SchoolCalendarService {
     }
 
     private Set<DayOfWeek> weeklyOff(UUID schoolId) {
-        return settingsRepository.findById(schoolId)
+        return inSchool(schoolId, () -> settingsRepository.findById(schoolId)
             .map(s -> parseDays(s.getWeeklyOff()))
-            .orElse(EnumSet.of(DayOfWeek.SUNDAY));
+            .orElse(EnumSet.of(DayOfWeek.SUNDAY)));
     }
 
     static Set<DayOfWeek> parseDays(String value) {
@@ -256,7 +261,22 @@ public class SchoolCalendarService {
     }
 
     private List<SchoolCalendarEvent> events(UUID schoolId, LocalDate from, LocalDate to) {
-        return eventRepository.findBySchoolIdAndStartDateLessThanEqualAndEndDateGreaterThanEqualOrderByStartDate(schoolId, to, from);
+        return inSchool(schoolId, () ->
+            eventRepository.findBySchoolIdAndStartDateLessThanEqualAndEndDateGreaterThanEqualOrderByStartDate(schoolId, to, from));
+    }
+
+    /**
+     * Runs a read in the branch's own database. Branch users are already there; head-office
+     * users are on the head-office database, where no calendar exists, so without this every
+     * day looked open to them, holidays included.
+     */
+    private <T> T inSchool(UUID schoolId, java.util.function.Supplier<T> read) {
+        if (com.mgps.tenant.TenantContext.isSet() || tenantExecution == null || schoolRepository == null || schoolId == null) {
+            return read.get();
+        }
+        return tenantExecution.inMaster(() -> schoolRepository.findById(schoolId))
+            .map(school -> tenantExecution.inTenant(school, read))
+            .orElseGet(read);
     }
 
     private void checkRange(UUID schoolId, LocalDate from, LocalDate to) {
