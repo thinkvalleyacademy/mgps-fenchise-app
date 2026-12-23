@@ -112,6 +112,13 @@ services:
     environment:
       PHOENIX_WORKING_DIR: /mnt/data
       PHOENIX_DEFAULT_RETENTION_POLICY_DAYS: "30"
+      # No login: the UI is published on the server's localhost only and traces carry no message content
+      # (TRACE_CONTENT=false on the agent). Turn auth on (PHOENIX_ENABLE_AUTH, PHOENIX_SECRET) before
+      # exposing it any further or capturing content.
+      PHOENIX_ENABLE_AUTH: "false"
+      # Nothing leaves the server: no usage telemetry, no cost-table downloads.
+      PHOENIX_TELEMETRY_ENABLED: "false"
+      PHOENIX_DISABLE_MODEL_COST_AUTO_UPDATE: "true"
     volumes:
       - mgps-phoenix:/mnt/data
     mem_limit: 768m
