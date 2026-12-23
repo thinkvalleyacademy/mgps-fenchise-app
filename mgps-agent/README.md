@@ -43,3 +43,49 @@ Things to try:
 - Set `GEMINI_MODEL` to another model (or a comma-separated list) and compare speed and tokens.
 - Lesson already learned: a one-day calendar tool made the model call it six times in one turn; a range tool needs one call. Tool shape drives cost.
 - Lesson from the model comparison (same question, same correct answer): gemini-3.8-flash took ~104 s with 504 output tokens (it "thinks" first); gemini-3.5-flash-lite took ~8 s with 116. Quick lookups want the light model; keep the bigger ones for harder questions.
+
+## Step 2: the MCP server in the backend
+
+The backend now speaks MCP at `POST /api/mcp` (Streamable HTTP, protocol 2025-11-25), built with the
+official MCP Java SDK. The code is in `mgpsfren-backend/src/main/java/com/mgps/mcp/`:
+`SchoolTools.java` holds the tools, and `McpServerConfig.java` wires them up. Any MCP client can
+connect with the same JWT the app uses: send `Authorization: Bearer <token>` and, for branch staff,
+the usual `X-Tenant-Id`. Without a token the request is refused (403), like every other API path.
+
+| Tool | Who sees it | What it returns |
+|------|-------------|-----------------|
+| `whoami` | everyone signed in | role, branch, today's date |
+| `list_branches` | head office | branches this person may see (regional managers: their own only) |
+| `closed_days` | everyone signed in | holidays and weekly offs in a date range |
+| `attendance_summary` | admin, principal, head office | totals per class; names only for branch staff, never phones |
+| `fee_summary` | admin, accountant, head office (not regional-limited roles outside their branches) | session totals per class; top 10 still due for branch staff |
+| `admissions_summary` | admin, principal, head office | enquiries, admissions and leavers per month |
+| `franchise_overview` | head office | one row per visible branch |
+
+How the rules are enforced:
+
+- **Tool list per role.** `tools/list` hides tools a role may not call, and `tools/call` checks the role again.
+- **Branch scoping.** Branch staff always get their own branch. Head office must name a branch
+  (`list_branches` gives the ids) that it is allowed to see.
+- **Strict inputs.** Every schema has `additionalProperties: false`. Bad dates come back as a readable
+  tool error the model can correct.
+- **Read-only.** Every tool is marked `readOnlyHint` and none writes anything.
+- **Same thread.** The tools run on the request thread (`immediateExecution`), so the signed-in user and
+  the branch database are the same as for a normal API call.
+
+Try it with the MCP Inspector (`npx @modelcontextprotocol/inspector`). Choose transport "Streamable HTTP",
+URL `https://mgpsfren.thinkvalleysoftwares.in/api/mcp`, and add the Bearer header with a token from signing
+in. Things to look at:
+
+- the `initialize` reply: server info, the instructions, the capabilities
+- how `tools/list` changes between a teacher's token and an admin's
+- `structuredContent` (for programs) next to the text content (for the model)
+- a head-office call without `schoolId`, and the error that tells the model what to do next
+
+Lessons:
+
+- An MCP tool is the same thing as a step 1 function. MCP adds discovery (`tools/list`), a schema, and
+  a transport, so any client can use the tools, not only our own script.
+- Authorization belongs in the server, not in the prompt. The model never decides which branch someone may see.
+- Writing the tools turned up a real bug: calendar reads for head office went to the master database,
+  so every day looked open to them. It is now fixed.
