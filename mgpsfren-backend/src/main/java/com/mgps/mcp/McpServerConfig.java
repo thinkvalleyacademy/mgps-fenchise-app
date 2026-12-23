@@ -82,22 +82,26 @@ public class McpServerConfig {
     }
 
     @Bean(destroyMethod = "closeGracefully")
-    public McpSyncServer mcpServer(HttpServletStreamableServerTransportProvider transport, SchoolTools tools, ObjectMapper objectMapper) {
+    public McpSyncServer mcpServer(HttpServletStreamableServerTransportProvider transport, SchoolTools tools, SchoolPrompts prompts,
+                                   ObjectMapper objectMapper) {
         McpJsonMapper json = mapper(objectMapper);
-        List<McpServerFeatures.SyncToolSpecification> specs = tools.all().stream().map(t -> spec(t, json)).toList();
+        List<McpServerFeatures.SyncToolSpecification> specs = tools.all().stream().map(t -> spec(t, tools, json)).toList();
+        List<McpServerFeatures.SyncPromptSpecification> promptSpecs = prompts.all().stream().map(McpServerConfig::promptSpec).toList();
         return McpServer.sync(transport)
             .serverInfo("mgps-school", "1.0.0")
             .instructions(INSTRUCTIONS)
-            .capabilities(McpSchema.ServerCapabilities.builder().tools(false).build())
+            .capabilities(McpSchema.ServerCapabilities.builder().tools(false).prompts(false).build())
             .jsonMapper(json)
             // Run tools on the request thread, where the sign-in and branch already are.
             .immediateExecution(true)
-            .requestTimeout(Duration.ofSeconds(30))
+            // Long enough for a person to answer a branch picker (elicitation).
+            .requestTimeout(Duration.ofSeconds(120))
             // tools/list shows each person only the tools their role may use.
             .addToolFilter((ctx, tool) -> tools.all().stream()
                 .filter(t -> t.name().equals(tool.name())).findFirst()
                 .map(t -> t.allowedFor(user(ctx))).orElse(false))
             .tools(specs)
+            .prompts(promptSpecs)
             .build();
     }
 
@@ -105,7 +109,24 @@ public class McpServerConfig {
         return new JacksonMcpJsonMapper(objectMapper.copy());
     }
 
-    private static McpServerFeatures.SyncToolSpecification spec(SchoolTools.Tool tool, McpJsonMapper json) {
+    /** A prompt any client can list; filling it in checks the role, since prompts/list has no per-person filter. */
+    private static McpServerFeatures.SyncPromptSpecification promptSpec(SchoolPrompts.Prompt p) {
+        McpSchema.Prompt definition = new McpSchema.Prompt(p.name(), p.title(), p.description(),
+            p.args().stream().map(a -> new McpSchema.PromptArgument(a.name(), a.description(), a.required())).toList());
+        return new McpServerFeatures.SyncPromptSpecification(definition, (exchange, request) -> {
+            AuthenticatedUser user = user(exchange.transportContext());
+            if (!p.allowedFor(user)) {
+                return new McpSchema.GetPromptResult("Not for your role", List.of(new McpSchema.PromptMessage(McpSchema.Role.USER,
+                    new McpSchema.TextContent("This prompt is not available for your role. Ask your own question instead."))));
+            }
+            Map<String, String> values = new HashMap<>();
+            if (request.arguments() != null) request.arguments().forEach((k, v) -> values.put(k, v == null ? null : String.valueOf(v)));
+            return new McpSchema.GetPromptResult(p.description(),
+                List.of(new McpSchema.PromptMessage(McpSchema.Role.USER, new McpSchema.TextContent(p.render(values)))));
+        });
+    }
+
+    private static McpServerFeatures.SyncToolSpecification spec(SchoolTools.Tool tool, SchoolTools tools, McpJsonMapper json) {
         McpSchema.Tool definition = McpSchema.Tool.builder()
             .name(tool.name())
             .title(tool.title())
@@ -116,12 +137,24 @@ public class McpServerConfig {
             .build();
         return McpServerFeatures.SyncToolSpecification.builder()
             .tool(definition)
-            .callHandler((exchange, request) -> call(tool, exchange.transportContext(), request.arguments(), json))
+            .callHandler((exchange, request) -> call(tool, exchange.transportContext(), request.arguments(), json,
+                (user, ex) -> askForBranch(exchange, tools, user)))
             .build();
     }
 
     /** Runs one tool as the signed-in person; failures come back as tool errors the model can read. */
+    /** Asks the person to pick a branch (MCP elicitation); null when the client can't ask or they declined. */
+    @FunctionalInterface
+    interface BranchAsker {
+        String ask(AuthenticatedUser user, SchoolTools.BranchNeeded why);
+    }
+
     static McpSchema.CallToolResult call(SchoolTools.Tool tool, McpTransportContext ctx, Map<String, Object> args, McpJsonMapper json) {
+        return call(tool, ctx, args, json, null);
+    }
+
+    static McpSchema.CallToolResult call(SchoolTools.Tool tool, McpTransportContext ctx, Map<String, Object> args, McpJsonMapper json,
+                                         BranchAsker branchAsker) {
         long started = System.currentTimeMillis();
         SecurityContext previousSecurity = SecurityContextHolder.getContext();
         String previousTenant = TenantContext.isSet() ? TenantContext.getTenant() : null;
@@ -143,7 +176,17 @@ public class McpServerConfig {
                 log.info("MCP tool {} refused for user {}", tool.name(), user.getUserId());
                 return error("You don't have access to " + tool.title().toLowerCase() + ".");
             }
-            Object result = tool.handler().apply(user, args == null ? Map.of() : args);
+            Map<String, Object> input = args == null ? Map.of() : args;
+            Object result;
+            try {
+                result = tool.handler().apply(user, input);
+            } catch (SchoolTools.BranchNeeded why) {
+                String picked = branchAsker == null ? null : branchAsker.ask(user, why);
+                if (picked == null) throw why;
+                Map<String, Object> withBranch = new HashMap<>(input);
+                withBranch.put("schoolId", picked);
+                result = tool.handler().apply(user, withBranch);
+            }
             log.info("MCP tool {} by user {} in {} ms", tool.name(), user.getUserId(), System.currentTimeMillis() - started);
             return McpSchema.CallToolResult.builder()
                 .structuredContent(result)
@@ -159,6 +202,33 @@ public class McpServerConfig {
                 SecurityContextHolder.setContext(previousSecurity);
                 if (previousTenant != null) TenantContext.setTenant(previousTenant); else TenantContext.clear();
             }
+        }
+    }
+
+    /**
+     * Elicitation: the server asks the client to show the person a form (here one branch picker) and
+     * waits for the answer. Only for clients that said they support it; the ADK agent doesn't, so it
+     * gets the plain message and calls list_branches itself.
+     */
+    static String askForBranch(io.modelcontextprotocol.server.McpSyncServerExchange exchange, SchoolTools tools, AuthenticatedUser user) {
+        McpSchema.ClientCapabilities caps = exchange.getClientCapabilities();
+        if (caps == null || caps.elicitation() == null) return null;
+        List<Map<String, Object>> choices = tools.branchChoices(user);
+        if (choices.isEmpty()) return null;
+        Map<String, Object> schoolId = new java.util.LinkedHashMap<>();
+        schoolId.put("type", "string");
+        schoolId.put("title", "Branch");
+        schoolId.put("oneOf", choices.stream().map(c -> Map.of("const", c.get("schoolId"), "title", String.valueOf(c.get("name")))).toList());
+        Map<String, Object> schema = Map.of("type", "object", "properties", Map.of("schoolId", schoolId), "required", List.of("schoolId"));
+        try {
+            McpSchema.ElicitResult answer = exchange.createElicitation(McpSchema.ElicitRequest.builder("Which branch is this about?", schema).build());
+            if (answer == null || answer.action() != McpSchema.ElicitResult.Action.ACCEPT || answer.content() == null) return null;
+            Object picked = answer.content().get("schoolId");
+            boolean known = picked != null && choices.stream().anyMatch(c -> String.valueOf(c.get("schoolId")).equals(String.valueOf(picked)));
+            return known ? String.valueOf(picked) : null;
+        } catch (RuntimeException e) {
+            log.info("Branch picker not answered: {}", e.getClass().getSimpleName());
+            return null;
         }
     }
 

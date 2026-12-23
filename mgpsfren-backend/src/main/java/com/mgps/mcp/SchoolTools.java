@@ -46,12 +46,12 @@ public class SchoolTools {
         }
     }
 
-    private static final Set<UserRole> HEAD_OFFICE = EnumSet.of(UserRole.SUPER_ADMIN, UserRole.HO_READONLY, UserRole.HO_FINANCE, UserRole.HO_REGIONAL);
+    static final Set<UserRole> HEAD_OFFICE = EnumSet.of(UserRole.SUPER_ADMIN, UserRole.HO_READONLY, UserRole.HO_FINANCE, UserRole.HO_REGIONAL);
     // Same roles as GET /reports/attendance and /reports/people.
-    private static final Set<UserRole> REPORT_READERS = EnumSet.of(UserRole.SCHOOL_ADMIN, UserRole.PRINCIPAL, UserRole.SUPER_ADMIN,
+    static final Set<UserRole> REPORT_READERS = EnumSet.of(UserRole.SCHOOL_ADMIN, UserRole.PRINCIPAL, UserRole.SUPER_ADMIN,
         UserRole.HO_READONLY, UserRole.HO_REGIONAL);
     // GET /reports/fees: FEE_MANAGE (branch admin, accountant) or head office.
-    private static final Set<UserRole> FEE_READERS = EnumSet.of(UserRole.SCHOOL_ADMIN, UserRole.ACCOUNTANT, UserRole.SUPER_ADMIN,
+    static final Set<UserRole> FEE_READERS = EnumSet.of(UserRole.SCHOOL_ADMIN, UserRole.ACCOUNTANT, UserRole.SUPER_ADMIN,
         UserRole.HO_READONLY, UserRole.HO_FINANCE, UserRole.HO_REGIONAL);
     private static final int MAX_RANGE_DAYS = 400;
 
@@ -278,6 +278,23 @@ public class SchoolTools {
         return s;
     }
 
+    /**
+     * Head office asked about one branch without saying which. The MCP server turns this into a
+     * branch picker for clients that support elicitation; others read the message and call list_branches.
+     */
+    public static class BranchNeeded extends BusinessLogicException {
+        public BranchNeeded() {
+            super("Say which branch: call list_branches and pass its schoolId.");
+        }
+    }
+
+    /** The branches this head-office user can see, as (schoolId, name) pairs, for a picker. */
+    List<Map<String, Object>> branchChoices(AuthenticatedUser user) {
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> rows = (List<Map<String, Object>>) ((Map<String, Object>) listBranches().handler().apply(user, Map.of())).get("branches");
+        return rows;
+    }
+
     /** The branch a call is about: the caller's own, or (head office) the one asked for and visible to them. */
     UUID school(AuthenticatedUser user, Map<String, Object> args) {
         String asked = text(args, "schoolId");
@@ -288,7 +305,7 @@ public class SchoolTools {
             return user.getSchoolId();
         }
         if (asked == null) {
-            throw new BusinessLogicException("Say which branch: call list_branches and pass its schoolId.");
+            throw new BranchNeeded();
         }
         UUID id;
         try {

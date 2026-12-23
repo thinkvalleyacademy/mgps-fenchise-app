@@ -398,13 +398,16 @@ export const hoEmailApi = {
 
 // ---------------------------------------------------------------- AI assistant (step 3)
 export type AiStatus = { available: boolean; reason?: string | null; usedToday: number; dailyLimit: number };
-export type AiAnswer = { status: 'OK' | 'BUSY' | 'TIMEOUT' | 'ERROR'; answer: string; usedToday: number; dailyLimit: number };
+export type AiDraft = { kind: 'notice'; audience: string; title: string; body: string; titleHi: string; bodyHi: string };
+export type AiAnswer = { status: 'OK' | 'BUSY' | 'TIMEOUT' | 'ERROR'; answer: string; usedToday: number; dailyLimit: number; drafts?: AiDraft[] };
+export type AiSuggestion = { name: string; title: string; question: string };
 export type AiTotals = { questions: number; answered: number; busy: number; failed: number; capped: number; modelCalls: number;
   inputTokens: number; outputTokens: number; namesHidden: number; estimatedUsd: number | null };
 export type AiUsageReport = { today: AiTotals; month: AiTotals; days: { date: string; questions: number; tokens: number }[];
   branches: { branch: string; questions: number }[]; limits: { perUser: number; total: number }; pricesSet: boolean; agentConfigured: boolean };
 export const aiApi = {
   status: () => request<AiStatus>('/ai/status'),
+  suggestions: () => request<AiSuggestion[]>('/ai/suggestions'),
   ask: (question: string) => request<AiAnswer>('/ai/ask', { method: 'POST', body: JSON.stringify({ question }) }),
   usage: () => request<AiUsageReport>('/head-office/ai/usage')
 };
