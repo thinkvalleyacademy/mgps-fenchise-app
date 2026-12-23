@@ -16,7 +16,7 @@ Free-tier rule: Google may use free-tier requests to improve its products, so th
 functions return totals only (per-class percentages, dates). No child's name, phone or
 any other personal detail is ever sent to the model.
 
-Run on the server (it signs in to the local app as the demo branch admin):
+Run on the server (it signs in to the local app as the demo super admin and asks about Sonbhadra):
 
     ~/mgpsv2/ai-venv/bin/python mgps-agent/learn/01_function_calling.py "Which class had the lowest attendance last month?"
 """
@@ -34,8 +34,12 @@ from google.genai import types
 API = os.environ.get("MGPS_API", "http://127.0.0.1:6080/api")
 ENV_FILE = os.path.expanduser("~/mgpsv2/code/mgpsfren/mgps-fenchise-app/docker-files/application/production/.env")
 CREDS_FILE = os.path.expanduser("~/mgpsv2/demo-credentials.txt")
-ADMIN_EMAIL = os.environ.get("MGPS_ADMIN_EMAIL", "thinkvalleysoftwares@gmail.com")
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
+# Which login the script uses (its password is looked up in the credentials file), and which
+# branch it asks about. A head-office login has no branch of its own, so give MGPS_SCHOOL_ID.
+ADMIN_EMAIL = os.environ.get("MGPS_ADMIN_EMAIL", "demo.superadmin@example.com")
+SONBHADRA = "561491cd-8701-46bf-bd38-fe6bbabf03b8"
+# Free tier: the newest model is sometimes "busy" (503). Try these in order.
+MODELS = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash,gemini-3.5-flash,gemini-3.5-flash-lite").split(",")
 
 
 # --------------------------------------------------------------------------- plumbing
@@ -71,7 +75,7 @@ def sign_in() -> tuple[str, str]:
         else:
             raise SystemExit(f"No credentials for {ADMIN_EMAIL}")
     data = call_app("POST", "/auth/login", body={"email": ADMIN_EMAIL, "password": password})
-    return data["accessToken"], data["profile"]["schoolId"]
+    return data["accessToken"], os.environ.get("MGPS_SCHOOL_ID") or data["profile"].get("schoolId") or SONBHADRA
 
 
 TOKEN, SCHOOL_ID = sign_in()
@@ -91,13 +95,14 @@ def attendance_summary(from_date: str, to_date: str) -> dict:
     }
 
 
-def school_day(on_date: str) -> dict:
-    """Whether school is open on a date, and if not, why (holiday name or weekend)."""
-    d = call_app("GET", f"/calendar/day?schoolId={SCHOOL_ID}&date={on_date}", TOKEN)
-    return {"date": d["date"], "open": d["open"], "reason": d.get("reason"), "term": d.get("term")}
+def closed_days(from_date: str, to_date: str) -> dict:
+    """Every day the school is closed between two dates, with the reason. One call covers a range."""
+    c = call_app("GET", f"/calendar?schoolId={SCHOOL_ID}&from={from_date}&to={to_date}", TOKEN)
+    closed = [{"date": d["date"], "reason": d.get("reason")} for d in c["days"] if not d["open"]]
+    return {"from": from_date, "to": to_date, "weeklyOff": c.get("weeklyOff"), "closed": closed}
 
 
-TOOLS = {"attendance_summary": attendance_summary, "school_day": school_day}
+TOOLS = {"attendance_summary": attendance_summary, "closed_days": closed_days}
 
 # What the model is told about each tool. The descriptions matter: they are how the model
 # decides which tool to call and with which arguments.
@@ -115,14 +120,20 @@ DECLARATIONS = [
             "required": ["from_date", "to_date"],
         },
     ),
+    # Lesson from the first run: a one-day "is school open on X?" tool made the model call it
+    # once per day to find the reopening date. One range tool answers that in a single call.
     types.FunctionDeclaration(
-        name="school_day",
-        description="Whether the school is open on a given date, and the reason if it is closed "
-                    "(holiday, vacation, weekend). Call it day by day to find when school reopens.",
+        name="closed_days",
+        description="Every day the school is closed between two dates (holidays, vacations, weekly off days), "
+                    "with the reason. Days not listed are open. Use it to answer 'is school open on…' and "
+                    "'when does school reopen' (look ahead a few weeks).",
         parameters_json_schema={
             "type": "object",
-            "properties": {"on_date": {"type": "string", "description": "The date, YYYY-MM-DD"}},
-            "required": ["on_date"],
+            "properties": {
+                "from_date": {"type": "string", "description": "First day, YYYY-MM-DD"},
+                "to_date": {"type": "string", "description": "Last day, YYYY-MM-DD"},
+            },
+            "required": ["from_date", "to_date"],
         },
     ),
 ]
@@ -135,6 +146,20 @@ SYSTEM = (
 
 
 # --------------------------------------------------------------------------- the loop
+
+def generate(client, contents, config):
+    """One model call, moving to the next model when one is busy or unavailable."""
+    last = None
+    for model in MODELS:
+        try:
+            return client.models.generate_content(model=model.strip(), contents=contents, config=config), model.strip()
+        except (genai.errors.ServerError, genai.errors.ClientError) as e:
+            if getattr(e, "code", None) not in (429, 503, 404):
+                raise
+            print(f"  ({model.strip()} unavailable: {e.code}; trying the next model)")
+            last = e
+    raise last
+
 
 def ask(question: str, max_turns: int = 8) -> str:
     client = genai.Client(api_key=env_value("GEMINI_API_KEY"))
@@ -149,13 +174,13 @@ def ask(question: str, max_turns: int = 8) -> str:
 
     for turn in range(1, max_turns + 1):
         started = time.time()
-        response = client.models.generate_content(model=MODEL, contents=contents, config=config)
+        response, model = generate(client, contents, config)
         usage = response.usage_metadata
         tokens_in += usage.prompt_token_count or 0
         tokens_out += (usage.candidates_token_count or 0) + (getattr(usage, "thoughts_token_count", 0) or 0)
         calls = response.function_calls or []
         print(f"\n[turn {turn}] model replied in {time.time() - started:.1f}s "
-              f"({'asks for ' + ', '.join(c.name for c in calls) if calls else 'final answer'})")
+              f"[{model}] ({'asks for ' + ', '.join(c.name for c in calls) if calls else 'final answer'})")
 
         if not calls:
             print(f"[usage] {turn} model calls, {tokens_in} tokens in, {tokens_out} tokens out")

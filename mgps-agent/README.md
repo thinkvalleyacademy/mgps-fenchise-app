@@ -40,4 +40,5 @@ Things to try:
 - Ask something that needs both tools: "Which class had the lowest attendance last month, and when do we reopen?"
 - Ask something no tool covers ("What's the weather?") and see how it refuses or answers.
 - Make a tool description vaguer and see the model pick the wrong tool, or none.
-- Set `GEMINI_MODEL` to another model and compare speed and tokens.
+- Set `GEMINI_MODEL` to another model (or a comma-separated list) and compare speed and tokens.
+- Lesson already learned: a one-day calendar tool made the model call it six times in one turn; a range tool needs one call. Tool shape drives cost.
