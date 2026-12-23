@@ -72,8 +72,28 @@ services:
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GEMINI_MODELS: ${GEMINI_MODELS:-gemini-3.5-flash-lite,gemini-3.5-flash}
       MCP_URL: http://backend:8080/api/mcp
+      # Step 4: how-to notes and the curriculum library, embedded into the vector store below.
+      VECTOR_DB_HOST: vector
+      VECTOR_DB_PASSWORD: ${VECTOR_DB_PASSWORD:-}
       TZ: ${TZ:-Asia/Kolkata}
+    depends_on:
+      - vector
     mem_limit: 512m
+
+  # pgvector store for the agent's knowledge library. Separate from the school databases on purpose:
+  # it holds only rebuildable, non-personal text (the agent re-embeds it if the volume is lost).
+  vector:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    networks:
+      - app-net
+    environment:
+      POSTGRES_DB: knowledge
+      POSTGRES_USER: agent
+      POSTGRES_PASSWORD: ${VECTOR_DB_PASSWORD:?Set VECTOR_DB_PASSWORD in .env}
+    volumes:
+      - mgps-vector:/var/lib/postgresql/data
+    mem_limit: 256m
 
   nginx-proxy:
     image: nginx:1.27-alpine
@@ -108,3 +128,4 @@ networks:
 
 volumes:
   mgps-uploads:
+  mgps-vector:
