@@ -44,6 +44,20 @@ BUSY_CODES = {429, 500, 503, 504}
 log = logging.getLogger("mgps-agent")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 
+# Step 6 tracing: ADK's OpenTelemetry spans (agent run, each model call, each tool call) go to Phoenix
+# when OTEL_EXPORTER_OTLP_TRACES_ENDPOINT is set. Message content stays out of the spans unless
+# TRACE_CONTENT=true: only timings, token counts, model and tool names are kept.
+if os.environ.get("TRACE_CONTENT", "false").lower() != "true":
+    os.environ["ADK_CAPTURE_MESSAGE_CONTENT_IN_SPANS"] = "false"
+    os.environ["OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT"] = "false"
+TRACING = bool(os.environ.get("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT"))
+if TRACING:
+    from google.adk.telemetry.setup import maybe_set_otel_providers
+    maybe_set_otel_providers()
+from opentelemetry import trace  # noqa: E402 - after the provider is set
+
+tracer = trace.get_tracer("mgps-agent")
+
 INSTRUCTION = """You are the MGPS school assistant. You answer quick questions from school staff and head office
 about attendance, fees, admissions, holidays and branches.
 
@@ -70,6 +84,9 @@ Rules:
 class AskIn(BaseModel):
     question: str = Field(min_length=1, max_length=600)
     names: dict[str, str] = Field(default_factory=dict, description="Names the backend swapped in the question: name -> placeholder")
+    # Evals only (step 6): try other models on the same questions. The backend never sends it.
+    models: list[str] | None = Field(default=None, max_length=4)
+    label: str | None = Field(default=None, max_length=60, description="An eval case id, recorded on the trace")
 
 
 class Usage:
@@ -153,6 +170,24 @@ async def search_knowledge(query: str, source: str = "any", track: str = "", wee
 
 @app.post("/ask")
 async def ask(body: AskIn, authorization: str = Header(...)) -> dict[str, Any]:
+    with tracer.start_as_current_span("mgps.ask") as span:
+        out = await _ask(body, authorization)
+        u = out["usage"]
+        # Counts only, never the question or answer.
+        span.set_attribute("mgps.status", out["status"])
+        span.set_attribute("mgps.model", u["model"])
+        span.set_attribute("mgps.model_calls", u["modelCalls"])
+        span.set_attribute("mgps.tools", ",".join(u["tools"]))
+        span.set_attribute("mgps.input_tokens", u["inputTokens"])
+        span.set_attribute("mgps.output_tokens", u["outputTokens"])
+        span.set_attribute("mgps.busy_retries", u["busyRetries"])
+        span.set_attribute("mgps.drafts", len(out["drafts"]))
+        if body.label:
+            span.set_attribute("mgps.eval_case", body.label)
+        return out
+
+
+async def _ask(body: AskIn, authorization: str) -> dict[str, Any]:
     started = time.monotonic()
     usage = Usage()
     shield = Shield(body.names)
@@ -161,7 +196,7 @@ async def ask(body: AskIn, authorization: str = Header(...)) -> dict[str, Any]:
     status, answer = "ERROR", "The assistant had a problem. Please try again."
     drafts: list[dict[str, str]] = []
     try:
-        for i, model in enumerate(MODELS):
+        for i, model in enumerate(body.models or MODELS):
             usage.model = model
             try:
                 drafts.clear()

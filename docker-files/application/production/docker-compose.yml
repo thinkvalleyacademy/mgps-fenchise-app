@@ -75,6 +75,11 @@ services:
       # Step 4: how-to notes and the curriculum library, embedded into the vector store below.
       VECTOR_DB_HOST: vector
       VECTOR_DB_PASSWORD: ${VECTOR_DB_PASSWORD:-}
+      # Step 6: traces to Phoenix (timings, tokens, model and tool names; no message content).
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: ${AI_TRACES_ENDPOINT:-http://phoenix:6006/v1/traces}
+      OTEL_SERVICE_NAME: mgps-agent
+      OTEL_RESOURCE_ATTRIBUTES: openinference.project.name=mgps-agent
+      TRACE_CONTENT: "false"
       TZ: ${TZ:-Asia/Kolkata}
     depends_on:
       - vector
@@ -94,6 +99,22 @@ services:
     volumes:
       - mgps-vector:/var/lib/postgresql/data
     mem_limit: 256m
+
+  # Arize Phoenix: traces of the AI assistant (step 6). The UI is on the server's localhost only:
+  #   ssh -L 6006:127.0.0.1:6006 mgps01@<server>   then open http://localhost:6006
+  phoenix:
+    image: arizephoenix/phoenix:version-23.2.0
+    restart: unless-stopped
+    networks:
+      - app-net
+    ports:
+      - "127.0.0.1:${PHOENIX_PORT:-6006}:6006"
+    environment:
+      PHOENIX_WORKING_DIR: /mnt/data
+      PHOENIX_DEFAULT_RETENTION_POLICY_DAYS: "30"
+    volumes:
+      - mgps-phoenix:/mnt/data
+    mem_limit: 768m
 
   nginx-proxy:
     image: nginx:1.27-alpine
@@ -129,3 +150,4 @@ networks:
 volumes:
   mgps-uploads:
   mgps-vector:
+  mgps-phoenix:
