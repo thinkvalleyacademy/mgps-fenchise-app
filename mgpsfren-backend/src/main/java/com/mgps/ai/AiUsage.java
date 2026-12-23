@@ -63,6 +63,10 @@ public class AiUsage {
     @Column(name = "names_hidden")
     public int namesHidden;
 
+    /** Step 7 guardrails that acted on the answer, e.g. "ungrounded" or "redacted:2". */
+    @Column(name = "guard_actions", length = 80)
+    public String guardActions;
+
     @Column(name = "duration_ms")
     public long durationMs;
 }

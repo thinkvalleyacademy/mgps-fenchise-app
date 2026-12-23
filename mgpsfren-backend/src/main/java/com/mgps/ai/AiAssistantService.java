@@ -44,6 +44,8 @@ public class AiAssistantService {
     static final int MAX_QUESTION = 500;
     static final int DEFAULT_PER_USER = 20;
     static final int DEFAULT_TOTAL = 300;
+    /** Questions one person may ask in any minute: stops a stuck key or a script from burning the day's quota. */
+    static final int PER_MINUTE = 5;
 
     public record Status(boolean available, String reason, long usedToday, int dailyLimit) {
     }
@@ -107,6 +109,8 @@ public class AiAssistantService {
         int perUser = whole(s.get("aiDailyPerUser"), DEFAULT_PER_USER);
         int total = whole(s.get("aiDailyTotal"), DEFAULT_TOTAL);
         return tenants.inMaster(() -> {
+            if (usage.countAskedBy(user.getUserId(), LocalDateTime.now().minusMinutes(1)) >= PER_MINUTE)
+                return "That's " + PER_MINUTE + " questions in a minute. Wait a moment, then ask again.";
             if (usage.countAskedBy(user.getUserId(), today()) >= perUser)
                 return "You have asked " + perUser + " questions today, the daily limit. It resets at midnight.";
             if (usage.countAsked(today()) >= total)
@@ -169,6 +173,9 @@ public class AiAssistantService {
                 row.outputTokens = u.path("outputTokens").asLong();
                 row.thinkingTokens = u.path("thinkingTokens").asLong();
                 row.busyRetries = u.path("busyRetries").asInt();
+                List<String> guards = new ArrayList<>();
+                u.path("guards").forEach(g -> guards.add(g.asText()));
+                row.guardActions = guards.isEmpty() ? null : clip(String.join(",", guards), 80);
             } else {
                 log.warn("AI agent answered HTTP {}", res.statusCode());
             }
@@ -277,6 +284,7 @@ public class AiAssistantService {
         t.put("inputTokens", rows.stream().mapToLong(r -> r.inputTokens).sum());
         t.put("outputTokens", rows.stream().mapToLong(r -> r.outputTokens + r.thinkingTokens).sum());
         t.put("namesHidden", rows.stream().mapToLong(r -> r.namesHidden).sum());
+        t.put("guarded", rows.stream().filter(r -> r.guardActions != null).count());
         BigDecimal c = cost(rows, s);
         t.put("estimatedUsd", c == null ? null : c.setScale(4, RoundingMode.HALF_UP));
         return t;
