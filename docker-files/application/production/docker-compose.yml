@@ -32,6 +32,8 @@ services:
       MAIL_PASSWORD: ${MAIL_PASSWORD:-}
       MAIL_FROM: ${MAIL_FROM:-}
       MAIL_FROM_NAME: ${MAIL_FROM_NAME:-MGPS School Portal}
+      # AI assistant: the agent service below. Head office still has to turn it on in Settings.
+      AI_AGENT_URL: ${AI_AGENT_URL:-http://agent:8000}
       APP_PUBLIC_URL: ${APP_PUBLIC_URL:-https://mgpsfren.thinkvalleysoftwares.in}
       SETUP_TOKEN: ${SETUP_TOKEN:?Set SETUP_TOKEN in .env}
       APP_CORS_ALLOWED_ORIGINS: ${APP_CORS_ALLOWED_ORIGINS:-https://mgpsfren.thinkvalleysoftwares.in,https://mothersgoose.in,https://www.mothersgoose.in}
@@ -55,6 +57,23 @@ services:
     restart: unless-stopped
     networks:
       - app-net
+
+  # AI assistant (mgps-agent/agent): Google ADK + Gemini free tier, using the backend's MCP tools
+  # with the asker's own sign-in. Only the backend calls it: no published port, not routed by nginx.
+  agent:
+    build:
+      context: ${CODE_DIR:-../../..}
+      dockerfile: mgps-agent/agent/Dockerfile
+      network: host
+    restart: unless-stopped
+    networks:
+      - app-net
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODELS: ${GEMINI_MODELS:-gemini-3.5-flash-lite,gemini-3.5-flash}
+      MCP_URL: http://backend:8080/api/mcp
+      TZ: ${TZ:-Asia/Kolkata}
+    mem_limit: 512m
 
   nginx-proxy:
     image: nginx:1.27-alpine

@@ -396,6 +396,19 @@ export const hoEmailApi = {
   monthlyNow: (month?: string) => request<{ branchEmails: number; headOfficeEmails: number }>(`/head-office/email/monthly-report${month ? `?month=${month}` : ''}`, { method: 'POST' })
 };
 
+// ---------------------------------------------------------------- AI assistant (step 3)
+export type AiStatus = { available: boolean; reason?: string | null; usedToday: number; dailyLimit: number };
+export type AiAnswer = { status: 'OK' | 'BUSY' | 'TIMEOUT' | 'ERROR'; answer: string; usedToday: number; dailyLimit: number };
+export type AiTotals = { questions: number; answered: number; busy: number; failed: number; capped: number; modelCalls: number;
+  inputTokens: number; outputTokens: number; namesHidden: number; estimatedUsd: number | null };
+export type AiUsageReport = { today: AiTotals; month: AiTotals; days: { date: string; questions: number; tokens: number }[];
+  branches: { branch: string; questions: number }[]; limits: { perUser: number; total: number }; pricesSet: boolean; agentConfigured: boolean };
+export const aiApi = {
+  status: () => request<AiStatus>('/ai/status'),
+  ask: (question: string) => request<AiAnswer>('/ai/ask', { method: 'POST', body: JSON.stringify({ question }) }),
+  usage: () => request<AiUsageReport>('/head-office/ai/usage')
+};
+
 export async function fetchRegionalBranches(userId: string): Promise<string[]> {
   return request(`/head-office/users/${userId}/branches`);
 }
@@ -1936,6 +1949,8 @@ export async function endSupport(): Promise<SupportInfo | null> {
 export type HoSettings = {
   organisationName?: string | null; supportPhone?: string | null; supportEmail?: string | null;
   sellerGstin?: string | null; sellerAddress?: string | null; sac?: string | null; defaultThemeColor?: string | null;
+  aiEnabled?: string | null; aiBranches?: string | null; aiDailyPerUser?: string | null; aiDailyTotal?: string | null;
+  aiMonthlyBudgetUsd?: string | null; aiPriceInputUsdPerM?: string | null; aiPriceOutputUsdPerM?: string | null;
 };
 export const hoSettingsApi = {
   all: () => request<HoSettings>('/head-office/settings'),
