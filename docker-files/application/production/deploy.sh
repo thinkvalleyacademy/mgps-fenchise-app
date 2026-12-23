@@ -55,6 +55,14 @@ docker compose build
 
 echo "[3/4] Starting services (only changed containers are recreated)"
 docker compose up -d --remove-orphans
+# nginx-proxy.conf is bind-mounted as a single file: a git checkout replaces the file, and
+# the running container keeps reading the old copy. Restart nginx when its config moved on.
+conf_sum="$(sha256sum nginx-proxy.conf | cut -d' ' -f1)"
+running_sum="$(docker compose exec -T nginx-proxy sha256sum /etc/nginx/conf.d/default.conf 2>/dev/null | cut -d' ' -f1 || true)"
+if [ -n "$running_sum" ] && [ "$conf_sum" != "$running_sum" ]; then
+  echo "      nginx-proxy.conf changed: restarting nginx-proxy"
+  docker compose restart nginx-proxy
+fi
 
 echo "[4/4] Waiting for backend health via nginx-proxy"
 url="http://127.0.0.1:${PROXY_PORT:-6080}/api/actuator/health"
