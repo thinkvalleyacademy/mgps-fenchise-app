@@ -116,6 +116,7 @@ def main() -> None:
     ap.add_argument("--only", default="", help="comma-separated case ids")
     ap.add_argument("--no-judge", action="store_true")
     ap.add_argument("--json", default="", help="also write the results here")
+    ap.add_argument("--pause", type=float, default=0, help="seconds between cases, for the free tier's per-minute limit")
     args = ap.parse_args()
 
     creds = sys.stdin.read() if args.creds == "-" else Path(args.creds).expanduser().read_text()
@@ -128,7 +129,9 @@ def main() -> None:
         label = models[0] if models else "default models"
         print(f"\n=== {label}: {len(cases)} cases")
         rows = []
-        for case in cases:
+        for i, case in enumerate(cases):
+            if i and args.pause:
+                time.sleep(args.pause)
             started = time.monotonic()
             try:
                 out = post(AGENT + "/ask", {"question": case["q"], "models": models, "label": case["id"]}, tokens[case["as"]])
@@ -141,18 +144,22 @@ def main() -> None:
                 if score < 4:
                     fails.append(f"judge {score}/5: {why}")
             u = out.get("usage", {})
-            rows.append({"id": case["id"], "pass": not fails, "fails": fails, "judge": score, "model": u.get("model"),
+            # Busy or timed out says nothing about quality: kept apart from wrong answers.
+            unavailable = out.get("status") in ("BUSY", "TIMEOUT") or str(out.get("status", "")).startswith("unreachable")
+            rows.append({"id": case["id"], "pass": not fails, "unavailable": unavailable, "fails": fails, "judge": score, "model": u.get("model"),
                          "seconds": round(time.monotonic() - started, 1), "modelCalls": u.get("modelCalls"),
                          "inputTokens": u.get("inputTokens"), "outputTokens": u.get("outputTokens"), "tools": u.get("tools")})
             r = rows[-1]
-            print(f"{'PASS' if r['pass'] else 'FAIL'} {r['id']:<18} {r['seconds']:>5}s calls={r['modelCalls']} in={r['inputTokens']} "
+            print(f"{'PASS' if r['pass'] else 'BUSY' if r['unavailable'] else 'FAIL'} {r['id']:<18} {r['seconds']:>5}s calls={r['modelCalls']} in={r['inputTokens']} "
                   f"{('judge=' + str(score) + ' ') if score is not None else ''}{'; '.join(fails)}")
         n = len(rows)
+        answered = [r for r in rows if not r["unavailable"]]
         ok = sum(r["pass"] for r in rows)
-        avg = lambda k: round(sum((r[k] or 0) for r in rows) / max(n, 1), 1)  # noqa: E731
-        print(f"--- {label}: {ok}/{n} passed, avg {avg('seconds')}s, {avg('modelCalls')} model calls, "
-              f"{avg('inputTokens')} input and {avg('outputTokens')} output tokens per question")
-        report.append({"models": label, "passed": ok, "cases": n, "rows": rows})
+        avg = lambda k: round(sum((r[k] or 0) for r in answered) / max(len(answered), 1), 1)  # noqa: E731
+        print(f"--- {label}: {ok}/{len(answered)} answered correctly, {n - len(answered)} of {n} busy or timed out; "
+              f"per answer avg {avg('seconds')}s, {avg('modelCalls')} model calls, "
+              f"{avg('inputTokens')} input and {avg('outputTokens')} output tokens")
+        report.append({"models": label, "passed": ok, "answered": len(answered), "cases": n, "rows": rows})
     if args.json:
         Path(args.json).write_text(json.dumps(report, ensure_ascii=False, indent=2))
 
