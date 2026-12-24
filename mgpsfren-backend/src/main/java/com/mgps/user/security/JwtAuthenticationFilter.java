@@ -45,6 +45,38 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         this.supportSessions = supportSessions;
     }
 
+    private com.mgps.mcp.oauth.McpOAuthService mcpOAuth;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    @org.springframework.context.annotation.Lazy
+    public void setMcpOAuth(com.mgps.mcp.oauth.McpOAuthService mcpOAuth) {
+        this.mcpOAuth = mcpOAuth;
+    }
+
+    /** The MCP endpoint, the only place an outside app's token opens. */
+    static boolean isMcpPath(HttpServletRequest request) {
+        return (request.getContextPath() + "/mcp").equals(request.getRequestURI());
+    }
+
+    /**
+     * An outside AI app's token (step 8): only on /api/mcp, only for this server's MCP endpoint, and only while
+     * the person's "Allow" stands. Anything else leaves the request signed out (401 on /mcp, 403 elsewhere).
+     */
+    private void authenticateMcpApp(String token, HttpServletRequest request) {
+        if (mcpOAuth == null || !isMcpPath(request)) return;
+        if (!jwtService.extractAudience(token).contains(mcpOAuth.resource())) return;
+        String connection = jwtService.extractClaim(token, "conn");
+        if (!mcpOAuth.isLive(connection)) return;
+        UserDetails userDetails = userDetailsService.loadForToken(jwtService.extractEmail(token), jwtService.extractSchoolIdAsString(token));
+        if (userDetails == null || !userDetails.isEnabled()) return;
+        if (accessGate != null && userDetails instanceof AuthenticatedUser au
+            && au.getSchoolId() != null && !accessGate.isOpen(au.getSchoolId())) return;
+        UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
+            userDetails, null, userDetails.getAuthorities());
+        authentication.setDetails(new ExternalApp(jwtService.extractClaim(token, "client_id"), connection));
+        SecurityContextHolder.getContext().setAuthentication(authentication);
+    }
+
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
         throws ServletException, IOException {
@@ -52,6 +84,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String authHeader = request.getHeader("Authorization");
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
             String token = authHeader.substring(7);
+            if (jwtService.isTokenValid(token)
+                && "mcp".equals(jwtService.extractTokenType(token))
+                && !tokenRevocationService.isRevoked(jwtService.extractTokenId(token))
+                && SecurityContextHolder.getContext().getAuthentication() == null) {
+                authenticateMcpApp(token, request);
+                filterChain.doFilter(request, response);
+                return;
+            }
             if (jwtService.isTokenValid(token)
                 && "access".equals(jwtService.extractTokenType(token))
                 && !tokenRevocationService.isRevoked(jwtService.extractTokenId(token))

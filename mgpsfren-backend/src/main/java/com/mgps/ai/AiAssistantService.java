@@ -307,6 +307,11 @@ public class AiAssistantService {
 
     // ------------------------------------------------------------------ helpers
 
+    /** The branches head office turned the assistant on for (also the branches outside AI apps may connect from). */
+    public static Set<UUID> branchesOf(String csv) {
+        return branches(csv);
+    }
+
     static Set<UUID> branches(String csv) {
         Set<UUID> out = new HashSet<>();
         if (csv == null) return out;

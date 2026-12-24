@@ -93,6 +93,46 @@ public class JwtService {
             .compact();
     }
 
+    /**
+     * An access token for an outside AI app (MCP sign-in, step 8). Its type is "mcp", not "access", so it opens
+     * nothing but the MCP endpoint named as its audience; it names the connection the person allowed, which is
+     * checked on every request so disconnecting the app stops it at once.
+     */
+    public String generateMcpToken(String email, UUID userId, UUID schoolId, String tenantId, String role,
+                                   String audience, String clientId, UUID connectionId, String scope, long expiresInMs) {
+        Map<String, Object> claims = new HashMap<>();
+        claims.put("jti", UUID.randomUUID().toString());
+        claims.put("userId", userId.toString());
+        claims.put("schoolId", schoolId != null ? schoolId.toString() : null);
+        claims.put("tenantId", tenantId);
+        claims.put("role", role);
+        claims.put("status", "ACTIVE");
+        claims.put("tokenType", "mcp");
+        claims.put("client_id", clientId);
+        claims.put("conn", connectionId.toString());
+        claims.put("scope", scope);
+        return Jwts.builder()
+            .claims(claims)
+            .subject(email)
+            .audience().add(audience).and()
+            .issuedAt(Date.from(Instant.now()))
+            .expiration(Date.from(Instant.now().plusMillis(expiresInMs)))
+            .signWith(secretKey)
+            .compact();
+    }
+
+    /** The audiences a token was issued for (empty for the app's own tokens). */
+    public java.util.Set<String> extractAudience(String token) {
+        java.util.Set<String> aud = parseClaims(token).getAudience();
+        return aud != null ? aud : java.util.Set.of();
+    }
+
+    /** One claim as text, or null. */
+    public String extractClaim(String token, String name) {
+        Object v = parseClaims(token).get(name);
+        return v != null ? v.toString() : null;
+    }
+
     /** The support session a token belongs to, or null for an ordinary token. */
     public String extractSupportSessionId(String token) {
         Object v = parseClaims(token).get("support");

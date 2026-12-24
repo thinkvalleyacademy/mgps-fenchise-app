@@ -38,9 +38,7 @@ class CorsConfigTest {
 
         CorsConfiguration corsConfiguration = ((UrlBasedCorsConfigurationSource) source)
             .getCorsConfigurations()
-            .values()
-            .iterator()
-            .next();
+            .get("/**");
 
         assertThat(corsConfiguration.getAllowedOriginPatterns())
             .containsExactly("https://mgpsfren.thinkvalleysoftwares.in", "http://100.101.103.63:6080");
@@ -61,12 +59,24 @@ class CorsConfigTest {
 
         CorsConfiguration corsConfiguration = ((UrlBasedCorsConfigurationSource) source)
             .getCorsConfigurations()
-            .values()
-            .iterator()
-            .next();
+            .get("/**");
 
         assertThat(corsConfiguration).isNotNull();
         assertThat(corsConfiguration.getAllowedOriginPatterns()).contains("*");
         assertThat(corsConfiguration.getAllowCredentials()).isTrue();
+    }
+
+    @Test
+    void mcpSignInEndpointsAreOpenToAnyOriginWithoutCookies() {
+        CorsConfig config = new CorsConfig();
+        ReflectionTestUtils.setField(config, "allowedOrigins", "https://mgpsfren.thinkvalleysoftwares.in");
+        var all = ((UrlBasedCorsConfigurationSource) config.corsConfigurationSource()).getCorsConfigurations();
+        for (String path : new String[] {"/.well-known/**", "/oauth/register", "/oauth/token", "/mcp"}) {
+            CorsConfiguration open = all.get(path);
+            assertThat(open.checkOrigin("http://localhost:6274")).isNotNull();
+            assertThat(open.getAllowCredentials()).isFalse();
+        }
+        // The rest of the app keeps its allow-list.
+        assertThat(all.get("/**").checkOrigin("http://localhost:6274")).isNull();
     }
 }

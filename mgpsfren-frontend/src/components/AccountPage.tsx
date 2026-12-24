@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Bell, HelpCircle, KeyRound, Languages, Phone, ShieldCheck, UserRound, Users } from 'lucide-react';
+import { Bell, HelpCircle, KeyRound, Languages, Phone, Plug, ShieldCheck, UserRound, Users } from 'lucide-react';
 import {
   fetchAccount, fetchMyChildContacts, requestContactChange, saveAccountPreferences, saveAccountProfile,
-  hoSettingsApi, type Account, type AccountPreferences, type ChildContacts, type ParentContactView, type HoSettings
+  hoSettingsApi, connectApi, type ConnectedApp, type Account, type AccountPreferences, type ChildContacts, type ParentContactView, type HoSettings
 } from '../api';
 import { ROLE_HELP } from '../roles';
 import { ErrorState, SkeletonRows } from './ui/States';
@@ -85,6 +85,7 @@ export default function AccountPage({ onChangePassword, onTwoFactor }: { onChang
       </section>
       <PreferencesCard account={account} isParent={isParent} onSaved={(preferences) => setAccount({ ...account, preferences })} />
       {isParent && <ParentContacts />}
+      {!isParent && <ConnectedApps />}
       <section className="module-panel">
         <h3 className="acct-h"><HelpCircle size={18} aria-hidden /> Help</h3>
         {account.roles.map((r) => ROLE_HELP[r] && (
@@ -327,5 +328,40 @@ function ContactForm({ child, onDone, onCancel }: { child: ParentContactView; on
         <button type="submit" className="primary small" disabled={busy}>{busy ? 'Sending…' : 'Send to school'}</button>
       </div>
     </form>
+  );
+}
+
+/** Outside AI apps this person allowed to read through MCP (step 8), with a way to cut each one off. */
+function ConnectedApps() {
+  const [apps, setApps] = useState<ConnectedApp[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => { connectApi.connections().then(setApps).catch(() => setApps([])); }, []);
+  async function disconnect(id: string) {
+    setError(null);
+    try {
+      await connectApi.disconnect(id);
+      setApps((list) => (list ?? []).filter((a) => a.id !== id));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Could not disconnect it');
+    }
+  }
+  if (!apps || apps.length === 0) return null;
+  return (
+    <section className="module-panel">
+      <h3 className="acct-h"><Plug size={18} aria-hidden /> Connected AI apps</h3>
+      <p className="muted" style={{ marginTop: 0 }}>These apps can read your school's figures (never children's names). Disconnect one and it stops at once.</p>
+      {error && <p className="note error" role="alert">{error}</p>}
+      <ul className="connected-apps">
+        {apps.map((a) => (
+          <li key={a.id}>
+            <div>
+              <strong>{a.app}</strong>
+              <span className="muted"> · {a.returnsTo} · connected {when(a.connectedAt)}{a.lastUsedAt ? ` · last used ${when(a.lastUsedAt)}` : ''}</span>
+            </div>
+            <button type="button" className="secondary small" onClick={() => disconnect(a.id)}>Disconnect</button>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

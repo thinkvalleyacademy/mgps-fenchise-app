@@ -43,6 +43,18 @@ public class CorsConfig {
         configuration.setMaxAge(3600L);
         
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        // MCP sign-in (step 8): browser-based MCP clients on any origin may discover, register, get tokens and
+        // call /mcp. None of these use cookies (credentials off); /mcp needs a bearer token anyway.
+        CorsConfiguration open = new CorsConfiguration();
+        open.setAllowedOriginPatterns(List.of("*"));
+        open.setAllowedMethods(Arrays.asList("GET", "POST", "DELETE", "OPTIONS"));
+        open.setAllowedHeaders(Arrays.asList("*"));
+        open.setExposedHeaders(Arrays.asList("Mcp-Session-Id", "Mcp-Protocol-Version", "WWW-Authenticate"));
+        open.setAllowCredentials(false);
+        open.setMaxAge(3600L);
+        for (String path : List.of("/.well-known/**", "/oauth/register", "/oauth/token", "/mcp")) {
+            source.registerCorsConfiguration(path, open);
+        }
         source.registerCorsConfiguration("/**", configuration);
         return source;
     }

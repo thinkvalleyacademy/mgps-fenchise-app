@@ -44,6 +44,7 @@ import { applySchoolTheme } from './theme';
 import { Bell, Building2, Menu } from 'lucide-react';
 import { GlobalSearchButton } from './components/GlobalSearch';
 import AccountPage from './components/AccountPage';
+import ConnectAppPage, { pendingConnectRequest, CONNECT_KEY } from './components/ConnectAppPage';
 import ContactChangesDialog from './components/students/ContactChangesDialog';
 import { ROLE_HELP } from './roles';
 import { openInbox, resetUnread, useUnreadCount } from './inbox';
@@ -226,6 +227,8 @@ export default function App() {
   const [isSetupSubmitting, setIsSetupSubmitting] = useState(false);
   // A session saved in this tab survives a page reload (see api.ts saveSession).
   const [restoredSession] = useState(() => restoreSession());
+  // An outside AI app asking to connect (step 8): survives the sign-in step in this tab.
+  const [connectRequest, setConnectRequest] = useState<string | null>(() => pendingConnectRequest());
   const [authProfile, setAuthProfile] = useState<AuthProfile | null>(restoredSession?.profile ?? null);
   const [accessToken, setAccessToken] = useState<string | null>(restoredSession?.accessToken ?? null);
   const [loginForm, setLoginForm] = useState({ schoolCode: '', email: '', password: '' });
@@ -387,10 +390,10 @@ export default function App() {
   // Signed in on an address that names no screen this login has (/login, /, an old link):
   // show the right screen and put its address in the bar, without adding a history entry.
   useEffect(() => {
-    if (authProfile && availableModules.length && !routeModule) {
+    if (authProfile && availableModules.length && !routeModule && !connectRequest) {
       navigate(pathFor(selectedModule), { replace: true });
     }
-  }, [authProfile, availableModules, routeModule, selectedModule]);
+  }, [authProfile, availableModules, routeModule, selectedModule, connectRequest]);
 
   useEffect(() => {
     sessionStorage.setItem('mgps-module', selectedModule);
@@ -1422,6 +1425,10 @@ export default function App() {
         </main>
       </div>
     );
+  }
+
+  if (connectRequest) {
+    return <ConnectAppPage requestId={connectRequest} onDone={() => { sessionStorage.removeItem(CONNECT_KEY); setConnectRequest(null); }} />;
   }
 
   const describeModule = (m: string) => MODULE_SUBTITLES[m] ?? moduleDefinitions[m]?.description;
