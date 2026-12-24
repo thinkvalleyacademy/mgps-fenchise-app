@@ -26,7 +26,7 @@ Gemini, MCP and Google's Agent Development Kit (ADK).
 | 5 | MCP prompts, structured drafts, approval through elicitation | |
 | 6 | Evaluations and tracing | |
 | 7 | Guardrails: injection tests, caps | |
-| 8 | MCP authorization (OAuth 2.1) so Claude Desktop / Gemini CLI can connect | |
+| 8 | MCP authorization (OAuth 2.1) so Claude Desktop / Gemini CLI can connect | `mgpsfren-backend/.../mcp/oauth` |
 
 ## Running step 1 (on the server)
 
@@ -290,3 +290,60 @@ Lessons:
 - **Indirect injection is the realistic attack.** Branch staff write calendar titles, notes and enquiries,
   and the model reads them. The rule "tool text is data" plus read-only tools held. The test plants a
   real row and removes it, so keep it in the suite.
+
+## Step 8: MCP sign-in for outside AI apps (OAuth 2.1)
+
+Staff can now connect their own AI app (Claude Desktop, Claude.ai connectors, Gemini CLI, VS Code and others)
+to the school's MCP tools at `https://mgpsfren.thinkvalleysoftwares.in/api/mcp`. The backend is both the
+**authorization server** and the **protected resource**, as the MCP authorization spec describes. There is no
+separate identity product: it signs people in with their normal school login.
+
+```
+AI app                          backend (/api)                         the person
+  | POST /mcp (no token)  ----->  401 WWW-Authenticate: resource_metadata=...
+  | GET /.well-known/oauth-protected-resource/api/mcp    (RFC 9728)
+  | GET /.well-known/oauth-authorization-server          (RFC 8414)
+  | POST /oauth/register   ----->  client_id              (RFC 7591, public client)
+  | open browser: /oauth/authorize?code_challenge=...  -> /connect-app ---> signs in, Allow
+  | <---------------------------- redirect_uri?code=...&state=...&iss=...
+  | POST /oauth/token (code + code_verifier)  -----> 1-hour access token + refresh token
+  | POST /mcp  Authorization: Bearer ...      -----> tools, as that person
+```
+
+| Piece | Choice |
+|---|---|
+| Clients | Dynamic registration, public clients only (no secret). Redirects must be https, or http on localhost. |
+| Code | Authorization code with PKCE S256 only, 5 minutes, used once. Using it twice ends the connection. |
+| Access token | A JWT of its own type (`mcp`), audience `…/api/mcp`, 1 hour. It opens nothing but `/api/mcp`: other endpoints answer 403. |
+| Refresh token | Random, stored as a SHA-256 hash, 30 days, rotated on every use. An old one coming back ends the connection (copy detected). |
+| Every request | The connection must still stand and head office's switch must be on, so a disconnect works at once, not after the hour. |
+| Data | Same role and branch rules as the app. **Children's names are never sent** to an outside app (it is another company's model). |
+| Who | Head office turns it on (Settings → AI assistant → "Let staff connect outside AI apps"), for the same branches as the Ask box. Staff only, not parents. |
+| Control | Each person sees and disconnects their apps in My Account → Connected AI apps. Connecting and disconnecting are in the activity log. |
+
+To connect Claude Desktop or Claude.ai: add a custom connector with the MCP address above. For Gemini CLI, add
+`{"mcpServers": {"mgps": {"httpUrl": "https://mgpsfren.thinkvalleysoftwares.in/api/mcp"}}}` to `settings.json`.
+The app opens the browser for sign-in by itself.
+
+Results (24 Dec):
+- **Unit tests:** 11 for the flow (register, consent, PKCE, rotation, reuse, disconnect, the switch, redirects),
+  plus tenant, CORS and name-hiding tests.
+- **Live, against the public site:** 23/23. The Python MCP SDK's own `OAuthClientProvider` found the server
+  from the 401, registered, got the consent page, swapped the code and called tools as the teacher. The checks
+  covered: the MCP token refused elsewhere, refresh rotation, old refresh token reuse ending the connection,
+  wrong PKCE verifier, deny, an unregistered redirect getting an error page (not a redirect), plain http
+  refused, disconnect working at once, and switching off working at once. The test's apps, connections and
+  grants were removed afterwards.
+
+Lessons:
+
+- **Discovery is most of the work.** The client knows only one URL. The 401's `WWW-Authenticate` header
+  points to the resource metadata, which names the authorization server, whose metadata names every endpoint.
+  Get the well-known paths right (they sit at the site's root, so nginx forwards them to `/api`).
+- **A token for another app is a different kind of token.** Reusing the app's access token would have let an
+  outside app call every endpoint. A separate type and an audience, checked in the filter, keep it to `/mcp`.
+- **Short access tokens are not enough to revoke.** They still work for up to an hour. Checking the
+  connection on each MCP request costs one small query and makes "Disconnect" mean now.
+- **Cloudflare blocks the default Python user agent** (error 1010). Real MCP clients and browsers are fine.
+  Scripts need their own `User-Agent`.
+

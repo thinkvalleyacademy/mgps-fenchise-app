@@ -91,4 +91,33 @@ class SchoolToolsTest {
         });
         assertThat(SchoolTools.row("a", 1, "b", null)).containsOnlyKeys("a");
     }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void outsideAiAppsNeverGetChildrensNames() {
+        com.mgps.report.ReportService reports = mock(com.mgps.report.ReportService.class);
+        var due = new com.mgps.report.ReportDtos.FeeDueRow(UUID.randomUUID(), "Aarav Sharma", "A1", null, "Nursery", "Parent",
+            "9999999999", java.math.BigDecimal.TEN, java.math.BigDecimal.ZERO, null, null, java.math.BigDecimal.TEN, LocalDate.of(2026, 4, 1));
+        when(reports.feeReport(SON, null)).thenReturn(new com.mgps.report.ReportDtos.FeeReport(null, "2026-27", null,
+            java.math.BigDecimal.TEN, java.math.BigDecimal.ZERO, null, null, java.math.BigDecimal.TEN, 1, List.of(), List.of(due), false));
+        SchoolTools withReports = new SchoolTools(reports, null, null, null, headOffice, null);
+        SchoolTools.Tool fees = withReports.all().stream().filter(t -> t.name().equals("fee_summary")).findFirst().orElseThrow();
+        AuthenticatedUser admin = user(UserRole.SCHOOL_ADMIN, SON);
+
+        var ctx = org.springframework.security.core.context.SecurityContextHolder.getContext();
+        try {
+            var auth = new org.springframework.security.authentication.UsernamePasswordAuthenticationToken(admin, null, List.of());
+            ctx.setAuthentication(auth);
+            Map<String, Object> inApp = (Map<String, Object>) fees.handler().apply(admin, Map.of());
+            assertThat(inApp).containsKey("mostStillDue");
+
+            auth.setDetails(new com.mgps.user.security.ExternalApp("mcp_x", UUID.randomUUID().toString()));
+            Map<String, Object> outside = (Map<String, Object>) fees.handler().apply(admin, Map.of());
+            assertThat(outside).doesNotContainKey("mostStillDue").containsKey("stillDue");
+            assertThat(String.valueOf(outside.get("note"))).contains("outside AI apps");
+            assertThat(outside.toString()).doesNotContain("Aarav");
+        } finally {
+            org.springframework.security.core.context.SecurityContextHolder.clearContext();
+        }
+    }
 }
