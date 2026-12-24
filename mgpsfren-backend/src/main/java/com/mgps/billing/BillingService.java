@@ -67,7 +67,7 @@ public class BillingService {
 
     @Value("${billing.home-state-code:09}") private String homeCode;
     @Value("${billing.home-state:Uttar Pradesh}") private String homeState;
-    @Value("${billing.seller-name:Mother's Goose Play School - Head office}") private String sellerName;
+    @Value("${billing.seller-name:Head office}") private String sellerName;
     @Value("${billing.seller-gstin:}") private String sellerGstin;
     @Value("${billing.seller-address:}") private String sellerAddress;
     @Value("${billing.sac:}") private String sac;

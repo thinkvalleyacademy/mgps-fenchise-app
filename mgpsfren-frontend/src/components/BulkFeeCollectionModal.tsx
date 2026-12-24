@@ -43,7 +43,7 @@ function drawReceiptHeader(doc: jsPDF, schoolName: string, logoUrl?: string) {
     const accent = printAccentRgb();
     doc.setFontSize(20);
     doc.setTextColor(...accent);
-    doc.text(schoolName || 'MGPS Franchise School', 105, 20, { align: 'center' });
+    doc.text(schoolName || 'School', 105, 20, { align: 'center' });
     doc.setTextColor(0, 0, 0);
     doc.setFontSize(12);
     doc.text('Fee Receipt', 105, 30, { align: 'center' });

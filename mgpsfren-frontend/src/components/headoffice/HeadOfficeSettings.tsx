@@ -8,7 +8,7 @@ type Field = { key: keyof HoSettings; label: string; hint?: string; placeholder?
 
 const SECTIONS: { title: string; icon: JSX.Element; note: string; fields: Field[] }[] = [
   { title: 'Organisation', icon: <Building2 size={18} aria-hidden />, note: 'Shown to branches in Help, so they know who to contact.', fields: [
-    { key: 'organisationName', label: 'Franchise name', placeholder: 'Mother’s Goose Play School' },
+    { key: 'organisationName', label: 'Franchise name', placeholder: 'Your franchise’s name, as on invoices' },
     { key: 'supportPhone', label: 'Support phone', type: 'tel', placeholder: '98765 43210' },
     { key: 'supportEmail', label: 'Support email', type: 'email', placeholder: 'help@example.com' }
   ] },

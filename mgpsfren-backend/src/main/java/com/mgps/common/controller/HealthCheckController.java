@@ -25,7 +25,7 @@ public class HealthCheckController {
         Map<String, Object> healthStatus = new LinkedHashMap<>();
         healthStatus.put("status", "UP");
         healthStatus.put("timestamp", LocalDateTime.now());
-        healthStatus.put("service", "MGPS School Management System");
+        healthStatus.put("service", "Think Valley Academy Franchise Console");
         healthStatus.put("version", "1.0.0");
         
         return ResponseEntity.ok(
@@ -39,7 +39,7 @@ public class HealthCheckController {
     @GetMapping("/info")
     public ResponseEntity<ApiResponse<?>> info() {
         Map<String, Object> info = new LinkedHashMap<>();
-        info.put("name", "MGPS - School Management System");
+        info.put("name", "Think Valley Academy Franchise Console");
         info.put("description", "Multi-tenant SaaS platform for managing schools");
         info.put("version", "1.0.0");
         info.put("baseUrl", "/api");

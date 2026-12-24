@@ -38,7 +38,7 @@ public class MailService {
     public MailService(ObjectProvider<JavaMailSender> sender,
                        @Value("${spring.mail.host:}") String host,
                        @Value("${app.mail.from:}") String from,
-                       @Value("${app.mail.from-name:MGPS School Portal}") String fromName,
+                       @Value("${app.mail.from-name:Think Valley Academy Franchise Console}") String fromName,
                        @Value("${app.mail.public-url:https://mgpsfren.thinkvalleysoftwares.in}") String publicUrl) {
         this.sender = sender;
         this.host = host == null ? "" : host.trim();
@@ -96,7 +96,7 @@ public class MailService {
         StringBuilder b = new StringBuilder();
         for (String p : paragraphs) b.append(p).append("\n\n");
         if (buttonUrl != null) b.append(buttonText == null ? "Open" : buttonText).append(": ").append(buttonUrl).append("\n\n");
-        b.append("— MGPS School Portal");
+        b.append("— Think Valley Academy Franchise Console");
         return b.toString();
     }
 
@@ -115,7 +115,7 @@ public class MailService {
              .append(esc(buttonText == null ? "Open" : buttonText)).append("</a></p>")
              .append("<p style=\"font-size:12px;color:#6b7785;margin:0 0 14px\">If the button does not work, copy this link: ").append(esc(buttonUrl)).append("</p>");
         }
-        b.append("<p style=\"font-size:12px;color:#6b7785;margin:24px 0 0\">MGPS School Portal</p>")
+        b.append("<p style=\"font-size:12px;color:#6b7785;margin:24px 0 0\">Think Valley Academy Franchise Console</p>")
          .append("</td></tr></table></td></tr></table></body></html>");
         return b.toString();
     }

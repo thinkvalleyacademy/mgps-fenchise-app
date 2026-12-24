@@ -4,6 +4,7 @@ import { createPasswordLink, emailEnabled, emailPasswordLink, familyCoverage, fe
 import type { AuthProfile } from '../types';
 import Dialog from './ui/Dialog';
 import { Meter } from './ui/charts';
+import { PRODUCT_NAME } from '../brand';
 
 const DAY = 86400000;
 const STAFF_ROLES = ['SCHOOL_ADMIN', 'PRINCIPAL', 'TEACHER', 'ACCOUNTANT', 'RECEPTIONIST', 'STAFF'];
@@ -146,7 +147,7 @@ function InviteDialog({ schoolId, users, onClose }: { schoolId: string; users: A
   }
 
   const message = (u: AuthProfile, url: string, expires: string) =>
-    `Hello ${u.firstName}, please open this link to set your password for the MGPS school portal: ${url}\nSign in with ${u.email}. The link works once and expires on ${expires}.`;
+    `Hello ${u.firstName}, please open this link to set your password for the ${PRODUCT_NAME}: ${url}\nSign in with ${u.email}. The link works once and expires on ${expires}.`;
 
   return (
     <Dialog title="Invite people who haven’t signed in" subtitle={`${users.length} ${users.length === 1 ? 'login' : 'logins'} never used`} size="lg" onClose={onClose}

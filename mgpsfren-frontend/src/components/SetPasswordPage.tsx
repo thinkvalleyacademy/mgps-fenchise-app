@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { checkPasswordLink, setPasswordWithLink } from '../api';
+import { BRAND_MARK, PRODUCT_NAME } from '../brand';
 
 /** Rules shown to the user; the server enforces the same ones. */
 export function passwordProblem(password: string): string | null {
@@ -45,9 +46,9 @@ export default function SetPasswordPage() {
     <div className="auth-page">
       <main className="auth-main">
         <div className="auth-brand">
-          <span className="brand-mark" aria-hidden>MG</span>
+          <span className="brand-mark" aria-hidden>{BRAND_MARK}</span>
           <div>
-            <strong>MGPS School Portal</strong>
+            <strong>{PRODUCT_NAME}</strong>
             <span>Set your password</span>
           </div>
         </div>

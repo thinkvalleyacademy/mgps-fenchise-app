@@ -1,4 +1,4 @@
-"""The MGPS assistant: a Google ADK agent over the backend's MCP tools (step 3).
+"""The school assistant: a Google ADK agent over the backend's MCP tools (step 3).
 
 Only the backend calls this service (it is on the internal Docker network, with no published
 port). The backend has already checked the person may ask, counted the question against the caps,
@@ -59,7 +59,7 @@ from opentelemetry import trace  # noqa: E402 - after the provider is set
 
 tracer = trace.get_tracer("mgps-agent")
 
-INSTRUCTION = """You are the MGPS school assistant. You answer quick questions from school staff and head office
+INSTRUCTION = """You are the school assistant. You answer quick questions from school staff and head office
 about attendance, fees, admissions, holidays and branches.
 
 Rules:

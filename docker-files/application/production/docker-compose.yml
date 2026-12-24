@@ -31,7 +31,7 @@ services:
       MAIL_USERNAME: ${MAIL_USERNAME:-}
       MAIL_PASSWORD: ${MAIL_PASSWORD:-}
       MAIL_FROM: ${MAIL_FROM:-}
-      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-MGPS School Portal}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-Think Valley Academy Franchise Console}
       # AI assistant: the agent service below. Head office still has to turn it on in Settings.
       AI_AGENT_URL: ${AI_AGENT_URL:-http://agent:8000}
       APP_PUBLIC_URL: ${APP_PUBLIC_URL:-https://mgpsfren.thinkvalleysoftwares.in}

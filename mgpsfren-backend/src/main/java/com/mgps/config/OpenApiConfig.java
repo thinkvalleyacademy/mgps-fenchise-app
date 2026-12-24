@@ -17,7 +17,7 @@ public class OpenApiConfig {
         String scheme = "bearerAuth";
         return new OpenAPI()
             .info(new Info()
-                .title("MGPS Franchise API")
+                .title("Think Valley Academy Franchise Console API")
                 .version("v1")
                 .description("Multi-tenant preschool management: schools, academics, students, staff, fees, "
                     + "attendance, exams, communication, reports and the parent portal. "

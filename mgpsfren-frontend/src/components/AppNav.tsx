@@ -1,4 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
+import { BRAND_MARK } from '../brand';
 import {
   LayoutDashboard, Building2, Users, CreditCard, Inbox, ScrollText, BarChart3, CalendarRange, Layers, Rows3,
   BookOpen, Flag, GraduationCap, BriefcaseBusiness, Wallet, Clock, NotebookPen, CalendarCheck, ClipboardList,
@@ -112,7 +113,7 @@ export function Sidebar({ modules, badges, selected, onSelect, brand, user, onLo
   return (
     <aside className="sidebar" aria-label="Main navigation">
       <div className="sidebar-brand">
-        {brand.logo ? <img src={brand.logo} alt="" className="school-logo" /> : <span className="brand-mark" aria-hidden>MG</span>}
+        {brand.logo ? <img src={brand.logo} alt="" className="school-logo" /> : <span className="brand-mark" aria-hidden>{BRAND_MARK}</span>}
         <div style={{ minWidth: 0, flex: 1 }}>
           <strong>{brand.name}</strong>
           <span>{brand.sub}</span>

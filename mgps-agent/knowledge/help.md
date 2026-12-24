@@ -1,4 +1,4 @@
-# MGPS school app: how to
+# Think Valley Academy Franchise Console: how to
 
 Short answers to "how do I…" questions. Each section names the screen (left menu) and the tab to use.
 Screens appear only for the roles that use them. If a step doesn't match what you see, ask head office

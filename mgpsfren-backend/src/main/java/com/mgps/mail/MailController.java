@@ -39,7 +39,7 @@ public class MailController {
     @PreAuthorize("hasRole('SUPER_ADMIN')")
     public ResponseEntity<ApiResponse<?>> test(@AuthenticationPrincipal AuthenticatedUser me) {
         if (!mail.enabled()) throw new BusinessLogicException("Email is not set up on the server yet.");
-        boolean ok = mail.send(me.getUsername(), "Test email from the MGPS portal",
+        boolean ok = mail.send(me.getUsername(), "Test email from the Think Valley Academy Franchise Console",
             List.of("If you can read this, the portal can send email: invites, password resets, invoices and monthly summaries will arrive by email."),
             "Open the portal", mail.url("/"));
         if (!ok) throw new BusinessLogicException("The email relay did not accept the message. Check the email settings on the server.");
