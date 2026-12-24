@@ -3,6 +3,7 @@ import { Copy, Mail, MessageCircle } from 'lucide-react';
 import Dialog from './ui/Dialog';
 import { changeOwnPassword, createPasswordLink, emailEnabled, emailPasswordLink, passwordLinkUrl, type PasswordLink } from '../api';
 import { passwordProblem } from './SetPasswordPage';
+import { PRODUCT_NAME } from '../brand';
 
 /** Any signed-in user changes their own password. */
 export function ChangePasswordDialog({ onClose }: { onClose: () => void }) {
@@ -102,7 +103,7 @@ export function PasswordLinkDialog({ user, schoolId, isNewUser = false, onClose 
 
   const url = link ? passwordLinkUrl(link.token) : '';
   const expires = link ? new Date(link.expiresAt).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '';
-  const message = `Hello ${user.firstName}, please open this link to set your password for the MGPS school portal: ${url}\nSign in with ${user.email}. The link works once and expires on ${expires}.`;
+  const message = `Hello ${user.firstName}, please open this link to set your password for the ${PRODUCT_NAME}: ${url}\nSign in with ${user.email}. The link works once and expires on ${expires}.`;
   const phone = (user.phone ?? '').replace(/\D/g, '');
   const waNumber = phone.length === 10 ? `91${phone}` : phone;
 

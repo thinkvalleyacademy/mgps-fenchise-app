@@ -29,7 +29,7 @@ spring:
       mail.smtp.timeout: 15000
       mail.smtp.writetimeout: 15000
   application:
-    name: MGPS School Management System
+    name: Think Valley Academy Franchise Console
 
   jpa:
     open-in-view: false
@@ -100,7 +100,7 @@ app:
     agent-url: ${AI_AGENT_URL:}
   mail:
     from: ${MAIL_FROM:}
-    from-name: ${MAIL_FROM_NAME:MGPS School Portal}
+    from-name: ${MAIL_FROM_NAME:Think Valley Academy Franchise Console}
     # Where links in emails point.
     public-url: ${APP_PUBLIC_URL:https://mgpsfren.thinkvalleysoftwares.in}
     # Monthly summary emails to branch admins and head office.

@@ -179,7 +179,7 @@ public class PasswordService {
         if (!MailService.looksLikeEmail(link.email())) {
             throw new BusinessLogicException("This login has no email address to send to. Copy the link instead.");
         }
-        String school = schoolOf(schoolId).map(School::getName).orElse("MGPS head office");
+        String school = schoolOf(schoolId).map(School::getName).orElse("head office");
         String hello = "Hello" + (link.firstName() != null && !link.firstName().isBlank() ? " " + link.firstName() : "") + ",";
         List<String> body = isNew
             ? List.of(hello, "A login has been made for you on the " + school + " portal. Choose your password with the button below, then sign in with this email address.",
@@ -219,7 +219,7 @@ public class PasswordService {
         SetPasswordLink link = issue(user, schoolId, FORGOT_TTL, user.getId(), user.getEmail(), "PASSWORD_RESET_REQUESTED");
         mailService.send(user.getEmail(), "Reset your password", List.of(
                 "Hello" + (user.getFirstName() != null ? " " + user.getFirstName() : "") + ",",
-                "Someone asked to reset the password for this email address on the MGPS school portal. Use the button below to choose a new one.",
+                "Someone asked to reset the password for this email address on the Think Valley Academy Franchise Console. Use the button below to choose a new one.",
                 "The link works once and expires in 1 hour. If you did not ask for this, ignore this email: your password stays the same."),
             "Choose a new password", setPasswordUrl(link.token()));
     }

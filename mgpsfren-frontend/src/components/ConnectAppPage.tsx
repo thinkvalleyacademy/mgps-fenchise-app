@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Plug, ShieldCheck } from 'lucide-react';
 import { connectApi, type ConnectRequest } from '../api';
+import { BRAND_MARK, PRODUCT_NAME } from '../brand';
 
 /** The parked request id, kept across the sign-in step (this tab only). */
 export const CONNECT_KEY = 'mgps-connect-request';
@@ -54,10 +55,10 @@ export default function ConnectAppPage({ requestId, onDone }: { requestId: strin
     <div className="auth-page">
       <main className="auth-main">
         <div className="auth-brand">
-          <span className="brand-mark" aria-hidden>MG</span>
+          <span className="brand-mark" aria-hidden>{BRAND_MARK}</span>
           <div>
             <strong>Connect an AI app</strong>
-            <span>{view ? `Signed in as ${view.signedInAs}` : 'MGPS School Portal'}</span>
+            <span>{view ? `Signed in as ${view.signedInAs}` : PRODUCT_NAME}</span>
           </div>
         </div>
         <section className="card connect-app">

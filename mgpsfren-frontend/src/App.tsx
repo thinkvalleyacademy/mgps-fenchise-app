@@ -84,6 +84,7 @@ import HeadOfficeComms from './components/headoffice/HeadOfficeComms';
 import BranchSwitcher from './components/BranchSwitcher';
 import { SchoolCalendarModule } from './components/SchoolCalendarModule';
 import { buildSchoolPreview, checkSuperAdminStatus, createSchool, createSubscriptionPlan, fetchSchools, fetchSubscriptionPlans, login, loginWithCode, registerSuperAdmin, getSchool, getTenantSchoolOverview, updateSchool, updateSchoolStatus, registerUser, setPersonalDataAllowed, fetchUsers, updateUser, updateUserStatus, deleteUser, saveSession, restoreSession, logoutSession, onSessionChange, fetchAcademicYears, fetchAcademicYearOptions, createAcademicYear, activateAcademicYear, fetchClasses, fetchClassOptions, createClass, fetchSections, createSection, fetchSubjects, fetchSubjectOptions, createSubject, admitStudent, fetchStudents, updateStudent, deleteStudent, onboardStaff, fetchStaff, updateStaff, deleteStaff, fetchFeeStructures, fetchEnquiries, fetchSchedules, createSchedule, updateSchedule, deleteSchedule, duplicateSchedule, resolveLogoUrl, updateSubscriptionPlan, fetchContactChangeCount, dailyApi, endSupport, supportInfo, branchAccessApi, hoSettingsApi, type MyBranch } from './api';
+import { BRAND_MARK, PRODUCT_NAME } from './brand';
 import type {
   AuthProfile,
   SchoolRegistrationPayload,
@@ -105,8 +106,8 @@ const AuthContext = createContext<AuthContextType>({ user: null, token: null });
 export const useAuth = () => useContext(AuthContext);
 
 const initialForm: SchoolRegistrationPayload = {
-  name: 'MGPS Horizon School',
-  adminEmail: 'admin@horizon.mgps.example',
+  name: 'Horizon Kids School',
+  adminEmail: 'admin@horizon.example.org',
   adminPhone: '9876543210',
   address: '42 Palm Avenue, Near Central Park',
   city: 'Pune',
@@ -117,9 +118,9 @@ const initialForm: SchoolRegistrationPayload = {
 };
 
 const initialSetupForm: SuperAdminSetupPayload = {
-  firstName: 'MGPS',
+  firstName: 'Head office',
   lastName: 'Admin',
-  email: 'superadmin@mgps.example',
+  email: 'superadmin@example.org',
   phone: '',
   password: '',
   setupToken: ''
@@ -428,6 +429,12 @@ export default function App() {
 
   // Head office's branch default colour, inherited by any branch without its own (#45).
   const [hoDefaultColor, setHoDefaultColor] = useState<string | null>(null);
+  // Head office logins see their franchise's name (Settings → Franchise name), else the product's.
+  const [franchiseName, setFranchiseName] = useState<string | null>(null);
+  useEffect(() => {
+    if (!authProfile || authProfile.schoolId) { setFranchiseName(null); return; }
+    hoSettingsApi.publicView().then((s) => setFranchiseName(s.organisationName ?? null)).catch(() => setFranchiseName(null));
+  }, [authProfile]);
   useEffect(() => {
     if (!authProfile?.schoolId) { setHoDefaultColor(null); return; }
     hoSettingsApi.publicView().then((s) => setHoDefaultColor(s.defaultThemeColor ?? null)).catch(() => setHoDefaultColor(null));
@@ -1302,9 +1309,9 @@ export default function App() {
       <div className="auth-page">
         <main className="auth-main wide">
           <div className="auth-brand">
-            <span className="brand-mark" aria-hidden>MG</span>
+            <span className="brand-mark" aria-hidden>{BRAND_MARK}</span>
             <div>
-              <strong>MGPS System Setup</strong>
+              <strong>{PRODUCT_NAME} · Setup</strong>
               <span>{setupStatus?.hasSuperAdmin ? 'A super admin already exists' : 'Create the first super admin account'}</span>
             </div>
           </div>
@@ -1349,7 +1356,7 @@ export default function App() {
                       type="email"
                       value={setupForm.email}
                       onChange={(event) => updateSetupField('email', event.target.value)}
-                      placeholder="superadmin@mgps.example"
+                      placeholder="superadmin@example.org"
                     />
                   </label>
 
@@ -1406,9 +1413,9 @@ export default function App() {
       <div className="auth-page">
         <main className="auth-main">
           <div className="auth-brand">
-            <span className="brand-mark" aria-hidden>MG</span>
+            <span className="brand-mark" aria-hidden>{BRAND_MARK}</span>
             <div>
-              <strong>MGPS School Portal</strong>
+              <strong>{PRODUCT_NAME}</strong>
               <span>Sign in to continue</span>
             </div>
           </div>
@@ -1450,7 +1457,7 @@ export default function App() {
           selected={selectedModule}
           onSelect={(m) => { setSelectedModule(m); setNavOpen(false); window.scrollTo({ top: 0 }); }}
           brand={{
-            name: authProfile.schoolId ? (tenantOverview?.school.schoolName ?? 'Loading school…') : 'MGPS Franchise',
+            name: authProfile.schoolId ? (tenantOverview?.school.schoolName ?? 'Loading school…') : (franchiseName || PRODUCT_NAME),
             sub: authProfile.schoolId ? [tenantOverview?.school.city, 'School portal'].filter(Boolean).join(' · ') : 'Head office console',
             logo: authProfile.schoolId && tenantOverview?.school.logoUrl ? resolveLogoUrl(tenantOverview.school.logoUrl) : undefined
           }}

@@ -120,7 +120,7 @@ public class McpOAuthService {
         m.put("authorization_servers", List.of(issuer));
         m.put("scopes_supported", List.of(SCOPE));
         m.put("bearer_methods_supported", List.of("header"));
-        m.put("resource_name", "Mother's Goose Play School");
+        m.put("resource_name", "Think Valley Academy Franchise Console");
         return m;
     }
 

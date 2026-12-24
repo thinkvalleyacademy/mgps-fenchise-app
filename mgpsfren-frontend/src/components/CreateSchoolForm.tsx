@@ -142,7 +142,7 @@ export default function CreateSchoolForm({ initial, schoolId, plans, submitting,
         <div className="form-grid">
           <label>
             Branch name
-            <input value={form.name ?? ''} onChange={(e) => updateField('name', e.target.value)} placeholder="Mother's Goose Play School" />
+            <input value={form.name ?? ''} onChange={(e) => updateField('name', e.target.value)} placeholder="Sunrise Kids School – Pune" />
             {err('name')}
           </label>
           <label>

@@ -8,7 +8,7 @@
 export const DEFAULT_THEME_COLOR = '#7BE5C8';
 
 export const THEME_PRESETS: { name: string; color: string }[] = [
-  { name: 'MGPS Mint (default)', color: '#7BE5C8' },
+  { name: 'Mint (default)', color: '#7BE5C8' },
   { name: 'Sky Blue', color: '#5AB0FF' },
   { name: 'Royal Purple', color: '#A78BFA' },
   { name: 'Sunshine', color: '#FFC94D' },

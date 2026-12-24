@@ -50,7 +50,7 @@ public class McpServerConfig {
     static final String TENANT = "mgps.tenant";
 
     private static final String INSTRUCTIONS = """
-        Read-only tools for a pre-school franchise (Mother's Goose Play School): attendance, fees, \
+        Read-only tools for a school franchise (Think Valley Academy Franchise Console): attendance, fees, \
         admissions and enquiries, the school calendar, and for head office every branch. \
         Every answer must come from a tool. Amounts are Indian rupees. \
         Branch staff are always answered about their own branch; head-office users pass a schoolId from list_branches.""";
@@ -88,7 +88,7 @@ public class McpServerConfig {
         List<McpServerFeatures.SyncToolSpecification> specs = tools.all().stream().map(t -> spec(t, tools, json)).toList();
         List<McpServerFeatures.SyncPromptSpecification> promptSpecs = prompts.all().stream().map(McpServerConfig::promptSpec).toList();
         return McpServer.sync(transport)
-            .serverInfo("mgps-school", "1.0.0")
+            .serverInfo("franchise-console", "1.0.0")
             .instructions(INSTRUCTIONS)
             .capabilities(McpSchema.ServerCapabilities.builder().tools(false).prompts(false).build())
             .jsonMapper(json)
