@@ -308,4 +308,24 @@ class TenantIdentifierImplTest {
 
         assertThat(tenantIdentifier.resolveTenant(request)).isNull();
     }
+
+    // --- Outside AI apps (MCP sign-in, step 8) ----------------------------
+
+    @Test
+    @DisplayName("An outside AI app's token picks its branch on /api/mcp and nowhere else")
+    void mcpTokenOnlyOnTheMcpEndpoint() {
+        UUID school = UUID.randomUUID();
+        String token = jwtService.generateMcpToken("t@example.com", UUID.randomUUID(), school, school.toString(), "TEACHER",
+            "https://x.example.org/api/mcp", "mcp_client", UUID.randomUUID(), "mcp:read", 60_000);
+
+        MockHttpServletRequest mcp = new MockHttpServletRequest();
+        mcp.setRequestURI("/api/mcp");
+        mcp.addHeader("Authorization", "Bearer " + token);
+        assertThat(tenantIdentifier.resolveTenant(mcp)).isEqualTo(school.toString());
+
+        MockHttpServletRequest other = new MockHttpServletRequest();
+        other.setRequestURI("/api/students");
+        other.addHeader("Authorization", "Bearer " + token);
+        assertThat(tenantIdentifier.resolveTenant(other)).isNull();
+    }
 }

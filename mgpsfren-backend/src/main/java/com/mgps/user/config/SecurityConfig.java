@@ -30,8 +30,12 @@ public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
-    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
+    private final String mcpResourceMetadata;
+
+    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter,
+                          @org.springframework.beans.factory.annotation.Value("${app.mail.public-url:https://mgpsfren.thinkvalleysoftwares.in}") String publicUrl) {
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
+        this.mcpResourceMetadata = publicUrl.trim().replaceAll("/+$", "") + "/.well-known/oauth-protected-resource/api/mcp";
     }
 
     private static final Logger log = LoggerFactory.getLogger(SecurityConfig.class);
@@ -66,6 +70,12 @@ public class SecurityConfig {
                     "/auth/password/forgot"
                 ).permitAll()
                 .requestMatchers("/setup/superadmin").permitAll()
+                // MCP sign-in for outside AI apps (step 8): discovery, registration, authorize and token are
+                // public by the OAuth spec; the consent and connected-apps endpoints need a normal sign-in.
+                .requestMatchers(HttpMethod.GET, "/.well-known/oauth-protected-resource", "/.well-known/oauth-protected-resource/**",
+                    "/.well-known/oauth-authorization-server", "/.well-known/oauth-authorization-server/**",
+                    "/oauth/authorize").permitAll()
+                .requestMatchers(HttpMethod.POST, "/oauth/register", "/oauth/token").permitAll()
                 // API docs. Disabled entirely in prod unless SPRINGDOC_ENABLED=true
                 // (see application-prod.yml); the spec lists routes, never data.
                 .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
@@ -80,6 +90,21 @@ public class SecurityConfig {
                 // enquiry across all tenants to unauthenticated callers.
                 .anyRequest().authenticated()
             )
+            // Signed out on /mcp: 401 with where to sign in (RFC 9728), so an MCP client can start OAuth.
+            // Everywhere else stays the app's plain 403.
+            .exceptionHandling(e -> e.authenticationEntryPoint((request, response, ex) -> {
+                if (("/mcp").equals(request.getServletPath()) || (request.getContextPath() + "/mcp").equals(request.getRequestURI())) {
+                    String auth = request.getHeader(HttpHeaders.AUTHORIZATION);
+                    String error = auth != null && auth.startsWith("Bearer ") ? ", error=\"invalid_token\"" : "";
+                    response.setHeader(HttpHeaders.WWW_AUTHENTICATE, "Bearer resource_metadata=\"" + mcpResourceMetadata
+                        + "\", scope=\"mcp:read\"" + error);
+                    response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                    response.setContentType("application/json");
+                    response.getWriter().write("{\"error\":\"unauthorized\",\"error_description\":\"Sign in to use the school's MCP tools.\"}");
+                    return;
+                }
+                response.sendError(HttpServletResponse.SC_FORBIDDEN, "Access Denied");
+            }))
             .addFilterBefore(corsDebugFilter(), UsernamePasswordAuthenticationFilter.class)
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 

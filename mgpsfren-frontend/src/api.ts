@@ -412,6 +412,17 @@ export const aiApi = {
   usage: () => request<AiUsageReport>('/head-office/ai/usage')
 };
 
+// MCP sign-in for outside AI apps (step 8): the consent page and My Account's connected apps.
+export type ConnectRequest = { app: string; returnsTo: string; scope: string; allowed: boolean; reason?: string | null; signedInAs: string };
+export type ConnectedApp = { id: string; app: string; returnsTo: string; connectedAt: string; lastUsedAt?: string | null };
+export const connectApi = {
+  request: (token: string) => request<ConnectRequest>(`/oauth/requests/${encodeURIComponent(token)}`),
+  approve: (token: string) => request<{ url: string }>(`/oauth/requests/${encodeURIComponent(token)}/approve`, { method: 'POST' }),
+  deny: (token: string) => request<{ url: string }>(`/oauth/requests/${encodeURIComponent(token)}/deny`, { method: 'POST' }),
+  connections: () => request<ConnectedApp[]>('/oauth/connections'),
+  disconnect: (id: string) => request<void>(`/oauth/connections/${id}`, { method: 'DELETE' })
+};
+
 export async function fetchRegionalBranches(userId: string): Promise<string[]> {
   return request(`/head-office/users/${userId}/branches`);
 }
@@ -1954,6 +1965,7 @@ export type HoSettings = {
   sellerGstin?: string | null; sellerAddress?: string | null; sac?: string | null; defaultThemeColor?: string | null;
   aiEnabled?: string | null; aiBranches?: string | null; aiDailyPerUser?: string | null; aiDailyTotal?: string | null;
   aiMonthlyBudgetUsd?: string | null; aiPriceInputUsdPerM?: string | null; aiPriceOutputUsdPerM?: string | null;
+  aiExternalClients?: string | null;
 };
 export const hoSettingsApi = {
   all: () => request<HoSettings>('/head-office/settings'),

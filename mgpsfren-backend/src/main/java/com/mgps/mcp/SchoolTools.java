@@ -11,6 +11,7 @@ import com.mgps.school.repository.SchoolRepository;
 import com.mgps.tenant.TenantExecutionService;
 import com.mgps.user.entity.UserRole;
 import com.mgps.user.security.AuthenticatedUser;
+import com.mgps.user.security.ExternalApp;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Component;
 
@@ -138,6 +139,13 @@ public class SchoolTools {
             });
     }
 
+    /** Why a list of children is left out: head office gets totals, and outside AI apps never get names (step 8). */
+    private static String namesNote() {
+        return ExternalApp.isCurrent()
+            ? "Children's names are not shared with outside AI apps. Open the app to see who they are."
+            : "Children's names are shown to the branch's own staff only.";
+    }
+
     private Tool attendanceSummary() {
         return new Tool("attendance_summary", "Attendance summary",
             "Attendance for each class and the school average over a date range (default: this month so far), "
@@ -161,14 +169,14 @@ public class SchoolTools {
                         "attendancePercent", c.daysMarked() > 0 ? c.attendancePercent() : null)).toList());
                 out.put("belowThresholdCount", r.lowAttendanceCount());
                 out.put("absentStreakCount", r.absentStreakCount());
-                if (!r.individualsHidden()) {
+                if (!r.individualsHidden() && !ExternalApp.isCurrent()) {
                     out.put("belowThreshold", r.lowAttendance().stream().filter(s -> matches(only, s.className()))
                         .map(s -> row("child", s.studentName(), "class", s.className(), "attendancePercent", s.attendancePercent(),
                             "absentDays", s.absent())).toList());
                     out.put("absentStreaks", r.absentStreaks().stream().filter(s -> matches(only, s.className()))
                         .map(s -> row("child", s.studentName(), "class", s.className(), "absentInARow", s.currentAbsentStreak())).toList());
                 } else {
-                    out.put("note", "Children's names are shown to the branch's own staff only.");
+                    out.put("note", namesNote());
                 }
                 return out;
             });
@@ -194,7 +202,7 @@ public class SchoolTools {
                 out.put("classes", r.classes().stream().filter(c -> matches(only, c.className()))
                     .map(c -> row("class", c.className(), "children", c.students(), "expected", c.expected(),
                         "collected", c.collected(), "stillDue", c.outstanding())).toList());
-                if (!r.individualsHidden()) {
+                if (!r.individualsHidden() && !ExternalApp.isCurrent()) {
                     out.put("mostStillDue", r.dues().stream()
                         .filter(d -> d.outstanding() != null && d.outstanding().signum() > 0 && matches(only, d.className()))
                         .sorted(Comparator.comparing(ReportDtos.FeeDueRow::outstanding, Comparator.nullsLast(Comparator.reverseOrder())))
@@ -202,7 +210,7 @@ public class SchoolTools {
                         .map(d -> row("child", d.studentName(), "class", d.className(), "stillDue", d.outstanding(),
                             "dueSince", d.oldestDueDate() == null ? null : d.oldestDueDate().toString())).toList());
                 } else {
-                    out.put("note", "Children's names are shown to the branch's own staff only.");
+                    out.put("note", namesNote());
                 }
                 return out;
             });

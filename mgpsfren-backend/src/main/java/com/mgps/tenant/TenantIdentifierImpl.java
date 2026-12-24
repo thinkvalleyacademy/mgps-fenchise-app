@@ -119,7 +119,7 @@ public class TenantIdentifierImpl implements TenantIdentifier {
      * source of tenant identity.
      */
     private String resolveForAuthenticatedRequest(HttpServletRequest request, String token, String path) {
-        String tenantFromToken = resolveFromToken(token);
+        String tenantFromToken = resolveFromToken(token, path);
 
         if (tenantFromToken == null) {
             // Token is absent/expired/forged/not an access token. Do NOT fall back
@@ -196,15 +196,18 @@ public class TenantIdentifierImpl implements TenantIdentifier {
      * @return the tenant id, {@code MASTER} for superadmins, or {@code null}
      *         when the token cannot be trusted to carry tenant identity.
      */
-    private String resolveFromToken(String token) {
+    private String resolveFromToken(String token, String path) {
         if (token.isBlank()) {
             return null;
         }
 
         try {
             // Only access tokens grant context. A refresh token replayed as a
-            // bearer credential must not select a datasource.
-            if (!jwtService.isTokenValid(token) || !"access".equals(jwtService.extractTokenType(token))) {
+            // bearer credential must not select a datasource. An outside AI app's
+            // token (type "mcp", step 8) counts on the MCP endpoint only.
+            String type = jwtService.isTokenValid(token) ? jwtService.extractTokenType(token) : null;
+            boolean usable = "access".equals(type) || ("mcp".equals(type) && "/mcp".equals(path));
+            if (!usable) {
                 return null;
             }
 

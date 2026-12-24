@@ -1901,6 +1901,12 @@ button.page-context.switchable { background: none; border: 0; padding: 0; cursor
 /* AI assistant card (head-office Settings) */
 .ai-check { display: flex; align-items: center; gap: 8px; font-weight: 500; }
 .ai-check input { width: auto; }
+.connect-app { display: grid; gap: 12px; }
+.connect-app h3 { display: flex; align-items: center; gap: 8px; margin: 0; }
+.connect-app p { margin: 0; }
+.connect-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+.connected-apps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.connected-apps li { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .ai-branches { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 16px; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; margin: 0; }
 .ai-branches legend { padding: 0 4px; font-size: 0.85rem; color: var(--muted); }
 .ai-days { display: flex; align-items: flex-end; gap: 2px; height: 48px; padding-bottom: 1px; border-bottom: 1px solid var(--border); }

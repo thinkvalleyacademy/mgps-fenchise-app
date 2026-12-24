@@ -188,6 +188,16 @@ function AiCard({ draft, setDraft, canEdit }: { draft: HoSettings; setDraft: (d:
           ))}
         </fieldset>
       )}
+      <label className="ai-check">
+        <input type="checkbox" disabled={!canEdit} checked={draft.aiExternalClients === 'true'}
+          onChange={(e) => setDraft({ ...draft, aiExternalClients: e.target.checked ? 'true' : 'false' })} />
+        Let staff connect outside AI apps (Claude Desktop, Gemini CLI and others) to the school's MCP tools
+      </label>
+      <p className="hint" style={{ margin: '-6px 0 0' }}>
+        Same branches as above. The person signs in here and presses Allow; the app can only read, never gets children's names,
+        and uses its own AI, not the free tier. Each person sees and disconnects their apps in My Account. Turning this off stops them all at once.
+        The MCP address is <code>{window.location.origin}/api/mcp</code>.
+      </p>
       <div className="form-grid">
         {field('aiDailyPerUser', 'Questions per person per day', '20')}
         {field('aiDailyTotal', 'Questions per day, everyone together', '300', 'Keeps use within the free tier’s daily limit')}

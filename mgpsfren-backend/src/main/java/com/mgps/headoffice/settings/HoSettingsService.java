@@ -25,7 +25,9 @@ public class HoSettingsService {
         "defaultThemeColor",
         // AI assistant (step 3): off until head office turns it on, then only for the branches listed.
         "aiEnabled", "aiBranches", "aiDailyPerUser", "aiDailyTotal",
-        "aiMonthlyBudgetUsd", "aiPriceInputUsdPerM", "aiPriceOutputUsdPerM");
+        "aiMonthlyBudgetUsd", "aiPriceInputUsdPerM", "aiPriceOutputUsdPerM",
+        // Outside AI apps (Claude Desktop, Gemini CLI...) signing in to the MCP tools (step 8): off until turned on.
+        "aiExternalClients");
     /** What any signed-in user may read: names and contacts, and the colour branches inherit. */
     public static final Set<String> PUBLIC_KEYS = Set.of("organisationName", "supportPhone", "supportEmail", "defaultThemeColor");
 
@@ -111,6 +113,7 @@ public class HoSettingsService {
             case "defaultThemeColor" -> { if (!COLOR.matcher(v).matches()) throw new BusinessLogicException("Pick a colour like #1e6fd9"); }
             case "supportPhone" -> { if (!PHONE.matcher(v).matches()) throw new BusinessLogicException("Enter a phone number with digits only"); }
             case "aiEnabled" -> { if (!v.equals("true") && !v.equals("false")) throw new BusinessLogicException("aiEnabled is true or false"); }
+            case "aiExternalClients" -> { if (!v.equals("true") && !v.equals("false")) throw new BusinessLogicException("aiExternalClients is true or false"); }
             case "aiBranches" -> { if (!IDS.matcher(v.replace(" ", "")).matches()) throw new BusinessLogicException("Pick the branches from the list"); }
             case "aiDailyPerUser", "aiDailyTotal" -> { if (!WHOLE.matcher(v).matches()) throw new BusinessLogicException("Enter a whole number, like 20"); }
             case "aiMonthlyBudgetUsd", "aiPriceInputUsdPerM", "aiPriceOutputUsdPerM" -> { if (!DECIMAL.matcher(v).matches()) throw new BusinessLogicException("Enter an amount in US dollars, like 0.10"); }
