@@ -238,10 +238,11 @@ async def _ask(body: AskIn, authorization: str) -> dict[str, Any]:
         if replaced:
             usage.guard_actions.append("ungrounded")
             shown = []
-        answer, n = guard.redact(answer)
+        answer, n = guard.redact(guard.human_dates(answer))
         for d in shown:
             for k in list(d):
-                d[k], m = guard.redact(d[k])
+                hindi = k.endswith("Hi")
+                d[k], m = guard.redact(guard.human_dates(guard.fix_stutter(d[k]) if hindi else d[k], hindi=hindi))
                 n += m
         if n:
             usage.guard_actions.append(f"redacted:{n}")

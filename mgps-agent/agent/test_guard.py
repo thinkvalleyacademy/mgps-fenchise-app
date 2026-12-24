@@ -29,6 +29,20 @@ def test_money_dates_and_counts_survive():
     assert redact(text) == (text, 0)
 
 
+def test_iso_dates_become_dates_people_read():
+    from guard import human_dates
+    assert human_dates("Reopens on 2027-01-04; break 2026-12-21 to 2027-01-02.") == "Reopens on 4 January 2027; break 21 December 2026 to 2 January 2027."
+    assert human_dates("2027-01-04 को", hindi=True) == "4 जनवरी 2027 को"
+    assert human_dates("₹1,56,599 and 2026-13-40 stay") == "₹1,56,599 and 2026-13-40 stay"
+
+
+def test_hindi_stutter_is_removed_but_short_words_stay():
+    from guard import fix_stutter
+    assert fix_stutter("शी शीतकालीन अवकाश सूचना") == "शीतकालीन अवकाश सूचना"
+    assert fix_stutter("वह ही हीरा है") == "वह ही हीरा है"
+    assert fix_stutter("न नया, न पुराना") == "न नया, न पुराना"
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

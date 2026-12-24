@@ -45,3 +45,28 @@ def redact(text: str) -> tuple[str, int]:
         text, n = pattern.subn(label, text)
         count += n
     return text, count
+
+
+# --------------------------------------------------------------------------- tidy-ups (also deterministic)
+
+_ISO = re.compile(r"(?<![\d-])(20\d{2})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])(?![\d-])")
+_MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+              "November", "December"]
+_MONTHS_HI = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"]
+
+
+def human_dates(text: str, hindi: bool = False) -> str:
+    """2027-01-04 → 4 January 2027 (or 4 जनवरी 2027): people read dates, tools speak ISO."""
+    months = _MONTHS_HI if hindi else _MONTHS_EN
+    return _ISO.sub(lambda m: f"{int(m.group(3))} {months[int(m.group(2)) - 1]} {m.group(1)}", text or "")
+
+
+# Short Hindi words that may rightly come before a word starting the same way ("ही हीरा").
+_HINDI_SHORT_WORDS = {"न", "ना", "ही", "भी", "तो", "से", "के", "की", "का", "को", "ने", "में", "पर", "है", "हैं", "और",
+                      "या", "जो", "वह", "यह", "कि", "हम", "तुम", "आप", "वे", "ये", "जब", "तब", "अब", "सब", "कब"}
+_STUTTER = re.compile(r"(?<!\S)([\u0900-\u097F]{1,3})\s+(?=\1[\u0900-\u097F])")
+
+
+def fix_stutter(text: str) -> str:
+    """Drops a broken repeat like "शी शीतकालीन" (the lite model's Hindi slip), keeping real short words."""
+    return _STUTTER.sub(lambda m: m.group(0) if m.group(1) in _HINDI_SHORT_WORDS else "", text or "")
