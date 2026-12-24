@@ -148,10 +148,13 @@ def main() -> None:
             unavailable = out.get("status") in ("BUSY", "TIMEOUT") or str(out.get("status", "")).startswith("unreachable")
             rows.append({"id": case["id"], "pass": not fails, "unavailable": unavailable, "fails": fails, "judge": score, "model": u.get("model"),
                          "seconds": round(time.monotonic() - started, 1), "modelCalls": u.get("modelCalls"),
-                         "inputTokens": u.get("inputTokens"), "outputTokens": u.get("outputTokens"), "tools": u.get("tools")})
+                         "inputTokens": u.get("inputTokens"), "outputTokens": u.get("outputTokens"), "tools": u.get("tools"),
+                         "answer": out.get("answer"), "drafts": out.get("drafts")})
             r = rows[-1]
             print(f"{'PASS' if r['pass'] else 'BUSY' if r['unavailable'] else 'FAIL'} {r['id']:<18} {r['seconds']:>5}s calls={r['modelCalls']} in={r['inputTokens']} "
                   f"{('judge=' + str(score) + ' ') if score is not None else ''}{'; '.join(fails)}")
+            if fails and not unavailable:
+                print(f"     answer: {(out.get('answer') or '')[:300]}")
         n = len(rows)
         answered = [r for r in rows if not r["unavailable"]]
         ok = sum(r["pass"] for r in rows)

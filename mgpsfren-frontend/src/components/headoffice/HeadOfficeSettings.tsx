@@ -208,6 +208,7 @@ function AiUsage({ report }: { report: AiUsageReport }) {
       <td>{n(t.answered)}</td>
       <td>{n(t.busy + t.failed)}</td>
       <td>{n(t.capped)}</td>
+      <td>{n(t.guarded ?? 0)}</td>
       <td>{n(t.inputTokens)}</td>
       <td>{n(t.outputTokens)}</td>
       <td>{report.pricesSet ? usd(t.estimatedUsd) : '–'}</td>
@@ -219,7 +220,7 @@ function AiUsage({ report }: { report: AiUsageReport }) {
       <h4 style={{ margin: '6px 0 0' }}>Usage</h4>
       <div className="table-wrap">
         <table>
-          <thead><tr><th scope="col"><span className="sr-only">Period</span></th><th scope="col">Questions</th><th scope="col">Answered</th><th scope="col">Busy or failed</th><th scope="col">Over a limit</th><th scope="col">Input tokens</th><th scope="col">Output tokens</th><th scope="col">Paid-tier estimate</th></tr></thead>
+          <thead><tr><th scope="col"><span className="sr-only">Period</span></th><th scope="col">Questions</th><th scope="col">Answered</th><th scope="col">Busy or failed</th><th scope="col">Over a limit</th><th scope="col" title="Answers a guardrail changed: made up without the school's data, or a phone number or email removed">Guarded</th><th scope="col">Input tokens</th><th scope="col">Output tokens</th><th scope="col">Paid-tier estimate</th></tr></thead>
           <tbody>{row('Today', report.today)}{row('This month', report.month)}</tbody>
         </table>
       </div>
